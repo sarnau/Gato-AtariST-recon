@@ -62,7 +62,7 @@ These talk to a running Ghidra with the GhidraMCP plugin (HTTP on port 8089, inl
 1. `tools/ghidra_labels.py`: names and comments for the game's functions (and its Mac Toolbox look-alike layer) and globals, plus hand-chosen local variable names.
 2. `tools/ghidra_types.py`: structs and enums (GEM, Lattice C, game), names for the library code (AES/VDI bindings, Lattice C runtime), every prototype, the official GEMDOS/XBIOS call names, the call fixups that turn the arithmetic helpers into `*` `/` `%`, and the calling convention of the AES/VDI trap stubs.
 3. `tools/ghidra_autolocals.py`: pattern-based names for the remaining locals (writes `tools/ghidra_locals.json`).
-4. `tools/ghidra_decimal.py`: show screen coordinates and sizes in decimal in the decompiler.
+4. `tools/ghidra_decimal.py`: show screen coordinates, sizes, menu item numbers and the game's quantities (depths, distances, timers, scores, resource levels) in decimal in the decompiler.
 5. `tools/ghidra_header.py`: export `gato.h`.
 
 Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets into TEXT, so add 0x10000 to find an address in Ghidra.

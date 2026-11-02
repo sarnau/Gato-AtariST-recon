@@ -213,7 +213,7 @@ The ST version differs in places:
 - [`tools/ghidra_labels.py`](tools/ghidra_labels.py): names the known routines and globals in a running Ghidra (GhidraMCP HTTP, port 8089). Ghidra loads TEXT at 0x10000, so add 0x10000 to the offsets in these documents.
 - [`tools/ghidra_types.py`](tools/ghidra_types.py): GEM, Lattice and game structs and enums; names and prototypes for the AES/VDI bindings and the Lattice runtime; the `ldiv`/`lmul` call fixups, the `__gemtrap` convention and the jump-table overrides; a signature on every GEMDOS/XBIOS call, so the decompiler shows `xbios(Setscreen, logLoc, physLoc, res)`. Run it after `ghidra_labels.py`.
 - [`tools/ghidra_autolocals.py`](tools/ghidra_autolocals.py): names generic decompiler locals by pattern (loop counters, `&x` arguments, results of known calls) into `tools/ghidra_locals.json` and applies them.
-- [`tools/ghidra_decimal.py`](tools/ghidra_decimal.py): equates so screen coordinates show in decimal in the decompiler. Run it after `ghidra_types.py` and `ghidra_autolocals.py`.
+- [`tools/ghidra_decimal.py`](tools/ghidra_decimal.py): equates so screen coordinates, menu item numbers and game quantities show in decimal in the decompiler. Run it after `ghidra_types.py` and `ghidra_autolocals.py`.
 - [`tools/build_page.py`](tools/build_page.py): the shareable findings page, `docs/gato-teardown.html`.
 - [`tools/ghidra_header.py`](tools/ghidra_header.py): writes [`gato.h`](gato.h), every struct, enum, function prototype and named global from the Ghidra project as one C header (it compiles as plain C).
 
