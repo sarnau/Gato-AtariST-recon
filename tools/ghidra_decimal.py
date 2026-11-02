@@ -13,6 +13,7 @@ such equates, by decompiler varnode, to every screen position or size:
   * constants compared with, added to or assigned to a Point or Rect field,
     or a local named like a coordinate
   * constants written into a local short array (a pxyarray for a VDI call)
+  * every constant in the functions listed in ALL_DECIMAL (init_sin_table)
 
 Values between -9 and 9 already print in decimal and are left alone. Run after
 ghidra_types.py and ghidra_autolocals.py, since it relies on their names.
@@ -73,6 +74,9 @@ public class GatoDecimal extends GhidraScript {
       for (Varnode in : d.getInputs()) exprConsts(in, out, depth + 1);
   }
 
+  // functions where every constant is a plain number (tables written out in the code)
+  static final Set<String> ALL_DECIMAL = new HashSet<>(Arrays.asList("init_sin_table"));
+
   public void run() throws Exception {
     DecompInterface di = new DecompInterface();
     di.openProgram(currentProgram);
@@ -89,7 +93,9 @@ public class GatoDecimal extends GhidraScript {
       while (ops.hasNext()) {
         PcodeOpAST op = ops.next();
         List<Varnode> consts = new ArrayList<>();
-        if (op.getOpcode() == PcodeOp.CALL) {
+        if (ALL_DECIMAL.contains(f.getName())) {
+          for (Varnode in : op.getInputs()) if (in.isConstant()) consts.add(in);
+        } else if (op.getOpcode() == PcodeOp.CALL) {
           Function callee = getFunctionAt(op.getInput(0).getAddress());
           if (callee == null) continue;
           Parameter[] ps = callee.getParameters();

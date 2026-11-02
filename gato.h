@@ -27,33 +27,9 @@ typedef unsigned int    undefined4;
 typedef unsigned long long    undefined8;
 typedef unsigned short    ushort;
 typedef unsigned short    word;
-typedef struct AESPB AESPB, *PAESPB;
-
 typedef struct OBJECT OBJECT, *POBJECT;
 
-typedef enum RSRC_TYPE {
-    R_TREE=0,
-    R_OBJECT=1,
-    R_TEDINFO=2,
-    R_ICONBLK=3,
-    R_BITBLK=4,
-    R_STRING=5,
-    R_IMAGEDATA=6,
-    R_OBSPEC=7,
-    R_TEPTEXT=8,
-    R_TEPTMPLT=9,
-    R_TEPVALID=10,
-    R_IBPMASK=11,
-    R_IBPDATA=12,
-    R_IBPTEXT=13,
-    R_BIPDATA=14,
-    R_FRSTR=15,
-    R_FRIMG=16
-} RSRC_TYPE;
-
 typedef struct TEDINFO TEDINFO, *PTEDINFO;
-
-typedef struct MFORM MFORM, *PMFORM;
 
 typedef enum XBIOS_FN {
     Initmous=0,
@@ -116,6 +92,57 @@ typedef enum VDI_LOGIC_OP {
     NOT_SANDD=14,
     ALL_BLACK=15
 } VDI_LOGIC_OP;
+
+typedef struct AESPB AESPB, *PAESPB;
+
+typedef enum RSRC_TYPE {
+    R_TREE=0,
+    R_OBJECT=1,
+    R_TEDINFO=2,
+    R_ICONBLK=3,
+    R_BITBLK=4,
+    R_STRING=5,
+    R_IMAGEDATA=6,
+    R_OBSPEC=7,
+    R_TEPTEXT=8,
+    R_TEPTMPLT=9,
+    R_TEPVALID=10,
+    R_IBPMASK=11,
+    R_IBPDATA=12,
+    R_IBPTEXT=13,
+    R_BIPDATA=14,
+    R_FRSTR=15,
+    R_FRIMG=16
+} RSRC_TYPE;
+
+typedef struct MFORM MFORM, *PMFORM;
+
+typedef enum VDI_FILL_STYLE {
+    PAT_SHADE_1=1,
+    PAT_SHADE_2=2,
+    PAT_SHADE_3=3,
+    PAT_SHADE_4=4,
+    PAT_SHADE_5=5,
+    PAT_SHADE_6=6,
+    PAT_SHADE_7=7,
+    PAT_SHADE_8=8,
+    PAT_BRICK=9,
+    PAT_DIAGONAL_BRICK=10,
+    PAT_GRASS=11,
+    PAT_TREES=12,
+    PAT_DASHED_CROSS=13,
+    PAT_COBBLESTONE=14,
+    PAT_SAND=15,
+    PAT_ROUGH_WEAVE=16,
+    PAT_QUILT=17,
+    PAT_PATTERNED_CROSS=18,
+    PAT_BALLS=19,
+    PAT_VERTICAL_SCALES=20,
+    PAT_DIAGONAL_SCALES=21,
+    PAT_CHECKER=22,
+    PAT_FILLED_DIAMOND=23,
+    PAT_HERRINGBONE=24
+} VDI_FILL_STYLE;
 
 typedef struct VDIPB VDIPB, *PVDIPB;
 
@@ -617,6 +644,13 @@ typedef enum MenuId {
 
 typedef struct ShipListEntry ShipListEntry, *PShipListEntry;
 
+typedef enum GameColor {
+    COLOR_BLACK=0,
+    COLOR_WHITE=1,
+    COLOR_BLUE=2,
+    COLOR_RED=3
+} GameColor;
+
 typedef enum ViewKind {
     VIEW_BRIDGE=0,
     VIEW_PERISCOPE=1
@@ -626,15 +660,6 @@ typedef enum GameRunState {
     GAME_RUNNING=0,
     GAME_SUSPENDED=1
 } GameRunState;
-
-struct AESPB {
-    short *control;
-    short *global;
-    short *intin;
-    short *intout;
-    void **addrin;
-    void **addrout;
-};
 
 struct OBJECT {
     short ob_next;
@@ -662,6 +687,15 @@ struct TEDINFO {
     short te_thickness;
     short te_txtlen;
     short te_tmplen;
+};
+
+struct AESPB {
+    short *control;
+    short *global;
+    short *intin;
+    short *intout;
+    void **addrin;
+    void **addrout;
 };
 
 struct MFORM {
@@ -1012,8 +1046,8 @@ struct ShipListEntry {
 /* 00010d84 */ void MoveTo(int h, int v);
 /* 00010da6 */ void Line(int dh, int dv);
 /* 00010dd6 */ int TickCount(void);
-/* 00010e12 */ void set_fill_color(int color);
-/* 00010e30 */ void set_line_color(int color);
+/* 00010e12 */ void set_fill_color(GameColor color);
+/* 00010e30 */ void set_line_color(GameColor color);
 /* 00010e4e */ void DrawPicture(Picture * pic, Rect * r);
 /* 00010e6c */ int draw_metafile(short * data, Rect * r, Picture * pic);
 /* 000118a4 */ void load_gex_picture(Picture * pic, char * name);
@@ -1296,21 +1330,21 @@ struct ShipListEntry {
 /* 00027948 */ int vsl_type(int handle, int style);
 /* 00027978 */ void vsl_udsty(int handle, int pattern);
 /* 000279a4 */ int vsl_width(int handle, int width);
-/* 000279d8 */ int vsl_color(int handle, int color_index);
+/* 000279d8 */ int vsl_color(int handle, GameColor color_index);
 /* 00027a08 */ void vsl_ends(int handle, int beg_style, int end_style);
 /* 00027a3a */ int vsm_type(int handle, int symbol);
 /* 00027a6a */ int vsm_height(int handle, int height);
-/* 00027a9a */ int vsm_color(int handle, int color_index);
+/* 00027a9a */ int vsm_color(int handle, GameColor color_index);
 /* 00027aca */ void vst_height(int handle, int height, short * char_width, short * char_height, short * cell_width, short * cell_height);
 /* 00027b20 */ int vst_point(int handle, int point, short * char_width, short * char_height, short * cell_width, short * cell_height);
 /* 00027b76 */ int vst_rotation(int handle, int angle);
 /* 00027ba6 */ int vst_font(int handle, int font);
-/* 00027bd6 */ int vst_color(int handle, int color_index);
+/* 00027bd6 */ int vst_color(int handle, GameColor color_index);
 /* 00027c06 */ int vst_effects(int handle, int effect);
 /* 00027c36 */ void vst_alignment(int handle, int hor_in, int vert_in, short * hor_out, short * vert_out);
 /* 00027c7e */ int vsf_interior(int handle, VDI_INTERIOR style);
-/* 00027cae */ int vsf_style(int handle, int style_index);
-/* 00027cde */ int vsf_color(int handle, int color_index);
+/* 00027cae */ int vsf_style(int handle, VDI_FILL_STYLE style_index);
+/* 00027cde */ int vsf_color(int handle, GameColor color_index);
 /* 00027d0e */ int vsf_perimeter(int handle, int per_vis);
 /* 00027d3e */ void vsf_udpat(int handle, short * pfill_pat, int planes);
 /* 00027d7e */ void vro_cpyfm(int handle, VDI_LOGIC_OP wr_mode, short * pxyarray, MFDB * psrcMFDB, MFDB * pdesMFDB);
