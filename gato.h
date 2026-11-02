@@ -568,6 +568,12 @@ typedef enum DialogTree {
     TREE_LOADOUT=12
 } DialogTree;
 
+typedef enum Terrain {
+    TERRAIN_WATER=0,
+    TERRAIN_SHOAL=1,
+    TERRAIN_LAND=2
+} Terrain;
+
 typedef enum TaskState {
     TASK_IN_PROGRESS=0,
     TASK_DONE=1
@@ -1122,7 +1128,7 @@ struct ShipListEntry {
 /* 00019b54 */ void sub_settings_dialog(void);
 /* 00019f52 */ void ship_settings_dialog(void);
 /* 0001a366 */ void loadout_dialog(GameState * gs);
-/* 0001a5b8 */ int island_at(int x, int y);
+/* 0001a5b8 */ Terrain island_at(int x, int y);
 /* 0001a662 */ void draw_patrol_chart(void);
 /* 0001b01e */ void draw_quadrant_chart(int quadrant);
 /* 0001b7e4 */ void redraw_all(GameState * gs);

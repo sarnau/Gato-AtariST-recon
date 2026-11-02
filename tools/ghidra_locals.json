@@ -112,7 +112,7 @@
   "pvVar2": "tmp"
  },
  "0x13766": {
-  "iVar2": "terrain"
+  "iVar2": "tmp"
  },
  "0x13904": {
   "sVar1": "sine"
@@ -205,7 +205,7 @@
   "RStack_c": "r"
  },
  "0x185be": {
-  "iVar3": "terrain"
+  "iVar3": "tmp"
  },
  "0x18c22": {
   "iStack_c": "exit_object"

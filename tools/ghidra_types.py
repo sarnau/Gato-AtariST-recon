@@ -131,6 +131,8 @@ ENUMS = [
     ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
                                  "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
     ("/GATO/Toolbox", "UpdateRequest", 4, {"UPDATE_NONE": 0, "UPDATE_REQUESTED": 1}),
+    # island_at's result, from the colour of the map picture P.1 at a point
+    ("/GATO", "Terrain", 4, {"TERRAIN_WATER": 0, "TERRAIN_SHOAL": 1, "TERRAIN_LAND": 2}),
     ("/GATO", "GameRunState", 1, {"GAME_RUNNING": 0, "GAME_SUSPENDED": 1}),
     ("/GATO", "SubStatus", 1, {"SUB_LOST": 0, "SUB_AFLOAT": 3}),
     ("/GATO", "TaskState", 1, {"TASK_IN_PROGRESS": 0, "TASK_DONE": 1}),
@@ -589,7 +591,7 @@ GAME = {
     0x1B01E: (None, "void draw_quadrant_chart(int quadrant)"),
     0x1C2AE: (None, "void draw_view_frame(GameState *gs)"),
     0x205E8: (None, "void plot_sub_on_chart(int x, int y)"),
-    0x1A5B8: (None, "int island_at(int x, int y)"),
+    0x1A5B8: (None, "Terrain island_at(int x, int y)"),
     0x1F670: (None, "void click_power_buttons(Sub *sub, Point *pt)"),
     0x1F772: (None, "void click_tube_panel(Sub *sub, Point *pt)"),
     0x1FA58: (None, "void click_slider(Throttle *t, Point *pt)"),
@@ -1162,6 +1164,10 @@ def body_rest():
     out.append('computed_jump(0x26F9AL, new long[]{0x26F9EL, 0x26FA2L, 0x26FA6L, 0x26FAAL, 0x26FAEL, 0x26FB2L, 0x26FB6L, 0x26FBAL});')
     out.append('retype_local(0x1FB28L, "case_off", "CtrlKeyCase");')
     out.append('rename_local(0x1FB28L, "CVar", "next_case");')
+    # island_at's result, once it is typed as Terrain
+    out.append('rename_local(0x1A5B8L, "local_c", "terrain");')
+    out.append('rename_local(0x13766L, "TVar", "terrain");')
+    out.append('rename_local(0x185BEL, "TVar", "terrain");')
     out.append('println("globals done");')
     for disp, calls in OS_CALLS.items():
         addr, enum = DISPATCHERS[disp]

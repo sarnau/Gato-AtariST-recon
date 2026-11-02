@@ -228,7 +228,7 @@ FUNCTIONS = {
     0x9B54: ("sub_settings_dialog", "Submarine Settings (tree 10). Bug: Turn Rate Medium/Fast swapped"),
     0x9F52: ("ship_settings_dialog", "Ship Settings (tree 11). Bug: Tanker battle speed writes the PT Boat byte"),
     0xA366: ("loadout_dialog", "Torpedo:mine 24:0 23:2 22:4 21:6 20:8 19:10 into state 0x1D2 / 0xF2"),
-    0xA5B8: ("island_at", "Map hit-test: is there an island at this screen point"),
+    0xA5B8: ("island_at", "Terrain at a point on the map, from the colour of the map picture P.1 there: colour 3 TERRAIN_SHOAL (the shallows round an island: the sub runs aground, ships steer away, rescues happen here), 0 TERRAIN_LAND (the sub is lost), 1/2 TERRAIN_WATER"),
     0xBDE6: ("save_game", "GAMEn: state 3658, 0x1BAA8 52, 0x1BA80 40, 0x1CCC3 11, 0x1BB04 17, 0x1CD30 178, 0x1BADC 26"),
     0xBEEC: ("load_game", None),
     0xF2B0: ("fire_tubes", "Pick a free tube at the enabled end of the boat, then launch a torpedo or lay a mine"),
