@@ -212,7 +212,7 @@ FUNCTIONS = {
     0x170F6: ("ldiv", "Lattice 32-bit divide: d0 / d1, quotient in d0, remainder in d1"),
     0x1713A: ("lmul", "Lattice 32-bit multiply: d0 * d1 in d0"),
     0x12A86: ("play_sound", "Writes a 14-byte YM2149 register set via XBIOS Giaccess, if sound is on (0x1BAC5)"),
-    0x465A: ("launch_torpedo", "Fire tube n: copy sub position and heading (+180 for tubes 7-10), speed = torpedo speed setting * 1350, one less torpedo"),
+    0x465A: ("launch_torpedo", "Fire tube n: copy sub position and heading (+180 for tubes 7-10), run_time = torpedo speed setting * 1350, one less torpedo"),
     0x4774: ("draw_torpedo_count", None),
     0x5946: ("damage_system", "Mark system (n mod 14) damaged once; hull damage += n+1; above 50 the sub is lost"),
     0x5B0E: ("draw_damage_panel", "Marks system n on the damage panel; 3/4/5 are the speed/depth/heading gauges"),

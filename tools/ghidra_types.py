@@ -87,7 +87,7 @@ STRUCTS = [
                                 (232, "ShipClass", "ship_class"), (233, "ShipArmament", "armed"), (234, "ShipName", "name_index"),
                                 (238, "s32", "speed")]),
     ("/GATO", "TubeSlot", 38, [(0, "TubeActive", "active"), (1, "TubeLoad", "is_mine"), (2, "s16", "x10"), (4, "s16", "y10"),
-                               (10, "s32", "heading"), (14, "s32", "speed"), (18, "s32", "x"), (22, "s32", "y")]),
+                               (10, "s32", "heading"), (14, "s32", "run_time"), (18, "s32", "x"), (22, "s32", "y")]),
     ("/GATO", "MineSlot", 12, [(0, "s32", "timer"), (4, "s32", "x10"), (8, "s32", "y10")]),
     # control-panel records inside the sub record
     ("/GATO", "TubePanel", 0x1A8, [(0, "TubeDoors", "stern_open"), (1, "TubeDoors", "bow_open"), (2, "s32", "torpedoes"),
@@ -1207,7 +1207,9 @@ def body_rest():
     out.append('retype_local(0x10CF8L, "pxyarray", "s16[4]");')
     out.append('retype_local(0x20774L, "date_text", "char[30]");')
     out.append('retype_local(0x20774L, "text", "char[20]");')
-    out.append('retype_local(0x20774L, "i", "int");')   # loop counter over the 89 names, not a ShipName
+    out.append('retype_local(0x20774L, "i", "int");')
+    # mission_tick: the compiler spills the old clock into quadrant's stack slot for one comparison
+    out.append('currentProgram.getListing().setComment(toAddr(0x18688L), CodeUnit.PRE_COMMENT, "The compiler parks the old clock value in the stack slot of quadrant for the deadline test; quadrant itself is only set further down");')   # loop counter over the 89 names, not a ShipName
     out.append('retype_local(0x1F4CCL, "old_direction", "PeriscopeDirection");')
     out.append('rename_local(0x12354L, "local_8", "whence");')
     out.append('retype_local(0x12354L, "whence", "SeekWhence");')

@@ -971,7 +971,7 @@ struct TubeSlot {
     short y10;
     undefined pad_0x6[4];
     int heading;
-    int speed;
+    int run_time;
     int x;
     int y;
     undefined pad_0x1a[12];
