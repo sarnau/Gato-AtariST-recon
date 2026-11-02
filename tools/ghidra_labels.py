@@ -371,6 +371,7 @@ GLOBALS = {
 # Decompiler local names, per function (text offset): {current name: new name}.
 # These follow Ghidra's own local names, so they only apply to an unchanged decompilation.
 LOCALS = {
+    0xFB28: {"iVar1": "off", "iVar2": "case_off", "local_c": "unused"},
     0x26C4: {'acStack_76': 'item_text', 'local_44': 'hilite_item', 'bVar1': 'chosen', 'local_18': 'left', 'local_20': 'right', 'local_24': 'bottom', 'local_1c': 'top', 'local_2c': 'x', 'local_30': 'y', 'local_34': 'item'},
     0x10774: {'local_146': 'key', 'local_18': 'sunk_count', 'local_14': 'shown', 'local_10': 'total_tons', 'local_c': 'line', 'buf': 'rec', 'acStack_3c': 'rec_name', 'buf3': 'date_text', 'buf2': 'text'},
     0x972C: {'local_15': 'm1', 'local_16': 'm2', 'local_17': 'd1', 'local_14': 'key1', 'local_10': 'key2', 'local_c': 'key3'},

@@ -11,3 +11,6 @@ __pycache__/
 
 # The Hatari work folder used for compiler fingerprinting (overrides a global build/ ignore)
 !build/
+
+# Ghidra temporary files (written while the project is open)
+Gato.rep/**/tmp*.ps

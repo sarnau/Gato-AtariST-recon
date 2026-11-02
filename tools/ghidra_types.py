@@ -138,7 +138,7 @@ ENUMS = [
     ("/GATO", "ViewKind", 1, {"VIEW_BRIDGE": 0, "VIEW_PERISCOPE": 1}),
     ("/GATO", "Propulsion", 1, {"PROP_ELECTRIC": 0, "PROP_OFF": 1, "PROP_DIESEL": 2}),
     ("/GATO/Toolbox", "WindowPart", 4, {"inDesk": 0, "inMenuBar": 1, "inContent": 3}),
-    ("/GATO", "MenuId", 4, {"MENU_DESK": 0, "MENU_FILE": 1, "MENU_GAME": 2, "MENU_REPORTS": 3, "MENU_SETTINGS": 4,
+    ("/GATO", "MenuId", 4, {"MENU_NONE": -1, "MENU_DESK": 0, "MENU_FILE": 1, "MENU_GAME": 2, "MENU_REPORTS": 3, "MENU_SETTINGS": 4,
                             "MENU_MISSION": 5, "MENU_SPECIAL": 6}),
     ("/GATO", "DialogTree", 4, {"TREE_ABOUT": 0, "TREE_LEVEL": 1, "TREE_EXTRA_MISSIONS": 2, "TREE_ABOUT_3": 3,
                                 "TREE_ABOUT_4": 4, "TREE_ABOUT_5": 5, "TREE_ABOUT_6": 6, "TREE_CONFIRM": 7,
@@ -800,6 +800,8 @@ import ghidra.program.model.address.*;
 import ghidra.program.model.lang.*;
 import ghidra.program.model.pcode.HighFunctionDBUtil;
 import ghidra.program.database.SpecExtension;
+import ghidra.program.model.pcode.JumpTable;
+import ghidra.app.cmd.function.CreateFunctionCmd;
 import java.util.*;
 
 public class GatoTypes extends GhidraScript {
@@ -888,6 +890,49 @@ public class GatoTypes extends GhidraScript {
     ps.add(new ParameterImpl("pb", pbType, currentProgram));
     f.updateFunction("__gemtrap", new ReturnParameterImpl(ShortDataType.dataType, currentProgram), ps,
         Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS, true, SourceType.USER_DEFINED);
+  }
+
+  // do_ctrl_key's key table: n entries of (dword key, bra.w handler); jmp (table+4,PC,D1) lands on the bra.w.
+  // Ghidra leaves it as undefined bytes, so give it data, code and a jump-table override.
+  void ctrl_key_table(long jmpAddr, long tableAddr, String[] keys) throws Exception {
+    lattice_switch(jmpAddr, tableAddr, keys, "ctrl_key_table");
+  }
+
+  // Lattice's sparse switch: a table of (dword key, bra.w case) searched from the end; jmp (table+4,PC,Dn) lands on
+  // the bra.w of the matching entry, and the decompiler's case value is the entry offset + 8.
+  void lattice_switch(long jmpAddr, long tableAddr, String[] keys, String label) throws Exception {
+    Address table = toAddr(tableAddr), jmp = toAddr(jmpAddr);
+    clearListing(table, table.add(8 * keys.length - 1));
+    ArrayList<Address> dests = new ArrayList<>();
+    for (int k = 0; k < keys.length; k++) {
+      Address key = table.add(8 * k), br = key.add(4);
+      createData(key, DWordDataType.dataType);
+      setEOLComment(key, keys[k] + "  (case 0x" + Integer.toHexString(8 * k + 8) + ")");
+      disassemble(br);
+      dests.add(br);
+    }
+    Function f = getFunctionContaining(jmp);
+    ReferenceManager rm = currentProgram.getReferenceManager();
+    for (Address d : dests) rm.addMemoryReference(jmp, d, RefType.COMPUTED_JUMP, SourceType.USER_DEFINED, CodeUnit.MNEMONIC);
+    new JumpTable(jmp, dests, true, 0).writeOverride(f);
+    CreateFunctionCmd.fixupFunctionBody(currentProgram, f, monitor);
+    SymbolTable st = currentProgram.getSymbolTable();
+    if (st.getPrimarySymbol(table) == null || st.getPrimarySymbol(table).getSource() == SourceType.DEFAULT)
+      st.createLabel(table, label, f, SourceType.USER_DEFINED);
+    setPreComment(table, "Entries: dword key (scan code << 16 | ASCII), then bra.w to its handler. The jmp lands on the bra.w; "
+                         + "the switch case is the entry offset + 8");
+  }
+
+  // A computed jump into a run of instructions (Duff's-device style): give it its destinations.
+  void computed_jump(long jmpAddr, long[] targets) throws Exception {
+    Address jmp = toAddr(jmpAddr);
+    ArrayList<Address> dests = new ArrayList<>();
+    for (long t : targets) { disassemble(toAddr(t)); dests.add(toAddr(t)); }
+    Function f = getFunctionContaining(jmp);
+    ReferenceManager rm = currentProgram.getReferenceManager();
+    for (Address d : dests) rm.addMemoryReference(jmp, d, RefType.COMPUTED_JUMP, SourceType.USER_DEFINED, CodeUnit.MNEMONIC);
+    new JumpTable(jmp, dests, true, 0).writeOverride(f);
+    CreateFunctionCmd.fixupFunctionBody(currentProgram, f, monitor);
   }
 
   void glob(long addr, String name, String ty, String comment) throws Exception {
@@ -1030,6 +1075,13 @@ def body_rest():
                'f.setComment("Switch the Shifter between low and medium resolution directly, without telling GEM (for the low-res title picture)"); }')
     for addr in RECTS:
         out.append('glob(0x%xL, null, "Rect", null);' % addr)
+    out.append('ctrl_key_table(0x1FB4AL, 0x1FB4EL, new String[]{"Ctrl+D Special > Rapid Sub", "Ctrl+V Mission > View Current", '
+               '"Ctrl+M Mission > New Mission", "Ctrl+S Settings > Sound", "Ctrl+L Settings > Level", '
+               '"Ctrl+T Reports > Time Left", "Ctrl+E Reports > Exec", "Ctrl+R Reports > Radar", "Ctrl+Q File > Quit", '
+               '"Ctrl+N File > New Game"});')
+    out.append('lattice_switch(0x11276L, 0x1127AL, new String[]{"VDI 11 GDP: v_bar, v_arc, v_circle, ...", "VDI 129 vs_clip", "VDI 114 vr_recfl", "VDI 113 vsl_udsty", "VDI 112 vsf_udpat", "VDI 108 vsl_ends", "VDI 107 vst_point", "VDI 106 vst_effects", "VDI 104 vsf_perimeter", "VDI 39 vst_alignment", "VDI 32 vswr_mode", "VDI 25 vsf_color", "VDI 24 vsf_style", "VDI 23 vsf_interior", "VDI 22 vst_color", "VDI 21 vst_font", "VDI 20 vsm_color", "VDI 19 vsm_height", "VDI 18 vsm_type", "VDI 17 vsl_color", "VDI 16 vsl_width", "VDI 15 vsl_type", "VDI 14 vs_color", "VDI 13 vst_rotation", "VDI 12 vst_height", "VDI 9 v_fillarea", "VDI 8 v_gtext", "VDI 7 v_pmarker", "VDI 6 v_pline"}, "metafile_op_table");')
+    # gemdosw pushes 'nwords' argument words by jumping into a run of 8 move.w pushes at (7 - nwords) * 4
+    out.append('computed_jump(0x26F9AL, new long[]{0x26F9EL, 0x26FA2L, 0x26FA6L, 0x26FAAL, 0x26FAEL, 0x26FB2L, 0x26FB6L, 0x26FBAL});')
     out.append('println("globals done");')
     for disp, calls in OS_CALLS.items():
         addr, enum = DISPATCHERS[disp]
