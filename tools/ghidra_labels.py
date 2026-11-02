@@ -357,7 +357,7 @@ GLOBALS = {
     0x1BACB: ("g_tender_visit", "Set after a resupply until the sub moves away"),
     0x1BACD: ("g_sub_afloat", "SUB_AFLOAT (3) while playing, SUB_LOST (0) once the sub is lost; mission_tick then offers to load a game or quit"),
     0x1BACE: ("g_damaged_systems", "14 flags; 9 fuel leak, 10 battery, 12 rudder, 13 dive planes"),
-    0x1BADC: ("g_mission_clock", "Game seconds"),
+    0x1BADC: ("g_mission_clock", "Mission clock in screen frames (TickCount), only for timed missions; 3600 frames per unit of the time limit. Not scaled by Rapid Sub, stopped while suspended"),
     0x1BAF4: ("g_task_done", "Set when the mission's task succeeds (ships sunk, rescue made, mines laid); the mission completes on returning to allied waters"),
     0x1BB04: ("g_ship_turn_rate", None),
     0x1BB05: ("g_cruise_speed", "8/10/24 while the sub is undetected"),

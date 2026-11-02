@@ -25,6 +25,7 @@ typedef unsigned long    ulong;
 typedef unsigned char    undefined1;
 typedef unsigned short    undefined2;
 typedef unsigned int    undefined4;
+typedef unsigned long long    undefined5;
 typedef unsigned long long    undefined8;
 typedef unsigned short    ushort;
 typedef unsigned short    word;
@@ -273,9 +274,33 @@ typedef enum FMD_MODE {
     FMD_FINISH=3
 } FMD_MODE;
 
+typedef enum OpenFlags {
+    O_RDONLY=0,
+    O_WRONLY=1,
+    O_RDWR=2,
+    O_NDELAY=4,
+    O_APPEND=8,
+    O_SDRW=16,
+    O_SDW=32,
+    O_SDN=64,
+    O_PVT=128,
+    O_CREAT=256,
+    O_TRUNC=512,
+    O_EXCL=1024,
+    O_UNIQ=8192,
+    O_TEMP=16384,
+    O_RAW=32768
+} OpenFlags;
+
 typedef struct UFB UFB, *PUFB;
 
 typedef struct DFILE DFILE, *PDFILE;
+
+typedef enum SeekWhence {
+    SEEK_SET=0,
+    SEEK_CUR=1,
+    SEEK_END=2
+} SeekWhence;
 
 typedef struct FILE FILE, *PFILE;
 
@@ -290,6 +315,10 @@ typedef enum EventWhat {
 
 typedef struct Point Point, *PPoint;
 
+typedef enum CursorState {
+    CURSOR_ARROW=0
+} CursorState;
+
 typedef struct Picture Picture, *PPicture;
 
 typedef struct Rect Rect, *PRect;
@@ -297,6 +326,13 @@ typedef struct Rect Rect, *PRect;
 typedef struct QDGlobals QDGlobals, *PQDGlobals;
 
 typedef struct GrafPort GrafPort, *PGrafPort;
+
+typedef enum PosMode {
+    fsAtMark=0,
+    fsFromStart=1,
+    fsFromLEOF=2,
+    fsFromMark=3
+} PosMode;
 
 typedef enum UpdateRequest {
     UPDATE_NONE=0,
@@ -306,6 +342,11 @@ typedef enum UpdateRequest {
 typedef struct Menu Menu, *PMenu;
 
 typedef struct MenuItem MenuItem, *PMenuItem;
+
+typedef enum MouseLatch {
+    MOUSE_RELEASED=0,
+    MOUSE_HELD=1
+} MouseLatch;
 
 typedef enum WindowPart {
     inDesk=0,
@@ -477,7 +518,24 @@ typedef struct MissionHeader MissionHeader, *PMissionHeader;
 
 typedef struct ShipSlot ShipSlot, *PShipSlot;
 
+typedef enum TubeDoors {
+    DOORS_CLOSED=0,
+    DOORS_OPEN=1
+} TubeDoors;
+
 typedef struct TubeSlot TubeSlot, *PTubeSlot;
+
+typedef enum PeriscopeState {
+    PERISCOPE_DOWN=0,
+    PERISCOPE_UP=1
+} PeriscopeState;
+
+typedef enum PeriscopeDirection {
+    LOOK_AHEAD=0,
+    LOOK_STARBOARD=1,
+    LOOK_ASTERN=2,
+    LOOK_PORT=3
+} PeriscopeDirection;
 
 typedef enum Rudder {
     RUDDER_LEFT=-1,
@@ -499,6 +557,16 @@ typedef enum ShipClass {
     TANKER=4,
     SUB_TENDER=5
 } ShipClass;
+
+typedef enum TubeActive {
+    TUBE_IDLE=0,
+    TUBE_FIRED=1
+} TubeActive;
+
+typedef enum TubeLoad {
+    LOAD_TORPEDO=0,
+    LOAD_MINE=1
+} TubeLoad;
 
 typedef enum MapScreen {
     MAIN_SCREEN=0,
@@ -897,8 +965,8 @@ struct Flash {
 };
 
 struct TubeSlot {
-    byte active;
-    byte is_mine;
+    enum TubeActive active;
+    enum TubeLoad is_mine;
     short x10;
     short y10;
     undefined pad_0x6[4];
@@ -910,8 +978,8 @@ struct TubeSlot {
 };
 
 struct TubePanel {
-    byte stern_open;
-    byte bow_open;
+    enum TubeDoors stern_open;
+    enum TubeDoors bow_open;
     int torpedoes;
     struct TubeSlot tubes[11];
 };
@@ -985,8 +1053,8 @@ struct Dial {
 
 struct Periscope {
     struct Rect button;
-    byte up;
-    sbyte direction;
+    enum PeriscopeState up;
+    enum PeriscopeDirection direction;
 };
 
 struct LevelGauge {
@@ -1125,7 +1193,7 @@ struct ShipListEntry {
 /* 00012304 */ void FSRead(int fd, uint n, void * buf);
 /* 00012322 */ void FSWrite(int fd, uint n, void * buf);
 /* 00012340 */ void FSClose(int fd);
-/* 00012354 */ void SetFPos(int fd, int mode, long pos);
+/* 00012354 */ void SetFPos(int fd, PosMode mode, long pos);
 /* 000123a6 */ int GetNextEvent(int mask, EventRecord * ev);
 /* 000124fe */ void track_menu_bar(EventRecord * ev);
 /* 000126c4 */ void pull_down_menu(MenuId menu, EventRecord * ev);
@@ -1309,11 +1377,11 @@ struct ShipListEntry {
 /* 00025e12 */ int rlsml(void * p, long size);
 /* 00025e2c */ int _rlsml(void * p, long size);
 /* 00025f82 */ UFB * chkufb(int fd);
-/* 00025fd8 */ int open(char * name, int mode, ...);
+/* 00025fd8 */ int open(char * name, OpenFlags mode, ...);
 /* 00026234 */ int creat(char * name, int mode);
 /* 00026266 */ int read(int fd, char * buf, uint n);
 /* 00026394 */ int write(int fd, char * buf, uint n);
-/* 00026558 */ long lseek(int fd, long offset, int whence);
+/* 00026558 */ long lseek(int fd, long offset, SeekWhence whence);
 /* 0002662c */ int close(int fd);
 /* 00026678 */ int unlink(char * name);
 /* 0002669c */ int remove(char * name);
@@ -1540,19 +1608,19 @@ struct ShipListEntry {
 /* 0002a90c */ extern short desk_y;
 /* 0002a90e */ extern short desk_h;
 /* 0002a910 */ extern short desk_w;
-/* 0002a91a */ extern short cursor_state;
+/* 0002a91a */ extern CursorState cursor_state;
 /* 0002ad36 */ extern short work_in[11];
 /* 0002ad4c */ extern short work_out[57];
 /* 0002add8 */ extern undefined2 psg_mixer;
 /* 0002adda */ extern short level_choice;
-/* 0002addc */ extern undefined2 mouse_latch;
+/* 0002addc */ extern MouseLatch mouse_latch;
 /* 0002ade0 */ extern QDGlobals * qd;
 /* 0002ade4 */ extern GrafPort * screen_port;
 /* 0002ade8 */ extern MFDB screen_mfdb;
 /* 0002adfc */ extern MFDB menu_save_mfdb;
 /* 0002ae10 */ extern Menu menus[9];
 /* 0002ba28 */ extern undefined4 menu_count;
-/* 0002ba2c */ extern undefined port_list;
+/* 0002ba2c */ extern GrafPort * port_list[8];
 /* 0002ba4c */ extern MenuId menu_hit_menu;
 /* 0002ba50 */ extern undefined4 menu_hit_item;
 /* 0002ba54 */ extern short saved_palette[16];

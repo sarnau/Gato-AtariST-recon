@@ -33,7 +33,7 @@ FIELDS = {
     "x":           (0x476, ">i", "sub X in map units"),
     "y":           (0x47A, ">i", "sub Y in map units"),
     "engine":      (0x4A6, ">B", "propulsion, 0 = electric, 1 = off, 2 = diesels"),
-    "power_flash": (0x4A9, ">B", "power-button flash count (was read as battery charging)"),
+    "power_flash": (0x4A9, ">B", "power_flash.count, 1 while the diesels charge the battery"),
     "detection":   (0xE4E, ">i", "detection level, > 9000 = detected"),
     "level":       (0xE6C, ">B", "level 0-9 from Select Level"),
     "fuel_leak":   (0xE79, ">B", "fuel leaking"),
@@ -41,10 +41,10 @@ FIELDS = {
     "rudder_dmg":  (0xE7C, ">B", "rudder damaged"),
     "planes_dmg":  (0xE7D, ">B", "dive planes damaged"),
     "hull_damage": (0xE7E, ">i", "hull damage level"),
-    "torpedo_speed": (0xEAE, ">B", "torpedo speed x 1350 (not in any dialog)"),
+    "torpedo_speed": (0xEAC, ">B", "torpedo run time, x 1350 (not in any dialog)"),
     "ship_turn":   (0xEB1, ">B", "Ship Settings turn rate, 1-3"),
     "cruise_speed": (0xEB2, ">B", "Ship Settings cruise speed, 8/10/24"),
-    "clock":       (0xF74, ">i", "mission clock, game seconds"),
+    "clock":       (0xF74, ">i", "mission clock, screen frames (3600 per time-limit unit)"),
 }
 
 
@@ -63,8 +63,9 @@ def show(d, names):
     if not h["orders"]:
         print("empty slot")
         return
-    print("mission:  %s, quadrant %d, limit %d h (clock %d s = %.1f h)"
-          % (h["category"], h["quadrant"], h["hours"], get(d, "clock"), get(d, "clock") / 3600))
+    limit = "limit %d min" % h["hours"] if h["hours"] >= 15 else "no time limit"
+    print("mission:  %s, quadrant %d, %s (clock %d frames = %.1f min at 60 Hz)"
+          % (h["category"], h["quadrant"], limit, get(d, "clock"), get(d, "clock") / 3600))
     print("orders:   %s" % h["orders"])
     for i in range(1, h["ships"] + 1):
         o = gato_dump.STATE_SHIPS + i * gato_dump.SHIP_SLOT

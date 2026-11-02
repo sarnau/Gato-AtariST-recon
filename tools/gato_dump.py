@@ -18,7 +18,7 @@ SHIP_SLOT = 242
 # type byte at +36 of a SHIPLIST record
 TYPE_NAMES = {2: "PT Boat", 3: "Destroyer", 4: "Troop Carrier", 5: "Tanker", 6: "Freighter"}
 # class byte at +232 of a ship slot
-CLASS_NAMES = ["PT Boat", "Destroyer", "Freighter", "Troop Carrier", "Tanker"]
+CLASS_NAMES = ["PT Boat", "Destroyer", "Freighter", "Troop Carrier", "Tanker", "Sub Tender"]
 CATEGORY = {1: "Destroy", 2: "Rescue", 3: "Mine"}
 # GAMEn: blocks written in this order by the save routine
 SAVE_BLOCKS = [("state", 3658), ("block_1baa8", 52), ("block_1ba80", 40), ("block_1ccc3", 11),
@@ -29,11 +29,11 @@ STATE_SHIPS = 0x5C8    # ship slot 0; mission ships are slots 1..8
 
 def ships(path):
     d = open(path, "rb").read()
-    for off in range(0, len(d) - 12, SHIP_REC):
+    for off in range(0, len(d), SHIP_REC):   # 89 whole records
         r = d[off:off + SHIP_REC]
         tons = struct.unpack(">I", r[0:4])[0]
         name = r[6:18].split(b"\0")[0].decode("latin-1")
-        kind = r[36] if len(r) > 36 else None
+        kind = r[36]
         yield {"index": off // SHIP_REC, "name": name, "tons": tons,
                "type": kind, "type_name": TYPE_NAMES.get(kind, "")}
 
@@ -87,7 +87,10 @@ def save(path, names):
 
 
 def metafile(data):
-    """Split a headerless little-endian GEM metafile stream into pictures."""
+    """Split a headerless little-endian GEM metafile stream into pictures.
+
+    Each picture ends with FFFF FFFF in SHIPS.GEP (what unpack_picture splits on)
+    and with a single FFFF in C1.GEX/C2.GEX."""
     w = struct.unpack("<%dH" % (len(data) // 2), data[:len(data) // 2 * 2])
     pics, cur, i = [], [], 0
     while i + 4 <= len(w):
@@ -95,7 +98,7 @@ def metafile(data):
         if op == 0xFFFF:
             pics.append(cur)
             cur = []
-            i += 1
+            i += 2 if w[i + 1] == 0xFFFF else 1
             continue
         pts = [v - 0x10000 if v & 0x8000 else v for v in w[i + 4:i + 4 + 2 * npts]]
         ints = list(w[i + 4 + 2 * npts:i + 4 + 2 * npts + nint])

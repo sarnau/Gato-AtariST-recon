@@ -11,7 +11,7 @@ Addresses are Ghidra addresses (TEXT loaded at 0x10000).
 What it applies:
   * GEM, Atari OS, Lattice C and game structs/enums (categories /Atari,
     /Lattice, /GATO)
-  * the 110 AES/VDI bindings, named and typed as in the Atari GEM docs
+  * the 114 AES/VDI bindings, named and typed as in the Atari GEM docs
   * the Lattice C 3.0x runtime (stdio, level 1 and level 0 I/O, memory pool,
     strings) and the gemdos/bios/xbios dispatchers, whose function-number
     argument is an enum of the official call names
@@ -86,11 +86,11 @@ STRUCTS = [
                                 (226, "s16", "echo_x"), (228, "s16", "echo_y"), (230, "s16", "echo_timer"),
                                 (232, "ShipClass", "ship_class"), (233, "ShipArmament", "armed"), (234, "ShipName", "name_index"),
                                 (238, "s32", "speed")]),
-    ("/GATO", "TubeSlot", 38, [(0, "u8", "active"), (1, "u8", "is_mine"), (2, "s16", "x10"), (4, "s16", "y10"),
+    ("/GATO", "TubeSlot", 38, [(0, "TubeActive", "active"), (1, "TubeLoad", "is_mine"), (2, "s16", "x10"), (4, "s16", "y10"),
                                (10, "s32", "heading"), (14, "s32", "speed"), (18, "s32", "x"), (22, "s32", "y")]),
     ("/GATO", "MineSlot", 12, [(0, "s32", "timer"), (4, "s32", "x10"), (8, "s32", "y10")]),
     # control-panel records inside the sub record
-    ("/GATO", "TubePanel", 0x1A8, [(0, "u8", "stern_open"), (1, "u8", "bow_open"), (2, "s32", "torpedoes"),
+    ("/GATO", "TubePanel", 0x1A8, [(0, "TubeDoors", "stern_open"), (1, "TubeDoors", "bow_open"), (2, "s32", "torpedoes"),
                                    (6, "TubeSlot[11]", "tubes")]),
     ("/GATO", "Dial", 0x26, [(0x00, "s32", "needle_value"), (0x04, "s32", "shown_value"), (0x08, "s32", "max"),
                              (0x0C, "s32", "needle_length"), (0x10, "s32", "value"), (0x14, "s16", "y"), (0x16, "s16", "x"),
@@ -101,7 +101,7 @@ STRUCTS = [
     ("/GATO", "OxygenGauge", 0x10, [(0x00, "s32", "value"), (0x04, "s32", "shown_value"), (0x08, "Rect", "lamp_rect")]),
     ("/GATO", "Flash", 10, [(0, "FlashKind", "kind"), (1, "u8", "count"), (2, "Rect", "rect")]),
     ("/GATO", "PowerPanel", 0x22, [(0x00, "Rect[3]", "buttons"), (0x20, "Propulsion", "mode")]),
-    ("/GATO", "Periscope", 10, [(0, "Rect", "button"), (8, "u8", "up"), (9, "s8", "direction")]),
+    ("/GATO", "Periscope", 10, [(0, "Rect", "button"), (8, "PeriscopeState", "up"), (9, "PeriscopeDirection", "direction")]),
     ("/GATO", "Helm", 2, [(0, "DivePlanes", "dive_planes"), (1, "Rudder", "rudder")]),
     ("/GATO", "Throttle", 2, [(0, "s8", "setting"), (1, "s8", "shown")]),
     # the sub record: game state + 0xF2, what most routines are passed
@@ -130,6 +130,12 @@ ENUMS = [
     # do_ctrl_key's switch value: offset of the matching ctrl_key_table entry + 8
     ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
                                  "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
+    ("/GATO/Toolbox", "PosMode", 4, {"fsAtMark": 0, "fsFromStart": 1, "fsFromLEOF": 2, "fsFromMark": 3}),   # Mac File Manager positioning modes, SetFPos
+    ("/Lattice", "OpenFlags", 4, {"O_RDONLY": 0, "O_WRONLY": 1, "O_RDWR": 2, "O_NDELAY": 4, "O_APPEND": 8, "O_SDRW": 0x10, "O_SDW": 0x20, "O_SDN": 0x40, "O_PVT": 0x80,
+                                  "O_CREAT": 0x100, "O_TRUNC": 0x200, "O_EXCL": 0x400, "O_UNIQ": 0x2000, "O_TEMP": 0x4000, "O_RAW": 0x8000}),   # open() flags from Lattice FCNTL.H (O_SDR = 0x30 is two bits)
+    ("/Lattice", "SeekWhence", 4, {"SEEK_SET": 0, "SEEK_CUR": 1, "SEEK_END": 2}),   # lseek / Fseek seek mode
+    ("/GATO/Toolbox", "CursorState", 2, {"CURSOR_ARROW": 0}),   # cursor_state: only ever set to 0, alongside graf_mouse(ARROW)
+    ("/GATO/Toolbox", "MouseLatch", 2, {"MOUSE_RELEASED": 0, "MOUSE_HELD": 1}),   # mouse_latch: one mouseDown per press
     ("/GATO/Toolbox", "UpdateRequest", 4, {"UPDATE_NONE": 0, "UPDATE_REQUESTED": 1}),
     # island_at's result, from the colour of the map picture P.1 at a point
     ("/GATO", "Terrain", 4, {"TERRAIN_WATER": 0, "TERRAIN_SHOAL": 1, "TERRAIN_LAND": 2}),
@@ -140,6 +146,11 @@ ENUMS = [
     ("/GATO", "TenderVisit", 1, {"TENDER_AWAY": 0, "TENDER_RESUPPLIED": 1}),
     ("/GATO", "HitResult", 1, {"HIT_DAMAGED": 0, "HIT_SUNK": 1}),
     ("/GATO", "ShipArmament", 1, {"SHIP_UNARMED": 0, "SHIP_ARMED": 1}),
+    ("/GATO", "TubeActive", 1, {"TUBE_IDLE": 0, "TUBE_FIRED": 1}),   # TubeSlot.active: 1 while its torpedo runs or its mine is laid
+    ("/GATO", "TubeLoad", 1, {"LOAD_TORPEDO": 0, "LOAD_MINE": 1}),   # TubeSlot.is_mine
+    ("/GATO", "PeriscopeDirection", 1, {"LOOK_AHEAD": 0, "LOOK_STARBOARD": 1, "LOOK_ASTERN": 2, "LOOK_PORT": 3}),   # Periscope.direction; view bearing = heading + direction * 90
+    ("/GATO", "TubeDoors", 1, {"DOORS_CLOSED": 0, "DOORS_OPEN": 1}),   # TubePanel.stern_open / bow_open
+    ("/GATO", "PeriscopeState", 1, {"PERISCOPE_DOWN": 0, "PERISCOPE_UP": 1}),   # Periscope.up
     ("/GATO", "FlashKind", 1, {"FLASH_OFF": 1, "FLASH_ON": 2}),   # Flash.kind: request to flash_button; count is 1 while the button is inverted
     ("/GATO", "RadarPower", 1, {"RADAR_OFF": 0, "RADAR_ON": 1}),   # Sub.radar_on: on above 46 ft, off below
     ("/GATO", "MenuLock", 1, {"MENUS_DISABLED": 0, "MENUS_ENABLED": 1}),
@@ -393,10 +404,10 @@ LATTICE = {
     0x25E12: ("rlsml", "int rlsml(void *p, long size)"),
     0x25E2C: ("_rlsml", "int _rlsml(void *p, long size)"),
     0x25F82: ("chkufb", "UFB * chkufb(int fd)"),
-    0x25FD8: ("open", "int open(char *name, int mode, ...)"),
+    0x25FD8: ("open", "int open(char *name, OpenFlags mode, ...)"),
     0x26266: ("read", "int read(int fd, char *buf, unsigned int n)"),
     0x26394: ("write", "int write(int fd, char *buf, unsigned int n)"),
-    0x26558: ("lseek", "long lseek(int fd, long offset, int whence)"),
+    0x26558: ("lseek", "long lseek(int fd, long offset, SeekWhence whence)"),
     0x26234: ("creat", "int creat(char *name, int mode)"),
     0x2662C: ("close", "int close(int fd)"),
     0x26678: ("unlink", "int unlink(char *name)"),
@@ -570,7 +581,7 @@ GAME = {
     0x12304: (None, "void FSRead(int fd, unsigned int n, void *buf)"),
     0x12322: (None, "void FSWrite(int fd, unsigned int n, void *buf)"),
     0x12340: (None, "void FSClose(int fd)"),
-    0x12354: (None, "void SetFPos(int fd, int mode, long pos)"),
+    0x12354: (None, "void SetFPos(int fd, PosMode mode, long pos)"),
     0x124FE: (None, "void track_menu_bar(EventRecord *ev)"),
     0x126C4: (None, "void pull_down_menu(MenuId menu, EventRecord *ev)"),
     0x12C52: (None, "void load_neo_to_screen(MFDB *mfdb, char *name, short *palette)"),
@@ -694,6 +705,8 @@ GLOBALS = [
     (0x2E254, "_dfiles", "DFILE[20]", "Level-0 file handles"),
     (0x2E2F8, "_ufbs", "UFB[20]", "Level-1 file table"),
     (0x2BACE, "g_damaged_systems", "u8[14]", None),
+    (0x2A91A, "cursor_state", "CursorState", "Set to CURSOR_ARROW by init_toolbox and InitCursor (with graf_mouse(ARROW)); never read and never given another value"),
+    (0x2ADDC, "mouse_latch", "MouseLatch", "MOUSE_HELD once GetNextEvent has reported a mouseDown (or a menu was pulled down), so a held button gives one event; MOUSE_RELEASED when the button comes up"),
     (0x299F6, "update_pending", "UpdateRequest", "Set by dialogs and full-screen pages when they close; GetNextEvent then returns an update event and clears it"),
     (0x29F5C, "menu_game", "MenuId", None),
     (0x29F60, "menu_reports", "MenuId", None),
@@ -1190,6 +1203,9 @@ def body_rest():
     out.append('rename_local(0x1A5B8L, "local_c", "terrain");')
     out.append('rename_local(0x13766L, "TVar", "terrain");')
     out.append('rename_local(0x185BEL, "TVar", "terrain");')
+    out.append('retype_local(0x1F4CCL, "old_direction", "PeriscopeDirection");')
+    out.append('retype_local(0x12354L, "local_8", "SeekWhence");')
+    out.append('rename_local(0x12354L, "local_8", "whence");')
     out.append('rename_local(0x17B34L, "DVar", "planes");')
     out.append('rename_local(0x17B34L, "RVar", "rudder");')
     out.append('println("globals done");')

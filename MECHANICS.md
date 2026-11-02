@@ -5,13 +5,15 @@ This describes the rules that `GATO.PRG` (Atari ST, 1986) enforces. It is based 
 ## The map
 
 - The theatre is a **5 × 4 grid of 20 quadrants**, each 50,000 map units square: 250,000 × 200,000 overall.
-- Quadrants are numbered left to right from the top, with Y increasing upward:
+- Y grows downward (south): heading 0 moves the sub up the screen and decreases Y. Quadrants are numbered left to right **from the bottom row**:
 
-  > quadrant = (3 − ⌊Y ÷ 50,000⌋) × 5 + ⌊X ÷ 50,000⌋ + 1  *(0x86D0)*
+  > quadrant = (3 − ⌊Y ÷ 50,000⌋) × 5 + ⌊X ÷ 50,000⌋ + 1  *(mission_tick, 0x86D0)*
 
-- **Allied waters are quadrants 1, 2, 6 and 7**, the top-left corner. After a rescue you have to bring the sub back there to finish the mission *(0x87E4)*.
-- The sub always starts at (91,500, 114,000), in **quadrant 7**.
+  The patrol area chart agrees: it draws quadrant 2's island in its bottom row and quadrant 16's in its top row *(draw_patrol_chart, draw_quadrant_chart)*.
+- **Allied waters are quadrants 1, 2, 6 and 7**, the bottom-left (south-west) corner. After a successful task you have to bring the sub back there to finish the mission *(0x87E4)*.
+- At startup the game loads `GAME0`, which puts the sub at (91,500, 114,000), in **quadrant 7**. Starting a new mission doesn't move the sub.
 - The on-screen map divides X by 727 (then adds 22) and Y by 1,590, so a medium-resolution pixel is much wider in map units than it is tall.
+- **Terrain** comes from the colour of the map picture `P.1` under that pixel *(island_at)*: colour 3 is `TERRAIN_SHOAL` (the shallows round an island), colour 0 is `TERRAIN_LAND`, colours 1 and 2 are `TERRAIN_WATER`.
 
 To see where every mission's enemies start and go, run `python3 tools/gato_maps.py extracted/GATO decoded/maps`. The starting quadrants agree with the orders: mission 6's convoy leaves quadrant 5, mission 7's troop carriers quadrant 11, and mission 14's supply ships quadrant 10.
 
@@ -21,26 +23,26 @@ Each mission header ([FORMATS.md](FORMATS.md#mission-header-264-bytes)) sets a *
 
 | Category | Success condition | Message |
 |---|---|---|
-| **Destroy** (1) | Ships sunk equals the number required, **or** every enemy ship is sunk | "Required number of ships have been sunk." *(0xCEF0)* |
-| **Mine** (3) | Mines laid equals the number required: 8 in all three mining missions | "Mines laid successfully" then "Return to allied area." *(0x4470)* |
-| **Rescue** (2) | The sub is in the **target quadrant**, shallower than depth 1,500, and the map hit-test at the sub's screen position succeeds (most likely "next to the island") | "Rescue successful." *(0x8742)* |
+| **Destroy** (`MISSION_DESTROY`, 1) | Ships sunk (by torpedo or mine) equals the number required, **or** reaches the mission's ship count | "Required number of ships have been sunk." *(ship_hit, 0xCEF0)* |
+| **Mine** (`MISSION_MINE`, 3) | Mines laid equals the number required: 8 in all three mining missions | "Mines laid successfully" then "Return to allied area." *(mines_update, 0x4470)* |
+| **Rescue** (`MISSION_RESCUE`, 2) | The sub is in the **target quadrant**, shallower than depth 1,500, and over `TERRAIN_SHOAL`, the shallows round an island | "Rescue successful." *(mission_tick, 0x8742)* |
 
-After any success, Destroy included, the game says "Return to allied area" and sets a flag (0x1BAF4). The mission is complete once the sub is back in quadrants 1, 2, 6 or 7, still within the time limit if there is one. Only mines in the **target quadrant** count toward a Mine mission, and a mine counts only once it has armed (see [Mines](#mines)).
+After any success, Destroy included, the game says "Return to allied area" and sets `g_task_done` to `TASK_DONE`. The mission is complete ("Congratulations, mission complete", *mission_complete*) once the sub is back in quadrants 1, 2, 6 or 7, still within the time limit if there is one. Only mines in the **target quadrant** count toward a Mine mission, and a mine counts only once it has armed (see [Mines](#mines)).
 
-**Which mission you get.** Mission › New Mission picks one at random from the frame counter: from missions 1–15 below level 6, and from all 20 at level 6 and above. So missions 16–20 only come up on the harder levels. Mission › Extra Missions first asks for the additional missions disk (it looks for a file `SEANH`), then picks from all 20 *(do_menu_command, extra_missions_dialog)*.
+**Which mission you get.** Mission › New Mission picks one at random from the frame counter: from missions 1–15 below level 6, and from all 20 at level 6 and above. So missions 16–20 only come up on the harder levels. Mission › Extra Missions first asks for the additional missions disk (it looks for a file `SEANH`), then picks from all 20 *(do_menu_command, extra_missions_dialog)*. A Mine mission also shows the torpedo/mine loadout dialog when it starts *(start_mission)*.
 
 ### The clock
 
-- The mission clock counts **game seconds**.
-- The time byte is a limit in hours **only when it is 15 or more** (30, 45, 60 or 75). The clock then runs until it passes hours × 3,600, and "Your mission time has expired." appears *(0x864E)*.
+- The mission clock (`g_mission_clock`) counts **screen frames** (the VBL counter that `TickCount` reads), not game time: Rapid Sub doesn't speed it up, and it stops while the game is suspended *(mission_tick)*.
+- The time byte is a limit **only when it is 15 or more** (30, 45, 60 or 75). The Reports › Mission Time box calls it minutes, and the limit is 3,600 frames per unit, which is one minute at 60 Hz (72 s at 50 Hz). Past it, "Your mission time has expired." appears and the Mission Time item is greyed out *(0x864E)*.
 - When the byte is **1–3, the mission has no time limit**: the clock doesn't advance and the success checks skip the deadline. That applies to missions 4–7, 14, 17, 19 and 20, which are mostly convoy and escort jobs.
 - Every success check also requires the clock to be under the limit (when there is one). A rescue completed after the deadline doesn't count.
 
 ## Enemy ships
 
-Every mission has 5–8 enemy ships. Each follows a fixed route of 10–13 waypoints from the mission file.
+Every mission has 5–8 enemy ships, in ship slots 1–8. Each follows a fixed route of 2–20 waypoints from the mission file. A ship moves on to the next waypoint once within 200 (map units ÷ 10) of it, and after the last one goes back to the route's loop waypoint *(ship_move)*.
 
-| Class | Name pool (SHIPLIST) | Start speed | Armed | Hit points (+31) |
+| Class | Name pool (SHIPLIST) | Own speed | Armed | Hit points (+31) |
 |---|---|---:|:---:|---:|
 | PT Boat | 45–64 (`T14 #538` …) | 30 | yes | 37 |
 | Destroyer | 65–88 (`Akigumo` …) | 35 | yes | 45 |
@@ -48,21 +50,23 @@ Every mission has 5–8 enemy ships. Each follows a fixed route of 10–13 waypo
 | Troop Carrier | 35–44 | 20 | no | 41 |
 | Tanker | 25–34 | 20 | no | 39 |
 
-- **The "Armed" column** is a flag `ship_init` sets, but nothing in the game reads it. Whether a ship attacks depends only on the Aggressive setting for its class (see below).
-- **Names:** a ship takes the first name in its class's pool that hasn't been used yet. Names stay used across missions through the 89-entry "name used" table in the save file, so the same hulls aren't sunk twice. When a pool runs out it wraps round to the start of the list *(0x126D4)*.
-- **Too many ships:** if more than 79 of the 89 names are taken, a new mission isn't started and "You sunk the entire enemy fleet" appears instead *(0x11FCE)*.
-- **Movement:** each tick the movement routine *(0x603E)* steers every ship toward its next waypoint, working in map units ÷ 10 *(0x6A4C)*. When the map hit-test finds an island ahead, the ship steers around it *(0xA5B8)*.
-- **Speed:** while the sub is undetected every ship moves at the **Cruise Speed** from the Ship Settings dialog (8, 10 or 24) plus the level. Once the sub is detected, each class switches to its own **Battle Speed** (8, 15 or 30) plus the level *(0x11C5C)*.
-- **Detected sub:** once the sub is detected, ships whose class is ticked **Aggressive** in Ship Settings head for its **last known position** and attack (see [Combat](#combat)). By default those are the PT boats and destroyers. A ship that isn't aggressive and is within 5,000 of the sub steers by the sub's position instead, most likely away from it *(0x62A6)*.
-- **Sub tender:** ship slot 0 is always your sub tender (class 5). The game sets it up itself; it isn't in `M`. An enemy within 2,000 of the tender alerts the fleet; within 200 it sinks the tender, with "MAYDAY... MAYDAY... SUBTENDER UNDER HEAVY ATTACK" *(0x548A)*. See [Resupply](#resupply).
-- **Map display:** enemy ships are only drawn on the map below level 6, and in the other view below level 3; the tender is always drawn *(end of 0x603E)*. The MS-DOS manual gives the same limits: the quadrant chart at level 5 or lower, the patrol area chart below level 3.
+- **The "Armed" column** is a flag (`ShipArmament`) that `ship_init` sets, but nothing in the game reads it. Whether a ship attacks depends only on the Aggressive setting for its class (see below).
+- **Names:** a ship takes the first name in its class's pool that hasn't been used yet. Names of sunk ships stay used across missions through the 89-entry `g_name_used` table in the save file (it holds the date sunk), so the same hulls aren't sunk twice. When a pool runs out the search carries on into the next pool, wrapping from the end of the list to the start, and **the ship takes the class of the name it gets**: a mission's PT boat can turn into a destroyer *(assign_ship_name, class_of_shiplist_index, 0x126D4)*.
+- **Too many ships:** if 80 or more of the 89 names are taken, a new mission isn't started and "You sunk the entire enemy fleet" appears instead *(start_mission, 0x11FCE)*.
+- **Movement:** each tick the movement routine *(ship_move, 0x603E)* steers every ship toward its next waypoint, working in map units ÷ 10 *(course_to, 0x6A4C)*. A ship turns by 2 × (Cruise Speed + 3) hundredths of a degree per frame. When a ship finds itself on `TERRAIN_SHOAL`, it heads straight away from the island in its quadrant instead *(island_at, 0xA5B8)*.
+- **Speed:** a ship normally moves at **Cruise Speed + 3 + level**, where Cruise Speed is the Ship Settings choice (8, 10 or 24); the step per frame is ((level + speed) × 3,500 + 5,000) ÷ 10,000 map units. A ship hunting or fleeing the sub (below) uses **its own speed from the table + 8 + level** instead *(ship_move)*. The Battle Speed buttons don't affect movement at all (see [Ship Settings](#ship-settings)).
+- **Detected sub:** once the sub is detected, ships whose class is ticked **Aggressive** in Ship Settings head for its **last known position** at their own speed and attack (see [Combat](#combat)). By default those are the PT boats and destroyers. A ship that isn't aggressive and is within 5,000 of the sub turns directly away from it at its own speed; farther away it keeps to its route *(0x62A6)*.
+- **Sub tender:** ship slot 0 is always your sub tender (`SUB_TENDER`, class 5, 45 hit points) on a fixed 7-waypoint route. The game sets it up itself *(init_tender)*; it isn't in `M`. An enemy within 2,000 of the tender alerts the fleet: detection goes to 18,000 with the tender as the last known position. Within 200 it sinks the tender, with "MAYDAY... MAYDAY... SUBTENDER UNDER HEAVY ATTACK" *(ship_detect_sub, 0x548A)*. See [Resupply](#resupply).
+- **Map display:** enemy ships are only drawn on the main screen's quadrant chart below level 6, and on the patrol area chart below level 3; the tender is always drawn *(end of ship_move)*. The MS-DOS manual gives the same limits: the quadrant chart at level 5 or lower, the patrol area chart below level 3. Armed mines are drawn on the patrol area chart below level 3 too *(mines_update)*.
 
 ### Ship Settings
 
-The Ship Settings dialog has a second bug, worse than the Turn Rate one. **The Tanker row's Battle Speed buttons write the PT Boat byte** *(handler 0xA1A6)*:
+The Ship Settings dialog *(ship_settings_dialog, 0x9F52)* has several bugs:
 
-- choosing a tanker battle speed changes the PT boats' battle speed instead
-- the tanker byte is never set, so it stays at its saved value of 0, and **tankers stop moving once the sub is detected**. That last part is an inference from the speed formula; I haven't watched it in the game.
+- **The Tanker row's Battle Speed buttons write the PT Boat byte** *(handler 0xA1A6)*. Choosing a tanker battle speed changes the PT boats' value instead, and the tanker byte stays at its saved value of 0.
+- That matters less than it looks, because **the Battle Speed bytes (`g_battle_speed`) are never used for movement**. Their only reader is the Radar Operator's report, which gives the nearest contact's speed as level + battle speed once the sub is detected *(sonar_report, 0x11C5C)*. So the bug only makes tankers report a speed equal to the level.
+- **Turn Rate** (`g_ship_turn_rate`) is stored and saved but never read.
+- **Cancel clears every Aggressive box:** the dialog zeroes all five `g_aggressive` flags before it looks at which button closed it, and only OK sets them again. After a Cancel, no ship attacks.
 
 ## The submarine
 
@@ -72,26 +76,27 @@ The Ship Settings dialog has a second bug, worse than the Turn Rate one. **The T
 | Fuel (diesel) | 400,000 | "Fuel low" at 50,000 or below | "Fuel empty" at 0 |
 | Oxygen | about 100,000 | "O2 low" at 10,000 or below | "You expired due to the lack of oxygen" |
 
-- **Propulsion** is electric (0), off (1) or diesel (2) *(state 0x4A6)*. Diesels need the sub shallower than Diesel Depth × 1,000 + 100, some fuel and an intact engine room. Diving below Diesel Depth × 1,000 cuts the power *(0x4030)*, as the manual warns. An empty battery or fuel tank, or damage to the battery or engine room, does the same. The saves start with the power off.
-- **Depth** is stored in hundredths of a foot. That makes the numbers line up with the manual and the real boat: oxygen is used below 21 ft (2,100), the diesels need 20 ft or less (Diesel Depth 2 × 1,000), the radar works above 46 ft, and "extreme pressure" starts at 300 ft (30,000), the Gato class's test depth.
-- **Periscope:** it works only at depth 5,100 or less and while the periscope isn't damaged. Raised between 2,000 and 5,000, it makes the sub easier to spot *(state 0x40E, 0x579C)*.
-- **Depth** 0 means surfaced. From 30,000 (300 ft) the Executive Officer warns of "Extreme pressure on hull". Rescues need a depth under 1,500.
-- **Detection** is a single level. Above 9,000 the report is "We've been detected"; above 0 it is "We might have lost them". The main loop subtracts from it every tick *(0x8644)*, so it decays. Whenever a ship spots the sub, it jumps back to 18,000 and the sub's position and depth become the **last known position**. See [How ships spot the sub](#how-ships-spot-the-sub).
-- **Damage** has a hull level (1–19 is "lightly damaged", with higher bands for moderate, heavy and extreme) and 14 system flags, including fuel leaking, battery, rudder and dive planes; see [Damage to the sub](#damage-to-the-sub). With the fuel-leak flag set, an extra drain scaled by the Fuel setting is applied *(0x3DCA)*.
-- **Settings:** the Submarine Settings dialog stores each choice as 1, 2 or 3, and the game uses that number as a multiplier:
+- **Propulsion** is `PROP_ELECTRIC` (0), `PROP_OFF` (1) or `PROP_DIESEL` (2) *(state 0x4A6)*. Diesels need the sub shallower than Diesel Depth × 1,000 + 100, some fuel and an intact engine room *(click_power_buttons)*; they also recharge the battery. Diving below Diesel Depth × 1,000 cuts the power *(sub_depth, 0x4030)*, as the manual warns. An empty battery or fuel tank, or damage to the battery or engine room, does the same. `GAME0`, the startup save, has the power off.
+- **Depth** is stored in hundredths of a foot. That makes the numbers line up with the manual and the real boat: oxygen is used below 21 ft (2,100), the diesels need 20 ft or less (Diesel Depth 2 × 1,000), the radar works above 46 ft (4,600), and "extreme pressure" starts at 300 ft (30,000), the Gato class's test depth.
+- **Periscope:** the view works only at depth 5,100 or less and while the periscope isn't damaged. Raised between 2,000 and 5,000, it makes the sub easier to spot *(state 0x40E, ship_detect_sub)*. Raised deeper than 14 ft (1,400) it also costs 5% of speed *(sub_speed)*.
+- **Depth** 0 means surfaced. From 30,000 (300 ft) the Executive Officer reports "Extreme Pressure on hull". Rescues need a depth under 1,500.
+- **Detection** (`g_detection`) is a single level. Above 9,000 the report is "We've been detected"; above 0 it is "We might have lost them". The main loop subtracts the frames elapsed every tick *(mission_tick, 0x8644)*, so it decays. Whenever a ship spots the sub, it jumps back to 18,000 and the sub's position and depth become the **last known position**. See [How ships spot the sub](#how-ships-spot-the-sub).
+- **Damage** has a hull level (1–19 "lightly damaged", 20–29 moderate, 30–39 heavy, 40+ extreme) and 14 system flags, including fuel leaking, battery, rudder and dive planes; see [Damage to the sub](#damage-to-the-sub). With the fuel-tank flag set, an extra drain of Fuel setting × time is applied *(sub_power, 0x3DCA)*.
+- **Running aground:** on `TERRAIN_SHOAL` or `TERRAIN_LAND` the sub's speed is quartered and it can't dive *(g_aground, sub_speed, sub_depth)*. On `TERRAIN_LAND` the sub is lost.
+- **Settings:** the Submarine Settings dialog stores each choice as 1, 2 or 3 in the 11-byte `g_sub_settings`, and the game uses that number as a multiplier:
   - Diesel Depth × 1,000
   - Hull Strength × 180
-  - Battery, Fuel and Oxygen scale their consumption accumulators
+  - Battery, Fuel and Oxygen scale their consumption
   - Turn Rate, Dive Rate and Acceleration scale the handling
-  - a twelfth byte, torpedo speed, is not in the dialog and stays at 2
+  - one more byte, `torpedo_speed`, is not in the dialog and stays at 2; two bytes are unused
 
-  **There's a bug in the dialog:** for Turn Rate, "Medium" stores 3 and "Fast" stores 2. Choosing "Fast" therefore gives you medium turning, and "Medium" gives you the fastest *(jump table at 0x9D8E)*.
+  **There's a bug in the dialog:** for Turn Rate, "Medium" stores 3 and "Fast" stores 2. Choosing "Fast" therefore gives you medium turning, and "Medium" gives you the fastest *(sub_settings_dialog, jump table at 0x9D8E)*.
 
 ## Combat
 
 ### How ships spot the sub
 
-Every ship checks every tick *(ship_detect_sub, 0x548A)*. Distances are in map units ÷ 10, and depth in hundredths of a foot.
+Every live enemy ship checks every tick *(ship_detect_sub, 0x548A)*. Distances are in map units ÷ 10, and depth in hundredths of a foot.
 
 **By sound.** Only a ship within 4,500 of the sub counts, measured in three dimensions (horizontal distance and depth ÷ 10). It works out
 
@@ -100,87 +105,87 @@ Every ship checks every tick *(ship_detect_sub, 0x548A)*. Distances are in map u
 where engine is 0 with the power off, 1 on electric and 2 on diesels. The sub is heard when noise × 4,500 ÷ distance reaches **780**. So a stopped sub, or one with the power off, is quiet apart from the random term and the level. Diesels are twice as loud as electric, and noise falls off with distance.
 
 **By sight**, checked only if the sub wasn't heard. Only a ship within 2,500 horizontally, with the sub shallower than 45 ft, counts:
-- At periscope depth (20–50 ft) with the periscope up, visibility is 200.
+- At periscope depth (the code tests 20–50 ft, so 20–45 ft here) with the periscope up, visibility is 200.
 - At 20 ft or less, visibility is 200 + (2,000 − depth) ÷ 7: about 485 on the surface.
 - Otherwise it is 0.
 
 The score is (visibility + speed ÷ 28 + random(0–150) + level × 20) × 2,500 ÷ distance, **halved at night** (Settings › Night time). The sub is seen at **900**.
 
-Either way, detection jumps to 18,000 and the position and depth are recorded. Being heard also sounds the alarm, at most once every 240 ticks. Both checks use XBIOS `Random`; the rest of the game's chance comes from the frame counter.
+Either way, detection jumps to 18,000 and the position and depth are recorded. Being heard also sounds the alarm, at most once every 240 time units. Both checks use XBIOS `Random`, as do depth-charge and pressure damage; gunfire and the mission choice use the frame counter.
 
 **In practice:**
 - Keep the throttle low, or run on electric rather than diesels, near enemy ships.
 - Don't loiter at periscope depth with the periscope up, or on the surface, within 2,500 of a ship.
 - Night roughly halves how far away you can be seen.
-- Every level adds 20 to both scores, so at level 9 a ship can sometimes hear even a stopped sub nearby.
+- Every level adds 20 to both scores. Even a stopped sub can be heard close up: within about 575 at level 0 and about 1,600 at level 9.
 
 ### Torpedoes
 
-- The sub has **10 tubes**: 1–6 in the bow, 7–10 in the stern. A torpedo leaves on the sub's heading, or the reverse for a stern tube, at **1,350 × the torpedo speed setting**. No dialog sets that setting, so it is always 2 *(launch 0x465A)*.
-- A tube fires only if its end of the boat (bow or stern) is enabled and it has nothing in flight. A tube loaded with a mine lays the mine instead *(0xF416 → 0x7EAE)*.
-- Every launch takes one from the torpedo count. The loadout trades torpedoes for mines, two mines per torpedo: 24:0 up to 19:10. All the saves hold 19 torpedoes and 10 mines.
+- The sub has **10 tubes**: 1–6 in the bow, 7–10 in the stern. A torpedo leaves on the sub's heading, or the reverse for a stern tube, and moves 14 map units per time unit *(torpedo_update)*. The torpedo speed setting sets its **run time**, 1,350 × the setting; no dialog sets it, so it is always 2, a run of 2,700 time units or about 37,800 map units *(launch_torpedo, 0x465A)*.
+- A tube fires only if its end's doors are open (`DOORS_OPEN`) and its last torpedo's run time has expired, even if that torpedo already hit something. A tube loaded with a mine (`LOAD_MINE`, set on the mine control panel, one mine per tube) lays the mine instead, and is busy for 3,000 time units afterwards *(fire_tubes, 0xF416 → lay_mine, 0x7EAE)*.
+- Every launch takes one from the torpedo count, and a tube won't launch with the count at 0. The loadout trades torpedoes for mines, two mines per torpedo: 24:0 up to 19:10. All the saves hold 19 torpedoes and 10 mines.
 - Tubes fire only above depth 6,000.
-- Mines go into ten slots that are reused in turn. Each mine records its position and a 7,200-tick timer *(0x7EAE)*.
 
 ### Mines
 
-A laid mine records the sub's position and a 7,200-tick fuse *(lay_mine)*. It is harmless until the fuse runs out; then it is live for ships and for the sub alike *(mines_update, ship_contacts, sub_update)*. A live mine sinks any ship within 91 (map units ÷ 10), and the ship counts as a kill. It destroys the sub if the sub passes within 91 shallower than 30 ft. Each mine takes one of ten slots, which are reused in turn.
+A laid mine records the sub's position and a 7,200-unit fuse *(lay_mine)*; the fuse counts scaled time, so it runs ten times faster under Rapid Sub. It is harmless until the fuse runs out; then it is live for ships and for the sub alike *(mines_update, ship_contacts, sub_update)*. A live mine sinks any ship within ±91 (map units ÷ 10, a square), and the ship counts as a kill. It destroys the sub if the sub passes within ±91 shallower than 30 ft. Mines go into ten slots that are reused in turn; one that goes off is removed.
 
 ### Hits
 
-Each tick, every torpedo in flight is checked against each ship *(0x6EE0)*:
+Each tick, every torpedo in flight is checked against each ship *(ship_contacts, 0x6EE0)*:
 
-1. **Angle on the bow.** The game means to work out the angle between the target's course and the line of fire, in twelve 30° sectors. The hit radius depends on the sector: about **50** bow-on or stern-on, rising to **200** for a beam shot (in the ÷ 10 map units). **But it reads the wrong ship:** it takes the course of the ship whose slot number equals the *tube* number, not the ship being checked *(ship_contacts, 0x6EDE)*. Tubes 9 and 10 even read past the end of the ship table. So in practice the radius is unrelated to your aim, and a beam shot is no easier than a bow shot.
+1. **Angle on the bow.** The game means to work out the target's aspect in twelve 30° sectors. The hit radius depends on the sector: **50** bow-on or stern-on, 100, 150, and **200** for a beam shot (in the ÷ 10 map units). **But it reads the wrong ship:** it takes the course of the ship whose slot number equals the *tube* number, not the ship being checked, and compares it with the sub's heading and periscope look direction, the same formula `periscope_scan` uses to pick a ship's silhouette *(0x6EDE)*. Tubes 9 and 10 even read past the end of the 9-slot ship table. So in practice the radius is unrelated to your aim, and a beam shot is no easier than a bow shot.
 2. **Hit.** If the torpedo is within that radius, it is spent and the ship loses
 
    > (51 − distance, with the distance capped at 50) + (9 − level) × (7 − hull hardness)
 
-   hit points. Hull hardness is 2 for every class except tankers (0), and is not in any dialog.
-3. **Sunk.** At 0 hit points or less the ship sinks. With the defaults, a close hit at level 0 does 51 + 45 = 96, enough for any ship. At level 9 the second term is 0, so a hit does at most 51, still more than any ship's hit points.
+   hit points. Hull hardness (`g_hull_hardness`) is 2 for every class except tankers (0), and is not in any dialog.
+3. **Sunk.** At 0 hit points or less the ship sinks (`HIT_SUNK`). With the defaults, a close hit at level 0 does 51 + 45 = 96, enough for any ship. At level 9 the second term is 0, so a hit does at most 51, which beats any ship's hit points only from very close.
 
 ### Damage to the sub
 
-All damage goes through one routine *(0x5946)*. It marks one of **14 systems** as damaged, and a system can only be damaged once. Hull damage goes up by the system's number + 1, and **above 50 the sub is lost**. The systems match the compartments on the control-room screen:
+All damage goes through one routine *(damage_system, 0x5946)*. It marks one of **14 systems** (`DamageSystem`, number taken mod 14) as damaged, and a system can only be damaged once. Hull damage goes up by the system's number + 1, and **above 50 the sub is lost**. The systems match the compartments on the control-room screen:
 
 | # | System | # | System |
 |---:|---|---:|---|
-| 0 | Periscope (lowered, view lost) | 7 | Forward torpedo room (bow tubes closed for good) |
+| 0 | Periscope (lowered, view lost) | 7 | Forward torpedo room (bow doors closed, can't reopen) |
 | 1 | Control room | 8 | Radio (Special › Radio for help greyed out) |
 | 2 | Radar | 9 | Fuel tank (leaks) |
-| 3 | Speed gauge | 10 | Battery |
+| 3 | Speed gauge | 10 | Battery (electric power stops, no charging) |
 | 4 | Depth gauge | 11 | Engine room (diesels stop, can't restart) |
-| 5 | Heading gauge | 12 | Rudder |
-| 6 | Aft torpedo room (stern tubes closed for good) | 13 | Dive planes |
+| 5 | Heading gauge | 12 | Rudder (stuck where it is) |
+| 6 | Aft torpedo room (stern doors closed, can't reopen) | 13 | Dive planes (stuck where they are) |
 
-Because hull damage grows by the system number + 1, losing the dive planes (14 points) hurts far more than losing the periscope (1). Losing all 14 systems adds 105 points, so the 50-point limit is reached long before that. The damage comes from:
+Because hull damage grows by the system number + 1, losing the dive planes (14 points) hurts far more than losing the periscope (1). Losing all 14 systems adds 105 points, so the 50-point limit is reached long before that. Damaged systems stay damaged until the next [resupply](#resupply). The damage comes from:
 
 | Cause | Condition | Effect |
 |---|---|---|
-| **Collision** | A ship within 100 (÷ 10 units) while the sub is shallower than 2,500 | "You collided with a ship!", the sub is lost *(0x6E06)* |
+| **Collision** | A ship within 100 (÷ 10 units) while the sub is shallower than 2,500 | "You collided with a ship!", the sub is lost *(ship_contacts, 0x6E06)* |
 | **Ship passing overhead** | Same distance, depth 2,500–4,000 | Radar damaged, and the periscope too if it is raised *(0x6E2A)* |
-| **Gunfire** | Level above 0; an aggressive ship more than 100 from the last known position, sub shallower than 3,000 and within 500 + 250 × level of the ship; 1 chance in 3 per attack | A random one of systems 0–11 *(0x63E2)* |
-| **Depth charges** | An aggressive ship within 100 of the last known position (and within 500 + 250 × level of it, at most once every 60 ticks), sub deeper than 25 ft | The charge goes off at the **last known depth**. The miss is the distance from the ship to the sub, counting the depth error ÷ 10. Under 300: an explosion sound only. Under 14: the screen flashes and a random one of the 14 systems is damaged (XBIOS `Random`, mod 14) *(ship_move)* |
-| **Pressure** | Deeper than 30,000, a strain counter grows each tick until it reaches Hull Strength × 180 | "Extreme pressure on hull" and a random system *(0x41EA)* |
-| **Mines** | Running into a mine | "Your sub was destroyed by a mine" *(0x3744)* |
+| **Gunfire** | Level above 0; an aggressive ship within 500 + 250 × level of the last known position but more than 100 from it, sub shallower than 3,000 and within 500 + 250 × level of the ship; 1 chance in 3 per attack | A random one of systems 0–11 *(ship_move, 0x63E2)* |
+| **Depth charges** | An aggressive ship within 100 of the last known position, sub deeper than 25 ft. Attacks (gunfire or charges) share one cooldown of 60 time units | The charge goes off at the **last known depth**. The miss is the 3-D distance from the ship to the sub (with the depth error ÷ 10 as the third axis), ÷ 10. Under 300: an explosion sound only. Under 14: the screen flashes and a random one of the 14 systems is damaged (XBIOS `Random`) *(ship_move)* |
+| **Pressure** | Deeper than 30,000, a strain counter grows each tick until it reaches Hull Strength × 180 | A creaking sound and a random one of the 14 systems; the counter starts again *(sub_depth, 0x41EA)* |
+| **Mines** | Running into a live mine shallower than 30 ft | "Your sub was destroyed by a mine" *(sub_update, 0x3744)* |
 
-A hunting ship aims at where the sub was last seen, not where it is, and sets its charges to the depth the sub was last seen at. So after being spotted, **change depth** as well as moving away; a big depth change alone makes most charges miss.
+A hunting ship aims at where the sub was last seen, not where it is, and sets its charges to the depth the sub was last seen at. So after being spotted, **change depth** as well as moving away. A charge only damages within 140 (÷ 10 units) in three dimensions, so being 14 ft (1,400) off the last known depth is already enough to avoid damage.
 
 ### Resupply
 
-Coming within 1,000 of the **sub tender**, with its bearing within 50° and the sub shallower than 2,000, starts a resupply once per visit *(0x6D94 → 0x113EA)*:
+Coming within 1,000 of the **sub tender**, shallower than 2,000, starts a resupply once per visit (`g_tender_visit`; it resets once you are 1,000 or more away) *(ship_contacts, 0x6D94 → tender_resupply, 0x113EA)*. The code also means to require that the sub's heading be within 50° of the tender's course, but both headings are in hundredths of a degree and it takes their difference mod 360 with a signed remainder. The check therefore passes for any heading **except** one between 0.01° and 3.09° off the tender's course: in practice there is no heading condition, apart from a small blind spot when you run almost parallel to the tender.
 
 - fuel is pumped back up to 400,000 and the battery to 1,000,000, 10,000 at a time with a sound per step
 - all 14 damaged systems are repaired and hull damage goes back to 0
-- the torpedo/mine loadout dialog appears again *(0xA366)*: 24:0, 23:2, 22:4, 21:6, 20:8 or 19:10. Torpedoes are then loaded one at a time up to the new count
+- the torpedo/mine loadout dialog appears again *(loadout_dialog, 0xA366)*: 24:0, 23:2, 22:4, 21:6, 20:8 or 19:10. The mine count is set at once; torpedoes are then loaded one at a time up to the new count
+- Special › Radio for help is enabled again
 
 ## Other rules found along the way
 
 - **Time:** each tick the game advances by the frames since the last tick (at most 20), times 10 with Special › Rapid Sub *(g_dt, g_ship_dt)*.
-- **Spotted means no Rapid Sub:** when a ship spots the sub, Rapid Sub is unticked and greyed out, and the time scale drops back to 1. One Settings item and two Mission items are greyed out too. They come back once the detection level falls below 14,400 *(ship_detect_sub, game_tick)*.
-- **Mines sink enemy ships:** every tick, each ship is checked against the laid mines (±91 units ÷ 10). A ship that runs onto one sinks at once and counts like a torpedo kill *(ship_contacts)*.
-- **Radio for help:** Special › Radio for help sends a MAYDAY and moves the sub tender to just short of the sub *(radio_for_help)*. Once the tender has been sunk, the item is greyed out.
-- **Running aground:** near an island the sub can run onto a shoal *(g_aground)*. While aground it can't dive; the manual says the tide frees it after a while.
+- **Spotted means no Rapid Sub:** when a ship spots the sub, Rapid Sub is unticked and greyed out, and the time scale drops back to 1. One Settings item and two Mission items are greyed out too. They come back once the detection level falls below 14,400, when every enemy ship is sunk, or when the mission is complete *(ship_detect_sub, game_tick, ship_hit, mission_complete)*.
+- **Mines sink enemy ships:** every tick, each ship is checked against the live mines (±91 units ÷ 10). A ship that runs onto one sinks at once and counts like a torpedo kill *(ship_contacts)*.
+- **Radio for help:** Special › Radio for help sends a MAYDAY and sends the sub tender, at double speed, to a point 1,800 map units north-west of where the sub is; it then resumes its route *(radio_for_help, ship_move)*. Once the tender has been sunk, or the radio is damaged, the item is greyed out.
+- **Running aground:** see [The submarine](#the-submarine). The manual says the tide frees the sub after a while; in the code it can simply crawl off at a quarter of its speed *(inferred from sub_speed)*.
 
-- **Hitting your own sub tender** gives "That was a good shot" and then "Too bad it was your subtender!" *(0xCEA8)*. Missions with a sub tender to protect also show a MAYDAY when it is attacked *(0x5554)*.
-- **The date:** the ST has no clock, so the game asks for the month and day at the start. Those dates go into the Captain's Log ("Date Sunk").
-- **Busy-wait loops:** some routines count to 6,000, 10,000 or 400,000 in a loop as a delay, for example after saving a game. The pause is longer on a faster machine than the original 8 MHz ST.
+- **Sinking your own sub tender** gives "That was a good shot" and then "Too bad it was your subtender!" *(ship_hit, 0xCEA8)*. In every mission, an enemy that gets within 200 of the tender sinks it with a MAYDAY *(ship_detect_sub, 0x5554)*.
+- **The date:** the ST has no clock, so the game asks for the month and day at the start *(ask_date)*. Those dates go into the Captain's Log ("Date Sunk").
+- **Busy-wait loops:** some routines count to 6,000, 12,000, 16,000 or 400,000 in a loop as a delay, for example after saving a game. The pause is shorter on a faster machine than the original 8 MHz ST.
