@@ -88,7 +88,7 @@ Offsets come from the ship-init routine (0x5F10), the movement routine (0x603E) 
 | +230 | s16 | Cleared at start | unknown |
 | +222, +224 | s16 | Current X ÷ 10, Y ÷ 10, the units the distance checks use | confirmed (code) |
 | +232 | u8 | **Class**: 0 PT Boat, 1 Destroyer, 2 Freighter, 3 Troop Carrier, 4 Tanker, 5 sub tender. Only slot 0 of the game state, which the game fills itself, is a tender | confirmed (code + data) |
-| +233 | u8 | **Armed** flag: 1 for PT boats and destroyers, 0 for merchant ships | confirmed (code) |
+| +233 | u8 | **Armed** flag (`ShipArmament`), set by ship_init: 1 for PT boats, destroyers and the subtender, 0 for freighters, troop carriers and tankers. **Nothing in the program reads it**: which ships attack depends on the Aggressive setting in Ship Settings | confirmed (code) |
 | +234 | u32 | **SHIPLIST index** of the ship's name, filled in at start | confirmed (save games) |
 | +238 | s32 | **Speed**: PT 30, Destroyer 35, merchants 20. The movement routine (0x603E) adds 8 on entry and takes it off again on exit | confirmed (code) |
 
@@ -241,7 +241,7 @@ Several of the fields above belong to small records that the drawing and simulat
 | 0x334, 0x354 | 0x426, 0x446 | `LevelGauge` × 2: battery, fuel | **value**, shown value, low level, bar Rect, lamp Rect, text y/x |
 | 0x374 | 0x466 | `OxygenGauge` | **value**, shown value, lamp Rect |
 | 0x394 | 0x486 | `PowerPanel` | 3 button Rects, then the propulsion mode at +0x20 (state 0x4A6) |
-| 0x3B6, 0x3C0 | 0x4A8, 0x4B2 | `Flash` × 2 | kind, count, Rect: a button that blinks for a while |
+| 0x3B6, 0x3C0 | 0x4A8, 0x4B2 | `Flash` × 2 | power_flash, damage_flash: FlashKind kind (1 off, 2 on), u8 count (1 while inverted), Rect: a highlighted panel button (diesel charging; a damage lamp lit) |
 
 Each ship slot also has a radar echo position (+0xE2, +0xE4) and an echo timer (+0xE6). The byte at +0x21 is the waypoint the ship returns to when it reaches the end of its route.
 

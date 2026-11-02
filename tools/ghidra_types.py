@@ -84,7 +84,7 @@ STRUCTS = [
                                 (34, "s32[21]", "waypoint_x"), (118, "s32[21]", "waypoint_y"), (202, "s32", "x"),
                                 (206, "s32", "y"), (218, "s32", "course"), (222, "s16", "x10"), (224, "s16", "y10"),
                                 (226, "s16", "echo_x"), (228, "s16", "echo_y"), (230, "s16", "echo_timer"),
-                                (232, "ShipClass", "ship_class"), (233, "u8", "armed"), (234, "ShipName", "name_index"),
+                                (232, "ShipClass", "ship_class"), (233, "ShipArmament", "armed"), (234, "ShipName", "name_index"),
                                 (238, "s32", "speed")]),
     ("/GATO", "TubeSlot", 38, [(0, "u8", "active"), (1, "u8", "is_mine"), (2, "s16", "x10"), (4, "s16", "y10"),
                                (10, "s32", "heading"), (14, "s32", "speed"), (18, "s32", "x"), (22, "s32", "y")]),
@@ -99,21 +99,21 @@ STRUCTS = [
                                    (0x0C, "Rect", "bar_rect"), (0x14, "Rect", "lamp_rect"), (0x1C, "s16", "text_y"),
                                    (0x1E, "s16", "text_x")]),
     ("/GATO", "OxygenGauge", 0x10, [(0x00, "s32", "value"), (0x04, "s32", "shown_value"), (0x08, "Rect", "lamp_rect")]),
-    ("/GATO", "Flash", 10, [(0, "u8", "kind"), (1, "u8", "count"), (2, "Rect", "rect")]),
+    ("/GATO", "Flash", 10, [(0, "FlashKind", "kind"), (1, "u8", "count"), (2, "Rect", "rect")]),
     ("/GATO", "PowerPanel", 0x22, [(0x00, "Rect[3]", "buttons"), (0x20, "Propulsion", "mode")]),
     ("/GATO", "Periscope", 10, [(0, "Rect", "button"), (8, "u8", "up"), (9, "s8", "direction")]),
-    ("/GATO", "Helm", 2, [(0, "s8", "dive_planes"), (1, "s8", "rudder")]),
+    ("/GATO", "Helm", 2, [(0, "DivePlanes", "dive_planes"), (1, "Rudder", "rudder")]),
     ("/GATO", "Throttle", 2, [(0, "s8", "setting"), (1, "s8", "shown")]),
     # the sub record: game state + 0xF2, what most routines are passed
     ("/GATO", "Sub", 0xD58, [(0x00, "u8", "mines"), (0x01, "u8", "next_mine_slot"), (0x4A, "MineSlot[11]", "laid_mines"),
                              (0xDE, "TubePanel", "tube_panel"), (0x2A2, "Dial", "depth"), (0x2C8, "Dial", "speed"),
                              (0x2EE, "Dial", "heading"), (0x314, "Periscope", "periscope"),
                              (0x31E, "Throttle", "throttle"), (0x320, "Helm", "helm"), (0x32A, "s32", "radar_range"),
-                             (0x32E, "s32", "radar_angle"), (0x332, "u8", "radar_on"),
+                             (0x32E, "s32", "radar_angle"), (0x332, "RadarPower", "radar_on"),
                              (0x334, "LevelGauge", "battery"), (0x354, "LevelGauge", "fuel"),
                              (0x374, "OxygenGauge", "oxygen"), (0x384, "s32", "x"), (0x388, "s32", "y"),
                              (0x390, "s16", "x10"), (0x392, "s16", "y10"), (0x394, "PowerPanel", "power"),
-                             (0x3B6, "Flash", "power_flash"), (0x3C0, "Flash", "flash2"),
+                             (0x3B6, "Flash", "power_flash"), (0x3C0, "Flash", "damage_flash"),
                              (0x3CA, "MissionHeader", "mission"), (0x4D6, "ShipSlot[9]", "ships")]),
     ("/GATO", "GameState", 0xE4A, [(0xF2, "Sub", "sub")]),
     ("/GATO", "SubSettings", 11, [(0, "u8", "acceleration"), (1, "u8", "turn_rate"), (2, "u8", "dive_rate"),
@@ -135,6 +135,14 @@ ENUMS = [
     ("/GATO", "Terrain", 4, {"TERRAIN_WATER": 0, "TERRAIN_SHOAL": 1, "TERRAIN_LAND": 2}),
     # VDI colour index -> the game's palette (registers 0, 3, 1, 2 in medium resolution; palette from 1.1 / P.1)
     ("/GATO", "GameColor", 4, {"COLOR_BLACK": 0, "COLOR_WHITE": 1, "COLOR_BLUE": 2, "COLOR_RED": 3}),
+    ("/GATO", "DivePlanes", 1, {"PLANES_UP": -1, "PLANES_CENTRE": 0, "PLANES_DOWN": 1}),
+    ("/GATO", "Rudder", 1, {"RUDDER_LEFT": -1, "RUDDER_CENTRE": 0, "RUDDER_RIGHT": 1}),
+    ("/GATO", "TenderVisit", 1, {"TENDER_AWAY": 0, "TENDER_RESUPPLIED": 1}),
+    ("/GATO", "HitResult", 1, {"HIT_DAMAGED": 0, "HIT_SUNK": 1}),
+    ("/GATO", "ShipArmament", 1, {"SHIP_UNARMED": 0, "SHIP_ARMED": 1}),
+    ("/GATO", "FlashKind", 1, {"FLASH_OFF": 1, "FLASH_ON": 2}),   # Flash.kind: request to flash_button; count is 1 while the button is inverted
+    ("/GATO", "RadarPower", 1, {"RADAR_OFF": 0, "RADAR_ON": 1}),   # Sub.radar_on: on above 46 ft, off below
+    ("/GATO", "MenuLock", 1, {"MENUS_DISABLED": 0, "MENUS_ENABLED": 1}),
     ("/GATO", "GameRunState", 1, {"GAME_RUNNING": 0, "GAME_SUSPENDED": 1}),
     ("/GATO", "SubStatus", 1, {"SUB_LOST": 0, "SUB_AFLOAT": 3}),
     ("/GATO", "TaskState", 1, {"TASK_IN_PROGRESS": 0, "TASK_DONE": 1}),
@@ -194,6 +202,8 @@ ENUMS = [
                                      "PAT_ROUGH_WEAVE": 16, "PAT_QUILT": 17, "PAT_PATTERNED_CROSS": 18,
                                      "PAT_BALLS": 19, "PAT_VERTICAL_SCALES": 20, "PAT_DIAGONAL_SCALES": 21,
                                      "PAT_CHECKER": 22, "PAT_FILLED_DIAMOND": 23, "PAT_HERRINGBONE": 24}),
+    ("/Atari", "VDI_LINE_STYLE", 4, {"SOLID": 1, "LONGDASH": 2, "DOT": 3, "DASHDOT": 4, "DASH": 5, "DASH2DOT": 6,
+                                     "USERLINE": 7}),
     ("/Atari", "VDI_INTERIOR", 4, {"FIS_HOLLOW": 0, "FIS_SOLID": 1, "FIS_PATTERN": 2, "FIS_HATCH": 3, "FIS_USER": 4}),
     ("/Atari", "VDI_LOGIC_OP", 4, {"ALL_WHITE": 0, "S_AND_D": 1, "S_AND_NOTD": 2, "S_ONLY": 3, "NOTS_AND_D": 4,
                                    "D_ONLY": 5, "S_XOR_D": 6, "S_OR_D": 7, "NOT_SORD": 8, "NOT_SXORD": 9,
@@ -264,7 +274,7 @@ VDI = {
     0x27860: ("v_justified", "void v_justified(int handle, int x, int y, char *string, int length, int word_space, int char_space)"),
     0x278D2: ("vswr_mode", "int vswr_mode(int handle, VDI_WRMODE mode)"),
     0x27902: ("vs_color", "void vs_color(int handle, int index, short *rgb_in)"),
-    0x27948: ("vsl_type", "int vsl_type(int handle, int style)"),
+    0x27948: ("vsl_type", "int vsl_type(int handle, VDI_LINE_STYLE style)"),
     0x27978: ("vsl_udsty", "void vsl_udsty(int handle, int pattern)"),
     0x279A4: ("vsl_width", "int vsl_width(int handle, int width)"),
     0x279D8: ("vsl_color", "int vsl_color(int handle, GameColor color_index)"),
@@ -620,7 +630,7 @@ GAME = {
     0x15F10: (None, "void ship_init(ShipSlot *ship)"),
     0x171FA: (None, "void remove_mine(Sub *sub, int n)"),
     0x185BE: (None, "void mission_tick(GameState *gs)"),
-    0x1C468: (None, "void ship_hit(ShipSlot *ship, MissionHeader *mission, GameState *gs, char kind)"),
+    0x1C468: (None, "void ship_hit(ShipSlot *ship, MissionHeader *mission, GameState *gs, HitResult kind)"),
     0x22AD0: (None, "void periscope_scan(GameState *gs)"),
     0x22D68: (None, "void periscope_islands(GameState *gs)"),
     0x2310A: (None, "void draw_periscope_view(GameState *gs)"),
@@ -691,6 +701,8 @@ GLOBALS = [
     (0x29F68, "menu_mission", "MenuId", None),
     (0x29F6C, "menu_special", "MenuId", None),
     (0x2BA4C, "menu_hit_menu", "MenuId", None),
+    (0x2BACB, "g_tender_visit", "TenderVisit", "TENDER_RESUPPLIED after a resupply until the sub is 1000 or more from the tender again, so each visit resupplies once"),
+    (0x2BAC8, "g_menus_enabled", "MenuLock", "MENUS_DISABLED while a ship has the sub spotted (Rapid Sub and some Settings/Mission items greyed out); MENUS_ENABLED again once detection drops below 14400. The saves hold 0 or 255; any non-zero value means enabled"),
     (0x2BAC7, "g_suspended", "GameRunState", "Game > Suspend / Continue: while suspended the simulation, mission clock, window clicks and keys are ignored"),
     (0x2BACD, "g_sub_afloat", "SubStatus", "SUB_LOST ends the game (hull damage over 50, collision, island, oxygen, mine); mission_tick then offers to load a game or quit"),
     (0x2BAF4, "g_task_done", "TaskState", "Set when the mission's task succeeds (ships sunk, rescue made, mines laid); the mission completes on returning to allied waters"),
@@ -837,7 +849,7 @@ OS_CALLS = {
         0x02: ("Physbase", []),
         0x03: ("Logbase", []),
         0x04: ("Getrez", []),
-        0x05: ("Setscreen", [("void*", "logLoc"), ("void*", "physLoc"), ("int", "res")]),
+        0x05: ("Setscreen", [("long", "logLoc"), ("long", "physLoc"), ("long", "res")]),   # -1 = leave unchanged
         0x07: ("Setcolor", [("int", "colorNum"), ("int", "color")]),
         0x11: ("Random", []),
         0x1C: ("Giaccess", [("int", "data"), ("int", "regno")]),
@@ -1178,6 +1190,8 @@ def body_rest():
     out.append('rename_local(0x1A5B8L, "local_c", "terrain");')
     out.append('rename_local(0x13766L, "TVar", "terrain");')
     out.append('rename_local(0x185BEL, "TVar", "terrain");')
+    out.append('rename_local(0x17B34L, "DVar", "planes");')
+    out.append('rename_local(0x17B34L, "RVar", "rudder");')
     out.append('println("globals done");')
     for disp, calls in OS_CALLS.items():
         addr, enum = DISPATCHERS[disp]

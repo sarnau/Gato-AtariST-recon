@@ -14,6 +14,7 @@
 /* ---- Types ---- */
 typedef unsigned char   undefined;
 
+typedef unsigned char    bool;
 typedef unsigned char    byte;
 typedef unsigned int    dword;
 typedef char    int8_t;
@@ -114,6 +115,16 @@ typedef enum RSRC_TYPE {
     R_FRSTR=15,
     R_FRIMG=16
 } RSRC_TYPE;
+
+typedef enum VDI_LINE_STYLE {
+    SOLID=1,
+    LONGDASH=2,
+    DOT=3,
+    DASHDOT=4,
+    DASH=5,
+    DASH2DOT=6,
+    USERLINE=7
+} VDI_LINE_STYLE;
 
 typedef struct MFORM MFORM, *PMFORM;
 
@@ -403,6 +414,11 @@ typedef enum ShipName {
 
 typedef struct Throttle Throttle, *PThrottle;
 
+typedef enum ShipArmament {
+    SHIP_UNARMED=0,
+    SHIP_ARMED=1
+} ShipArmament;
+
 typedef enum CtrlKeyCase {
     CTRL_D=8,
     CTRL_V=16,
@@ -418,6 +434,22 @@ typedef enum CtrlKeyCase {
 
 typedef struct Flash Flash, *PFlash;
 
+typedef enum FlashKind {
+    FLASH_OFF=1,
+    FLASH_ON=2
+} FlashKind;
+
+typedef enum TenderVisit {
+    TENDER_AWAY=0,
+    TENDER_RESUPPLIED=1
+} TenderVisit;
+
+typedef enum DivePlanes {
+    PLANES_UP=-1,
+    PLANES_CENTRE=0,
+    PLANES_DOWN=1
+} DivePlanes;
+
 typedef struct Sub Sub, *PSub;
 
 typedef struct MineSlot MineSlot, *PMineSlot;
@@ -430,6 +462,11 @@ typedef struct Periscope Periscope, *PPeriscope;
 
 typedef struct Helm Helm, *PHelm;
 
+typedef enum RadarPower {
+    RADAR_OFF=0,
+    RADAR_ON=1
+} RadarPower;
+
 typedef struct LevelGauge LevelGauge, *PLevelGauge;
 
 typedef struct OxygenGauge OxygenGauge, *POxygenGauge;
@@ -441,6 +478,12 @@ typedef struct MissionHeader MissionHeader, *PMissionHeader;
 typedef struct ShipSlot ShipSlot, *PShipSlot;
 
 typedef struct TubeSlot TubeSlot, *PTubeSlot;
+
+typedef enum Rudder {
+    RUDDER_LEFT=-1,
+    RUDDER_CENTRE=0,
+    RUDDER_RIGHT=1
+} Rudder;
 
 typedef enum Propulsion {
     PROP_ELECTRIC=0,
@@ -606,6 +649,11 @@ typedef enum TaskState {
     TASK_DONE=1
 } TaskState;
 
+typedef enum MenuLock {
+    MENUS_DISABLED=0,
+    MENUS_ENABLED=1
+} MenuLock;
+
 typedef enum GameLevel {
     LEVEL_0=0,
     LEVEL_1=1,
@@ -630,6 +678,11 @@ typedef enum Daytime {
     NIGHT_TIME=0,
     DAY_TIME=1
 } Daytime;
+
+typedef enum HitResult {
+    HIT_DAMAGED=0,
+    HIT_SUNK=1
+} HitResult;
 
 typedef enum MenuId {
     MENU_NONE=-1,
@@ -838,7 +891,7 @@ struct Throttle {
 };
 
 struct Flash {
-    byte kind;
+    enum FlashKind kind;
     byte count;
     struct Rect rect;
 };
@@ -864,8 +917,8 @@ struct TubePanel {
 };
 
 struct Helm {
-    sbyte dive_planes;
-    sbyte rudder;
+    enum DivePlanes dive_planes;
+    enum Rudder rudder;
 };
 
 struct PowerPanel {
@@ -911,7 +964,7 @@ struct ShipSlot {
     short echo_y;
     short echo_timer;
     enum ShipClass ship_class;
-    byte armed;
+    enum ShipArmament armed;
     enum ShipName name_index;
     int speed;
 };
@@ -969,7 +1022,7 @@ struct Sub {
     undefined pad_0x322[8];
     int radar_range;
     int radar_angle;
-    byte radar_on;
+    enum RadarPower radar_on;
     undefined pad_0x333[1];
     struct LevelGauge battery;
     struct LevelGauge fuel;
@@ -981,7 +1034,7 @@ struct Sub {
     short y10;
     struct PowerPanel power;
     struct Flash power_flash;
-    struct Flash flash2;
+    struct Flash damage_flash;
     struct MissionHeader mission;
     undefined pad_0x4d2[4];
     struct ShipSlot ships[9];
@@ -1173,7 +1226,7 @@ struct ShipListEntry {
 /* 0001bde6 */ void save_game(GameState * gs, int slot);
 /* 0001beec */ void load_game(GameState * gs, int slot);
 /* 0001c2ae */ void draw_view_frame(GameState * gs);
-/* 0001c468 */ void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * gs, char kind);
+/* 0001c468 */ void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * gs, HitResult kind);
 /* 0001d004 */ void init_panel_rects(void);
 /* 0001d21c */ void init_tables(GameState * gs);
 /* 0001db98 */ void init_tender(GameState * gs);
@@ -1327,7 +1380,7 @@ struct ShipListEntry {
 /* 00027860 */ void v_justified(int handle, int x, int y, char * string, int length, int word_space, int char_space);
 /* 000278d2 */ int vswr_mode(int handle, VDI_WRMODE mode);
 /* 00027902 */ void vs_color(int handle, int index, short * rgb_in);
-/* 00027948 */ int vsl_type(int handle, int style);
+/* 00027948 */ int vsl_type(int handle, VDI_LINE_STYLE style);
 /* 00027978 */ void vsl_udsty(int handle, int pattern);
 /* 000279a4 */ int vsl_width(int handle, int width);
 /* 000279d8 */ int vsl_color(int handle, GameColor color_index);
@@ -1522,10 +1575,10 @@ struct ShipListEntry {
 /* 0002bac5 */ extern SoundSetting g_sound_on;
 /* 0002bac6 */ extern Daytime g_daytime;
 /* 0002bac7 */ extern GameRunState g_suspended;
-/* 0002bac8 */ extern undefined1 g_menus_enabled;
+/* 0002bac8 */ extern MenuLock g_menus_enabled;
 /* 0002bac9 */ extern undefined1 g_time_scale;
 /* 0002baca */ extern GameLevel g_level;
-/* 0002bacb */ extern undefined g_tender_visit;
+/* 0002bacb */ extern TenderVisit g_tender_visit;
 /* 0002bacc */ extern undefined1 g_aground;
 /* 0002bacd */ extern SubStatus g_sub_afloat;
 /* 0002bace */ extern byte g_damaged_systems[14];

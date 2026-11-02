@@ -48,6 +48,7 @@ Every mission has 5–8 enemy ships. Each follows a fixed route of 10–13 waypo
 | Troop Carrier | 35–44 | 20 | no | 41 |
 | Tanker | 25–34 | 20 | no | 39 |
 
+- **The "Armed" column** is a flag `ship_init` sets, but nothing in the game reads it. Whether a ship attacks depends only on the Aggressive setting for its class (see below).
 - **Names:** a ship takes the first name in its class's pool that hasn't been used yet. Names stay used across missions through the 89-entry "name used" table in the save file, so the same hulls aren't sunk twice. When a pool runs out it wraps round to the start of the list *(0x126D4)*.
 - **Too many ships:** if more than 79 of the 89 names are taken, a new mission isn't started and "You sunk the entire enemy fleet" appears instead *(0x11FCE)*.
 - **Movement:** each tick the movement routine *(0x603E)* steers every ship toward its next waypoint, working in map units ÷ 10 *(0x6A4C)*. When the map hit-test finds an island ahead, the ship steers around it *(0xA5B8)*.
