@@ -12,7 +12,6 @@
 #define GATO_H
 
 /* ---- Types ---- */
-typedef unsigned char   undefined;
 
 typedef unsigned char    bool;
 typedef unsigned char    byte;
@@ -22,11 +21,6 @@ typedef char    sbyte;
 typedef unsigned char    uchar;
 typedef unsigned int    uint;
 typedef unsigned long    ulong;
-typedef unsigned char    undefined1;
-typedef unsigned short    undefined2;
-typedef unsigned int    undefined4;
-typedef unsigned long long    undefined5;
-typedef unsigned long long    undefined8;
 typedef unsigned short    ushort;
 typedef unsigned short    word;
 typedef struct OBJECT OBJECT, *POBJECT;
@@ -296,13 +290,15 @@ typedef struct UFB UFB, *PUFB;
 
 typedef struct DFILE DFILE, *PDFILE;
 
+typedef struct fsstruct fsstruct, *Pfsstruct;
+
+typedef struct FILE FILE, *PFILE;
+
 typedef enum SeekWhence {
     SEEK_SET=0,
     SEEK_CUR=1,
     SEEK_END=2
 } SeekWhence;
-
-typedef struct FILE FILE, *PFILE;
 
 typedef struct EventRecord EventRecord, *PEventRecord;
 
@@ -877,6 +873,11 @@ struct DFILE {
     int fh;
 };
 
+struct fsstruct {
+    sbyte dev_id;
+    char name[8];
+};
+
 struct FILE {
     char *_ptr;
     int _rcnt;
@@ -886,7 +887,7 @@ struct FILE {
     sbyte _file;
     int _size;
     char _cbuff;
-    undefined pad_0x17[1];
+    byte pad_0x17[1];
 };
 
 struct Point {
@@ -920,7 +921,7 @@ struct Picture {
 };
 
 struct QDGlobals {
-    undefined pad_0x0[162];
+    byte pad_0x0[162];
     byte dkGray[8];
     byte ltGray[8];
     byte gray[8];
@@ -930,13 +931,13 @@ struct QDGlobals {
 };
 
 struct GrafPort {
-    undefined pad_0x0[18];
+    byte pad_0x0[18];
     struct Rect portRect;
-    undefined pad_0x1a[4];
+    byte pad_0x1a[4];
     struct Rect clipRect;
-    undefined pad_0x26[16];
+    byte pad_0x26[16];
     struct Point pnLoc;
-    undefined pad_0x3a[60];
+    byte pad_0x3a[60];
 };
 
 struct MenuItem {
@@ -969,12 +970,12 @@ struct TubeSlot {
     enum TubeLoad is_mine;
     short x10;
     short y10;
-    undefined pad_0x6[4];
+    byte pad_0x6[4];
     int heading;
     int run_time;
     int x;
     int y;
-    undefined pad_0x1a[12];
+    byte pad_0x1a[12];
 };
 
 struct TubePanel {
@@ -991,9 +992,9 @@ struct Helm {
 
 struct PowerPanel {
     struct Rect buttons[3];
-    undefined pad_0x18[8];
+    byte pad_0x18[8];
     enum Propulsion mode;
-    undefined pad_0x21[1];
+    byte pad_0x21[1];
 };
 
 struct MissionHeader {
@@ -1001,11 +1002,11 @@ struct MissionHeader {
     byte required;
     byte accomplished;
     enum MissionCategory category;
-    undefined pad_0x103[1];
+    byte pad_0x103[1];
     byte target_quadrant;
     byte hours;
     byte ship_count;
-    undefined pad_0x107[1];
+    byte pad_0x107[1];
 };
 
 struct MineSlot {
@@ -1016,7 +1017,7 @@ struct MineSlot {
 
 struct ShipSlot {
     byte next_waypoint;
-    undefined pad_0x1[30];
+    byte pad_0x1[30];
     sbyte hit_points;
     byte waypoint_count;
     byte loop_waypoint;
@@ -1024,7 +1025,7 @@ struct ShipSlot {
     int waypoint_y[21];
     int x;
     int y;
-    undefined pad_0xd2[8];
+    byte pad_0xd2[8];
     int course;
     short x10;
     short y10;
@@ -1048,7 +1049,7 @@ struct Dial {
     short text_y;
     short text_x;
     struct Rect text_rect;
-    undefined pad_0x24[2];
+    byte pad_0x24[2];
 };
 
 struct Periscope {
@@ -1076,35 +1077,35 @@ struct OxygenGauge {
 struct Sub {
     byte mines;
     byte next_mine_slot;
-    undefined pad_0x2[72];
+    byte pad_0x2[72];
     struct MineSlot laid_mines[11];
-    undefined pad_0xce[16];
+    byte pad_0xce[16];
     struct TubePanel tube_panel;
-    undefined pad_0x286[28];
+    byte pad_0x286[28];
     struct Dial depth;
     struct Dial speed;
     struct Dial heading;
     struct Periscope periscope;
     struct Throttle throttle;
     struct Helm helm;
-    undefined pad_0x322[8];
+    byte pad_0x322[8];
     int radar_angle;
     int radar_drawn_angle;
     enum RadarPower radar_on;
-    undefined pad_0x333[1];
+    byte pad_0x333[1];
     struct LevelGauge battery;
     struct LevelGauge fuel;
     struct OxygenGauge oxygen;
     int x;
     int y;
-    undefined pad_0x38c[4];
+    byte pad_0x38c[4];
     short x10;
     short y10;
     struct PowerPanel power;
     struct Flash power_flash;
     struct Flash damage_flash;
     struct MissionHeader mission;
-    undefined pad_0x4d2[4];
+    byte pad_0x4d2[4];
     struct ShipSlot ships[9];
 };
 
@@ -1123,17 +1124,17 @@ struct SubSettings {
 };
 
 struct GameState {
-    undefined pad_0x0[242];
+    byte pad_0x0[242];
     struct Sub sub;
 };
 
 struct ShipListEntry {
     uint tonnage;
-    undefined pad_0x4[2];
+    byte pad_0x4[2];
     char name[12];
-    undefined pad_0x12[18];
+    byte pad_0x12[18];
     byte type;
-    undefined pad_0x25[1];
+    byte pad_0x25[1];
 };
 
 /* ---- Functions ---- */
@@ -1555,10 +1556,10 @@ struct ShipListEntry {
 /* 000299de */ extern int _brk;
 /* 000299e2 */ extern int _brk_left;
 /* 000299ea */ extern int _OSERR;
-/* 000299ee */ extern void *_basepage;
-/* 000299f2 */ extern undefined4 port_count;
+/* 000299ee */ extern BASEPAGE * _basepage;
+/* 000299f2 */ extern int port_count;
 /* 000299f6 */ extern UpdateRequest update_pending;
-/* 00029a6c */ extern void *_heap_size;
+/* 00029a6c */ extern int _heap_size;
 /* 00029f5c */ extern MenuId menu_game;
 /* 00029f60 */ extern MenuId menu_reports;
 /* 00029f64 */ extern MenuId menu_settings;
@@ -1582,7 +1583,7 @@ struct ShipListEntry {
 /* 0002a05e */ extern byte snd_morse_dot[14];
 /* 0002a06c */ extern byte morse_table[44];
 /* 0002a098 */ extern short atan_table[91];
-/* 0002a5a2 */ extern undefined g_fsstruct[24];  /* Ghidra type fsstruct */
+/* 0002a5a2 */ extern fsstruct g_fsstruct[24];
 /* 0002a69e */ extern char * _devnames;
 /* 0002a6a2 */ extern byte _gemdos_args[176];
 /* 0002a752 */ extern byte _bios_args[24];
@@ -1611,7 +1612,7 @@ struct ShipListEntry {
 /* 0002a91a */ extern CursorState cursor_state;
 /* 0002ad36 */ extern short work_in[11];
 /* 0002ad4c */ extern short work_out[57];
-/* 0002add8 */ extern undefined2 psg_mixer;
+/* 0002add8 */ extern short psg_mixer;
 /* 0002adda */ extern short level_choice;
 /* 0002addc */ extern MouseLatch mouse_latch;
 /* 0002ade0 */ extern QDGlobals * qd;
@@ -1619,57 +1620,57 @@ struct ShipListEntry {
 /* 0002ade8 */ extern MFDB screen_mfdb;
 /* 0002adfc */ extern MFDB menu_save_mfdb;
 /* 0002ae10 */ extern Menu menus[9];
-/* 0002ba28 */ extern undefined4 menu_count;
+/* 0002ba28 */ extern int menu_count;
 /* 0002ba2c */ extern GrafPort * port_list[8];
 /* 0002ba4c */ extern MenuId menu_hit_menu;
-/* 0002ba50 */ extern undefined4 menu_hit_item;
+/* 0002ba50 */ extern int menu_hit_item;
 /* 0002ba54 */ extern short saved_palette[16];
-/* 0002ba74 */ extern undefined2 dlg_x;
-/* 0002ba76 */ extern undefined2 dlg_y;
-/* 0002ba78 */ extern undefined2 dlg_h;
-/* 0002ba7a */ extern undefined2 dlg_w;
-/* 0002ba7c */ extern undefined4 dlg_tree;
+/* 0002ba74 */ extern short dlg_x;
+/* 0002ba76 */ extern short dlg_y;
+/* 0002ba78 */ extern short dlg_h;
+/* 0002ba7a */ extern short dlg_w;
+/* 0002ba7c */ extern OBJECT * dlg_tree;
 /* 0002ba80 */ extern int g_hull_damage;
 /* 0002ba84 */ extern int g_pressure_strain;
 /* 0002ba88 */ extern int g_mine_slots_used;
-/* 0002baa8 */ extern undefined4 g_alarm_cooldown;
+/* 0002baa8 */ extern int g_alarm_cooldown;
 /* 0002baac */ extern int g_detection;
-/* 0002bab0 */ extern undefined4 g_attack_cooldown;
+/* 0002bab0 */ extern int g_attack_cooldown;
 /* 0002bab4 */ extern int g_last_known_x;
 /* 0002bab8 */ extern int g_last_known_y;
 /* 0002babc */ extern int g_last_known_depth;
-/* 0002bac0 */ extern undefined4 horizon_y;
+/* 0002bac0 */ extern int horizon_y;
 /* 0002bac4 */ extern RapidSub g_rapid_sub;
 /* 0002bac5 */ extern SoundSetting g_sound_on;
 /* 0002bac6 */ extern Daytime g_daytime;
 /* 0002bac7 */ extern GameRunState g_suspended;
 /* 0002bac8 */ extern MenuLock g_menus_enabled;
-/* 0002bac9 */ extern undefined1 g_time_scale;
+/* 0002bac9 */ extern sbyte g_time_scale;
 /* 0002baca */ extern GameLevel g_level;
 /* 0002bacb */ extern TenderVisit g_tender_visit;
-/* 0002bacc */ extern undefined1 g_aground;
+/* 0002bacc */ extern byte g_aground;
 /* 0002bacd */ extern SubStatus g_sub_afloat;
 /* 0002bace */ extern byte g_damaged_systems[14];
 /* 0002badc */ extern int g_mission_clock;
-/* 0002bae0 */ extern undefined4 g_destroy_done;
-/* 0002bae4 */ extern undefined4 g_rescue_done;
-/* 0002bae8 */ extern undefined4 g_mine_done;
-/* 0002baec */ extern undefined4 g_mission_count;
-/* 0002baf0 */ extern undefined g_tender_alert;
+/* 0002bae0 */ extern int g_destroy_done;
+/* 0002bae4 */ extern int g_rescue_done;
+/* 0002bae8 */ extern int g_mine_done;
+/* 0002baec */ extern int g_mission_count;
+/* 0002baf0 */ extern int g_tender_alert;
 /* 0002baf4 */ extern TaskState g_task_done;
-/* 0002bb04 */ extern undefined g_ship_turn_rate;
-/* 0002bb05 */ extern undefined1 g_cruise_speed;
+/* 0002bb04 */ extern byte g_ship_turn_rate;
+/* 0002bb05 */ extern sbyte g_cruise_speed;
 /* 0002bb06 */ extern byte g_battle_speed[5];
 /* 0002bb0b */ extern byte g_aggressive[5];
 /* 0002bb10 */ extern byte g_hull_hardness[5];
-/* 0002cc96 */ extern undefined4 g_ship_dt;
-/* 0002cc9a */ extern undefined4 g_dt;
-/* 0002cc9e */ extern undefined4 g_last_tick;
-/* 0002cca2 */ extern undefined4 g_dt_ticks;
-/* 0002cca6 */ extern undefined4 radar_tick;
-/* 0002ccaa */ extern undefined4 radar_last_tick;
+/* 0002cc96 */ extern int g_ship_dt;
+/* 0002cc9a */ extern int g_dt;
+/* 0002cc9e */ extern int g_last_tick;
+/* 0002cca2 */ extern int g_dt_ticks;
+/* 0002cca6 */ extern int radar_tick;
+/* 0002ccaa */ extern int radar_last_tick;
 /* 0002ccc3 */ extern SubSettings g_sub_settings;
-/* 0002ccce */ extern undefined1 mine_hit_reported;
+/* 0002ccce */ extern byte mine_hit_reported;
 /* 0002ccd0 */ extern Rect island_rects[12];
 /* 0002cd30 */ extern short g_name_used[89];
 /* 0002cde2 */ extern short g_date;
@@ -1726,7 +1727,7 @@ struct ShipListEntry {
 /* 0002de6e */ extern Rect mine_rects[11];
 /* 0002dec6 */ extern Rect chart_number_rect;
 /* 0002dec6 */ extern Rect mines_left_rect;
-/* 0002ded2 */ extern void *phys_screen;
+/* 0002ded2 */ extern void * phys_screen;
 /* 0002ded6 */ extern int view_distance[10];
 /* 0002defe */ extern long view_bearing[10];
 /* 0002df26 */ extern ViewObject view_object[10];

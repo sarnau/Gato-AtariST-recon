@@ -59,6 +59,7 @@ STRUCTS = [
                               (18, "s32", "_size"), (22, "char", "_cbuff")]),
     ("/Lattice", "DFILE", 8, [(0, "void*", "handler"), (4, "s32", "fh")]),
     ("/Lattice", "UFB", 6, [(0, "u8", "ufbflg"), (1, "u8", "ufbtyp"), (2, "DFILE*", "ufbfh")]),
+    ("/Lattice", "fsstruct", 9, [(0, "s8", "dev_id"), (1, "char[8]", "name")]),   # device table entry: CON:, AUX:, PRN:, NUL:, ...
     # GATO's Mac Toolbox look-alike layer
     ("/GATO/Toolbox", "Rect", 8, [(0, "s16", "top"), (2, "s16", "left"), (4, "s16", "bottom"), (6, "s16", "right")]),
     ("/GATO/Toolbox", "Point", 4, [(0, "s16", "v"), (2, "s16", "h")]),
@@ -672,6 +673,32 @@ GAME = {
 
 # (address, name, type, comment)
 GLOBALS = [
+    # previously untyped globals
+    (0x2A5A2, "g_fsstruct", "fsstruct[24]", "Lattice device-name table searched by _devmatch"),
+    (0x299EE, "_basepage", "BASEPAGE*", None),
+    (0x29A6C, "_heap_size", "s32", None),
+    (0x2DED2, "phys_screen", "void*", None),
+    (0x299F2, "port_count", "s32", None),
+    (0x2ADD8, "psg_mixer", "s16", "YM2149 mixer register (7) as read at startup; written back to silence the sound chip"),
+    (0x2BA28, "menu_count", "s32", None),
+    (0x2BA50, "menu_hit_item", "s32", None),
+    (0x2BA74, "dlg_x", "s16", None), (0x2BA76, "dlg_y", "s16", None),
+    (0x2BA78, "dlg_h", "s16", None), (0x2BA7A, "dlg_w", "s16", None),
+    (0x2BA7C, "dlg_tree", "OBJECT*", None),
+    (0x2BAA8, "g_alarm_cooldown", "s32", None),
+    (0x2BAB0, "g_attack_cooldown", "s32", None),
+    (0x2BAC0, "horizon_y", "s32", None),
+    (0x2BAC9, "g_time_scale", "s8", None),
+    (0x2BACC, "g_aground", "u8", None),
+    (0x2BAE0, "g_destroy_done", "s32", None), (0x2BAE4, "g_rescue_done", "s32", None),
+    (0x2BAE8, "g_mine_done", "s32", None), (0x2BAEC, "g_mission_count", "s32", None),
+    (0x2BAF0, "g_tender_alert", "s32", None),
+    (0x2BB04, "g_ship_turn_rate", "u8", None),
+    (0x2BB05, "g_cruise_speed", "s8", None),
+    (0x2CC96, "g_ship_dt", "s32", None), (0x2CC9A, "g_dt", "s32", None),
+    (0x2CC9E, "g_last_tick", "s32", None), (0x2CCA2, "g_dt_ticks", "s32", None),
+    (0x2CCA6, "radar_tick", "s32", None), (0x2CCAA, "radar_last_tick", "s32", None),
+    (0x2CCCE, "mine_hit_reported", "u8", None),
     (0x2912E, "_VDIpb", "VDIPB", "VDI parameter block"),
     (0x29142, "_AESpb", "AESPB", "AES parameter block"),
     (0x2915A, "contrl", "s16[12]", "VDI contrl[] / AES control[]"),
@@ -1208,6 +1235,10 @@ def body_rest():
     out.append('retype_local(0x20774L, "date_text", "char[30]");')
     out.append('retype_local(0x20774L, "text", "char[20]");')
     out.append('retype_local(0x20774L, "i", "int");')
+    for (fn, var, ty) in [(0x10000, "exit_code", "s16"), (0x10000, "keep_size", "s32"),
+                          (0x10000, "mshrink_args", "s16[2]"), (0x10224, "size", "s32"),
+                          (0x126C4, "top", "s32"), (0x124FE, "local_14", "s32")]:
+        out.append('retype_local(0x%XL, "%s", "%s");' % (fn, var, ty))
     # mission_tick: the compiler spills the old clock into quadrant's stack slot for one comparison
     out.append('currentProgram.getListing().setComment(toAddr(0x18688L), CodeUnit.PRE_COMMENT, "The compiler parks the old clock value in the stack slot of quadrant for the deadline test; quadrant itself is only set further down");')   # loop counter over the 89 names, not a ShipName
     out.append('retype_local(0x1F4CCL, "old_direction", "PeriscopeDirection");')

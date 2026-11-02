@@ -105,7 +105,7 @@ def tidy_types(text):
         lines = m.group(0).splitlines()
         first = re.search(r"_0x([0-9a-f]+);", lines[0]).group(1)
         indent = lines[0][:len(lines[0]) - len(lines[0].lstrip())]
-        return "%sundefined pad_0x%s[%d];" % (indent, first, len(lines))
+        return "%sbyte pad_0x%s[%d];" % (indent, first, len(lines))
     text = re.sub(r"(?:^[ \t]+undefined field\d+_0x[0-9a-f]+;\n?)+", lambda m: collapse(m) + "\n", text, flags=re.M)
     return re.sub(r"\n{3,}", "\n\n", text)
 
@@ -157,7 +157,11 @@ def main():
             elif t not in known:
                 line = m.group(1) + "undefined" + m.group(3) + "  /* Ghidra type " + t + " */"
         fixed.append(line)
-    text = fixed
+    # drop Ghidra's built-in undefinedN typedefs once nothing uses them
+    body = "\n".join(fixed)
+    text = [l for l in fixed
+            if not (re.match(r"typedef [\w ]+\b(undefined\d?);$", l)
+                    and len(re.findall(r"\b%s\b" % re.match(r"typedef [\w ]+\b(undefined\d?);$", l).group(1), body)) == 1)]
     path = os.path.join(ROOT, "gato.h")
     open(path, "w").write("\n".join(text))
     print(path)
