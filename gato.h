@@ -1088,8 +1088,8 @@ struct Sub {
     struct Throttle throttle;
     struct Helm helm;
     undefined pad_0x322[8];
-    int radar_range;
     int radar_angle;
+    int radar_drawn_angle;
     enum RadarPower radar_on;
     undefined pad_0x333[1];
     struct LevelGauge battery;

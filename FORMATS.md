@@ -222,8 +222,8 @@ Most routines are not passed the start of this structure but a pointer to its of
 | 0x410 | s8 | **Throttle setting** (`throttle.setting`, +0x31E), from the speed buttons and keys; negative for reverse. 0x411 is the value last drawn (`throttle.shown`) | confirmed (code) |
 | 0x412 | s8 | **Dive planes** (`helm.dive_planes`, `DivePlanes`, +0x320): `PLANES_UP` −1, `PLANES_CENTRE` 0, `PLANES_DOWN` 1 | confirmed (code) |
 | 0x413 | s8 | **Rudder** (`helm.rudder`, `Rudder`, +0x321): `RUDDER_LEFT` −1, `RUDDER_CENTRE` 0, `RUDDER_RIGHT` 1 (1 in two saves) | confirmed (code + saves) |
-| 0x41C | s32 | Radar range (`radar_range`) | confirmed (code) |
-| 0x420 | s32 | Radar sweep angle (`radar_angle`) | confirmed (code) |
+| 0x41C | s32 | Radar sweep angle in degrees (`radar_angle`): advanced by the frames elapsed each tick, mod 360 *(radar_update)* | confirmed (code) |
+| 0x420 | s32 | Angle the sweep line was last drawn at (`radar_drawn_angle`); `radar_sweep` echoes a ship whose bearing lies between the two | confirmed (code) |
 | 0x424 | u8 | **Radar on** (`radar_on`, `RadarPower`): `RADAR_ON` 1 shallower than 4,600 (46 ft), `RADAR_OFF` 0 deeper | confirmed (code) |
 | 0x426 | s32 | **Battery charge** (`battery.value`): 1,000,000 when full; "Battery dead" at 0 or less. Drained on electric drive according to the Battery setting and the throttle; recharged by the diesels | confirmed (code) |
 | 0x42E | s32 | Battery low-warning level (`battery.low_level`), 50,000 | confirmed |
@@ -255,7 +255,7 @@ Several of the fields above belong to small records that the drawing and simulat
 | 0x314 | 0x406 | `Periscope` | button Rect, up (+8, `PeriscopeState`), direction (+9, `PeriscopeDirection`) |
 | 0x31E | 0x410 | `Throttle` | setting, shown |
 | 0x320 | 0x412 | `Helm` | dive planes (`DivePlanes`), rudder (`Rudder`) |
-| 0x32A–0x332 | 0x41C–0x424 | radar | s32 range, s32 sweep angle, u8 on (`RadarPower`; works above 46 ft) |
+| 0x32A–0x332 | 0x41C–0x424 | radar | s32 sweep angle, s32 angle last drawn, u8 on (`RadarPower`; works above 46 ft) |
 | 0x334, 0x354 | 0x426, 0x446 | `LevelGauge` × 2: battery, fuel | **value**, shown value, low level, bar Rect, lamp Rect, text y/x |
 | 0x374 | 0x466 | `OxygenGauge` | **value**, shown value, lamp Rect |
 | 0x394 | 0x486 | `PowerPanel` | 3 button Rects, then the propulsion mode at +0x20 (state 0x4A6) |

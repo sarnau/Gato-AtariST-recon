@@ -108,8 +108,8 @@ STRUCTS = [
     ("/GATO", "Sub", 0xD58, [(0x00, "u8", "mines"), (0x01, "u8", "next_mine_slot"), (0x4A, "MineSlot[11]", "laid_mines"),
                              (0xDE, "TubePanel", "tube_panel"), (0x2A2, "Dial", "depth"), (0x2C8, "Dial", "speed"),
                              (0x2EE, "Dial", "heading"), (0x314, "Periscope", "periscope"),
-                             (0x31E, "Throttle", "throttle"), (0x320, "Helm", "helm"), (0x32A, "s32", "radar_range"),
-                             (0x32E, "s32", "radar_angle"), (0x332, "RadarPower", "radar_on"),
+                             (0x31E, "Throttle", "throttle"), (0x320, "Helm", "helm"), (0x32A, "s32", "radar_angle"),
+                             (0x32E, "s32", "radar_drawn_angle"), (0x332, "RadarPower", "radar_on"),
                              (0x334, "LevelGauge", "battery"), (0x354, "LevelGauge", "fuel"),
                              (0x374, "OxygenGauge", "oxygen"), (0x384, "s32", "x"), (0x388, "s32", "y"),
                              (0x390, "s16", "x10"), (0x392, "s16", "y10"), (0x394, "PowerPanel", "power"),
@@ -1203,9 +1203,14 @@ def body_rest():
     out.append('rename_local(0x1A5B8L, "local_c", "terrain");')
     out.append('rename_local(0x13766L, "TVar", "terrain");')
     out.append('rename_local(0x185BEL, "TVar", "terrain");')
+    # text buffers Ghidra split into single bytes, and LineTo's v_pline point pair
+    out.append('retype_local(0x10CF8L, "pxyarray", "s16[4]");')
+    out.append('retype_local(0x20774L, "date_text", "char[30]");')
+    out.append('retype_local(0x20774L, "text", "char[20]");')
+    out.append('retype_local(0x20774L, "i", "int");')   # loop counter over the 89 names, not a ShipName
     out.append('retype_local(0x1F4CCL, "old_direction", "PeriscopeDirection");')
-    out.append('retype_local(0x12354L, "local_8", "SeekWhence");')
     out.append('rename_local(0x12354L, "local_8", "whence");')
+    out.append('retype_local(0x12354L, "whence", "SeekWhence");')
     out.append('rename_local(0x17B34L, "DVar", "planes");')
     out.append('rename_local(0x17B34L, "RVar", "rudder");')
     out.append('println("globals done");')
