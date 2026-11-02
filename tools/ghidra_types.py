@@ -1,0 +1,1087 @@
+#!/usr/bin/env python3
+"""Type GATO.PRG's library code in a running Ghidra: names, prototypes,
+structs, enums, register conventions and per-call OS signatures.
+
+    python3 tools/ghidra_types.py [http://127.0.0.1:8089]
+
+Run tools/ghidra_labels.py first for the game's own routines. Like that
+script it talks to the GhidraMCP HTTP server (run_script_inline enabled).
+Addresses are Ghidra addresses (TEXT loaded at 0x10000).
+
+What it applies:
+  * GEM, Atari OS, Lattice C and game structs/enums (categories /Atari,
+    /Lattice, /GATO)
+  * the 110 AES/VDI bindings, named and typed as in the Atari GEM docs
+  * the Lattice C 3.0x runtime (stdio, level 1 and level 0 I/O, memory pool,
+    strings) and the gemdos/bios/xbios dispatchers, whose function-number
+    argument is an enum of the official call names
+  * a call-site signature for every gemdos/xbios call, so the decompiler
+    shows e.g. xbios(Setscreen, logLoc, physLoc, res)
+  * register-based helpers: lmul/ldiv/ulmul (D0, D1), vdi/aes (A0)
+  * types on the known globals
+"""
+import json
+import sys
+import urllib.request
+
+URL = "http://127.0.0.1:8089"
+
+# ---------------------------------------------------------------- types
+# (category, name, size, [(offset, type, field)]); types: u8 s8 char s16 u16
+# s32 u32 void, T*, T[n], or a name defined earlier in this list
+STRUCTS = [
+    ("/Atari", "OBJECT", 24, [(0, "s16", "ob_next"), (2, "s16", "ob_head"), (4, "s16", "ob_tail"),
+                              (6, "u16", "ob_type"), (8, "u16", "ob_flags"), (10, "u16", "ob_state"),
+                              (12, "void*", "ob_spec"), (16, "s16", "ob_x"), (18, "s16", "ob_y"),
+                              (20, "s16", "ob_width"), (22, "s16", "ob_height")]),
+    ("/Atari", "TEDINFO", 28, [(0, "char*", "te_ptext"), (4, "char*", "te_ptmplt"), (8, "char*", "te_pvalid"),
+                               (12, "s16", "te_font"), (14, "s16", "te_junk1"), (16, "s16", "te_just"),
+                               (18, "s16", "te_color"), (20, "s16", "te_junk2"), (22, "s16", "te_thickness"),
+                               (24, "s16", "te_txtlen"), (26, "s16", "te_tmplen")]),
+    ("/Atari", "MFDB", 20, [(0, "void*", "fd_addr"), (4, "s16", "fd_w"), (6, "s16", "fd_h"),
+                            (8, "s16", "fd_wdwidth"), (10, "s16", "fd_stand"), (12, "s16", "fd_nplanes"),
+                            (14, "s16", "fd_r1"), (16, "s16", "fd_r2"), (18, "s16", "fd_r3")]),
+    ("/Atari", "MFORM", 74, [(0, "s16", "mf_xhot"), (2, "s16", "mf_yhot"), (4, "s16", "mf_nplanes"),
+                             (6, "s16", "mf_fg"), (8, "s16", "mf_bg"), (10, "s16[16]", "mf_mask"),
+                             (42, "s16[16]", "mf_data")]),
+    ("/Atari", "VDIPB", 20, [(0, "s16*", "contrl"), (4, "s16*", "intin"), (8, "s16*", "ptsin"),
+                             (12, "s16*", "intout"), (16, "s16*", "ptsout")]),
+    ("/Atari", "AESPB", 24, [(0, "s16*", "control"), (4, "s16*", "global"), (8, "s16*", "intin"),
+                             (12, "s16*", "intout"), (16, "void**", "addrin"), (20, "void**", "addrout")]),
+    ("/Atari", "BASEPAGE", 0x100, [(0x00, "void*", "p_lowtpa"), (0x04, "void*", "p_hitpa"), (0x08, "void*", "p_tbase"),
+                                   (0x0C, "s32", "p_tlen"), (0x10, "void*", "p_dbase"), (0x14, "s32", "p_dlen"),
+                                   (0x18, "void*", "p_bbase"), (0x1C, "s32", "p_blen"), (0x20, "char*", "p_dta"),
+                                   (0x24, "void*", "p_parent"), (0x28, "s32", "p_resrvd0"), (0x2C, "char*", "p_env"),
+                                   (0x30, "char[80]", "p_resrvd1"), (0x80, "char[128]", "p_cmdlin")]),
+    # Lattice C 3.0x
+    ("/Lattice", "FILE", 24, [(0, "char*", "_ptr"), (4, "s32", "_rcnt"), (8, "s32", "_wcnt"),
+                              (12, "char*", "_base"), (16, "u8", "_flag"), (17, "s8", "_file"),
+                              (18, "s32", "_size"), (22, "char", "_cbuff")]),
+    ("/Lattice", "DFILE", 8, [(0, "void*", "handler"), (4, "s32", "fh")]),
+    ("/Lattice", "UFB", 6, [(0, "u8", "ufbflg"), (1, "u8", "ufbtyp"), (2, "DFILE*", "ufbfh")]),
+    # GATO's Mac Toolbox look-alike layer
+    ("/GATO/Toolbox", "Rect", 8, [(0, "s16", "top"), (2, "s16", "left"), (4, "s16", "bottom"), (6, "s16", "right")]),
+    ("/GATO/Toolbox", "Point", 4, [(0, "s16", "v"), (2, "s16", "h")]),
+    ("/GATO/Toolbox", "EventRecord", 16, [(0, "EventWhat", "what"), (2, "s32", "message"), (6, "s32", "when"),
+                                           (10, "Point", "where"), (14, "s16", "modifiers")]),
+    ("/GATO/Toolbox", "GrafPort", 0x76, [(0x12, "Rect", "portRect"), (0x1E, "Rect", "clipRect"),
+                                          (0x36, "Point", "pnLoc")]),
+    ("/GATO/Toolbox", "QDGlobals", 0xCE, [(0xA2, "u8[8]", "dkGray"), (0xAA, "u8[8]", "ltGray"), (0xB2, "u8[8]", "gray"),
+                                           (0xBA, "u8[8]", "black"), (0xC2, "u8[8]", "white"),
+                                           (0xCA, "GrafPort*", "thePort")]),
+    ("/GATO/Toolbox", "Picture", 0x20, [(0, "u32", "size"), (4, "s32", "left"), (8, "s32", "top"), (12, "s32", "width"),
+                                         (16, "s32", "height"), (0x14, "Rect", "frame"), (0x1C, "void*", "data")]),
+    ("/GATO/Toolbox", "MenuItem", 8, [(0, "char*", "text"), (4, "char*", "shortcut")]),
+    ("/GATO/Toolbox", "Menu", 0x158, [(0, "char[12]", "title"), (0xC, "Rect", "titleRect"),
+                                       (0x14, "MenuItem[20]", "items"), (0xB4, "s32[20]", "disabled"),
+                                       (0x104, "s32[20]", "checked"), (0x154, "s32", "item_count")]),
+    # GATO, see FORMATS.md
+    ("/GATO", "ShipListEntry", 38, [(0, "u32", "tonnage"), (6, "char[12]", "name"), (36, "u8", "type")]),
+    ("/GATO", "MissionHeader", 264, [(0, "char[256]", "orders"), (256, "u8", "required"), (257, "u8", "accomplished"),
+                                      (258, "MissionCategory", "category"), (260, "u8", "target_quadrant"),
+                                      (261, "u8", "hours"), (262, "u8", "ship_count")]),
+    ("/GATO", "ShipSlot", 242, [(0, "u8", "next_waypoint"), (31, "s8", "hit_points"), (32, "u8", "waypoint_count"), (33, "u8", "loop_waypoint"),
+                                (34, "s32[21]", "waypoint_x"), (118, "s32[21]", "waypoint_y"), (202, "s32", "x"),
+                                (206, "s32", "y"), (218, "s32", "course"), (222, "s16", "x10"), (224, "s16", "y10"),
+                                (226, "s16", "echo_x"), (228, "s16", "echo_y"), (230, "s16", "echo_timer"),
+                                (232, "ShipClass", "ship_class"), (233, "u8", "armed"), (234, "u32", "name_index"),
+                                (238, "s32", "speed")]),
+    ("/GATO", "TubeSlot", 38, [(0, "u8", "active"), (1, "u8", "is_mine"), (2, "s16", "x10"), (4, "s16", "y10"),
+                               (10, "s32", "heading"), (14, "s32", "speed"), (18, "s32", "x"), (22, "s32", "y")]),
+    ("/GATO", "MineSlot", 12, [(0, "s32", "timer"), (4, "s32", "x10"), (8, "s32", "y10")]),
+    # control-panel records inside the sub record
+    ("/GATO", "TubePanel", 0x1A8, [(0, "u8", "stern_open"), (1, "u8", "bow_open"), (2, "s32", "torpedoes"),
+                                   (6, "TubeSlot[11]", "tubes")]),
+    ("/GATO", "Dial", 0x26, [(0x00, "s32", "needle_value"), (0x04, "s32", "shown_value"), (0x08, "s32", "max"),
+                             (0x0C, "s32", "needle_length"), (0x10, "s32", "value"), (0x14, "s16", "y"), (0x16, "s16", "x"),
+                             (0x18, "s16", "text_y"), (0x1A, "s16", "text_x"), (0x1C, "Rect", "text_rect")]),
+    ("/GATO", "LevelGauge", 0x20, [(0x00, "s32", "value"), (0x04, "s32", "shown_value"), (0x08, "s32", "low_level"),
+                                   (0x0C, "Rect", "bar_rect"), (0x14, "Rect", "lamp_rect"), (0x1C, "s16", "text_y"),
+                                   (0x1E, "s16", "text_x")]),
+    ("/GATO", "OxygenGauge", 0x10, [(0x00, "s32", "value"), (0x04, "s32", "shown_value"), (0x08, "Rect", "lamp_rect")]),
+    ("/GATO", "Flash", 10, [(0, "u8", "kind"), (1, "u8", "count"), (2, "Rect", "rect")]),
+    ("/GATO", "PowerPanel", 0x22, [(0x00, "Rect[3]", "buttons"), (0x20, "Propulsion", "mode")]),
+    ("/GATO", "Periscope", 10, [(0, "Rect", "button"), (8, "u8", "up"), (9, "s8", "direction")]),
+    ("/GATO", "Helm", 2, [(0, "s8", "dive_planes"), (1, "s8", "rudder")]),
+    ("/GATO", "Throttle", 2, [(0, "s8", "setting"), (1, "s8", "shown")]),
+    # the sub record: game state + 0xF2, what most routines are passed
+    ("/GATO", "Sub", 0xD58, [(0x00, "u8", "mines"), (0x01, "u8", "next_mine_slot"), (0x4A, "MineSlot[11]", "laid_mines"),
+                             (0xDE, "TubePanel", "tube_panel"), (0x2A2, "Dial", "depth"), (0x2C8, "Dial", "speed"),
+                             (0x2EE, "Dial", "heading"), (0x314, "Periscope", "periscope"),
+                             (0x31E, "Throttle", "throttle"), (0x320, "Helm", "helm"), (0x32A, "s32", "radar_range"),
+                             (0x32E, "s32", "radar_angle"), (0x332, "u8", "radar_on"),
+                             (0x334, "LevelGauge", "battery"), (0x354, "LevelGauge", "fuel"),
+                             (0x374, "OxygenGauge", "oxygen"), (0x384, "s32", "x"), (0x388, "s32", "y"),
+                             (0x390, "s16", "x10"), (0x392, "s16", "y10"), (0x394, "PowerPanel", "power"),
+                             (0x3B6, "Flash", "power_flash"), (0x3C0, "Flash", "flash2"),
+                             (0x3CA, "MissionHeader", "mission"), (0x4D6, "ShipSlot[9]", "ships")]),
+    ("/GATO", "GameState", 0xE4A, [(0xF2, "Sub", "sub")]),
+    ("/GATO", "SubSettings", 11, [(0, "u8", "acceleration"), (1, "u8", "turn_rate"), (2, "u8", "dive_rate"),
+                                  (3, "u8", "battery"), (4, "u8", "fuel"), (5, "u8", "oxygen"),
+                                  (6, "u8", "torpedo_speed"), (7, "u8", "diesel_depth"), (8, "u8", "unused_cb"),
+                                  (9, "u8", "hull_strength"), (10, "u8", "unused_cd")]),
+]
+
+# (category, name, size, {member: value})
+ENUMS = [
+    ("/GATO", "ShipClass", 1, {"PT_BOAT": 0, "DESTROYER": 1, "FREIGHTER": 2, "TROOP_CARRIER": 3, "TANKER": 4,
+                               "SUB_TENDER": 5}),
+    ("/GATO", "MissionCategory", 1, {"MISSION_DESTROY": 1, "MISSION_RESCUE": 2, "MISSION_MINE": 3}),
+    ("/GATO", "GameRunState", 1, {"GAME_RUNNING": 0, "GAME_SUSPENDED": 1}),
+    ("/GATO", "SubStatus", 1, {"SUB_LOST": 0, "SUB_AFLOAT": 3}),
+    ("/GATO", "TaskState", 1, {"TASK_IN_PROGRESS": 0, "TASK_DONE": 1}),
+    ("/GATO", "Daytime", 1, {"NIGHT_TIME": 0, "DAY_TIME": 1}),
+    ("/GATO", "SoundSetting", 1, {"SOUND_OFF": 0, "SOUND_ON": 1}),
+    ("/GATO", "RapidSub", 1, {"RAPID_SUB_OFF": 0, "RAPID_SUB_ON": 1}),
+    ("/GATO", "GameLevel", 1, {"LEVEL_%d" % n: n for n in range(10)}),
+    ("/GATO", "MapScreen", 1, {"MAIN_SCREEN": 0, "MAP_SCREEN": 1}),
+    ("/GATO", "ViewKind", 1, {"VIEW_BRIDGE": 0, "VIEW_PERISCOPE": 1}),
+    ("/GATO", "Propulsion", 1, {"PROP_ELECTRIC": 0, "PROP_OFF": 1, "PROP_DIESEL": 2}),
+    ("/GATO/Toolbox", "WindowPart", 4, {"inDesk": 0, "inMenuBar": 1, "inContent": 3}),
+    ("/GATO", "MenuId", 4, {"MENU_DESK": 0, "MENU_FILE": 1, "MENU_GAME": 2, "MENU_REPORTS": 3, "MENU_SETTINGS": 4,
+                            "MENU_MISSION": 5, "MENU_SPECIAL": 6}),
+    ("/GATO", "DialogTree", 4, {"TREE_ABOUT": 0, "TREE_LEVEL": 1, "TREE_EXTRA_MISSIONS": 2, "TREE_ABOUT_3": 3,
+                                "TREE_ABOUT_4": 4, "TREE_ABOUT_5": 5, "TREE_ABOUT_6": 6, "TREE_CONFIRM": 7,
+                                "TREE_QUIT": 8, "TREE_LOAD_SAVE": 9, "TREE_SUB_SETTINGS": 10,
+                                "TREE_SHIP_SETTINGS": 11, "TREE_LOADOUT": 12}),
+    ("/GATO/Toolbox", "EventWhat", 2, {"nullEvent": 0, "mouseDown": 1, "keyDown": 3, "updateEvt": 6}),
+    ("/GATO", "DamageSystem", 4, {"SYS_PERISCOPE": 0, "SYS_CONTROL_ROOM": 1, "SYS_RADAR": 2, "SYS_SPEED_GAUGE": 3,
+                                  "SYS_DEPTH_GAUGE": 4, "SYS_HEADING_GAUGE": 5, "SYS_AFT_TORPEDO": 6,
+                                  "SYS_FORWARD_TORPEDO": 7, "SYS_RADIO": 8, "SYS_FUEL_TANK": 9,
+                                  "SYS_BATTERY": 10, "SYS_ENGINE_ROOM": 11, "SYS_RUDDER": 12, "SYS_DIVE_PLANES": 13}),
+    ("/Atari", "GEMDOS_FN", 4, {"Pterm0": 0, "Cconin": 1, "Cconout": 2, "Cauxin": 3, "Cauxout": 4, "Cprnout": 5,
+                                "Crawio": 6, "Crawcin": 7, "Cnecin": 8, "Cconws": 9, "Cconrs": 10, "Cconis": 11,
+                                "Dsetdrv": 14, "Cconos": 16, "Cprnos": 17, "Cauxis": 18, "Cauxos": 19, "Dgetdrv": 25,
+                                "Fsetdta": 26, "Super": 32, "Tgetdate": 42, "Tsetdate": 43, "Tgettime": 44,
+                                "Tsettime": 45, "Fgetdta": 47, "Sversion": 48, "Ptermres": 49, "Dfree": 54,
+                                "Dcreate": 57, "Ddelete": 58, "Dsetpath": 59, "Fcreate": 60, "Fopen": 61,
+                                "Fclose": 62, "Fread": 63, "Fwrite": 64, "Fdelete": 65, "Fseek": 66, "Fattrib": 67,
+                                "Fdup": 69, "Fforce": 70, "Dgetpath": 71, "Malloc": 72, "Mfree": 73, "Mshrink": 74,
+                                "Pexec": 75, "Pterm": 76, "Fsfirst": 78, "Fsnext": 79, "Frename": 86, "Fdatime": 87}),
+    ("/Atari", "BIOS_FN", 4, {"Getmpb": 0, "Bconstat": 1, "Bconin": 2, "Bconout": 3, "Rwabs": 4, "Setexc": 5,
+                              "Tickcal": 6, "Getbpb": 7, "Bcostat": 8, "Mediach": 9, "Drvmap": 10, "Kbshift": 11}),
+    ("/Atari", "XBIOS_FN", 4, {"Initmous": 0, "Ssbrk": 1, "Physbase": 2, "Logbase": 3, "Getrez": 4, "Setscreen": 5,
+                               "Setpalette": 6, "Setcolor": 7, "Floprd": 8, "Flopwr": 9, "Flopfmt": 10,
+                               "Midiws": 12, "Mfpint": 13, "Iorec": 14, "Rsconf": 15, "Keytbl": 16, "Random": 17,
+                               "Protobt": 18, "Flopver": 19, "Scrdmp": 20, "Cursconf": 21, "Settime": 22,
+                               "Gettime": 23, "Bioskeys": 24, "Ikbdws": 25, "Jdisint": 26, "Jenabint": 27,
+                               "Giaccess": 28, "Offgibit": 29, "Ongibit": 30, "Xbtimer": 31, "Dosound": 32,
+                               "Setprt": 33, "Kbdvbase": 34, "Kbrate": 35, "Prtblk": 36, "Vsync": 37,
+                               "Supexec": 38, "Puntaes": 39, "Blitmode": 64}),
+    ("/Atari", "FMD_MODE", 4, {"FMD_START": 0, "FMD_GROW": 1, "FMD_SHRINK": 2, "FMD_FINISH": 3}),
+    ("/Atari", "GRAF_MOUSE_FORM", 4, {"ARROW": 0, "TEXT_CRSR": 1, "HOURGLASS": 2, "POINT_HAND": 3, "FLAT_HAND": 4,
+                                      "THIN_CROSS": 5, "THICK_CROSS": 6, "OUTLN_CROSS": 7, "USER_DEF": 255,
+                                      "M_OFF": 256, "M_ON": 257}),
+    ("/Atari", "WIND_UPDATE_MODE", 4, {"END_UPDATE": 0, "BEG_UPDATE": 1, "END_MCTRL": 2, "BEG_MCTRL": 3}),
+    ("/Atari", "RSRC_TYPE", 4, {"R_TREE": 0, "R_OBJECT": 1, "R_TEDINFO": 2, "R_ICONBLK": 3, "R_BITBLK": 4,
+                                "R_STRING": 5, "R_IMAGEDATA": 6, "R_OBSPEC": 7, "R_TEPTEXT": 8, "R_TEPTMPLT": 9,
+                                "R_TEPVALID": 10, "R_IBPMASK": 11, "R_IBPDATA": 12, "R_IBPTEXT": 13,
+                                "R_BIPDATA": 14, "R_FRSTR": 15, "R_FRIMG": 16}),
+    ("/Atari", "VDI_WRMODE", 4, {"MD_REPLACE": 1, "MD_TRANS": 2, "MD_XOR": 3, "MD_ERASE": 4}),
+    ("/Atari", "VDI_INTERIOR", 4, {"FIS_HOLLOW": 0, "FIS_SOLID": 1, "FIS_PATTERN": 2, "FIS_HATCH": 3, "FIS_USER": 4}),
+    ("/Atari", "VDI_LOGIC_OP", 4, {"ALL_WHITE": 0, "S_AND_D": 1, "S_AND_NOTD": 2, "S_ONLY": 3, "NOTS_AND_D": 4,
+                                   "D_ONLY": 5, "S_XOR_D": 6, "S_OR_D": 7, "NOT_SORD": 8, "NOT_SXORD": 9,
+                                   "NOT_D": 10, "S_OR_NOTD": 11, "NOT_S": 12, "NOTS_OR_D": 13, "NOT_SANDD": 14,
+                                   "ALL_BLACK": 15}),
+]
+
+# ---------------------------------------------------------------- functions
+# address: (name, prototype). The prototype's name is ignored by Ghidra.
+VDI = {
+    0x2727E: ("v_opnvwk", "void v_opnvwk(short *work_in, short *handle, short *work_out)"),
+    0x272EA: ("v_clsvwk", "void v_clsvwk(int handle)"),
+    0x2730E: ("v_clrwk", "void v_clrwk(int handle)"),
+    0x27332: ("vst_load_fonts", "int vst_load_fonts(int handle, int select)"),
+    0x27362: ("vst_unload_fonts", "void vst_unload_fonts(int handle, int select)"),
+    0x2738E: ("vs_clip", "void vs_clip(int handle, int clip_flag, short *pxyarray)"),
+    0x273D2: ("v_pline", "void v_pline(int handle, int count, short *pxyarray)"),
+    0x2740C: ("v_pmarker", "void v_pmarker(int handle, int count, short *pxyarray)"),
+    0x27446: ("v_gtext", "void v_gtext(int handle, int x, int y, char *string)"),
+    0x2749A: ("v_fillarea", "void v_fillarea(int handle, int count, short *pxyarray)"),
+    0x274D4: ("v_cellarray", "void v_cellarray(int handle, short *pxyarray, int row_length, int el_used, int num_rows, int wrt_mode, short *colarray)"),
+    0x2753A: ("v_contourfill", "void v_contourfill(int handle, int x, int y, int index)"),
+    0x27574: ("vr_recfl", "void vr_recfl(int handle, short *pxyarray)"),
+    0x275AE: ("v_bar", "void v_bar(int handle, short *pxyarray)"),
+    0x275EE: ("v_arc", "void v_arc(int handle, int x, int y, int radius, int begang, int endang)"),
+    0x2764E: ("v_pieslice", "void v_pieslice(int handle, int x, int y, int radius, int begang, int endang)"),
+    0x276AE: ("v_circle", "void v_circle(int handle, int x, int y, int radius)"),
+    0x276F8: ("v_ellarc", "void v_ellarc(int handle, int x, int y, int xradius, int yradius, int begang, int endang)"),
+    0x2774A: ("v_ellpie", "void v_ellpie(int handle, int x, int y, int xradius, int yradius, int begang, int endang)"),
+    0x2779C: ("v_ellipse", "void v_ellipse(int handle, int x, int y, int xradius, int yradius)"),
+    0x277E0: ("v_rbox", "void v_rbox(int handle, short *pxyarray)"),
+    0x27820: ("v_rfbox", "void v_rfbox(int handle, short *pxyarray)"),
+    0x27860: ("v_justified", "void v_justified(int handle, int x, int y, char *string, int length, int word_space, int char_space)"),
+    0x278D2: ("vswr_mode", "int vswr_mode(int handle, VDI_WRMODE mode)"),
+    0x27902: ("vs_color", "void vs_color(int handle, int index, short *rgb_in)"),
+    0x27948: ("vsl_type", "int vsl_type(int handle, int style)"),
+    0x27978: ("vsl_udsty", "void vsl_udsty(int handle, int pattern)"),
+    0x279A4: ("vsl_width", "int vsl_width(int handle, int width)"),
+    0x279D8: ("vsl_color", "int vsl_color(int handle, int color_index)"),
+    0x27A08: ("vsl_ends", "void vsl_ends(int handle, int beg_style, int end_style)"),
+    0x27A3A: ("vsm_type", "int vsm_type(int handle, int symbol)"),
+    0x27A6A: ("vsm_height", "int vsm_height(int handle, int height)"),
+    0x27A9A: ("vsm_color", "int vsm_color(int handle, int color_index)"),
+    0x27ACA: ("vst_height", "void vst_height(int handle, int height, short *char_width, short *char_height, short *cell_width, short *cell_height)"),
+    0x27B20: ("vst_point", "int vst_point(int handle, int point, short *char_width, short *char_height, short *cell_width, short *cell_height)"),
+    0x27B76: ("vst_rotation", "int vst_rotation(int handle, int angle)"),
+    0x27BA6: ("vst_font", "int vst_font(int handle, int font)"),
+    0x27BD6: ("vst_color", "int vst_color(int handle, int color_index)"),
+    0x27C06: ("vst_effects", "int vst_effects(int handle, int effect)"),
+    0x27C36: ("vst_alignment", "void vst_alignment(int handle, int hor_in, int vert_in, short *hor_out, short *vert_out)"),
+    0x27C7E: ("vsf_interior", "int vsf_interior(int handle, VDI_INTERIOR style)"),
+    0x27CAE: ("vsf_style", "int vsf_style(int handle, int style_index)"),
+    0x27CDE: ("vsf_color", "int vsf_color(int handle, int color_index)"),
+    0x27D0E: ("vsf_perimeter", "int vsf_perimeter(int handle, int per_vis)"),
+    0x27D3E: ("vsf_udpat", "void vsf_udpat(int handle, short *pfill_pat, int planes)"),
+    0x27D7E: ("vro_cpyfm", "void vro_cpyfm(int handle, VDI_LOGIC_OP wr_mode, short *pxyarray, MFDB *psrcMFDB, MFDB *pdesMFDB)"),
+    0x27DCC: ("vrt_cpyfm", "void vrt_cpyfm(int handle, int wr_mode, short *pxyarray, MFDB *psrcMFDB, MFDB *pdesMFDB, short *color_index)"),
+    0x27E34: ("vr_trnfm", "void vr_trnfm(int handle, MFDB *psrcMFDB, MFDB *pdesMFDB)"),
+    0x27E64: ("v_get_pixel", "void v_get_pixel(int handle, int x, int y, short *pel, short *index)"),
+    0x27EAE: ("vsc_form", "void vsc_form(int handle, short *pcur_form)"),
+    0x27EE8: ("vex_timv", "void vex_timv(int handle, void *tim_addr, void **otim_addr, short *tim_conv)"),
+    0x27F28: ("v_show_c", "void v_show_c(int handle, int reset)"),
+    0x27F54: ("v_hide_c", "void v_hide_c(int handle)"),
+    0x27F78: ("vq_mouse", "void vq_mouse(int handle, short *pstatus, short *x, short *y)"),
+    0x27FBA: ("vex_butv", "void vex_butv(int handle, void *pusrcode, void **psavcode)"),
+    0x27FF2: ("vex_motv", "void vex_motv(int handle, void *pusrcode, void **psavcode)"),
+    0x2802A: ("vex_curv", "void vex_curv(int handle, void *pusrcode, void **psavcode)"),
+    0x28062: ("vq_key_s", "void vq_key_s(int handle, short *pstatus)"),
+    0x28096: ("vq_extnd", "void vq_extnd(int handle, int owflag, short *work_out)"),
+    0x280F0: ("vq_color", "int vq_color(int handle, int color_index, int set_flag, short *rgb)"),
+    0x28136: ("vql_attributes", "void vql_attributes(int handle, short *attrib)"),
+    0x28188: ("vqm_attributes", "void vqm_attributes(int handle, short *attrib)"),
+    0x281DA: ("vqf_attributes", "void vqf_attributes(int handle, short *attrib)"),
+    0x28212: ("vqt_attributes", "void vqt_attributes(int handle, short *attrib)"),
+    0x28264: ("vqt_extent", "void vqt_extent(int handle, char *string, short *extent)"),
+    0x282B6: ("vqt_width", "int vqt_width(int handle, int character, short *cell_width, short *left_delta, short *right_delta)"),
+    0x28304: ("vqt_name", "int vqt_name(int handle, int element_num, char *name)"),
+    0x28354: ("vq_cellarray", "void vq_cellarray(int handle, short *pxyarray, int row_len, int num_rows, short *el_used, short *rows_used, short *status, short *colarray)"),
+    0x283C0: ("vqin_mode", "void vqin_mode(int handle, int dev_type, short *input_mode)"),
+    0x283FA: ("vqt_fontinfo", "void vqt_fontinfo(int handle, short *minADE, short *maxADE, short *distances, short *maxwidth, short *effects)"),
+}
+AES = {
+    0x2846A: ("appl_init", "int appl_init(void)"),
+    0x28498: ("appl_read", "int appl_read(int ap_rid, int ap_rlength, void *ap_rpbuff)"),
+    0x284DC: ("appl_write", "int appl_write(int ap_wid, int ap_wlength, void *ap_wpbuff)"),
+    0x28520: ("appl_find", "int appl_find(char *ap_fpname)"),
+    0x28554: ("appl_tplay", "int appl_tplay(void *ap_tpmem, int ap_tpnum, int ap_tpscale)"),
+    0x28598: ("appl_trecord", "int appl_trecord(void *ap_trmem, int ap_trcount)"),
+    0x285D6: ("appl_exit", "int appl_exit(void)"),
+    0x28606: ("objc_add", "int objc_add(OBJECT *tree, int parent, int child)"),
+    0x2864A: ("objc_delete", "int objc_delete(OBJECT *tree, int delob)"),
+    0x28688: ("objc_draw", "int objc_draw(OBJECT *tree, int startob, int depth, int xclip, int yclip, int wclip, int hclip)"),
+    0x286E4: ("objc_find", "int objc_find(OBJECT *tree, int startob, int depth, int mx, int my)"),
+    0x28734: ("objc_offset", "int objc_offset(OBJECT *tree, int obj, short *x, short *y)"),
+    0x28782: ("objc_order", "int objc_order(OBJECT *tree, int obj, int newpos)"),
+    0x287C6: ("objc_edit", "int objc_edit(OBJECT *tree, int obj, int inchar, short *idx, int kind)"),
+    0x2881E: ("objc_change", "int objc_change(OBJECT *tree, int obj, int resvd, int x, int y, int w, int h, int newstate, int redraw)"),
+    0x28886: ("form_do", "int form_do(OBJECT *tree, int startob)"),
+    0x288C4: ("form_dial", "int form_dial(FMD_MODE flag, int xlittle, int ylittle, int wlittle, int hlittle, int xbig, int ybig, int wbig, int hbig)"),
+    0x2892C: ("form_alert", "int form_alert(int defbutton, char *string)"),
+    0x2896A: ("form_error", "int form_error(int errnum)"),
+    0x289A0: ("form_center", "int form_center(OBJECT *tree, short *x, short *y, short *w, short *h)"),
+    0x289F6: ("graf_rubberbox", "int graf_rubberbox(int x, int y, int minw, int minh, short *lastw, short *lasth)"),
+    0x28A4E: ("graf_dragbox", "int graf_dragbox(int w, int h, int sx, int sy, int bx, int by, int bw, int bh, short *endx, short *endy)"),
+    0x28ABE: ("graf_movebox", "int graf_movebox(int w, int h, int sx, int sy, int dx, int dy)"),
+    0x28B12: ("graf_growbox", "int graf_growbox(int sx, int sy, int sw, int sh, int fx, int fy, int fw, int fh)"),
+    0x28B72: ("graf_shrinkbox", "int graf_shrinkbox(int fx, int fy, int fw, int fh, int sx, int sy, int sw, int sh)"),
+    0x28BD2: ("graf_watchbox", "int graf_watchbox(OBJECT *tree, int obj, int instate, int outstate)"),
+    0x28C1C: ("graf_slidebox", "int graf_slidebox(OBJECT *tree, int parent, int obj, int isvert)"),
+    0x28C66: ("graf_handle", "int graf_handle(short *wchar, short *hchar, short *wbox, short *hbox)"),
+    0x28CB4: ("graf_mouse", "int graf_mouse(GRAF_MOUSE_FORM form, MFORM *mform)"),
+    0x28CF2: ("graf_mkstate", "int graf_mkstate(short *mx, short *my, short *mstate, short *kstate)"),
+    0x28D42: ("wind_create", "int wind_create(int kind, int x, int y, int w, int h)"),
+    0x28D90: ("wind_open", "int wind_open(int handle, int x, int y, int w, int h)"),
+    0x28DDE: ("wind_close", "int wind_close(int handle)"),
+    0x28E14: ("wind_delete", "int wind_delete(int handle)"),
+    0x28E4A: ("wind_get", "int wind_get(int handle, int field, short *w1, short *w2, short *w3, short *w4)"),
+    0x28EA6: ("wind_set", "int wind_set(int handle, int field, int w1, int w2, int w3, int w4)"),
+    0x28EFA: ("wind_find", "int wind_find(int mx, int my)"),
+    0x28F36: ("wind_update", "int wind_update(WIND_UPDATE_MODE flag)"),
+    0x28F6C: ("wind_calc", "int wind_calc(int type, int kind, int x, int y, int w, int h, short *ox, short *oy, short *ow, short *oh)"),
+    0x28FE2: ("rsrc_load", "int rsrc_load(char *name)"),
+    0x29018: ("rsrc_free", "int rsrc_free(void)"),
+    0x29046: ("rsrc_gaddr", "int rsrc_gaddr(RSRC_TYPE type, int index, void *addr)"),
+    0x29094: ("rsrc_saddr", "int rsrc_saddr(RSRC_TYPE type, int index, void *addr)"),
+    0x290D8: ("rsrc_obfix", "int rsrc_obfix(OBJECT *tree, int obj)"),
+}
+LATTICE = {
+    0x101C2: ("_XCEXIT", "void _XCEXIT(int code)"),
+    0x13166: ("main", "void main(int argc, char **argv)"),
+    0x250D6: ("_main", "void _main(char *cmdline)"),
+    0x252B2: ("puts", "int puts(char *s)"),
+    0x25344: ("fputs", "int fputs(char *s, FILE *fp)"),
+    0x2539E: ("setbuf", "int setbuf(FILE *fp, char *buf)"),
+    0x253EE: ("exit", "void exit(int code)"),
+    0x25456: ("fopen", "FILE * fopen(char *name, char *mode)"),
+    0x254A8: ("freopen", "FILE * freopen(char *name, char *mode, FILE *fp)"),
+    0x256B4: ("fclose", "int fclose(FILE *fp)"),
+    0x25722: ("setnbf", "int setnbf(FILE *fp)"),
+    0x2578E: ("malloc", "void * malloc(unsigned int size)"),
+    0x257D4: ("calloc", "void * calloc(unsigned int count, unsigned int size)"),
+    0x2581A: ("free", "void free(void *p)"),
+    0x25842: ("_filbf", "int _filbf(FILE *fp)"),
+    0x25964: ("_flsbf", "int _flsbf(int c, FILE *fp)"),
+    0x25BC2: ("_getbuf", "int _getbuf(FILE *fp)"),
+    0x25C32: ("rstmem", "int rstmem(void)"),
+    0x25C6A: ("allmem", "int allmem(void)"),
+    0x25C72: ("bldmem", "int bldmem(int blocks)"),
+    0x25CFA: ("sizmem", "long sizmem(void)"),
+    0x25D0A: ("getml", "void * getml(long size)"),
+    0x25D20: ("_getml", "void * _getml(long size)"),
+    0x25E12: ("rlsml", "int rlsml(void *p, long size)"),
+    0x25E2C: ("_rlsml", "int _rlsml(void *p, long size)"),
+    0x25F82: ("chkufb", "UFB * chkufb(int fd)"),
+    0x25FD8: ("open", "int open(char *name, int mode, ...)"),
+    0x26266: ("read", "int read(int fd, char *buf, unsigned int n)"),
+    0x26394: ("write", "int write(int fd, char *buf, unsigned int n)"),
+    0x26558: ("lseek", "long lseek(int fd, long offset, int whence)"),
+    0x26234: ("creat", "int creat(char *name, int mode)"),
+    0x2662C: ("close", "int close(int fd)"),
+    0x26678: ("unlink", "int unlink(char *name)"),
+    0x2669C: ("remove", "int remove(char *name)"),
+    0x266AE: ("_exit", "void _exit(int code)"),
+    0x266C6: ("lsbrk", "void * lsbrk(long size)"),
+    0x266F8: ("sbrk", "void * sbrk(unsigned int size)"),
+    0x2671C: ("rbrk", "int rbrk(void)"),
+    0x2675E: ("dopen", "DFILE * dopen(char *name, int mode)"),
+    0x26918: ("dcreat", "DFILE * dcreat(char *name)"),
+    0x2697E: ("dclose", "int dclose(DFILE *fh)"),
+    0x269E0: ("ddelete", "int ddelete(char *name)"),
+    0x26A1E: ("dread", "int dread(DFILE *fh, char *buf, int n)"),
+    0x26A5E: ("dwrite", "int dwrite(DFILE *fh, char *buf, int n)"),
+    0x26AA2: ("dseek", "long dseek(DFILE *fh, long offset, int mode)"),
+    0x26B06: ("_file_io", "long _file_io(DFILE *fh, char *buf, int n, int write)"),
+    0x26B6E: ("_aux_read", "int _aux_read(DFILE *fh, char *buf, int n)"),
+    0x26B8C: ("_aux_write", "int _aux_write(DFILE *fh, char *buf, int n)"),
+    0x26BCC: ("_lst_write", "int _lst_write(DFILE *fh, char *buf, int n)"),
+    0x26D44: ("_nil_io", "int _nil_io(DFILE *fh, char *buf, int n, int write)"),
+    0x26C0C: ("_conread", "int _conread(DFILE *fh, char *buf, int n)"),
+    0x26CDA: ("_conwrite", "int _conwrite(DFILE *fh, char *buf, int n)"),
+    0x26D5A: ("_dalloc", "DFILE * _dalloc(void)"),
+    0x26D96: ("_dfree", "void _dfree(DFILE *fh)"),
+    0x26DA4: ("toupper", "int toupper(int c)"),
+    0x26DCC: ("_chreqi", "int _chreqi(int a, int b)"),
+    0x26E02: ("_devmatch", "int _devmatch(char *names, char *name)"),
+    0x26EFA: ("strcat", "char * strcat(char *dst, char *src)"),
+    0x26F34: ("strncat", "char * strncat(char *dst, char *src, int n)"),
+    0x26F82: ("gemdosw", "long gemdosw(GEMDOS_FN fn, int nwords, ...)"),
+    0x26FCA: ("gemdos", "long gemdos(GEMDOS_FN fn, ...)"),
+    0x27018: ("bios", "long bios(BIOS_FN fn, ...)"),
+    0x27066: ("xbios", "long xbios(XBIOS_FN fn, ...)"),
+    0x270B6: ("movmem", "void movmem(char *src, char *dst, int n)"),
+    0x270DE: ("setmem", "void setmem(char *p, int n, int c)"),
+    0x271AE: ("strcpy", "char * strcpy(char *dst, char *src)"),
+    0x271D8: ("strncpy", "char * strncpy(char *dst, char *src, int n)"),
+    0x27216: ("strcmp", "int strcmp(char *a, char *b)"),
+    0x2725A: ("strlen", "int strlen(char *s)"),
+}
+GAME = {
+    0x10DD6: (None, "int random(void)"),
+    0x1465A: (None, "void launch_torpedo(Sub *sub, int tube)"),
+    0x15946: (None, "void damage_system(Sub *sub, int n)"),
+    0x15B0E: (None, "void draw_damage_panel(Sub *sub, DamageSystem sys)"),
+    0x1548A: (None, "void ship_detect_sub(ShipSlot *ship, Sub *sub, GameState *gs)"),
+    0x1603E: (None, "void ship_move(ShipSlot *ship, GameState *gs)"),
+    0x16A4C: (None, "short course_to(int x1, int y1, int x2, int y2)"),
+    0x16B06: (None, "int distance(int x1, int y1, int x2, int y2)"),
+    0x16CF0: (None, "void ship_contacts(ShipSlot *ship, GameState *gs)"),
+    0x17EAE: (None, "void lay_mine(TubeSlot *tube, Sub *sub, int x10, int y10, int tube_no)"),
+    0x1A366: (None, "void loadout_dialog(GameState *gs)"),
+    0x1F2B0: (None, "void fire_tubes(Sub *sub, Point *mouse)"),
+    0x213EA: (None, "void tender_resupply(GameState *gs)"),
+    0x22A86: (None, "void play_sound(char *ym_registers)"),
+    0x10A3A: (None, "void SetRect(Rect *r, int left, int top, int right, int bottom)"),
+    0x122CA: (None, "void SetPt(Point *pt, int h, int v)"),
+    0x10AE4: (None, "int PtInRect(Point *pt, Rect *r)"),
+    0x10A64: (None, "void InsetRect(Rect *r, int dh, int dv)"),
+    0x10AA4: (None, "void OffsetRect(Rect *r, int dh, int dv)"),
+    0x10B2E: (None, "void EraseRect(Rect *r)"),
+    0x10BC2: (None, "void InvertRect(Rect *r)"),
+    0x10C42: (None, "void FillRect(Rect *r, unsigned char *pat)"),
+    0x16CCC: (None, "void copy_rect(Rect *dst, Rect *src)"),
+    0x1099A: (None, "void SetPort(GrafPort *port)"),
+    0x109B0: (None, "void GetPort(GrafPort **port)"),
+    0x109C6: (None, "void GlobalToLocal(Point *pt)"),
+    0x10D84: (None, "void MoveTo(int h, int v)"),
+    0x10CF8: (None, "void LineTo(int h, int v)"),
+    0x10DA6: (None, "void Line(int dh, int dv)"),
+    0x119FE: (None, "void DrawString(char *s)"),
+    0x11A50: (None, "void DrawChar(int c)"),
+    0x11B16: (None, "void GetPen(Point *pt)"),
+    0x17576: (None, "void DrawNumber(int n, char *buf)"),
+    0x12DBC: (None, "void CopyBits(MFDB *src, Rect *dstRect, Rect *srcRect)"),
+    0x12EC0: (None, "void copy_mfdb(MFDB *dst, MFDB *src, Rect *r)"),
+    0x123A6: (None, "int GetNextEvent(int mask, EventRecord *ev)"),
+    0x12286: (None, "WindowPart FindWindow(Point *where, GrafPort **window)"),
+    0x145B0: (None, "GrafPort * new_port_set(Rect *bounds, int id, int kind)"),
+    0x14E00: (None, "short isin(int degrees)"),
+    0x1829A: (None, "void alert(char *text)"),
+    0x10E4E: (None, "void DrawPicture(void *picture, Rect *r)"),
+    0x10888: (None, "void DisableItem(MenuId menu, int item)"),
+    0x10858: (None, "void EnableItem(MenuId menu, int item)"),
+    0x108BA: (None, "void CheckItem(MenuId menu, int item, int checked)"),
+    0x133FC: (None, "void game_tick(GameState *gs)"),
+    0x13542: (None, "void sub_update(GameState *gs)"),
+    0x1530A: (None, "void handle_event(GameState *gs)"),
+    0x20F1C: (None, "void do_menu_command(int menu_hit, GameState *gs)"),
+    0x1B7E4: (None, "void redraw_all(GameState *gs)"),
+    0x1B8BC: (None, "void redraw_port(GrafPort *port, GameState *gs)"),
+    0x13766: (None, "void sub_speed(Sub *sub)"),
+    0x13B72: (None, "void sub_turn(Sub *sub)"),
+    0x13BE2: (None, "void sub_oxygen(Sub *sub)"),
+    0x13DC6: (None, "void sub_power(Sub *sub)"),
+    0x13F80: (None, "void sub_depth(Sub *sub, GameState *gs)"),
+    0x13904: (None, "void sub_move_position(GameState *gs)"),
+    0x21FCE: (None, "void start_mission(GameState *gs, int mission)"),
+    0x228B6: (None, "void radio_for_help(GameState *gs)"),
+    0x228F2: (None, "void mission_complete(GameState *gs)"),
+    0x16B9A: (None, "int atan2_deg(int dx, int dy)"),
+    0x16A90: (None, "int isqrt(int n)"),
+    0x10000: (None, "void ENTRY_POINT(BASEPAGE *bp)"),
+    0x147EA: (None, "void draw_view_direction(Periscope *p)"),
+    0x14BA0: (None, "void draw_periscope_lamp(Periscope *p)"),
+    0x18C5C: (None, "int level_dialog(void)"),
+    0x119F6: (None, "void f(void)"),
+    0x12266: (None, "void f(void)"),
+    0x1226E: (None, "void f(void)"),
+    0x12276: (None, "void f(void)"),
+    0x1227E: (None, "void f(void)"),
+    0x12BEE: (None, "void f(void)"),
+    0x12F30: (None, "void f(void)"),
+    0x12F78: (None, "void f(void)"),
+    0x17290: (None, "void f(void)"),
+    0x17E28: (None, "void f(void)"),
+    0x18154: (None, "void f(void)"),
+    0x182E6: (None, "void f(void)"),
+    0x18C22: (None, "void f(void)"),
+    0x18EEE: (None, "void f(void)"),
+    0x19346: (None, "void f(void)"),
+    0x1972C: (None, "void f(void)"),
+    0x19B54: (None, "void f(void)"),
+    0x19F52: (None, "void f(void)"),
+    0x1A662: (None, "void f(void)"),
+    0x1BCF4: (None, "void f(void)"),
+    0x1D004: (None, "void f(void)"),
+    0x1DC4E: (None, "void f(void)"),
+    0x1E1CA: (None, "void f(void)"),
+    0x1E64A: (None, "void f(void)"),
+    0x1EA96: (None, "void f(void)"),
+    0x1EF6A: (None, "int f(void)"),
+    0x1EF6C: (None, "void f(void)"),
+    0x1EF6E: (None, "void f(void)"),
+    0x20774: (None, "void f(void)"),
+    0x20C20: (None, "void f(void)"),
+    0x20D0E: (None, "void f(void)"),
+    0x2277C: (None, "void f(void)"),
+    0x22990: (None, "void f(void)"),
+    0x22A0C: (None, "void f(void)"),
+    0x2300E: (None, "void f(void)"),
+    0x2361A: (None, "void f(void)"),
+    0x23C7C: (None, "void f(void)"),
+    0x242F8: (None, "void f(void)"),
+    0x2499C: (None, "void f(void)"),
+    # toolbox layer
+    0x101C8: (None, "void open_vwork(void)"),
+    0x10224: (None, "void init_toolbox(void)"),
+    0x10502: (None, "void DrawMenuBar(void)"),
+    0x10758: (None, "int MenuSelect(Point *where)"),
+    0x1077E: (None, "void HiliteMenu(MenuId menu)"),
+    0x10954: (None, "void set_port_clip(void)"),
+    0x109F4: (None, "void InitCursor(void)"),
+    0x10A0A: (None, "void HideCursor(void)"),
+    0x10A22: (None, "void ShowCursor(void)"),
+    0x10CBC: (None, "void set_write_mode(VDI_WRMODE mode)"),
+    0x10CDA: (None, "void set_line_width(int width)"),
+    0x10E12: (None, "void set_fill_color(int color)"),
+    0x10E30: (None, "void set_line_color(int color)"),
+    0x10E6C: (None, "int draw_metafile(short *data, Rect *r, Picture *pic)"),
+    0x10E4E: (None, "void DrawPicture(Picture *pic, Rect *r)"),
+    0x118A4: (None, "void load_gex_picture(Picture *pic, char *name)"),
+    0x11B36: (None, "short swap16(short w)"),
+    0x11B68: (None, "void swap_bytes(char *p, int n)"),
+    0x11B9C: (None, "int normalise_metafile(short *data)"),
+    0x11E50: (None, "int metafile_bounds(short *data, int *left, int *top, int *right, int *bottom)"),
+    0x121E0: (None, "int load_resource_file(char *name)"),
+    0x121F4: (None, "GrafPort * NewPort(int id, Rect *bounds)"),
+    0x122B6: (None, "void draw_string_at_pen(char *s)"),
+    0x122E4: (None, "void FSOpen(char *name, int perm, int *fd)"),
+    0x12304: (None, "void FSRead(int fd, unsigned int n, void *buf)"),
+    0x12322: (None, "void FSWrite(int fd, unsigned int n, void *buf)"),
+    0x12340: (None, "void FSClose(int fd)"),
+    0x12354: (None, "void SetFPos(int fd, int mode, long pos)"),
+    0x124FE: (None, "void track_menu_bar(EventRecord *ev)"),
+    0x126C4: (None, "void pull_down_menu(MenuId menu, EventRecord *ev)"),
+    0x12C52: (None, "void load_neo_to_screen(MFDB *mfdb, char *name, short *palette)"),
+    0x12D04: (None, "void load_neo(MFDB *mfdb, char *name, short *palette)"),
+    0x12E54: (None, "void copy_mfdb_rects(MFDB *dst, MFDB *src, Rect *srcRect, Rect *dstRect)"),
+    0x12FB8: (None, "void * open_dialog(DialogTree tree)"),
+    0x1309A: (None, "void do_dialog(void *unused, int *exit_object)"),
+    0x1310E: (None, "void close_dialog(void)"),
+    0x16B52: (None, "int atan_sector(int ratio)"),
+    0x17532: (None, "void reverse_string(char *s)"),
+    0x1590E: (None, "void draw_dot(int h, int v)"),
+    0x14D62: (None, "void draw_needle(int x, int y, int length, int degrees)"),
+    0x19AF4: (None, "int parse_number(char *s)"),
+    0x1E8D6: (None, "void open_and_read(int *fd, char *name, void **buf, unsigned int n)"),
+    0x1EA76: (None, "void close_and_free(int fd, void *buf)"),
+    0x1E858: (None, "void copy_picture(Picture *dst, Picture *src)"),
+    0x1E91E: (None, "void unpack_picture(char **cursor, Picture *pic)"),
+    # panel, gauges and views
+    0x13C68: (None, "void draw_oxygen_gauge(OxygenGauge *g)"),
+    0x13CEA: (None, "void draw_oxygen_bar(OxygenGauge *g)"),
+    0x145FA: (None, "void draw_round_gauge(Dial *d)"),
+    0x14774: (None, "void draw_torpedo_count(TubePanel *tp)"),
+    0x148EC: (None, "void draw_tube_panel(TubePanel *tp)"),
+    0x14C40: (None, "void flash_button(Flash *f)"),
+    0x14CEA: (None, "void draw_power_buttons(PowerPanel *pp)"),
+    0x17432: (None, "void draw_radar_range(Dial *d)"),
+    0x1748C: (None, "void draw_bar_value(LevelGauge *g)"),
+    0x17A08: (None, "void draw_control_panel(Sub *sub)"),
+    0x17B34: (None, "void draw_helm_buttons(Helm *helm)"),
+    0x17DA8: (None, "void draw_slider_knob(Throttle *t)"),
+    0x17FE8: (None, "void draw_tube_button(TubePanel *tp, int tube)"),
+    0x180C8: (None, "void draw_mines_left(Sub *sub)"),
+    0x18134: (None, "void update_mines_left(Sub *sub)"),
+    0x189D2: (None, "void update_gauges(Sub *sub)"),
+    0x18A80: (None, "void draw_dial_value(Dial *d)"),
+    0x18AE6: (None, "void draw_dial_needle(Dial *d)"),
+    0x18BB8: (None, "void draw_level_bar(LevelGauge *g)"),
+    0x1B01E: (None, "void draw_quadrant_chart(int quadrant)"),
+    0x1C2AE: (None, "void draw_view_frame(GameState *gs)"),
+    0x205E8: (None, "void plot_sub_on_chart(int x, int y)"),
+    0x1A5B8: (None, "int island_at(int x, int y)"),
+    0x1F670: (None, "void click_power_buttons(Sub *sub, Point *pt)"),
+    0x1F772: (None, "void click_tube_panel(Sub *sub, Point *pt)"),
+    0x1FA58: (None, "void click_slider(Throttle *t, Point *pt)"),
+    0x1F936: (None, "void click_rudder_planes(Sub *sub, Point *pt)"),
+    0x1F4CC: (None, "void click_panel_hotspot(GameState *gs, Point *pt)"),
+    0x1F1DC: (None, "void click_control_panel(GameState *gs, Point *pt)"),
+    0x1EF70: (None, "void do_content_click(GrafPort *window, GameState *gs, EventRecord *ev)"),
+    0x1FB28: (None, "void do_ctrl_key(GameState *gs, long key)"),
+    0x1FCDA: (None, "void do_key_command(GameState *gs, char key)"),
+    # simulation
+    0x14264: (None, "void torpedo_update(TubePanel *tp)"),
+    0x14396: (None, "void mines_update(Sub *sub, MissionHeader *mission)"),
+    0x14EB4: (None, "void radar_update(GameState *gs)"),
+    0x1504A: (None, "void radar_draw_scope(GameState *gs)"),
+    0x15128: (None, "void radar_sweep(ShipSlot *ship, Sub *sub)"),
+    0x15F10: (None, "void ship_init(ShipSlot *ship)"),
+    0x171FA: (None, "void remove_mine(Sub *sub, int n)"),
+    0x185BE: (None, "void mission_tick(GameState *gs)"),
+    0x1C468: (None, "void ship_hit(ShipSlot *ship, MissionHeader *mission, GameState *gs, char kind)"),
+    0x22AD0: (None, "void periscope_scan(GameState *gs)"),
+    0x22D68: (None, "void periscope_islands(GameState *gs)"),
+    0x2310A: (None, "void draw_periscope_view(GameState *gs)"),
+    0x175E6: (None, "void draw_view_background(GameState *gs)"),
+    # missions, files, dialogs
+    0x1945E: (None, "void mission_time_alert(GameState *gs)"),
+    0x195C2: (None, "int show_text_page(char *text)"),
+    0x1BC72: (None, "char save_load_dialog(GameState *gs, int slot)"),
+    0x1BD76: (None, "char load_game_dialog(GameState *gs)"),
+    0x1BDE6: (None, "void save_game(GameState *gs, int slot)"),
+    0x1BEEC: (None, "void load_game(GameState *gs, int slot)"),
+    0x1D21C: (None, "void init_tables(GameState *gs)"),
+    0x1DB98: (None, "void init_tender(GameState *gs)"),
+    0x21610: (None, "void xo_report(GameState *gs)"),
+    0x21AAC: (None, "void sonar_report(GameState *gs)"),
+    0x21F4C: (None, "void extra_missions_dialog(GameState *gs)"),
+    0x22188: (None, "int radio_message(char *text, char wrap, char morse)"),
+    0x22244: (None, "void radio_message_page(char *text, char wrap, char morse)"),
+    0x223BE: (None, "void radio_message_box(char *text, char morse)"),
+    0x224AE: (None, "void morse_char(char c)"),
+    0x225BE: (None, "unsigned int get_bits(int value, int high_bit, unsigned int count)"),
+    0x225E6: (None, "void read_mission_header(MissionHeader *hdr, int mission)"),
+    0x22650: (None, "void load_mission(MissionHeader *hdr, ShipSlot *ships, int mission)"),
+    0x226D4: (None, "void assign_ship_name(ShipSlot *ship)"),
+    0x227B4: (None, "ShipClass class_of_shiplist_index(int index)"),
+    0x2282A: (None, "void read_ship_slot(ShipSlot *ship, int mission, int slot)"),
+}
+
+# (address, name, type, comment)
+GLOBALS = [
+    (0x2912E, "_VDIpb", "VDIPB", "VDI parameter block"),
+    (0x29142, "_AESpb", "AESPB", "AES parameter block"),
+    (0x2915A, "contrl", "s16[12]", "VDI contrl[] / AES control[]"),
+    (0x29172, "intin", "s16[256]", "VDI intin[] / AES int_in[]"),
+    (0x29372, "ptsin", "s16[256]", "VDI ptsin[] / AES addr_in[]"),
+    (0x29572, "intout", "s16[256]", "VDI intout[] / AES int_out[]"),
+    (0x29772, "ptsout", "s16[256]", "VDI ptsout[]"),
+    (0x29972, "global", "s16[15]", "AES global[]"),
+    (0x299EA, "_OSERR", "s32", "Last GEMDOS error"),
+    (0x2A7BA, "errno", "s32", None),
+    (0x299DA, "_heap_start", "s32", "End of BSS: start of the break area"),
+    (0x299DE, "_brk", "s32", "Current break, advanced by lsbrk"),
+    (0x299E2, "_brk_left", "s32", "Bytes left above the break"),
+    (0x2A7C2, "_mpool", "s32", "Memory pool from bldmem: first block"),
+    (0x2A7C6, "_mpool_units", "s32", "Pool size in 8-byte units"),
+    (0x2A7CA, "_mfree", "s32", "Free list of the memory pool"),
+    (0x2A7CE, "_mfree_units", "s32", "Free 8-byte units, sizmem() reports x 8"),
+    (0x2A69E, "_devnames", "char*", "\"AXI:,AXO:,LST:,NIL:,CON:=*\" for dopen"),
+    (0x2A6A2, "_gemdos_args", "u8[176]", "Per GEMDOS function: which arguments are long, and how many"),
+    (0x2A752, "_bios_args", "u8[24]", None),
+    (0x2A76A, "_xbios_args", "u8[80]", None),
+    (0x2A7D2, "_iomode", "s32", "XORed into open() modes: 0x8000 = binary"),
+    (0x2A8DE, "_fmode", "s32", "Default stdio mode for freopen"),
+    (0x2E2F4, "_os_sp", "s32", "Stack pointer saved by gemdos/bios/xbios around the trap"),
+    (0x2A7BE, "_bufsiz", "s32", "stdio buffer size"),
+    (0x2A7D6, "_ctype", "u8[257]", "Lattice character class table, indexed by c + 1"),
+    (0x2A8DA, "_nufbs", "s32", "Number of level-1 file slots"),
+    (0x2DF6C, "_argc", "s32", None),
+    (0x2DF70, "_argv", "char*[32]", None),
+    (0x2DFF0, "_iob", "FILE[20]", "stdin, stdout, stderr, ..."),
+    (0x2E254, "_dfiles", "DFILE[20]", "Level-0 file handles"),
+    (0x2E2F8, "_ufbs", "UFB[20]", "Level-1 file table"),
+    (0x2BACE, "g_damaged_systems", "u8[14]", None),
+    (0x29F5C, "menu_game", "MenuId", None),
+    (0x29F60, "menu_reports", "MenuId", None),
+    (0x29F64, "menu_settings", "MenuId", None),
+    (0x29F68, "menu_mission", "MenuId", None),
+    (0x29F6C, "menu_special", "MenuId", None),
+    (0x2BA4C, "menu_hit_menu", "MenuId", None),
+    (0x2BAC7, "g_suspended", "GameRunState", "Game > Suspend / Continue: while suspended the simulation, mission clock, window clicks and keys are ignored"),
+    (0x2BACD, "g_sub_afloat", "SubStatus", "SUB_LOST ends the game (hull damage over 50, collision, island, oxygen, mine); mission_tick then offers to load a game or quit"),
+    (0x2BAF4, "g_task_done", "TaskState", "Set when the mission's task succeeds (ships sunk, rescue made, mines laid); the mission completes on returning to allied waters"),
+    (0x2BAC6, "g_daytime", "Daytime", "Settings > Day time / Night time; at night visual detection is halved"),
+    (0x2BAC5, "g_sound_on", "SoundSetting", "Settings > Sound"),
+    (0x2BAC4, "g_rapid_sub", "RapidSub", "Special > Rapid Sub (time x 10); switched off while a ship has the sub spotted"),
+    (0x2BACA, "g_level", "GameLevel", "Settings > Level, 0 (easiest) to 9"),
+    (0x29FC0, "g_map_mode", "MapScreen", "Key M: map and mine-control screen instead of the main screen"),
+    (0x29FC1, "g_periscope_mode", "ViewKind", "Middle view of the main screen: bridge (key C, near the surface) or periscope (key P)"),
+    (0x2ADE0, "qd", "QDGlobals*", None),
+    (0x2ADE4, "screen_port", "GrafPort*", None),
+    (0x2ADE8, "screen_mfdb", "MFDB", None),
+    (0x2AE10, "menus", "Menu[9]", None),
+    (0x29F78, "port_rects", "Rect[9]", None),
+    (0x2A8F0, "vdi_handle", "s16", None),
+    (0x2AD36, "work_in", "s16[11]", None),
+    (0x2AD4C, "work_out", "s16[57]", None),
+    (0x2BA54, "saved_palette", "s16[16]", None),
+    (0x2CDE4, "pic_1_1", "MFDB", None),
+    (0x2CDF8, "pic_t_0", "MFDB", None),
+    (0x2CE0C, "pic_p_1", "MFDB", None),
+    (0x2CE20, "back_screen", "MFDB", None),
+    (0x2ADFC, "menu_save_mfdb", "MFDB", None),
+    (0x2CEEC, "island_quadrants", "s32[12]", None),
+    (0x2CDE2, "g_date", "s16", None),
+    (0x2ADDA, "level_choice", "s16", None),
+    (0x29FC4, "snd_radar_ping", "u8[14]", None),
+    (0x29FD2, "snd_gunfire", "u8[14]", None),
+    (0x29FE0, "snd_torpedo_launch", "u8[14]", None),
+    (0x29FEE, "snd_depth_charge", "u8[14]", None),
+    (0x29FFC, "snd_click", "u8[14]", None),
+    (0x2A00A, "snd_alarm", "u8[14]", None),
+    (0x2A018, "snd_pressure", "u8[14]", None),
+    (0x2A026, "snd_pump", "u8[14]", None),
+    (0x2A034, "snd_explosion_1", "u8[14]", None),
+    (0x2A042, "snd_explosion_2", "u8[14]", None),
+    (0x2A050, "snd_morse_dash", "u8[14]", None),
+    (0x2A05E, "snd_morse_dot", "u8[14]", None),
+    (0x2CF1C, "port_instruments", "GrafPort*", None),
+    (0x2CF20, "port_minichart", "GrafPort*", None),
+    (0x2CF24, "port_damage", "GrafPort*", None),
+    (0x2CF28, "port_view", "GrafPort*", None),
+    (0x2CF2C, "port_panel", "GrafPort*", None),
+    (0x2CF30, "port_map", "GrafPort*", None),
+    (0x2CF34, "port_view_alt", "GrafPort*", None),
+    (0x2CF38, "port_mine_control", "GrafPort*", None),
+    (0x2CF3C, "port_lower_right", "GrafPort*", None),
+    (0x2CFA8, "sin_table", "s16[91]", None),
+    (0x2DED6, "view_distance", "s32[10]", None),
+    # Rects: every global passed where a Rect * is expected (SetRect, PtInRect, CopyBits, ...)
+    (0x29F70, "screen_rect", "Rect", "Whole screen, 0,0 to 639,199"),
+    (0x2CCD0, "island_rects", "Rect[12]", "Island outlines on the map (map units / 10)"),
+    (0x2CF40, "tube_rects", "Rect[11]", "Tube buttons 1-10 on the control panel; index 0 unused"),
+    (0x2CF98, "stern_doors_rect", "Rect", "Button that opens/closes the stern torpedo doors"),
+    (0x2CFA0, "bow_doors_rect", "Rect", "Button that opens/closes the bow torpedo doors"),
+    (0x2D16E, "pictures", "Picture[102]", "SHIPS.GEP pictures and their mirrored copies"),
+    (0x2DE2E, "pic_c1", "Picture", "C1.GEX"),
+    (0x2DE4E, "pic_c2", "Picture", "C2.GEX"),
+    (0x2CE34, "panel_zones", "Rect[5]", "Control-panel click zones: 0 tubes, 1 throttle, 2 helm, 3 periscope, 4 power (click_control_panel)"),
+    (0x2CE5C, "island_chart_rects", "Rect[12]", "Island outlines on the small quadrant chart, one per island_quadrants entry; ship_move steers away from their centre"),
+    (0x2D05E, "helm_up_rect", "Rect", "Click area: dive planes up (rise)"),
+    (0x2D066, "helm_left_rect", "Rect", "Click area: rudder left"),
+    (0x2D06E, "helm_right_rect", "Rect", "Click area: rudder right"),
+    (0x2D076, "helm_down_rect", "Rect", "Click area: dive planes down (dive)"),
+    (0x2D07E, "helm_centre_rect", "Rect", "Click area: centre rudder and planes"),
+    (0x2D086, "helm_left_lit", "Rect", "Lit 'rudder left' button image in P.1"),
+    (0x2D08E, "helm_right_lit", "Rect", "Lit 'rudder right' button image in P.1"),
+    (0x2D096, "helm_up_lit", "Rect", "Lit 'planes up' button image in P.1"),
+    (0x2D09E, "helm_down_lit", "Rect", "Lit 'planes down' button image in P.1"),
+    (0x2D0A6, "helm_centre_lit", "Rect", "Lit centre button image in P.1"),
+    (0x2D0AE, "lamp_lit", "Rect", "Lit warning-lamp image in P.1"),
+    (0x2D0B6, "power_button_lit", "Rect", "Lit (selected) power button image in P.1"),
+    (0x2D0BE, "door_button_lit", "Rect", "Lit (open) torpedo-door button image in P.1"),
+    (0x2D0C6, "helm_left_unlit", "Rect", "Unlit 'rudder left' button image in 1.1"),
+    (0x2D0CE, "helm_right_unlit", "Rect", "Unlit 'rudder right' button image in 1.1"),
+    (0x2D0D6, "helm_up_unlit", "Rect", "Unlit 'planes up' button image in 1.1"),
+    (0x2D0DE, "helm_down_unlit", "Rect", "Unlit 'planes down' button image in 1.1"),
+    (0x2D0E6, "helm_centre_unlit", "Rect", "Unlit centre button image in 1.1"),
+    (0x2D0EE, "lamp_unlit", "Rect", "Unlit warning-lamp image in 1.1"),
+    (0x2D0F6, "power_button_unlit", "Rect", "Unlit power button image in 1.1"),
+    (0x2D0FE, "door_button_unlit", "Rect", "Unlit (closed) torpedo-door button image in 1.1"),
+    (0x2D106, "helm_left_pos", "Rect", "Where the 'rudder left' button is drawn on the control panel"),
+    (0x2D10E, "helm_right_pos", "Rect", "Where the 'rudder right' button is drawn"),
+    (0x2D116, "helm_up_pos", "Rect", "Where the 'planes up' button is drawn"),
+    (0x2D11E, "helm_down_pos", "Rect", "Where the 'planes down' button is drawn"),
+    (0x2D126, "helm_centre_pos", "Rect", "Where the centre button is drawn"),
+    (0x2DE6E, "mine_rects", "Rect[11]", "Mine buttons 1-10 on the mine-control screen; index 0 unused"),
+    (0x2DEC6, "mines_left_rect", "Rect", "MINES LEFT counter on the mine-control screen"),
+    (0x2DF4E, "view_count", "s32", None),
+    (0x2BB06, "g_battle_speed", "u8[5]", None),
+    (0x2BB0B, "g_aggressive", "u8[5]", None),
+    (0x2BB10, "g_hull_hardness", "u8[5]", None),
+    (0x2CCC3, "g_sub_settings", "SubSettings", None),
+    (0x2CD30, "g_name_used", "s16[89]", None),
+    (0x2BA80, "g_hull_damage", "s32", None),
+    (0x2BA84, "g_pressure_strain", "s32", None),
+    (0x2BA88, "g_mine_slots_used", "s32", None),
+    (0x2BAAC, "g_detection", "s32", None),
+    (0x2BAB4, "g_last_known_x", "s32", None),
+    (0x2BAB8, "g_last_known_y", "s32", None),
+    (0x2BABC, "g_last_known_depth", "s32", None),
+    (0x2BADC, "g_mission_clock", "s32", None),
+]
+
+# Atari system variables and hardware registers the program touches, as
+# (block, block start, block length, address, name, type, comment). Only
+# these three are used: there are no other absolute accesses below 0x10000
+# or in the I/O area.
+LOWMEM = [
+    ("SYSVARS", 0x400, 0x200, 0x462, "_vbclock", "u32",
+     "System variable: VBL interrupt count. random() reads it in supervisor mode"),
+    ("SYSVARS", 0x400, 0x200, 0x484, "conterm", "u8",
+     "System variable: console attributes (bit 0 key click, 1 key repeat, 2 bell, 3 kbshift in Bconin). main() sets it to 0"),
+    ("IO_SHIFTER", 0xFF8200, 0x100, 0xFF8260, "shiftmd", "u8",
+     "Video Shifter mode register: 0 low, 1 medium, 2 high resolution. Written directly to switch low/medium rez behind GEM's back"),
+]
+
+# Call-site signatures, keyed by dispatcher then function number:
+# (official name, [(type, parameter)])
+OS_CALLS = {
+    "gemdos": {
+        0x20: ("Super", [("void*", "stack")]),
+        0x0B: ("Cconis", []),
+        0x07: ("Crawcin", []),
+    },
+    "gemdosw": {   # arguments as 16-bit words, count first
+        0x02: ("Cconout", [("int", "c")]),
+        0x03: ("Cauxin", []),
+        0x04: ("Cauxout", [("int", "c")]),
+        0x05: ("Cprnout", [("int", "c")]),
+        # _file_io picks Fread or Fwrite at run time, so its number isn't a constant
+        -1: ("Fread_or_Fwrite", [("int", "handle"), ("int", "count_hi"), ("int", "count_lo"), ("int", "buf_hi"),
+                                 ("int", "buf_lo")]),
+        0x0A: ("Cconrs", [("int", "buf_hi"), ("int", "buf_lo")]),
+        0x3C: ("Fcreate", [("int", "fname_hi"), ("int", "fname_lo"), ("int", "attr")]),
+        0x3D: ("Fopen", [("int", "fname_hi"), ("int", "fname_lo"), ("int", "mode")]),
+        0x3E: ("Fclose", [("int", "handle")]),
+        0x41: ("Fdelete", [("int", "fname_hi"), ("int", "fname_lo")]),
+        0x42: ("Fseek", [("int", "offset_hi"), ("int", "offset_lo"), ("int", "handle"), ("int", "seekmode")]),
+    },
+    "xbios": {
+        0x02: ("Physbase", []),
+        0x03: ("Logbase", []),
+        0x04: ("Getrez", []),
+        0x05: ("Setscreen", [("void*", "logLoc"), ("void*", "physLoc"), ("int", "res")]),
+        0x07: ("Setcolor", [("int", "colorNum"), ("int", "color")]),
+        0x11: ("Random", []),
+        0x1C: ("Giaccess", [("int", "data"), ("int", "regno")]),
+    },
+}
+DISPATCHERS = {"gemdos": (0x26FCA, "GEMDOS_FN"), "gemdosw": (0x26F82, "GEMDOS_FN"), "xbios": (0x27066, "XBIOS_FN")}
+
+JAVA = r"""
+import ghidra.app.script.GhidraScript;
+import ghidra.program.model.data.*;
+import ghidra.program.model.listing.*;
+import ghidra.program.model.symbol.*;
+import ghidra.program.model.address.*;
+import ghidra.program.model.lang.*;
+import ghidra.program.model.pcode.HighFunctionDBUtil;
+import ghidra.program.database.SpecExtension;
+import java.util.*;
+
+public class GatoTypes extends GhidraScript {
+  DataTypeManager dtm;
+  Map<String, DataType> types = new HashMap<>();
+
+  DataType T(String n) throws Exception {
+    n = n.trim();
+    if (n.endsWith("*")) return new PointerDataType(T(n.substring(0, n.length() - 1)), dtm);
+    if (n.endsWith("]")) {
+      int i = n.lastIndexOf('[');
+      int c = Integer.parseInt(n.substring(i + 1, n.length() - 1));
+      DataType e = T(n.substring(0, i));
+      return new ArrayDataType(e, c, e.getLength(), dtm);
+    }
+    switch (n) {
+      case "u8": return ByteDataType.dataType;
+      case "s8": return SignedByteDataType.dataType;
+      case "char": return CharDataType.dataType;
+      case "s16": return ShortDataType.dataType;
+      case "u16": return UnsignedShortDataType.dataType;
+      case "s32": return IntegerDataType.dataType;
+      case "u32": return UnsignedIntegerDataType.dataType;
+      case "int": return IntegerDataType.dataType;
+      case "long": return IntegerDataType.dataType;
+      case "void": return VoidDataType.dataType;
+    }
+    DataType d = types.get(n);
+    for (String cat : new String[]{"/Atari", "/Lattice", "/GATO", "/GATO/Toolbox"})
+      if (d == null) d = dtm.getDataType(new CategoryPath(cat), n);
+    if (d == null) throw new Exception("unknown type " + n);
+    return d;
+  }
+
+  void en(String cat, String name, int size, String[] names, long[] vals) {
+    EnumDataType e = new EnumDataType(new CategoryPath(cat), name, size, dtm);
+    for (int i = 0; i < names.length; i++) e.add(names[i], vals[i]);
+    types.put(name, dtm.addDataType(e, DataTypeConflictHandler.REPLACE_HANDLER));
+  }
+
+  void st(String cat, String name, int size, int[] offs, String[] tys, String[] names) throws Exception {
+    StructureDataType s = new StructureDataType(new CategoryPath(cat), name, size, dtm);
+    for (int i = 0; i < offs.length; i++) {
+      DataType t = T(tys[i]);
+      s.replaceAtOffset(offs[i], t, t.getLength(), names[i], null);
+    }
+    types.put(name, dtm.addDataType(s, DataTypeConflictHandler.REPLACE_HANDLER));
+  }
+
+  void regfn(long addr, String name, DataType ret, String[] pnames, DataType[] ptypes, String[] regs, String retreg)
+      throws Exception {
+    Function f = getFunctionAt(toAddr(addr));
+    if (f == null) f = createFunction(toAddr(addr), name);
+    f.setName(name, SourceType.USER_DEFINED);
+    List<Variable> ps = new ArrayList<>();
+    for (int i = 0; i < pnames.length; i++)
+      ps.add(new ParameterImpl(pnames[i], ptypes[i], currentProgram.getRegister(regs[i]), currentProgram));
+    ReturnParameterImpl r = ret == VoidDataType.dataType
+        ? new ReturnParameterImpl(ret, currentProgram)
+        : new ReturnParameterImpl(ret, new VariableStorage(currentProgram, currentProgram.getRegister(retreg)), currentProgram);
+    f.updateFunction(null, r, ps, Function.FunctionUpdateType.CUSTOM_STORAGE, true, SourceType.USER_DEFINED);
+  }
+
+  // Replace calls to a helper with inline p-code, so the decompiler shows an operator instead of a call.
+  // The trailing SP += 4 undoes the return address the jsr pushed.
+  void fixup(String name, String pcode, long[] addrs) throws Exception {
+    String xml = "<callfixup name=\"" + name + "\"><pcode><body><![CDATA[" + pcode + " SP = SP + 4;]]></body></pcode></callfixup>";
+    new SpecExtension(currentProgram).addReplaceCompilerSpecExtension(xml, monitor);
+    for (long a : addrs) getFunctionAt(toAddr(a)).setCallFixup(name);
+  }
+
+  // Calling convention for the trap #2 stubs: A0 in, D0 out, only D0/D1 clobbered.
+  void gemtrap(long addr, String name, DataType pbType) throws Exception {
+    StringBuilder un = new StringBuilder();
+    for (String r : new String[]{"D2", "D3", "D4", "D5", "D6", "D7", "A0", "A1", "A2", "A3", "A4", "A5", "A6", "SP"})
+      un.append("<register name=\"" + r + "\"/>");
+    new SpecExtension(currentProgram).addReplaceCompilerSpecExtension(
+        "<prototype name=\"__gemtrap\" extrapop=\"4\" stackshift=\"4\">"
+        + "<input><pentry minsize=\"1\" maxsize=\"4\"><register name=\"A0\"/></pentry></input>"
+        + "<output><pentry minsize=\"1\" maxsize=\"4\"><register name=\"D0\"/></pentry></output>"
+        + "<unaffected>" + un + "</unaffected>"
+        + "<killedbycall><register name=\"D0\"/><register name=\"D1\"/></killedbycall></prototype>", monitor);
+    Function f = getFunctionAt(toAddr(addr));
+    f.setName(name, SourceType.USER_DEFINED);
+    List<Variable> ps = new ArrayList<>();
+    ps.add(new ParameterImpl("pb", pbType, currentProgram));
+    f.updateFunction("__gemtrap", new ReturnParameterImpl(ShortDataType.dataType, currentProgram), ps,
+        Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS, true, SourceType.USER_DEFINED);
+  }
+
+  void glob(long addr, String name, String ty, String comment) throws Exception {
+    Address a = toAddr(addr);
+    DataType t = T(ty);
+    clearListing(a, a.add(t.getLength() - 1));
+    createData(a, t);
+    SymbolTable sym = currentProgram.getSymbolTable();
+    Symbol s = sym.getPrimarySymbol(a);
+    if (name != null && (s == null || !s.getName().equals(name))) sym.createLabel(a, name, SourceType.USER_DEFINED).setPrimary();
+    if (comment != null && getPlateComment(a) == null) setPlateComment(a, comment);
+  }
+
+  void ublock(String name, long start, long len) throws Exception {
+    var mem = currentProgram.getMemory();
+    if (mem.getBlock(name) != null || mem.getBlock(toAddr(start)) != null) return;  // keep existing blocks
+    var b = mem.createUninitializedBlock(name, toAddr(start), len, false);
+    b.setRead(true); b.setWrite(true); b.setExecute(false); b.setVolatile(true);
+  }
+
+  // first argument (function number) of the call at 'call': the last push before it
+  long fnNumber(Address call) {
+    Instruction in = getInstructionBefore(call);
+    String pushedReg = null;
+    for (int i = 0; i < 8 && in != null; i++, in = getInstructionBefore(in.getAddress())) {
+      String s = in.toString().replace(" ", "");
+      if (pushedReg == null) {
+        if (s.endsWith(",-(SP)")) {
+          String op = in.getDefaultOperandRepresentation(0);
+          if (op.startsWith("#") || op.matches("0x[0-9a-fA-F]+|\\d+")) return parse(op);
+          if (op.matches("D[0-7]w?")) { pushedReg = op.substring(0, 2); continue; }
+          if (in.getMnemonicString().startsWith("pea")) return parse(op.replaceAll("[()]|\\.w|\\.l", ""));
+          return -1;
+        }
+      } else {
+        String m = in.getMnemonicString();
+        if (in.getNumOperands() == 2 && in.getDefaultOperandRepresentation(1).startsWith(pushedReg)) {
+          String op = in.getDefaultOperandRepresentation(0);
+          if (m.startsWith("moveq") || op.startsWith("#") || op.matches("0x[0-9a-fA-F]+|\\d+")) return parse(op);
+          return -1;
+        }
+      }
+    }
+    return -1;
+  }
+  long parse(String s) {
+    s = s.replace("#", "").trim();
+    boolean neg = s.startsWith("-");
+    if (neg) s = s.substring(1);
+    long v = s.startsWith("0x") ? Long.parseLong(s.substring(2), 16) : Long.parseLong(s);
+    return neg ? -v : v;
+  }
+
+  void overrides(String disp, long addr, String enumName, boolean words, Map<Long, String> names,
+                 Map<Long, String[][]> params) throws Exception {
+    int done = 0, skipped = 0;
+    for (Reference r : getReferencesTo(toAddr(addr))) {
+      if (!r.getReferenceType().isCall()) continue;
+      Address call = r.getFromAddress();
+      Function caller = getFunctionContaining(call);
+      if (caller == null) continue;
+      long n = fnNumber(call);
+      if (!names.containsKey(n)) { skipped++; println("  unmatched " + disp + " call at " + call + " fn=" + n); continue; }
+      FunctionDefinitionDataType sig = new FunctionDefinitionDataType(disp + "_" + names.get(n), dtm);
+      sig.setReturnType(IntegerDataType.dataType);
+      List<ParameterDefinition> ps = new ArrayList<>();
+      ps.add(new ParameterDefinitionImpl("fn", T(enumName), null));
+      String[][] p = params.get(n);
+      if (words) ps.add(new ParameterDefinitionImpl("nwords", IntegerDataType.dataType, null));
+      for (String[] q : p) ps.add(new ParameterDefinitionImpl(q[1], T(q[0]), null));
+      sig.setArguments(ps.toArray(new ParameterDefinition[0]));
+      HighFunctionDBUtil.writeOverride(caller, call, sig);
+      setEOLComment(call, names.get(n) + "()");
+      done++;
+    }
+    println(disp + ": " + done + " call sites typed, " + skipped + " unmatched");
+  }
+
+  public void run() throws Exception {
+    dtm = currentProgram.getDataTypeManager();
+//BODY
+  }
+}
+"""
+
+
+def jstr(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def jarr(kind, xs):
+    return "new %s[]{%s}" % (kind, ", ".join(xs))
+
+
+def body_types():
+    out = []
+    for cat, name, size, members in ENUMS:
+        out.append("en(%s, %s, %d, %s, %s);" % (jstr(cat), jstr(name), size,
+                   jarr("String", [jstr(k) for k in members]), jarr("long", ["%dL" % v for v in members.values()])))
+    for cat, name, size, fields in STRUCTS:
+        out.append("st(%s, %s, %d, %s, %s, %s);" % (jstr(cat), jstr(name), size,
+                   jarr("int", [str(o) for o, _, _ in fields]), jarr("String", [jstr(t) for _, t, _ in fields]),
+                   jarr("String", [jstr(n) for _, _, n in fields])))
+    out.append('println("types done");')
+    for table in (VDI, AES, LATTICE):
+        for addr, (name, _) in sorted(table.items()):
+            out.append('{ Function f = getFunctionAt(toAddr(0x%xL)); if (f == null) f = createFunction(toAddr(0x%xL), null); '
+                       'f.setName(%s, SourceType.USER_DEFINED); }' % (addr, addr, jstr(name)))
+    out.append('println("names done");')
+    return out
+
+
+# Individual Rects that keep their default label (none left: all are named in GLOBALS)
+RECTS = []
+
+
+def body_rest():
+    out = []
+    # register helpers: Lattice passes both operands in D0/D1; quotient/product back in D0
+    for addr, name, ret in ((0x270F6, "ldiv", "long"), (0x2713A, "lmul", "long"), (0x2717E, "ulmul", "u32")):
+        out.append('regfn(0x%xL, %s, T(%s), new String[]{"a", "b"}, new DataType[]{T("long"), T("long")}, '
+                   'new String[]{"D0", "D1"}, "D0");' % (addr, jstr(name), jstr(ret)))
+    # vdi()/aes(): parameter block in A0, which survives the trap (the bindings read intout through it)
+    out.append('gemtrap(0x29116L, "vdi", T("VDIPB*"));')
+    out.append('gemtrap(0x29120L, "aes", T("AESPB*"));')
+    # Lattice's 32-bit arithmetic helpers take D0/D1 and change nothing else (ldiv: D0 = quotient, D1 = remainder,
+    # C semantics; lmul/ulmul: D0 = product, D1 preserved). As call fixups they decompile as / % *.
+    out.append('fixup("lattice_ldiv", "local q:4 = D0 s/ D1; D1 = D0 s% D1; D0 = q;", new long[]{0x270F6L});')
+    out.append('fixup("lattice_lmul", "D0 = D0 * D1;", new long[]{0x2713AL, 0x2717EL});')
+    out.append('getFunctionAt(toAddr(0x270F6L)).setComment("Lattice 32-bit signed divide: D0 / D1, quotient in D0, remainder in D1. Decompiled as / and % via the lattice_ldiv call fixup");')
+    out.append('getFunctionAt(toAddr(0x2713AL)).setComment("Lattice 32-bit multiply: D0 * D1 in D0");')
+    out.append('getFunctionAt(toAddr(0x2717EL)).setComment("Lattice 32-bit unsigned multiply: D0 * D1 in D0");')
+    for addr, name, ty, comment in GLOBALS:
+        out.append("glob(0x%xL, %s, %s, %s);" % (addr, jstr(name), jstr(ty), jstr(comment) if comment else "null"))
+    for block, start, length, addr, name, ty, comment in LOWMEM:
+        out.append("ublock(%s, 0x%xL, 0x%xL);" % (jstr(block), start, length))
+        out.append("glob(0x%xL, %s, %s, %s);" % (addr, jstr(name), jstr(ty), jstr(comment)))
+    out.append('getFunctionAt(toAddr(0x10DD6L)).setComment("Pseudo-random number: the VBL counter _vbclock, read in supervisor mode (not XBIOS Random)");')
+    out.append('{ Function f = getFunctionAt(toAddr(0x12BEEL)); f.setName("toggle_shifter_rez", SourceType.USER_DEFINED); '
+               'f.setComment("Switch the Shifter between low and medium resolution directly, without telling GEM (for the low-res title picture)"); }')
+    for addr in RECTS:
+        out.append('glob(0x%xL, null, "Rect", null);' % addr)
+    out.append('println("globals done");')
+    for disp, calls in OS_CALLS.items():
+        addr, enum = DISPATCHERS[disp]
+        out.append("{ Map<Long, String> n = new HashMap<>(); Map<Long, String[][]> p = new HashMap<>();")
+        for num, (name, params) in calls.items():
+            out.append("  n.put(%dL, %s); p.put(%dL, new String[][]{%s});" % (
+                num, jstr(name), num, ", ".join("{%s, %s}" % (jstr(t), jstr(v)) for t, v in params)))
+        out.append("  overrides(%s, 0x%xL, %s, %s, n, p); }" % (jstr(disp), addr, jstr(enum),
+                                                                 "true" if disp == "gemdosw" else "false"))
+    return out
+
+
+def java(lines):
+    return JAVA.replace("//BODY", "\n    ".join(lines))
+
+
+def post(url, path, payload):
+    req = urllib.request.Request(url + path, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
+    return json.loads(urllib.request.urlopen(req, timeout=600).read())
+
+
+def script(url, lines):
+    out = post(url, "/run_script_inline", {"code": java(lines)})
+    text = out.get("console_output", json.dumps(out))
+    print(text.split("--- SCRIPT OUTPUT ---")[-1].replace("=== SCRIPT COMPLETED SUCCESSFULLY ===", "").strip())
+    if not out.get("success", False):
+        sys.exit("script failed")
+
+
+def prototypes(url, table):
+    bad = 0
+    for addr, (name, proto) in sorted(table.items()):
+        for _ in range(3):
+            r = post(url, "/set_function_prototype", {"function_address": "0x%x" % addr, "prototype": proto,
+                                                      "calling_convention": "__stdcall"})
+            if not (r.get("success") is False or "error" in r):
+                break
+        if r.get("success") is False or "error" in r:
+            bad += 1
+            print("  prototype failed at 0x%x: %s" % (addr, str(r)[:200]))
+    print("%d functions typed, %d failed" % (len(table) - bad, bad))
+
+
+def main():
+    url = (sys.argv[1] if len(sys.argv) > 1 else URL).rstrip("/")
+    script(url, body_types())
+    for table in (VDI, AES, LATTICE, GAME):
+        prototypes(url, table)
+    script(url, body_rest())
+    print(urllib.request.urlopen(url + "/save_program").read().decode()[:120])
+
+
+if __name__ == "__main__":
+    main()

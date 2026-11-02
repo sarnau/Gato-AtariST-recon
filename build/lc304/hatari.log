@@ -1,0 +1,17 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/build/lc304.
+INFO : OS clock ticks / second: 100
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/build/lc304/AUTO'
+Bus error exception at 0xfc0ee2!
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+
+CPU=$fc0ee2, VBL=58, FrameCycles=349864, HBL=172, LineCycles=360, DSP=N/A
+00fc0ee2 8a00                     or.b d0,d5
+WARN : Closing 1 & unforcing 1 file handle(s) remaining at program 0x12496 exit.
+Bus error exception at 0xfc0ee2!
+
+CPU=$fc0ee2, VBL=93, FrameCycles=71452, HBL=35, LineCycles=332, DSP=N/A
+00fc0ee2 8a00                     or.b d0,d5
+INFO : SPEED: 865.4 VBL/s (3254/3.8s), diff=0.0%

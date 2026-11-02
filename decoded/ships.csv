@@ -1,0 +1,90 @@
+index,name,tons,type,type_name
+0,Aiyo Maru,2746,6,Freighter
+1,Asahi Maru,9326,6,Freighter
+2,Asaka Maru,7398,6,Freighter
+3,Asosan Maru,8812,6,Freighter
+4,Awata Maru,7397,6,Freighter
+5,Buyu Maru,5447,6,Freighter
+6,Fujikawa Mar,6938,6,Freighter
+7,Goshu Maru,8592,6,Freighter
+8,Havre Maru,5600,6,Freighter
+9,Hirokawa Mar,6872,6,Freighter
+10,Horai Maru,9192,6,Freighter
+11,Kaga Maru,6804,6,Freighter
+12,Kimikawa Mar,6863,6,Freighter
+13,Kimishima Ma,5193,6,Freighter
+14,Kinugawa Mar,6937,6,Freighter
+15,Kobe Maru,7938,6,Freighter
+16,Nagara Maru,7149,6,Freighter
+17,Nagoyo Maru,6072,6,Freighter
+18,Nichiyu Maru,6871,6,Freighter
+19,Sagara Maru,7189,6,Freighter
+20,Sanuki Maru,7158,6,Freighter
+21,Shinko Maru,6840,6,Freighter
+22,Takchicho Ma,8154,6,Freighter
+23,Takao Maru,4282,6,Freighter
+24,Yamaura Maru,6798,6,Freighter
+25,Genyo Maru,10019,5,Tanker
+26,Goyo Maru,5950,5,Tanker
+27,Honan Maru,5542,5,Tanker
+28,Kokuyo Maru,10000,5,Tanker
+29,Kyokuto Maru,10052,5,Tanker
+30,Naruto Maru,7149,5,Tanker
+31,Tatekawa Mar,10090,5,Tanker
+32,Teiyo Maru,6869,5,Tanker
+33,Toho Maru,9978,5,Tanker
+34,Yoshida Maru,2920,5,Tanker
+35,Ayatosan,6646,4,Troop Carrier
+36,Fuku,3132,4,Troop Carrier
+37,Keisho,5879,4,Troop Carrier
+38,Sakito,9245,4,Troop Carrier
+39,Yamayuri,5000,4,Troop Carrier
+40,Kamoi,5480,4,Troop Carrier
+41,Tsukinada,5260,4,Troop Carrier
+42,Satura,7000,4,Troop Carrier
+43,Nojima,4500,4,Troop Carrier
+44,Ikushima,3943,4,Troop Carrier
+45,T14 #538,15,2,PT Boat
+46,T38 #241,20,2,PT Boat
+47,T14 #541,15,2,PT Boat
+48,T14 #543,15,2,PT Boat
+49,T38 #245,20,2,PT Boat
+50,T14 #551,15,2,PT Boat
+51,T38 #253,20,2,PT Boat
+52,T14 #554,15,2,PT Boat
+53,T14 #839,15,2,PT Boat
+54,T14 #843,15,2,PT Boat
+55,T38 #256,20,2,PT Boat
+56,T38 #258,20,2,PT Boat
+57,T38 #261,20,2,PT Boat
+58,T14 #844,15,2,PT Boat
+59,T38 #264,20,2,PT Boat
+60,T14 #846,15,2,PT Boat
+61,T14 #553,15,2,PT Boat
+62,T38 #271,20,2,PT Boat
+63,T14 #848,15,2,PT Boat
+64,T14 #555,15,2,PT Boat
+65,Akigumo,2077,3,Destroyer
+66,Akitsuki,2701,3,Destroyer
+67,Arare,1961,3,Destroyer
+68,Asakaze,1270,3,Destroyer
+69,Hakakaze,1215,3,Destroyer
+70,Hayanami,2077,3,Destroyer
+71,Huyo,820,3,Destroyer
+72,Ikazuchi,2090,3,Destroyer
+73,Inadzuma,2090,3,Destroyer
+74,Karukaya,820,3,Destroyer
+75,Kazegumo,2077,3,Destroyer
+76,Kishinami,2077,3,Destroyer
+77,Minatsuki,1313,3,Destroyer
+78,Minekaze,1215,3,Destroyer
+79,Nokaze,1215,3,Destroyer
+80,Numakaze,1215,3,Destroyer
+81,Okikaze,1215,3,Destroyer
+82,Ooshio,1961,3,Destroyer
+83,Sanae,820,3,Destroyer
+84,Sazanami,2090,3,Destroyer
+85,Shikinami,2090,3,Destroyer
+86,Tamanami,2077,3,Destroyer
+87,Tanikaze,2033,3,Destroyer
+88,Umikaze,1580,3,Destroyer

@@ -1,0 +1,71 @@
+# Gato (Atari ST, 1986): a teardown
+
+A full analysis of *Gato – WWII Submarine Simulator* by Spectrum HoloByte, Atari ST version by Digital Illusions (1986). It covers the disk image, the program, its data files and the game's rules. Every one of the program's 402 functions is named and typed in a Ghidra project.
+
+The game itself is not reproduced here. These files describe how it works and contain tools to read and edit its data.
+
+## Where to look
+
+| Question | Read |
+|---|---|
+| What is on the disk, which compiler built it, how the program is organised | [ANALYSIS.md](ANALYSIS.md) |
+| The layout of every data file and save game, byte by byte | [FORMATS.md](FORMATS.md) |
+| How the game plays: map, missions, detection, combat, damage, resupply | [MECHANICS.md](MECHANICS.md) |
+| Every menu item and key | [CONTROLS.md](CONTROLS.md) |
+| Every type, function and global as C declarations | [gato.h](gato.h) |
+| A shareable summary | [docs/gato-teardown.html](docs/gato-teardown.html) |
+| The pictures, labelled | [decoded/gallery.html](decoded/gallery.html) (local only: it contains the game's art) |
+| A manual | [manual/Gato_Manual_MS-DOS.pdf](manual/Gato_Manual_MS-DOS.pdf), for the PC version. No ST manual is freely available |
+
+## What's in the folder
+
+| Path | Contents |
+|---|---|
+| `Gato - WWII Submarine Simulator (1986)(Spectrum Holobyte).st` | The original disk image |
+| `extracted/GATO/` | The 19 files from the disk; `extracted/*.txt` are the text ones as plain text |
+| `images/` | The three NEOchrome screens as PNG |
+| `decoded/` | Ship list and missions as CSV, every vector picture as SVG, mission route maps, the GEM resource listing, the picture gallery |
+| `Gato.gpr`, `Gato.rep/` | The Ghidra project with `GATO.PRG` fully named and typed |
+| `lattice304/`, `build/` | Lattice C 3.04 and the Hatari work folder used to identify the compiler |
+| `tools/` | The scripts below |
+
+## Tools
+
+All are Python 3 with no extra packages, run from this folder.
+
+| Script | Does |
+|---|---|
+| `tools/fat.py` | List or extract a FAT12 disk image |
+| `tools/neo.py` | NEOchrome pictures to PNG |
+| `tools/gato_dump.py` | Ship list and missions to CSV, vector pictures to SVG, save-game summaries |
+| `tools/gato_maps.py` | Every mission's enemy routes on the quadrant grid, as SVG |
+| `tools/gato_save.py` | Show a save game, or change named fields into a new file |
+| `tools/gato_mission.py` | List missions, export one as JSON, write an edited one into a copy of `M` |
+| `tools/rsc_dump.py` | List every menu and dialog object in `GATORSC.RSC` |
+| `tools/build_gallery.py` | Build `decoded/gallery.html` |
+| `tools/build_page.py` | Build `docs/gato-teardown.html` from its template |
+| `tools/lcrun.sh` | Run an Atari compiler under Hatari (compiler fingerprinting) |
+
+For example:
+
+```bash
+python3 tools/gato_save.py extracted/GATO/GAME4
+python3 tools/gato_mission.py extracted/GATO/M --mission 6 --export m6.json
+```
+
+### Ghidra
+
+These talk to a running Ghidra with the GhidraMCP plugin (HTTP on port 8089, inline scripts enabled) and the `Gato` project open. Run them in this order to rebuild all names and types:
+
+1. `tools/ghidra_labels.py`: names and comments for every function and global, plus hand-chosen local variable names.
+2. `tools/ghidra_types.py`: structs and enums (GEM, Lattice C, game), every prototype, the official GEMDOS/XBIOS call names, the call fixups that turn the arithmetic helpers into `*` `/` `%`, and the trap calling convention.
+3. `tools/ghidra_autolocals.py`: pattern-based names for the remaining locals (writes `tools/ghidra_locals.json`).
+4. `tools/ghidra_decimal.py`: show screen coordinates and sizes in decimal in the decompiler.
+5. `tools/ghidra_header.py`: export `gato.h`.
+
+Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets into TEXT, so add 0x10000 to find an address in Ghidra.
+
+## Still open
+
+- **Editors not tested in the game:** the save and mission editors reproduce the original files exactly, but no edited file has been loaded in the running game yet.
+- **Inferred details:** a few controls and rules are marked *(inferred)* where they come from reading the code rather than from watching the game.

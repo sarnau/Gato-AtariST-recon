@@ -1,0 +1,432 @@
+{
+ "0x10224": {
+  "local_18": "r",
+  "pcVar6": "mem2",
+  "pvVar5": "mem"
+ },
+ "0x10502": {
+  "iVar2": "len",
+  "local_10": "j",
+  "local_14": "port",
+  "local_8": "i",
+  "local_c": "len2"
+ },
+ "0x1077e": {
+  "local_8": "port"
+ },
+ "0x10954": {
+  "local_c": "pxyarray"
+ },
+ "0x10b2e": {
+  "local_14": "pxyarray"
+ },
+ "0x10bc2": {
+  "local_14": "pxyarray"
+ },
+ "0x10c42": {
+  "local_14": "pxyarray"
+ },
+ "0x10cf8": {
+  "local_c": "pxyarray"
+ },
+ "0x10e6c": {
+  "iVar4": "i"
+ },
+ "0x118a4": {
+  "local_24": "fd",
+  "pvVar1": "mem"
+ },
+ "0x11a50": {
+  "local_a": "pt",
+  "local_c": "cell_width",
+  "sStack_10": "right_delta",
+  "sStack_e": "left_delta"
+ },
+ "0x11b68": {
+  "local_8": "i"
+ },
+ "0x11b9c": {
+  "local_8": "i"
+ },
+ "0x11e50": {
+  "local_8": "i"
+ },
+ "0x121f4": {
+  "pGVar1": "mem"
+ },
+ "0x122e4": {
+  "iVar1": "fd2"
+ },
+ "0x123a6": {
+  "iVar1": "tmp",
+  "local_6": "mx",
+  "local_8": "my",
+  "local_a": "mstate",
+  "local_c": "kstate"
+ },
+ "0x124fe": {
+  "local_10": "i",
+  "local_18": "pt",
+  "local_1c": "port",
+  "local_6": "mx",
+  "local_8": "my",
+  "sStack_a": "mstate",
+  "sStack_c": "kstate"
+ },
+ "0x126c4": {
+  "RStack_14": "r2",
+  "RStack_c": "r",
+  "iVar2": "tmp",
+  "local_28": "i",
+  "local_36": "mx",
+  "local_38": "my",
+  "local_3a": "mstate",
+  "local_40": "pt",
+  "sStack_3c": "kstate"
+ },
+ "0x12d04": {
+  "pvVar1": "mem"
+ },
+ "0x12dbc": {
+  "local_14": "pxyarray"
+ },
+ "0x12e54": {
+  "local_14": "pxyarray"
+ },
+ "0x12ec0": {
+  "local_14": "pxyarray"
+ },
+ "0x12f30": {
+  "local_8": "i"
+ },
+ "0x12f78": {
+  "local_8": "i"
+ },
+ "0x12fb8": {
+  "pvVar1": "mem"
+ },
+ "0x1309a": {
+  "iVar1": "exit_obj"
+ },
+ "0x13166": {
+  "pvVar2": "tmp"
+ },
+ "0x13766": {
+  "iVar2": "terrain"
+ },
+ "0x13904": {
+  "sVar1": "sine"
+ },
+ "0x13c68": {
+  "RStack_c": "r"
+ },
+ "0x13cea": {
+  "RStack_10": "r2",
+  "RStack_18": "r"
+ },
+ "0x13f80": {
+  "iVar2": "v"
+ },
+ "0x14264": {
+  "sVar2": "sine"
+ },
+ "0x14774": {
+  "RStack_12": "r"
+ },
+ "0x147ea": {
+  "RStack_14": "r",
+  "RStack_c": "r2"
+ },
+ "0x14ba0": {
+  "RStack_14": "r2",
+  "RStack_c": "r"
+ },
+ "0x14cea": {
+  "iVar1": "i"
+ },
+ "0x14d62": {
+  "sVar1": "sine",
+  "sVar2": "sine2"
+ },
+ "0x14eb4": {
+  "iVar1": "i"
+ },
+ "0x1504a": {
+  "iVar1": "i"
+ },
+ "0x15128": {
+  "iVar1": "dist",
+  "sVar2": "tmp",
+  "sVar3": "sine"
+ },
+ "0x1530a": {
+  "iVar1": "got"
+ },
+ "0x1548a": {
+  "iVar2": "tmp",
+  "local_D0_432": "rnd"
+ },
+ "0x15b0e": {
+  "RStack_14": "dst",
+  "RStack_c": "r"
+ },
+ "0x15f10": {
+  "sVar1": "course"
+ },
+ "0x1603e": {
+  "PStack_32": "pt",
+  "RStack_3a": "r",
+  "iVar2": "i2",
+  "iVar3": "rnd",
+  "local_4e": "terrain",
+  "sVar4": "course2"
+ },
+ "0x16a4c": {
+  "iVar1": "angle"
+ },
+ "0x16b06": {
+  "iVar1": "root"
+ },
+ "0x17532": {
+  "iVar2": "len",
+  "iVar3": "i"
+ },
+ "0x175e6": {
+  "RStack_10": "r"
+ },
+ "0x17da8": {
+  "RStack_10": "r2",
+  "RStack_18": "r"
+ },
+ "0x17e28": {
+  "RStack_c": "r"
+ },
+ "0x18154": {
+  "RStack_c": "r"
+ },
+ "0x185be": {
+  "iVar3": "terrain"
+ },
+ "0x18c22": {
+  "iStack_c": "exit_object"
+ },
+ "0x18c5c": {
+  "iVar1": "exit_obj",
+  "local_1e": "x",
+  "local_20": "y",
+  "local_22": "h",
+  "local_24": "w",
+  "local_8": "tree"
+ },
+ "0x18eee": {
+  "RStack_10": "r",
+  "local_8": "port"
+ },
+ "0x19346": {
+  "RStack_16": "r",
+  "local_1a": "fd",
+  "local_8": "port",
+  "local_c": "mem"
+ },
+ "0x195c2": {
+  "RStack_18": "r",
+  "local_8": "pt"
+ },
+ "0x1972c": {
+  "RStack_2c": "r",
+  "iVar1": "value",
+  "local_1f": "s"
+ },
+ "0x19af4": {
+  "local_8": "i"
+ },
+ "0x19b54": {
+  "iVar1": "exit_obj",
+  "local_10": "tree",
+  "local_1e": "i",
+  "local_6": "x",
+  "local_8": "y",
+  "local_a": "h",
+  "local_c": "w"
+ },
+ "0x19f52": {
+  "iVar1": "exit_obj",
+  "local_10": "tree",
+  "local_1e": "i",
+  "local_6": "x",
+  "local_8": "y",
+  "local_a": "h",
+  "local_c": "w"
+ },
+ "0x1a366": {
+  "iVar1": "exit_obj",
+  "local_10": "tree",
+  "local_6": "x",
+  "local_8": "y",
+  "local_a": "h",
+  "local_c": "w"
+ },
+ "0x1a5b8": {
+  "local_8": "index",
+  "sStack_6": "pel"
+ },
+ "0x1a662": {
+  "RStack_14": "r",
+  "RStack_c": "r2"
+ },
+ "0x1b01e": {
+  "iVar6": "i",
+  "local_c": "r"
+ },
+ "0x1b7e4": {
+  "local_8": "port"
+ },
+ "0x1b8bc": {
+  "RStack_14": "r2",
+  "RStack_1c": "dst",
+  "RStack_c": "r",
+  "local_20": "i"
+ },
+ "0x1bc72": {
+  "local_c": "exit_object"
+ },
+ "0x1bcf4": {
+  "local_c": "exit_object"
+ },
+ "0x1bd76": {
+  "local_c": "exit_object"
+ },
+ "0x1bde6": {
+  "local_10": "i",
+  "local_8": "fd"
+ },
+ "0x1beec": {
+  "local_10": "i",
+  "local_18": "j",
+  "local_8": "fd"
+ },
+ "0x1c2ae": {
+  "RStack_c": "dst",
+  "local_10": "i",
+  "local_14": "j"
+ },
+ "0x1c468": {
+  "iVar2": "j",
+  "iVar5": "k",
+  "iVar6": "i"
+ },
+ "0x1d21c": {
+  "local_8": "i"
+ },
+ "0x1e858": {
+  "pvVar1": "mem"
+ },
+ "0x1e8d6": {
+  "pvVar1": "mem"
+ },
+ "0x1e91e": {
+  "pvVar2": "mem"
+ },
+ "0x1ea96": {
+  "local_8": "tree"
+ },
+ "0x1f1dc": {
+  "iVar2": "i"
+ },
+ "0x1f2b0": {
+  "iVar1": "i"
+ },
+ "0x1f772": {
+  "iVar2": "i"
+ },
+ "0x1fa58": {
+  "RStack_10": "r2",
+  "RStack_18": "r"
+ },
+ "0x205e8": {
+  "local_6": "i"
+ },
+ "0x20774": {
+  "RStack_144": "r",
+  "local_13c": "buf3",
+  "local_1c": "fd",
+  "local_42": "buf",
+  "local_56": "buf2",
+  "local_8": "i"
+ },
+ "0x20d0e": {
+  "iVar1": "len"
+ },
+ "0x20f1c": {
+  "iVar1": "tmp"
+ },
+ "0x21610": {
+  "iVar1": "len"
+ },
+ "0x21aac": {
+  "iVar1": "i",
+  "local_14": "dist"
+ },
+ "0x21f4c": {
+  "iVar1": "fd",
+  "local_c": "exit_object"
+ },
+ "0x21fce": {
+  "local_10": "j",
+  "local_8": "i"
+ },
+ "0x22188": {
+  "local_8": "pt"
+ },
+ "0x22244": {
+  "RStack_c": "r",
+  "iVar1": "aborted",
+  "local_12": "port"
+ },
+ "0x223be": {
+  "RStack_c": "r",
+  "local_10": "port"
+ },
+ "0x224ae": {
+  "local_a": "i",
+  "local_e": "j",
+  "uVar1": "bits",
+  "uVar2": "bits2"
+ },
+ "0x225e6": {
+  "local_8": "fd"
+ },
+ "0x22650": {
+  "local_8": "fd"
+ },
+ "0x2277c": {
+  "local_8": "i"
+ },
+ "0x2282a": {
+  "local_8": "fd"
+ },
+ "0x22990": {
+  "local_8": "i"
+ },
+ "0x22a0c": {
+  "local_8": "i"
+ },
+ "0x22a86": {
+  "local_8": "i"
+ },
+ "0x22ad0": {
+  "iVar2": "dist",
+  "iVar5": "i",
+  "sVar3": "course"
+ },
+ "0x22d68": {
+  "PStack_18": "pt",
+  "iVar3": "dist",
+  "iVar5": "i",
+  "sVar4": "course"
+ },
+ "0x2300e": {
+  "iVar2": "j",
+  "iVar3": "i"
+ }
+}

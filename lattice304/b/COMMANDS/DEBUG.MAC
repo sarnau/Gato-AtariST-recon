@@ -1,0 +1,48 @@
+***
+*
+* DEBUG.MAC
+*
+* Macro file for DEBUG. This file is read in when DEBUG starts up.
+*
+***
+
+*
+* General macros
+*
+
+map f flip
+
+macro l "disasm arg1"
+macro d "dump arg1"
+macro s step
+macro j stepover
+macro g go
+
+*
+* C backtrace macros
+*
+
+macro backtrace "set frameptr a6 ; set codeptr pc ; funcinfo"
+
+macro next "set codeptr !(frameptr + 4) ; set frameptr !frameptr ; funcinfo"
+
+macro funcinfo "where codeptr ; printargs"
+
+macro printargs "format "1st argument: %08X\n" !(frameptr + 8) ;
+                 format "2nd argument: %08X\n" !(frameptr + C) ;
+                 format "3rd argument: %08X\n" !(frameptr + 10)"
+
+*
+* Macros for debugging BUG.PRG. Replace these with your own macros
+*
+
+macro root "set nodeptr !root ; printnode"
+
+macro printnode "format "before: %06X\n" !nodeptr ;
+                 format "line: %S\n" !(nodeptr + 4) ;
+                 format "after: %06X\n" !(nodeptr + 8)"
+
+macro before "set nodeptr !nodeptr ; printnode"
+
+macro after "set nodeptr !(nodeptr + 8); printnode"
+

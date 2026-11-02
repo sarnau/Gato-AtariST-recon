@@ -1,0 +1,200 @@
+version 0, 145 objects, 13 trees, 16 tedinfos, 0 free strings, size 5088
+
+tree 0
+    0 BOX                                    OUTLINED
+    1 STRING   'Atari ST version by Digital Illusions'  
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 STRING   'Programmed by Sean Hill'     
+    4 STRING   '(C)1986 by Spectrum HoloByte'  
+    5 STRING   'WWII Submarine Simulation'   
+    6 STRING   'GATO'                        
+
+tree 1
+    0 BOX                                    OUTLINED
+    1 STRING   'Select Level'                
+    2 TEXT     ' 0 '                        SELECTABLE,RBUTTON 
+    3 TEXT     ' 5 '                        SELECTABLE,RBUTTON 
+    4 TEXT     ' 6 '                        SELECTABLE,RBUTTON 
+    5 TEXT     ' 7 '                        SELECTABLE,RBUTTON 
+    6 TEXT     ' 8 '                        SELECTABLE,RBUTTON 
+    7 TEXT     ' 9 '                        SELECTABLE,RBUTTON 
+    8 BUTTON   'OK'                         SELECTABLE,EXIT 
+    9 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+   10 TEXT     ' 1 '                        SELECTABLE,RBUTTON 
+   11 TEXT     ' 2 '                        SELECTABLE,RBUTTON 
+   12 TEXT     ' 3 '                        SELECTABLE,RBUTTON 
+   13 TEXT     ' 4 '                        SELECTABLE,RBUTTON 
+
+tree 2
+    0 BOX                                    OUTLINED
+    1 STRING   'NOTE - This Feature Requires an'  
+    2 STRING   'additional missions disk.'   
+    3 STRING   'Play Additional Missions'    
+    4 STRING   'Insert additional missions disk now'  
+    5 STRING   'and select OK or select Cancel to exit.'  
+    6 BUTTON   'OK'                         SELECTABLE,EXIT 
+    7 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+
+tree 3
+    0 BOX                                    OUTLINED
+    1 STRING   'Atari ST version by Digital Illusions'  
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 STRING   'Programmed by Sean Hill'     
+    4 STRING   '(C)1986 by Spectrum HoloByte'  
+    5 STRING   'WWII Submarine Simulation'   
+    6 STRING   'GATO'                        
+
+tree 4
+    0 BOX                                    OUTLINED
+    1 STRING   'Atari ST version by Digital Illusions'  
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 STRING   'Programmed by Sean Hill'     
+    4 STRING   '(C)1986 by Spectrum HoloByte'  
+    5 STRING   'WWII Submarine Simulation'   
+    6 STRING   'GATO'                        
+
+tree 5
+    0 BOX                                    OUTLINED
+    1 STRING   'Atari ST version by Digital Illusions'  
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 STRING   'Programmed by Sean Hill'     
+    4 STRING   '(C)1986 by Spectrum HoloByte'  
+    5 STRING   'WWII Submarine Simulation'   
+    6 STRING   'GATO'                        
+
+tree 6
+    0 BOX                                    OUTLINED
+    1 STRING   'Atari ST version by Digital Illusions'  
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 STRING   'Programmed by Sean Hill'     
+    4 STRING   '(C)1986 by Spectrum HoloByte'  
+    5 STRING   'WWII Submarine Simulation'   
+    6 STRING   'GATO'                        
+
+tree 7
+    0 BOX                                    OUTLINED
+    1 BUTTON   'OK'                         SELECTABLE,EXIT 
+    2 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+    3 STRING   'Start a New Game?'           
+
+tree 8
+    0 BOX                                    OUTLINED
+    1 STRING   'Quit This Exciting Game?'    
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+
+tree 9
+    0 BOX                                    OUTLINED
+    1 BUTTON   'Load'                       SELECTABLE,EXIT 
+    2 BUTTON   'Save'                       SELECTABLE,EXIT 
+    3 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+    4 STRING   'Load or Save Game?'          
+
+tree 10
+    0 BOX                                    OUTLINED
+    1 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+    2 BUTTON   'OK'                         SELECTABLE,EXIT 
+    3 BOX                                    
+    4 STRING   'Hull Strength'               
+    5 BUTTON   'Weak'                       SELECTABLE,RBUTTON 
+    6 BUTTON   'Normal'                     SELECTABLE,RBUTTON 
+    7 BUTTON   'Strong'                     SELECTABLE,RBUTTON 
+    8 BOX                                    
+    9 STRING   'Diesel Depth'                
+   10 BUTTON   '10'                         SELECTABLE,RBUTTON 
+   11 BUTTON   '20'                         SELECTABLE,RBUTTON 
+   12 BUTTON   '30'                         SELECTABLE,RBUTTON 
+   13 BOX                                    
+   14 STRING   'Oxygen'                      
+   15 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   16 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   17 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   18 BOX                                    
+   19 STRING   'Fuel'                        
+   20 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   21 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   22 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   23 BOX                                    
+   24 STRING   'Dive Rate'                   
+   25 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   26 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   27 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   28 BOX                                    
+   29 STRING   'Turn Rate'                   
+   30 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   31 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   32 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   33 BOX                                    
+   34 STRING   'Acceleration'                
+   35 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   36 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   37 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   38 STRING   'Rates'                       
+   39 STRING   'Consumption'                 
+   40 STRING   'Misc.'                       
+   41 STRING   'Submarine Settings'          
+   42 BOX                                    
+   43 STRING   'Battery'                     
+   44 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   45 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   46 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+
+tree 11
+    0 BOX                                    OUTLINED
+    1 STRING   'Tanker'                      
+    2 STRING   'Troop'                       
+    3 STRING   'Freighter'                   
+    4 STRING   'Destroyer'                   
+    5 STRING   'Pt Boat'                     
+    6 BOX                                    
+    7 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+    8 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+    9 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   10 BOX                                    
+   11 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   12 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   13 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   14 BOX                                    
+   15 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   16 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   17 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   18 BOX                                    
+   19 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   20 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   21 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   22 BOX                                    
+   23 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   24 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   25 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   26 BUTTON   'Aggressive'                 SELECTABLE 
+   27 BUTTON   'Aggressive'                 SELECTABLE 
+   28 BUTTON   'Aggressive'                 SELECTABLE 
+   29 BUTTON   'Aggressive'                 SELECTABLE 
+   30 BUTTON   'Aggressive'                 SELECTABLE 
+   31 BOX                                    
+   32 STRING   'Turn Rate'                   
+   33 BUTTON   'Medium'                     SELECTABLE,RBUTTON 
+   34 BUTTON   'Fast'                       SELECTABLE,RBUTTON 
+   35 BUTTON   'Slow'                       SELECTABLE,RBUTTON 
+   36 BOX                                    
+   37 STRING   'Cruise Speed'                
+   38 BUTTON   '10'                         SELECTABLE,RBUTTON 
+   39 BUTTON   '24'                         SELECTABLE,RBUTTON 
+   40 BUTTON   '8'                          SELECTABLE,RBUTTON 
+   41 STRING   'Ship Settings'               
+   42 STRING   'Nature'                      
+   43 BUTTON   'OK'                         SELECTABLE,EXIT 
+   44 BUTTON   'Cancel'                     SELECTABLE,EXIT 
+   45 STRING   'Battle Speed'                
+
+tree 12
+    0 BOX                                    OUTLINED
+    1 TEXT     '23:2'                       SELECTABLE,RBUTTON 
+    2 TEXT     '22:4'                       SELECTABLE,RBUTTON 
+    3 TEXT     '20:8'                       SELECTABLE,RBUTTON 
+    4 TEXT     '19:10'                      SELECTABLE,RBUTTON 
+    5 BUTTON   'OK'                         SELECTABLE,EXIT 
+    6 TEXT     '21:6'                       SELECTABLE,RBUTTON 
+    7 TEXT     '24:0'                       SELECTABLE,RBUTTON 
+    8 STRING   'Torpedo to Mine Ratio'       
+    9 BUTTON   'Cancel'                     SELECTABLE,EXIT 

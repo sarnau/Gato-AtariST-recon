@@ -1,0 +1,16 @@
+
+   Lattice C for the Atari ST  Version 3.04.01
+   -------------------------------------------
+
+ - The LC1 -n option must be used when linking to GEMLIB.
+
+ - A desk accessory startup module has been included. The relevant files are
+   ACCSTART.BIN, ACCSTART.O and ACCSTART.ASM. To produce desk accessories
+   alter the link control file by replacing the command 'INPUT startup.bin'
+   with the commmand 'INPUT accstart.bin'.
+
+ - KRSC.PRG has been renamed to NRSC.PRG.
+
+ - MENU+.PRG and MENU.INF are on on disk 2 rather than disk 1.
+
+ - ED.PRG and ED.RSC are on disk 1 rather than disk 2.

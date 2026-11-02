@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Ghidra lock files (present while the project is open)
+*.lock
+*.lock~
+
+# The Hatari work folder used for compiler fingerprinting (overrides a global build/ ignore)
+!build/

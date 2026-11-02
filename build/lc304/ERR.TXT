@@ -1,0 +1,6 @@
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+P.c 10 Warning 85: function return value mismatch
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=0000003A D=00000000 U=00000018

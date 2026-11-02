@@ -1,0 +1,218 @@
+<title>Gato Teardown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single plotting-room column, wide figures for the maps, data in mono */
+:root {
+  --bg: #eef2f3;
+  --paper: #f8fafa;
+  --ink: #16242c;
+  --muted: #55666f;
+  --rule: #c5d0d4;
+  --accent: #b5481f;
+  --accent-soft: #f3dcd1;
+  --code-bg: #e2e9eb;
+  --display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1a1f; --paper: #15232a; --ink: #dfe7ea; --muted: #93a5ad; --rule: #2c3d45;
+  --accent: #ec8a5e; --accent-soft: #3a2419; --code-bg: #1d2e36; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1a1f; --paper: #15232a; --ink: #dfe7ea; --muted: #93a5ad; --rule: #2c3d45;
+  --accent: #ec8a5e; --accent-soft: #3a2419; --code-bg: #1d2e36; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 48px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); letter-spacing: .01em; }
+h2 { font-size: 2rem; border-top: 3px solid var(--ink); padding-top: 10px; }
+h3 { font-size: 1.3rem; font-weight: 500; }
+p { margin: 0; }
+section { display: grid; gap: 18px; min-width: 0; }
+.eyebrow { font: 500 .78rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+a { color: var(--accent); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.facts div { background: var(--paper); padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.facts dt { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+tr:last-child td { border-bottom: 0; }
+.tag { font: 500 .72rem/1 var(--mono); padding: 3px 6px; border-radius: 3px; white-space: nowrap; }
+.t-destroy { background: var(--accent-soft); color: var(--accent); }
+.t-rescue { background: #d6e8f0; color: #1f5f7a; }
+.t-mine { background: #e4e0f2; color: #4b3f86; }
+:root[data-theme="dark"] .t-rescue, :root[data-theme="dark"] .t-mine { color: #16242c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-rescue, :root:not([data-theme="light"]) .t-mine { color: #16242c; } }
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figure .chart { background: #eaf2f8; border: 1px solid var(--rule); padding: 8px; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: .85rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: .8rem var(--mono); color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.callout { border-left: 4px solid var(--accent); background: var(--paper); padding: 14px 18px; max-width: 68ch; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.formula { font: 500 1.05rem var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 12px 16px; overflow-x: auto; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:14px">
+  <div class="eyebrow">Atari ST · 1986 · disk image teardown</div>
+  <h1>Gato Teardown</h1>
+  <p class="lede">How the Atari ST version of Spectrum HoloByte's WWII submarine simulator stores its missions, ships and saved games, and the rules its code enforces. Everything here was read out of one floppy image and the program on it.</p>
+  <dl class="facts">
+    <div><dt>Program</dt><dd><code>GATO.PRG</code> v1.01, 126 KB</dd></div>
+    <div><dt>Port</dt><dd>Digital Illusions, Sean Hill</dd></div>
+    <div><dt>Compiler</dt><dd>Lattice C, older than 3.04</dd></div>
+    <div><dt>Missions</dt><dd>20 on disk, 3 kinds</dd></div>
+    <div><dt>Enemy roster</dt><dd>89 named ships, 5 classes</dd></div>
+    <div><dt>Map</dt><dd>5 × 4 quadrants, 50,000 units each</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>The disk</h2>
+  <div class="prose"><p>The image is an 800 KB FAT12 floppy copied with FastCopy III. In 1993 someone moved the game into a <code>GATO\</code> folder; the files themselves are dated 20 November 1985. There is no copy protection anywhere on the disk.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>File</th><th>Format</th><th>Holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>GATO.PRG</code></td><td>GEMDOS executable, data and BSS merged into the text segment</td><td>The game; 262 C functions, then the Lattice runtime</td></tr>
+      <tr><td><code>M</code></td><td>20 × 2,200-byte records</td><td>Mission header (264 bytes) + 8 ship slots (242 bytes each)</td></tr>
+      <tr><td><code>SHIPLIST</code></td><td>89 × 38-byte records</td><td>Tonnage, 12-character name, type</td></tr>
+      <tr><td><code>SHIPS.GEP</code>, <code>C1/C2.GEX</code></td><td>Headerless GEM VDI metafile records, little-endian</td><td>66 vector pictures: ship silhouettes, island skylines, island outlines</td></tr>
+      <tr><td><code>T.0</code>, <code>1.1</code>, <code>P.1</code></td><td>NEOchrome + chunked trailer</td><td>Title, control panel, sprite sheet; trailer adds palette cycling</td></tr>
+      <tr><td><code>GAME0</code>–<code>GAME5</code></td><td>Seven memory blocks, 3,982 bytes</td><td>Saved games; slots 3–5 hold missions 2, 4 and 8</td></tr>
+      <tr><td><code>GATORSC.RSC</code></td><td>GEM resource, 13 trees</td><td>Menus and dialogs</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Identifying the compiler</h2>
+  <div class="prose"><p>The program carries no compiler name, so it was fingerprinted. Its start-up code parses <code>=stack</code> and <code>%heap</code> options and <code>&lt;</code>/<code>&gt;</code> redirection, uses a 32-bit <code>int</code>, and addresses globals absolutely. That rules out Alcyon and Megamax and points to Lattice C. The start-up is byte-identical (apart from relocated addresses) to that of <code>MENU+.PRG</code> on the Lattice 3.04 disks, which was itself built with an older Lattice. Lattice 3.04, run under Hatari, generates almost the same code but keeps values in registers where Gato's compiler did not, so Gato was built with Lattice 3.00–3.03.</p></div>
+</section>
+
+<section>
+  <h2>The map</h2>
+  <div class="prose"><p>The theatre is 250,000 × 200,000 map units, split into 20 quadrants of 50,000 units. The rescue check computes the quadrant like this:</p></div>
+  <div class="formula">quadrant = (3 − ⌊Y ÷ 50000⌋) × 5 + ⌊X ÷ 50000⌋ + 1</div>
+  <div class="prose"><p>Quadrant 1 is top left and Y grows upward. Allied waters are quadrants <strong>1, 2, 6 and 7</strong>; the sub always starts in 7. Each enemy ship follows 10–13 fixed waypoints from the mission file, and the start quadrants agree with the orders text in every case checked.</p></div>
+  <div class="legend">
+    <span style="--c:#d9534f">PT Boat</span><span style="--c:#8e44ad">Destroyer</span><span style="--c:#2e86c1">Freighter</span><span style="--c:#e67e22">Troop Carrier</span><span style="--c:#27ae60">Tanker</span><span style="--c:#111">▲ sub start</span><span style="--c:#f9e79f">target quadrant</span>
+  </div>
+  <div class="maps">
+    <figure><div class="chart">{{MAP1}}</div><figcaption>Mission 1: lay 8 mines in quadrant 20 while PT boats and destroyers patrol it.</figcaption></figure>
+    <figure><div class="chart">{{MAP2}}</div><figcaption>Mission 2: pick up a downed pilot in quadrant 10, guarded by six PT boats.</figcaption></figure>
+    <figure><div class="chart">{{MAP6}}</div><figcaption>Mission 6: a mixed supply convoy leaves quadrant 5 for the island in quadrant 19.</figcaption></figure>
+    <figure><div class="chart">{{MAP17}}</div><figcaption>Mission 17: six troop carriers shuttle between quadrants 16 and 18.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Missions</h2>
+  <div class="prose"><p>Every mission header sets a category, a number required, a target quadrant and a time byte. The time byte is a limit in hours only when it is 15 or more; values 1–3 switch the clock off entirely.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th class="n">#</th><th>Category</th><th class="n">Required</th><th class="n">Quadrant</th><th class="n">Time limit</th><th>Enemy ships</th></tr></thead>
+    <tbody>{{MISSIONS}}</tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Category</th><th>Wins when</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-destroy">Destroy</span></td><td>Ships sunk reaches the number required, or every enemy ship is sunk.</td></tr>
+      <tr><td><span class="tag t-mine">Mine</span></td><td>Mines laid reaches the number required (8 in all three mining missions), then the sub returns to allied waters.</td></tr>
+      <tr><td><span class="tag t-rescue">Rescue</span></td><td>The sub is in the target quadrant, shallower than depth 1,500, beside the island; then it returns to allied waters.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Ships and submarine</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Class</th><th>Names (SHIPLIST)</th><th class="n">Speed</th><th>Armed</th><th class="n">Tonnage</th></tr></thead>
+    <tbody>
+      <tr><td>PT Boat</td><td class="mono">45–64</td><td class="n">30</td><td>yes</td><td class="n">15–20</td></tr>
+      <tr><td>Destroyer</td><td class="mono">65–88</td><td class="n">35</td><td>yes</td><td class="n">820–2,701</td></tr>
+      <tr><td>Freighter</td><td class="mono">0–24</td><td class="n">20</td><td>no</td><td class="n">2,746–9,326</td></tr>
+      <tr><td>Tanker</td><td class="mono">25–34</td><td class="n">20</td><td>no</td><td class="n">2,920–10,090</td></tr>
+      <tr><td>Troop Carrier</td><td class="mono">35–44</td><td class="n">20</td><td>no</td><td class="n">3,132–9,245</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose"><p>A ship takes the first unused name in its class's range, and the "name used" table is saved with the game, so the same hull is never sunk twice. Ships cruise at one shared speed until the sub is detected, then each class switches to its own battle speed. Only classes marked Aggressive in Ship Settings (by default PT boats and destroyers) go after the sub.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Submarine</th><th class="n">Full</th><th>Warning</th></tr></thead>
+    <tbody>
+      <tr><td>Battery</td><td class="n">1,000,000</td><td>"Battery low" at 50,000</td></tr>
+      <tr><td>Fuel</td><td class="n">400,000</td><td>"Fuel low" at 50,000</td></tr>
+      <tr><td>Oxygen</td><td class="n">≈100,000</td><td>"O2 low" at 10,000</td></tr>
+      <tr><td>Depth (hundredths of a foot)</td><td class="n">0 = surfaced</td><td>"Extreme pressure" from 30,000 = 300 ft, the Gato class's test depth</td></tr>
+      <tr><td>Detection</td><td class="n">—</td><td>"We've been detected" above 9,000; decays every tick</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose"><p>Depth is stored in hundredths of a foot. That makes every threshold line up with the manual: oxygen is used below 21 ft, the diesels need 20 ft or less, the radar works above 46 ft and the periscope above 51 ft. The power is electric, off or diesel; diving too deep on diesels, an empty battery or tank, and damage all cut it to "off".</p></div>
+  <div class="callout"><p><strong>A bug in the Submarine Settings dialog.</strong> Each choice is stored as 1, 2 or 3 and used as a multiplier. For Turn Rate the handler stores 3 for "Medium" and 2 for "Fast", so picking Fast gives medium turning and Medium gives the quickest.</p></div>
+  <div class="callout"><p><strong>A second bug, in Ship Settings.</strong> The Tanker row's Battle Speed buttons write the PT Boat byte. Choosing a tanker speed changes the PT boats instead, and the tanker byte stays at 0 in every save, which by the speed formula leaves tankers still once the sub is detected.</p></div>
+</section>
+
+<section>
+  <h2>Torpedoes and damage</h2>
+  <div class="prose"><p>The sub has ten tubes, six in the bow and four in the stern; a stern torpedo runs on the reverse heading. Every ship has hit points: PT boat 37, tanker 39, troop carrier 41, freighter 43, destroyer 45. A torpedo hits when it comes within a radius meant to depend on the target's angle on the bow, from 50 head-on to 200 broadside. <strong>A bug makes that aim irrelevant:</strong> the code reads the course of the ship whose slot number equals the tube number, not the target's. A hit takes</p>
+  <p class="formula">(51 − distance) + (9 − level) × (7 − hull hardness)</p>
+  <p>hit points, so at the default settings one close hit sinks anything. The sub's own damage goes through one routine. It marks one of 14 systems as damaged, the compartments on the control-room screen from periscope to dive planes, and adds the system's number + 1 to a hull total. Above 50 the boat is lost. Ships hunt the sub's <em>last known</em> position, firing guns at a shallow sub (only above level 0) and dropping depth charges on a deep one. Charges are set to the depth where the sub was last seen and have to land within 14 units, so changing depth after being spotted is the best defence; a hit damages a random system. Ships hear the sub (throttle × engine noise, diesels twice as loud) and see it (on the surface or at periscope depth with the periscope up, halved at night). Collisions, mines and deep diving add the rest. Pulling up beside your sub tender refuels, recharges, repairs everything and reloads torpedoes.</p></div>
+</section>
+
+<section>
+  <h2>How the program is built</h2>
+  <div class="prose"><p>Gato started on the PC and the Mac, and the ST version keeps the Mac program almost unchanged. Underneath it is a small layer that imitates the Mac's built-in routines with GEM calls. It has QuickDraw-style rectangles, points and drawing ports, with <code>SetPort</code>, <code>MoveTo</code>, <code>LineTo</code>, <code>FillRect</code> and <code>CopyBits</code>, and a global block laid out byte for byte like the Mac's. There is a home-made menu bar instead of GEM menus, and a Mac-style <code>GetNextEvent</code> built from keyboard and mouse polling. Only the dialog boxes use real GEM dialog calls.</p>
+  <p>The screen is split into nine drawing areas: instruments and radar, a small chart, the damage diagram, the periscope or bridge view, the control panel, and a separate map and mine-control screen. The main loop moves every ship, updates the sub and redraws the view each tick. Time comes from the frame counter, multiplied by 10 with Special › Rapid Sub, and Rapid Sub is switched off automatically while a ship has you spotted.</p>
+  <p>All 402 functions are named and typed in a Ghidra project, with structs for the game state, ships, gauges and menus, and the official Atari names for every GEM, GEMDOS and XBIOS call.</p></div>
+  <div class="callout"><p><strong>Curiosities.</strong> Ctrl + Alt + right Shift + N shows an alert reading "Nancy - I Love You". The periscope sorts its targets by distance through a swap routine that is an empty function, so the list is never actually sorted. Radio messages are also tapped out in Morse code on the sound chip. Enemy ships that run over your mines sink (once a mine has armed, 7,200 ticks after laying), and Special › Radio for help brings the sub tender to you. Electric motors give half the top speed of the diesels. The name table records the date each ship was sunk, which is how the Captain's Log knows. The first 242 bytes of every save are leftover memory from the machine the template save was made on.</p></div>
+</section>
+
+<section>
+  <h2>Saved games</h2>
+  <div class="prose"><p>A save is seven memory blocks written back to back: the 3,658-byte game state (sub, current mission header, eight named enemy ships), then status flags and detection level, hull damage, the eleven Submarine Settings, Ship Settings, the 89-entry name table and the mission clock. They add up to exactly 3,982 bytes, the size of every <code>GAMEn</code> file.</p></div>
+</section>
+
+<section>
+  <h2>Tools</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Script</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><code>tools/fat.py</code></td><td>Lists and extracts a FAT12 disk image</td></tr>
+      <tr><td><code>tools/neo.py</code></td><td>Converts NEOchrome pictures to PNG</td></tr>
+      <tr><td><code>tools/gato_dump.py</code></td><td>Ships and missions to CSV, vector pictures to SVG, save summaries</td></tr>
+      <tr><td><code>tools/gato_maps.py</code></td><td>Draws every mission's routes on the quadrant grid</td></tr>
+      <tr><td><code>tools/gato_save.py</code></td><td>Shows a saved game and edits named fields byte-exactly</td></tr>
+      <tr><td><code>tools/gato_mission.py</code></td><td>Exports a mission as JSON and writes an edited one back into a copy of <code>M</code></td></tr>
+      <tr><td><code>tools/rsc_dump.py</code></td><td>Lists every menu and dialog object in a GEM resource file</td></tr>
+      <tr><td><code>tools/lcrun.sh</code></td><td>Runs an Atari compiler under Hatari for fingerprinting</td></tr>
+      <tr><td><code>tools/ghidra_labels.py</code></td><td>Names and comments every function and global in a running Ghidra</td></tr>
+      <tr><td><code>tools/ghidra_header.py</code></td><td>Exports every type, prototype and global as <code>gato.h</code></td></tr>
+      <tr><td><code>tools/ghidra_types.py</code></td><td>GEM, Lattice and game structs and enums, prototypes, and the official name on every OS call</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Still open</h2>
+  <ul class="prose">
+    <li>Whether edited saves and missions load correctly in the game; both editors have only been checked for byte-exact round trips.</li>
+  </ul>
+</section>
+
+<footer>Reverse-engineered from a private copy of the disk. Addresses refer to the text segment of <code>GATO.PRG</code>. Gato is © 1986 Spectrum HoloByte; this page describes file formats and behaviour and contains none of the game's code or artwork.</footer>
+</div>

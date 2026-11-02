@@ -1,0 +1,51 @@
+####################################
+#                                  #
+# Standard C MENU+ info file       #
+#                                  #
+# Copyright (c) 1986 Metacomco plc #
+#                                  #
+####################################
+#
+# Tools menu item definitions
+#
+# Form: <item name> = <command line definition>
+#
+
+TOOLS
+
+EDIT           =  ED {path}\{file}.{type}
+COMPILE        =  LC1 {phase1_opts} {path}\{file} ? CONT : WAIT
+                  LC2 {phase2_opts} {path}\{file} ? QUIT : WAIT
+LINK           =  LINK {path}\{file} {linker_opts} ? WAIT : WAIT
+COMPILE+LINK   =  LC1 {phase1_opts} {path}\{file} ? CONT : WAIT
+                  LC2 {phase2_opts} {path}\{file} ? CONT : WAIT
+                  LINK {path}\{file} {linker_opts} ? WAIT : WAIT
+DEVELOP        =  ED {path}\{file}.{type} {path}\{file}.LST ? CONT : QUIT
+                  LC1 >{path}\{file}.LST {phase1_opts} {path}\{file} ? CONT : WAIT,LOOP
+                  LC2 >>{path}\{file}.LST {phase2_opts} {path}\{file} ? QUIT : QUIT
+RUN PROGRAM    =  {path}\{file} {run_opts} ? WAIT : WAIT
+
+#
+# File menu item definitions
+#
+# Form: <item name> = <file pattern>
+#
+
+FILE
+
+Choose     =  *.*
+Choose C   =  *.C
+
+#
+# Option menu item definitions
+#
+# Form: <option name> = <initial value>
+#
+
+OPTIONS
+
+PHASE1_OPTS   = -n
+PHASE2_OPTS   =
+LINKER_OPTS   = -with {command_dir}\CGEM -debug -nolist
+RUN_OPTS      =
+
