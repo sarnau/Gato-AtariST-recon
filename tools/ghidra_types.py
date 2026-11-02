@@ -55,7 +55,7 @@ STRUCTS = [
                                    (0x30, "char[80]", "p_resrvd1"), (0x80, "char[128]", "p_cmdlin")]),
     # Lattice C 3.0x
     ("/Lattice", "FILE", 24, [(0, "char*", "_ptr"), (4, "s32", "_rcnt"), (8, "s32", "_wcnt"),
-                              (12, "char*", "_base"), (16, "u8", "_flag"), (17, "s8", "_file"),
+                              (12, "char*", "_base"), (16, "IoFlags", "_flag"), (17, "s8", "_file"),
                               (18, "s32", "_size"), (22, "char", "_cbuff")]),
     ("/Lattice", "DFILE", 8, [(0, "void*", "handler"), (4, "s32", "fh")]),
     ("/Lattice", "UFB", 6, [(0, "UfbFlags", "ufbflg"), (1, "UfbType", "ufbtyp"), (2, "DFILE*", "ufbfh")]),
@@ -133,6 +133,8 @@ ENUMS = [
     ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
                                  "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
     ("/GATO/Toolbox", "PosMode", 4, {"fsAtMark": 0, "fsFromStart": 1, "fsFromLEOF": 2, "fsFromMark": 3}),   # Mac File Manager positioning modes, SetFPos
+    ("/Lattice", "CtypeFlags", 1, {"_NONE": 0, "_U": 1, "_L": 2, "_N": 4, "_S": 8, "_P": 0x10, "_C": 0x20, "_B": 0x40, "_X": 0x80}),   # _ctype[] bits, Lattice CTYPE.H (_NONE is ours, so a zero test reads as such)
+    ("/Lattice", "IoFlags", 1, {"_IO_NONE": 0, "_IOREAD": 1, "_IOWRT": 2, "_IONBF": 4, "_IOMYBUF": 8, "_IOEOF": 0x10, "_IOERR": 0x20, "_IOLBF": 0x40, "_IORW": 0x80}),   # FILE._flag, Lattice STDIO.H (one byte in this older Lattice; _IO_NONE is ours: 0 marks a free _iob slot)
     ("/Lattice", "Errno", 4, {"EOSERR": -1, "EPERM": 1, "ENOENT": 2, "ESRCH": 3, "EINTR": 4, "EIO": 5, "ENXIO": 6, "E2BIG": 7, "ENOEXEC": 8, "EBADF": 9, "ECHILD": 10, "EAGAIN": 11, "ENOMEM": 12, "EACCES": 13, "EFAULT": 14, "ENOTBLK": 15, "EBUSY": 16, "EEXIST": 17, "EXDEV": 18, "ENODEV": 19, "ENOTDIR": 20, "EISDIR": 21, "EINVAL": 22, "ENFILE": 23, "EMFILE": 24, "ENOTTY": 25, "ETXTBSY": 26, "EFBIG": 27, "ENOSPC": 28, "ESPIPE": 29, "EROFS": 30, "EMLINK": 31, "EPIPE": 32, "EDOM": 33, "ERANGE": 34}),   # errno values, Lattice ERROR.H
     ("/Lattice", "UfbType", 1, {"D_DISK": 0, "D_CON": 1, "D_PRN": 2, "D_AUX": 3, "D_NULL": 4}),   # UFB.ufbtyp, Lattice IOS1.H
     ("/Lattice", "UfbFlags", 1, {"UFB_AP": 8, "UFB_NT": 0x10, "UFB_WA": 0x20, "UFB_RA": 0x40, "UFB_OP": 0x80}),   # UFB.ufbflg, Lattice IOS1.H (MSDOS1 values)
@@ -385,7 +387,7 @@ AES = {
 LATTICE = {
     0x101C2: ("_XCEXIT", "void _XCEXIT(int code)"),
     0x13166: ("main", "void main(int argc, char **argv)"),
-    0x250D6: ("_main", "void _main(char *cmdline)"),
+    0x250D6: ("_main", "void _main(char *line)"),
     0x252B2: ("puts", "int puts(char *s)"),
     0x25344: ("fputs", "int fputs(char *s, FILE *fp)"),
     0x2539E: ("setbuf", "int setbuf(FILE *fp, char *buf)"),
@@ -678,6 +680,8 @@ GAME = {
 # (address, name, type, comment)
 GLOBALS = [
     # previously untyped globals
+    (0x2999A, "_iname", "char[32]", "stdin redirection file name (from '<name' on the command line), as in Lattice's _MAIN.C"),
+    (0x299BA, "_oname", "char[32]", "stdout redirection file name (from '>name', or '>>name' kept as '>name' to append), as in Lattice's _MAIN.C"),
     (0x2A5A2, "_devtab", "DEVNAME[24]", "Device names that open() recognises (con:, prn:/lst:/lpt:/lpt1:, aux:/com:/com1:/rdr:/pun:, nul:/null:, each in lower and upper case) and the UFB type each one gets. Our name: Lattice's headers don't declare this table"),
     (0x299EE, "_basepage", "BASEPAGE*", None),
     (0x29A6C, "_heap_size", "s32", None),
@@ -728,7 +732,7 @@ GLOBALS = [
     (0x2A8DE, "_fmode", "s32", "Default stdio mode for freopen"),
     (0x2E2F4, "_os_sp", "s32", "Stack pointer saved by gemdos/bios/xbios around the trap"),
     (0x2A7BE, "_bufsiz", "s32", "stdio buffer size"),
-    (0x2A7D6, "_ctype", "u8[257]", "Lattice character class table, indexed by c + 1"),
+    (0x2A7D6, "_ctype", "CtypeFlags[257]", "Lattice character class table, indexed by c + 1"),
     (0x2A8DA, "_nufbs", "s32", "Number of level-1 file slots"),
     (0x2DF6C, "_argc", "s32", None),
     (0x2DF70, "_argv", "char*[32]", None),

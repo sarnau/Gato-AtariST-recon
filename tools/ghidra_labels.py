@@ -466,7 +466,7 @@ LOCALS = {
     0x12D68: {'iVar1': 'island_y', 'local_10': 'course_int', 'local_14': 'rel_bearing'},
     0x1300E: {'iVar1': 'gap'},
     0x1310A: {'iVar1': 'pic_w', 'iVar2': 'pic_h', 'iVar3': 'slot', 'local_14': 'r', 'local_18': 'width'},
-    0x150D6: {'cVar1': 'c', 'ppcVar2': 'argp', 'local_12': 'out'},
+    0x150D6: {'cVar1': 'c', 'ppcVar2': 'argp', 'local_12': 'out_fp', 'out': 'out_fp', 'fp': 'in_fp', 'fp_00': 'err_fp'},   # _main, names after Lattice's _MAIN.C
     0x152B2: {'cVar1': 'c', 'pcVar2': 'p'},
     0x15344: {'pcVar1': 'p', 'cVar2': 'c', 'iVar3': 'cnt', 'local_c': 'ret'},
     0x1539E: {'bVar1': 'flag'},

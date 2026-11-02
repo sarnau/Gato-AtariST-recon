@@ -268,6 +268,18 @@ typedef enum FMD_MODE {
     FMD_FINISH=3
 } FMD_MODE;
 
+typedef enum CtypeFlags {
+    _NONE=0,
+    _U=1,
+    _L=2,
+    _N=4,
+    _S=8,
+    _P=16,
+    _C=32,
+    _B=64,
+    _X=128
+} CtypeFlags;
+
 typedef enum OpenFlags {
     O_RDONLY=0,
     O_WRONLY=1,
@@ -347,6 +359,18 @@ typedef enum Errno {
 } Errno;
 
 typedef struct FILE FILE, *PFILE;
+
+typedef enum IoFlags {
+    _IO_NONE=0,
+    _IOREAD=1,
+    _IOWRT=2,
+    _IONBF=4,
+    _IOMYBUF=8,
+    _IOEOF=16,
+    _IOERR=32,
+    _IOLBF=64,
+    _IORW=128
+} IoFlags;
 
 typedef enum SeekWhence {
     SEEK_SET=0,
@@ -937,7 +961,7 @@ struct FILE {
     int _rcnt;
     int _wcnt;
     char *_base;
-    byte _flag;
+    enum IoFlags _flag;
     sbyte _file;
     int _size;
     char _cbuff;
@@ -1408,7 +1432,7 @@ struct ShipListEntry {
 /* 00023c7c */ void draw_view_mask_2(void);
 /* 000242f8 */ void draw_view_mask_3(void);
 /* 0002499c */ void draw_view_mask_4(void);
-/* 000250d6 */ void _main(char * cmdline);
+/* 000250d6 */ void _main(char * line);
 /* 000252b2 */ int puts(char * s);
 /* 00025344 */ int fputs(char * s, FILE * fp);
 /* 0002539e */ int setbuf(FILE * fp, char * buf);
@@ -1606,6 +1630,8 @@ struct ShipListEntry {
 /* 00029572 */ extern short intout[256];
 /* 00029772 */ extern short ptsout[256];
 /* 00029972 */ extern short global[15];
+/* 0002999a */ extern char _iname[32];
+/* 000299ba */ extern char _oname[32];
 /* 000299da */ extern int _heap_start;
 /* 000299de */ extern int _brk;
 /* 000299e2 */ extern int _brk_left;
@@ -1649,7 +1675,7 @@ struct ShipListEntry {
 /* 0002a7ca */ extern int _mfree;
 /* 0002a7ce */ extern int _mfree_units;
 /* 0002a7d2 */ extern int _iomode;
-/* 0002a7d6 */ extern byte _ctype[257];
+/* 0002a7d6 */ extern CtypeFlags _ctype[257];
 /* 0002a8da */ extern int _nufbs;
 /* 0002a8de */ extern int _fmode;
 /* 0002a8e2 */ extern ulong _stack_size;
