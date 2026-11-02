@@ -84,7 +84,7 @@ STRUCTS = [
                                 (34, "s32[21]", "waypoint_x"), (118, "s32[21]", "waypoint_y"), (202, "s32", "x"),
                                 (206, "s32", "y"), (218, "s32", "course"), (222, "s16", "x10"), (224, "s16", "y10"),
                                 (226, "s16", "echo_x"), (228, "s16", "echo_y"), (230, "s16", "echo_timer"),
-                                (232, "ShipClass", "ship_class"), (233, "u8", "armed"), (234, "u32", "name_index"),
+                                (232, "ShipClass", "ship_class"), (233, "u8", "armed"), (234, "ShipName", "name_index"),
                                 (238, "s32", "speed")]),
     ("/GATO", "TubeSlot", 38, [(0, "u8", "active"), (1, "u8", "is_mine"), (2, "s16", "x10"), (4, "s16", "y10"),
                                (10, "s32", "heading"), (14, "s32", "speed"), (18, "s32", "x"), (22, "s32", "y")]),
@@ -127,6 +127,10 @@ ENUMS = [
     ("/GATO", "ShipClass", 1, {"PT_BOAT": 0, "DESTROYER": 1, "FREIGHTER": 2, "TROOP_CARRIER": 3, "TANKER": 4,
                                "SUB_TENDER": 5}),
     ("/GATO", "MissionCategory", 1, {"MISSION_DESTROY": 1, "MISSION_RESCUE": 2, "MISSION_MINE": 3}),
+    # do_ctrl_key's switch value: offset of the matching ctrl_key_table entry + 8
+    ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
+                                 "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
+    ("/GATO/Toolbox", "UpdateRequest", 4, {"UPDATE_NONE": 0, "UPDATE_REQUESTED": 1}),
     ("/GATO", "GameRunState", 1, {"GAME_RUNNING": 0, "GAME_SUSPENDED": 1}),
     ("/GATO", "SubStatus", 1, {"SUB_LOST": 0, "SUB_AFLOAT": 3}),
     ("/GATO", "TaskState", 1, {"TASK_IN_PROGRESS": 0, "TASK_DONE": 1}),
@@ -184,6 +188,41 @@ ENUMS = [
                                    "NOT_D": 10, "S_OR_NOTD": 11, "NOT_S": 12, "NOTS_OR_D": 13, "NOT_SANDD": 14,
                                    "ALL_BLACK": 15}),
 ]
+
+
+
+def ship_name_enum():
+    """SHIPLIST index -> name, as enum members: type prefix + the name in capitals (from decoded/ships.csv)."""
+    import csv
+    import os
+    import re
+    prefix = {"Freighter": "FR", "Tanker": "TK", "Troop Carrier": "TC", "PT Boat": "PT", "Destroyer": "DD"}
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "decoded", "ships.csv")
+    members = {"SHIP_NONE": -1}
+    for row in csv.DictReader(open(path)):
+        name = "%s_%s" % (prefix[row["type_name"]], re.sub(r"[^A-Z0-9]+", "_", row["name"].upper()).strip("_"))
+        base, n = name, 2
+        while name in members:
+            name, n = "%s_%d" % (base, n), n + 1
+        members[name] = int(row["index"])
+    return members
+
+
+ENUMS.append(("/GATO", "ShipName", 4, ship_name_enum()))
+
+
+def view_object_enum():
+    """What the periscope list shows: pictures[value + 18]. Ships are class * 12 + aspect (30-degree steps),
+    islands 72 + island number (island i lies in quadrant ISLAND_QUADRANTS[i])."""
+    classes = ["PT", "DESTROYER", "FREIGHTER", "TROOP_CARRIER", "TANKER", "SUB_TENDER"]
+    island_quadrants = [2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18, 19]
+    members = {"VIEW_NONE": -1}
+    members.update({"VIEW_%s_%03d" % (c, a * 30): k * 12 + a for k, c in enumerate(classes) for a in range(12)})
+    members.update({"VIEW_ISLAND_Q%d" % q: 72 + i for i, q in enumerate(island_quadrants)})
+    return members
+
+
+ENUMS.append(("/GATO", "ViewObject", 4, view_object_enum()))
 
 # ---------------------------------------------------------------- functions
 # address: (name, prototype). The prototype's name is ignored by Ghidra.
@@ -594,7 +633,7 @@ GAME = {
     0x225E6: (None, "void read_mission_header(MissionHeader *hdr, int mission)"),
     0x22650: (None, "void load_mission(MissionHeader *hdr, ShipSlot *ships, int mission)"),
     0x226D4: (None, "void assign_ship_name(ShipSlot *ship)"),
-    0x227B4: (None, "ShipClass class_of_shiplist_index(int index)"),
+    0x227B4: (None, "ShipClass class_of_shiplist_index(ShipName index)"),
     0x2282A: (None, "void read_ship_slot(ShipSlot *ship, int mission, int slot)"),
 }
 
@@ -633,6 +672,7 @@ GLOBALS = [
     (0x2E254, "_dfiles", "DFILE[20]", "Level-0 file handles"),
     (0x2E2F8, "_ufbs", "UFB[20]", "Level-1 file table"),
     (0x2BACE, "g_damaged_systems", "u8[14]", None),
+    (0x299F6, "update_pending", "UpdateRequest", "Set by dialogs and full-screen pages when they close; GetNextEvent then returns an update event and clears it"),
     (0x29F5C, "menu_game", "MenuId", None),
     (0x29F60, "menu_reports", "MenuId", None),
     (0x29F64, "menu_settings", "MenuId", None),
@@ -694,7 +734,8 @@ GLOBALS = [
     (0x2CF40, "tube_rects", "Rect[11]", "Tube buttons 1-10 on the control panel; index 0 unused"),
     (0x2CF98, "stern_doors_rect", "Rect", "Button that opens/closes the stern torpedo doors"),
     (0x2CFA0, "bow_doors_rect", "Rect", "Button that opens/closes the bow torpedo doors"),
-    (0x2D16E, "pictures", "Picture[102]", "SHIPS.GEP pictures and their mirrored copies"),
+    (0x2D16E, "chart_pictures", "Picture[18]", "Islands seen from above, for the quadrant chart (SHIPS.GEP 54-65 in 12 of the 18 slots)"),
+    (0x2D3AE, "view_pictures", "Picture[84]", "Periscope pictures, indexed by ViewObject: 12 aspects per ship class (SHIPS.GEP 0-41 plus mirrored copies), then 12 island skylines (SHIPS.GEP 42-53)"),
     (0x2DE2E, "pic_c1", "Picture", "C1.GEX"),
     (0x2DE4E, "pic_c2", "Picture", "C2.GEX"),
     (0x2CE34, "panel_zones", "Rect[5]", "Control-panel click zones: 0 tubes, 1 throttle, 2 helm, 3 periscope, 4 power (click_control_panel)"),
@@ -727,6 +768,7 @@ GLOBALS = [
     (0x2D126, "helm_centre_pos", "Rect", "Where the centre button is drawn"),
     (0x2DE6E, "mine_rects", "Rect[11]", "Mine buttons 1-10 on the mine-control screen; index 0 unused"),
     (0x2DEC6, "mines_left_rect", "Rect", "MINES LEFT counter on the mine-control screen"),
+    (0x2DF26, "view_object", "ViewObject[10]", "Periscope list: what each entry shows (drawn as pictures[value + 18])"),
     (0x2DF4E, "view_count", "s32", None),
     (0x2BB06, "g_battle_speed", "u8[5]", None),
     (0x2BB0B, "g_aggressive", "u8[5]", None),
@@ -802,6 +844,9 @@ import ghidra.program.model.pcode.HighFunctionDBUtil;
 import ghidra.program.database.SpecExtension;
 import ghidra.program.model.pcode.JumpTable;
 import ghidra.app.cmd.function.CreateFunctionCmd;
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.program.model.pcode.HighFunction;
+import ghidra.program.model.pcode.HighSymbol;
 import java.util.*;
 
 public class GatoTypes extends GhidraScript {
@@ -933,6 +978,39 @@ public class GatoTypes extends GhidraScript {
     for (Address d : dests) rm.addMemoryReference(jmp, d, RefType.COMPUTED_JUMP, SourceType.USER_DEFINED, CodeUnit.MNEMONIC);
     new JumpTable(jmp, dests, true, 0).writeOverride(f);
     CreateFunctionCmd.fixupFunctionBody(currentProgram, f, monitor);
+  }
+
+  // Give a decompiler local variable a type (by its current name).
+  void retype_local(long funcAddr, String name, String type) throws Exception {
+    Function f = getFunctionAt(toAddr(funcAddr));
+    DecompInterface di = new DecompInterface();
+    di.openProgram(currentProgram);
+    HighFunction hf = di.decompileFunction(f, 60, monitor).getHighFunction();
+    Iterator<HighSymbol> it = hf.getLocalSymbolMap().getSymbols();
+    while (it.hasNext()) {
+      HighSymbol hs = it.next();
+      if (hs.getName().equals(name)) {
+        HighFunctionDBUtil.updateDBVariable(hs, null, T(type), SourceType.USER_DEFINED);
+        return;
+      }
+    }
+    println("retype_local: no local " + name + " in " + f.getName());
+  }
+
+  // Rename a decompiler local whose current name starts with prefix (e.g. "CVar").
+  void rename_local(long funcAddr, String prefix, String name) throws Exception {
+    Function f = getFunctionAt(toAddr(funcAddr));
+    DecompInterface di = new DecompInterface();
+    di.openProgram(currentProgram);
+    HighFunction hf = di.decompileFunction(f, 60, monitor).getHighFunction();
+    Iterator<HighSymbol> it = hf.getLocalSymbolMap().getSymbols();
+    while (it.hasNext()) {
+      HighSymbol hs = it.next();
+      if (hs.getName().startsWith(prefix)) {
+        HighFunctionDBUtil.updateDBVariable(hs, name, null, SourceType.USER_DEFINED);
+        return;
+      }
+    }
   }
 
   void glob(long addr, String name, String ty, String comment) throws Exception {
@@ -1082,6 +1160,8 @@ def body_rest():
     out.append('lattice_switch(0x11276L, 0x1127AL, new String[]{"VDI 11 GDP: v_bar, v_arc, v_circle, ...", "VDI 129 vs_clip", "VDI 114 vr_recfl", "VDI 113 vsl_udsty", "VDI 112 vsf_udpat", "VDI 108 vsl_ends", "VDI 107 vst_point", "VDI 106 vst_effects", "VDI 104 vsf_perimeter", "VDI 39 vst_alignment", "VDI 32 vswr_mode", "VDI 25 vsf_color", "VDI 24 vsf_style", "VDI 23 vsf_interior", "VDI 22 vst_color", "VDI 21 vst_font", "VDI 20 vsm_color", "VDI 19 vsm_height", "VDI 18 vsm_type", "VDI 17 vsl_color", "VDI 16 vsl_width", "VDI 15 vsl_type", "VDI 14 vs_color", "VDI 13 vst_rotation", "VDI 12 vst_height", "VDI 9 v_fillarea", "VDI 8 v_gtext", "VDI 7 v_pmarker", "VDI 6 v_pline"}, "metafile_op_table");')
     # gemdosw pushes 'nwords' argument words by jumping into a run of 8 move.w pushes at (7 - nwords) * 4
     out.append('computed_jump(0x26F9AL, new long[]{0x26F9EL, 0x26FA2L, 0x26FA6L, 0x26FAAL, 0x26FAEL, 0x26FB2L, 0x26FB6L, 0x26FBAL});')
+    out.append('retype_local(0x1FB28L, "case_off", "CtrlKeyCase");')
+    out.append('rename_local(0x1FB28L, "CVar", "next_case");')
     out.append('println("globals done");')
     for disp, calls in OS_CALLS.items():
         addr, enum = DISPATCHERS[disp]

@@ -97,7 +97,7 @@ FUNCTIONS = {
     0x10F1C: ("do_menu_command", "Menu dispatcher"),
     0xEF70: ("do_content_click", "Mouse click in a window"),
     0xF1DC: ("click_control_panel", "Click on the control panel: speed, rudder, dive, tubes"),
-    0xFB28: ("do_ctrl_key", "Ctrl+key shortcuts (jump table)"),
+    0xFB28: ("do_ctrl_key", "Ctrl+key shortcuts: searches ctrl_key_table from the end for the key and selects that menu item (if it isn't greyed out). case_off is the entry offset + 8, typed as CtrlKeyCase; in 'case_off - CTRL_D' the CTRL_D is just the 8-byte entry size"),
     0xFCDA: ("do_key_command", "Keyboard commands: speed, rudder, dive, periscope, radar, tubes, charts"),
     # --- sub simulation
     0x3766: ("sub_speed", "Target speed = throttle x 495, less 10% for torpedo doors open at the moving end, 50% on electric, 5% for a raised periscope below 14 ft; a shoal quarters it (aground), an island wrecks the sub"),
@@ -235,7 +235,7 @@ FUNCTIONS = {
     0x113EA: ("tender_resupply", "Refuel, recharge, repair all systems, choose loadout again and reload torpedoes"),
     0x11610: ("xo_report", "Executive Officer's status report"),
     0x12650: ("load_mission", "Read one 2200-byte record from M"),
-    0x126D4: ("assign_ship_name", "First unused SHIPLIST name in the class's range"),
+    0x126D4: ("assign_ship_name", "First unused SHIPLIST name in the class's range, wrapping to the start of the list. name is a ShipName, so its '+ FR_ASAHI_MARU' is just + 1 and 'DD_UMIKAZE|FR_ASAHI_MARU' is 89, the number of names"),
     0x127B4: ("class_of_shiplist_index", None),
 }
 
@@ -371,7 +371,7 @@ GLOBALS = {
 # Decompiler local names, per function (text offset): {current name: new name}.
 # These follow Ghidra's own local names, so they only apply to an unchanged decompilation.
 LOCALS = {
-    0xFB28: {"iVar1": "off", "iVar2": "case_off", "local_c": "unused"},
+    0xFB28: {"iVar2": "case_off", "local_c": "unused"},   # the loop value is named by ghidra_types.py
     0x26C4: {'acStack_76': 'item_text', 'local_44': 'hilite_item', 'bVar1': 'chosen', 'local_18': 'left', 'local_20': 'right', 'local_24': 'bottom', 'local_1c': 'top', 'local_2c': 'x', 'local_30': 'y', 'local_34': 'item'},
     0x10774: {'local_146': 'key', 'local_18': 'sunk_count', 'local_14': 'shown', 'local_10': 'total_tons', 'local_c': 'line', 'buf': 'rec', 'acStack_3c': 'rec_name', 'buf3': 'date_text', 'buf2': 'text'},
     0x972C: {'local_15': 'm1', 'local_16': 'm2', 'local_17': 'd1', 'local_14': 'key1', 'local_10': 'key2', 'local_c': 'key3'},

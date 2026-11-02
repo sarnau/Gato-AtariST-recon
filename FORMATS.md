@@ -132,12 +132,17 @@ Coordinates are in a ~0–12,800 virtual space, with y pointing down.
 
 Output: one SVG per picture in `decoded/shapes/`.
 
-**How the game uses SHIPS.GEP** *(load_pictures, copy_pictures)*. Each picture goes to a slot in a 102-entry table, `pictures[]`:
-- **Ships:** the periscope shows `pictures[18 + class × 12 + aspect]`. The aspect is the ship's course relative to the line of sight in 30° steps, 0 = heading away, 6 = coming towards you. Classes are 0 PT boat, 1 destroyer, 2 freighter, 3 troop carrier, 4 tanker, 5 subtender.
+**How the game uses SHIPS.GEP** *(load_pictures, copy_pictures)*. The pictures go into two tables:
+- `view_pictures[84]`: what the periscope draws, indexed by a `ViewObject`.
+- `chart_pictures[18]`: the islands seen from above, for the quadrant chart.
+
+The details:
+- **Ships:** the periscope shows `view_pictures[class × 12 + aspect]`. The aspect is the ship's course relative to the line of sight in 30° steps, 0 = heading away, 6 = coming towards you. Classes are 0 PT boat, 1 destroyer, 2 freighter, 3 troop carrier, 4 tanker, 5 subtender.
   - The file holds 7 views per class: aspect 0, then 6–11 (180°–330°).
   - The game builds aspects 1–5 by mirroring aspects 11–7.
   - The destroyer is the exception: its pictures #7–13 are aspects 0, 3, 6, 7, 8, 10 and 11, and the rest are mirrored.
-- **Islands:** the 12 islands lie in quadrants 2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18 and 19, in that order. Pictures 42–53 are their skylines, which go to `pictures[90..101]`. Pictures 54–65 are the views from above, used on the quadrant chart.
+- **Islands:** the 12 islands lie in quadrants 2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18 and 19, in that order (`island_rects` and `island_quadrants` use the same order). Pictures 42–53 are their skylines, which go to `view_pictures[72..83]`; the periscope lists an island as 72 + its number. Pictures 54–65 are the views from above, in 12 of the 18 `chart_pictures` slots.
+- **The periscope list** (`view_object[10]`) holds these `ViewObject` values, named `VIEW_PT_000` … `VIEW_SUB_TENDER_330` and `VIEW_ISLAND_Q2` … `VIEW_ISLAND_Q19`. It has only 10 entries; nothing in the code stops it overflowing if more than 10 ships and islands are in view at once.
 
 `decoded/gallery.html` labels every picture this way.
 

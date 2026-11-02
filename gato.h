@@ -260,6 +260,11 @@ typedef struct QDGlobals QDGlobals, *PQDGlobals;
 
 typedef struct GrafPort GrafPort, *PGrafPort;
 
+typedef enum UpdateRequest {
+    UPDATE_NONE=0,
+    UPDATE_REQUESTED=1
+} UpdateRequest;
+
 typedef struct Menu Menu, *PMenu;
 
 typedef struct MenuItem MenuItem, *PMenuItem;
@@ -276,7 +281,113 @@ typedef enum MissionCategory {
     MISSION_MINE=3
 } MissionCategory;
 
+typedef enum ShipName {
+    SHIP_NONE=-1,
+    FR_AIYO_MARU=0,
+    FR_ASAHI_MARU=1,
+    FR_ASAKA_MARU=2,
+    FR_ASOSAN_MARU=3,
+    FR_AWATA_MARU=4,
+    FR_BUYU_MARU=5,
+    FR_FUJIKAWA_MAR=6,
+    FR_GOSHU_MARU=7,
+    FR_HAVRE_MARU=8,
+    FR_HIROKAWA_MAR=9,
+    FR_HORAI_MARU=10,
+    FR_KAGA_MARU=11,
+    FR_KIMIKAWA_MAR=12,
+    FR_KIMISHIMA_MA=13,
+    FR_KINUGAWA_MAR=14,
+    FR_KOBE_MARU=15,
+    FR_NAGARA_MARU=16,
+    FR_NAGOYO_MARU=17,
+    FR_NICHIYU_MARU=18,
+    FR_SAGARA_MARU=19,
+    FR_SANUKI_MARU=20,
+    FR_SHINKO_MARU=21,
+    FR_TAKCHICHO_MA=22,
+    FR_TAKAO_MARU=23,
+    FR_YAMAURA_MARU=24,
+    TK_GENYO_MARU=25,
+    TK_GOYO_MARU=26,
+    TK_HONAN_MARU=27,
+    TK_KOKUYO_MARU=28,
+    TK_KYOKUTO_MARU=29,
+    TK_NARUTO_MARU=30,
+    TK_TATEKAWA_MAR=31,
+    TK_TEIYO_MARU=32,
+    TK_TOHO_MARU=33,
+    TK_YOSHIDA_MARU=34,
+    TC_AYATOSAN=35,
+    TC_FUKU=36,
+    TC_KEISHO=37,
+    TC_SAKITO=38,
+    TC_YAMAYURI=39,
+    TC_KAMOI=40,
+    TC_TSUKINADA=41,
+    TC_SATURA=42,
+    TC_NOJIMA=43,
+    TC_IKUSHIMA=44,
+    PT_T14_538=45,
+    PT_T38_241=46,
+    PT_T14_541=47,
+    PT_T14_543=48,
+    PT_T38_245=49,
+    PT_T14_551=50,
+    PT_T38_253=51,
+    PT_T14_554=52,
+    PT_T14_839=53,
+    PT_T14_843=54,
+    PT_T38_256=55,
+    PT_T38_258=56,
+    PT_T38_261=57,
+    PT_T14_844=58,
+    PT_T38_264=59,
+    PT_T14_846=60,
+    PT_T14_553=61,
+    PT_T38_271=62,
+    PT_T14_848=63,
+    PT_T14_555=64,
+    DD_AKIGUMO=65,
+    DD_AKITSUKI=66,
+    DD_ARARE=67,
+    DD_ASAKAZE=68,
+    DD_HAKAKAZE=69,
+    DD_HAYANAMI=70,
+    DD_HUYO=71,
+    DD_IKAZUCHI=72,
+    DD_INADZUMA=73,
+    DD_KARUKAYA=74,
+    DD_KAZEGUMO=75,
+    DD_KISHINAMI=76,
+    DD_MINATSUKI=77,
+    DD_MINEKAZE=78,
+    DD_NOKAZE=79,
+    DD_NUMAKAZE=80,
+    DD_OKIKAZE=81,
+    DD_OOSHIO=82,
+    DD_SANAE=83,
+    DD_SAZANAMI=84,
+    DD_SHIKINAMI=85,
+    DD_TAMANAMI=86,
+    DD_TANIKAZE=87,
+    DD_UMIKAZE=88
+} ShipName;
+
 typedef struct Throttle Throttle, *PThrottle;
+
+typedef enum CtrlKeyCase {
+    CTRL_D=8,
+    CTRL_V=16,
+    CTRL_M=24,
+    CTRL_S=32,
+    CTRL_L=40,
+    CTRL_T=48,
+    CTRL_E=56,
+    CTRL_R=64,
+    CTRL_Q=72,
+    CTRL_N=80
+} CtrlKeyCase;
 
 typedef struct Flash Flash, *PFlash;
 
@@ -330,6 +441,94 @@ typedef enum SoundSetting {
     SOUND_OFF=0,
     SOUND_ON=1
 } SoundSetting;
+
+typedef enum ViewObject {
+    VIEW_NONE=-1,
+    VIEW_PT_000=0,
+    VIEW_PT_030=1,
+    VIEW_PT_060=2,
+    VIEW_PT_090=3,
+    VIEW_PT_120=4,
+    VIEW_PT_150=5,
+    VIEW_PT_180=6,
+    VIEW_PT_210=7,
+    VIEW_PT_240=8,
+    VIEW_PT_270=9,
+    VIEW_PT_300=10,
+    VIEW_PT_330=11,
+    VIEW_DESTROYER_000=12,
+    VIEW_DESTROYER_030=13,
+    VIEW_DESTROYER_060=14,
+    VIEW_DESTROYER_090=15,
+    VIEW_DESTROYER_120=16,
+    VIEW_DESTROYER_150=17,
+    VIEW_DESTROYER_180=18,
+    VIEW_DESTROYER_210=19,
+    VIEW_DESTROYER_240=20,
+    VIEW_DESTROYER_270=21,
+    VIEW_DESTROYER_300=22,
+    VIEW_DESTROYER_330=23,
+    VIEW_FREIGHTER_000=24,
+    VIEW_FREIGHTER_030=25,
+    VIEW_FREIGHTER_060=26,
+    VIEW_FREIGHTER_090=27,
+    VIEW_FREIGHTER_120=28,
+    VIEW_FREIGHTER_150=29,
+    VIEW_FREIGHTER_180=30,
+    VIEW_FREIGHTER_210=31,
+    VIEW_FREIGHTER_240=32,
+    VIEW_FREIGHTER_270=33,
+    VIEW_FREIGHTER_300=34,
+    VIEW_FREIGHTER_330=35,
+    VIEW_TROOP_CARRIER_000=36,
+    VIEW_TROOP_CARRIER_030=37,
+    VIEW_TROOP_CARRIER_060=38,
+    VIEW_TROOP_CARRIER_090=39,
+    VIEW_TROOP_CARRIER_120=40,
+    VIEW_TROOP_CARRIER_150=41,
+    VIEW_TROOP_CARRIER_180=42,
+    VIEW_TROOP_CARRIER_210=43,
+    VIEW_TROOP_CARRIER_240=44,
+    VIEW_TROOP_CARRIER_270=45,
+    VIEW_TROOP_CARRIER_300=46,
+    VIEW_TROOP_CARRIER_330=47,
+    VIEW_TANKER_000=48,
+    VIEW_TANKER_030=49,
+    VIEW_TANKER_060=50,
+    VIEW_TANKER_090=51,
+    VIEW_TANKER_120=52,
+    VIEW_TANKER_150=53,
+    VIEW_TANKER_180=54,
+    VIEW_TANKER_210=55,
+    VIEW_TANKER_240=56,
+    VIEW_TANKER_270=57,
+    VIEW_TANKER_300=58,
+    VIEW_TANKER_330=59,
+    VIEW_SUB_TENDER_000=60,
+    VIEW_SUB_TENDER_030=61,
+    VIEW_SUB_TENDER_060=62,
+    VIEW_SUB_TENDER_090=63,
+    VIEW_SUB_TENDER_120=64,
+    VIEW_SUB_TENDER_150=65,
+    VIEW_SUB_TENDER_180=66,
+    VIEW_SUB_TENDER_210=67,
+    VIEW_SUB_TENDER_240=68,
+    VIEW_SUB_TENDER_270=69,
+    VIEW_SUB_TENDER_300=70,
+    VIEW_SUB_TENDER_330=71,
+    VIEW_ISLAND_Q2=72,
+    VIEW_ISLAND_Q4=73,
+    VIEW_ISLAND_Q5=74,
+    VIEW_ISLAND_Q6=75,
+    VIEW_ISLAND_Q9=76,
+    VIEW_ISLAND_Q10=77,
+    VIEW_ISLAND_Q11=78,
+    VIEW_ISLAND_Q13=79,
+    VIEW_ISLAND_Q14=80,
+    VIEW_ISLAND_Q16=81,
+    VIEW_ISLAND_Q18=82,
+    VIEW_ISLAND_Q19=83
+} ViewObject;
 
 typedef enum SubStatus {
     SUB_LOST=0,
@@ -400,6 +599,7 @@ typedef enum Daytime {
 } Daytime;
 
 typedef enum MenuId {
+    MENU_NONE=-1,
     MENU_DESK=0,
     MENU_FILE=1,
     MENU_GAME=2,
@@ -672,7 +872,7 @@ struct ShipSlot {
     short echo_timer;
     enum ShipClass ship_class;
     byte armed;
-    uint name_index;
+    enum ShipName name_index;
     int speed;
 };
 
@@ -977,7 +1177,7 @@ struct ShipListEntry {
 /* 00022650 */ void load_mission(MissionHeader * hdr, ShipSlot * ships, int mission);
 /* 000226d4 */ void assign_ship_name(ShipSlot * ship);
 /* 0002277c */ void release_names(void);
-/* 000227b4 */ ShipClass class_of_shiplist_index(int index);
+/* 000227b4 */ ShipClass class_of_shiplist_index(ShipName index);
 /* 0002282a */ void read_ship_slot(ShipSlot * ship, int mission, int slot);
 /* 000228b6 */ void radio_for_help(GameState * gs);
 /* 000228f2 */ void mission_complete(GameState * gs);
@@ -1182,130 +1382,6 @@ struct ShipListEntry {
 /* ---- Globals ---- */
 /* 00000462 */ extern uint _vbclock;
 /* 00000484 */ extern byte conterm;
-/* 00010356 */ extern undefined prt_10356_437f86a4;
-/* 000103de */ extern undefined prt_103de_437f86a4;
-/* 00010de0 */ extern undefined prt_10de0_e6f5424b;
-/* 00010e02 */ extern undefined prt_10e02_e6f5424b;
-/* 000123b4 */ extern undefined prt_123b4_16842be3;
-/* 000123c8 */ extern undefined prt_123c8_16842be3;
-/* 00012bf6 */ extern undefined prt_12bf6_437f86a4;
-/* 00012c08 */ extern undefined prt_12c08_e6f5424b;
-/* 00012c46 */ extern undefined prt_12c46_e6f5424b;
-/* 00012c5a */ extern undefined prt_12c5a_437f86a4;
-/* 00012f5e */ extern undefined prt_12f5e_27e7f833;
-/* 00012fa4 */ extern undefined prt_12fa4_27e7f833;
-/* 00013182 */ extern undefined prt_13182_8b76f115;
-/* 00013198 */ extern undefined prt_13198_e6f5424b;
-/* 000131b8 */ extern undefined prt_131b8_e6f5424b;
-/* 000131d2 */ extern undefined prt_131d2_437f86a4;
-/* 000131ea */ extern undefined prt_131ea_437f86a4;
-/* 000131fa */ extern undefined prt_131fa_437f86a4;
-/* 0001324c */ extern undefined prt_1324c_27e7f833;
-/* 000132a2 */ extern undefined prt_132a2_27e7f833;
-/* 00013348 */ extern undefined prt_13348_27e7f833;
-/* 00014234 */ extern undefined prt_14234_437f86a4;
-/* 000153a4 */ extern undefined prt_153a4_8b76f115;
-/* 00015424 */ extern undefined prt_15424_8b76f115;
-/* 0001563a */ extern undefined prt_1563a_437f86a4;
-/* 000157ee */ extern undefined prt_157ee_437f86a4;
-/* 000164e8 */ extern undefined prt_164e8_27e7f833;
-/* 0001651a */ extern undefined prt_1651a_27e7f833;
-/* 00016538 */ extern undefined prt_16538_437f86a4;
-/* 0001655c */ extern undefined prt_1655c_437f86a4;
-/* 00016580 */ extern undefined prt_16580_437f86a4;
-/* 000165d6 */ extern undefined prt_165d6_27e7f833;
-/* 00017608 */ extern undefined prt_17608_615784ea;
-/* 00017668 */ extern undefined prt_17668_615784ea;
-/* 0001769e */ extern undefined prt_1769e_615784ea;
-/* 000176be */ extern undefined prt_176be_615784ea;
-/* 000176f4 */ extern undefined prt_176f4_615784ea;
-/* 00017714 */ extern undefined prt_17714_615784ea;
-/* 0001774a */ extern undefined prt_1774a_615784ea;
-/* 0001776a */ extern undefined prt_1776a_615784ea;
-/* 000177a0 */ extern undefined prt_177a0_615784ea;
-/* 000177c0 */ extern undefined prt_177c0_615784ea;
-/* 00017862 */ extern undefined prt_17862_615784ea;
-/* 00017898 */ extern undefined prt_17898_615784ea;
-/* 000178b8 */ extern undefined prt_178b8_615784ea;
-/* 000178ee */ extern undefined prt_178ee_615784ea;
-/* 0001790e */ extern undefined prt_1790e_615784ea;
-/* 00017944 */ extern undefined prt_17944_615784ea;
-/* 00017964 */ extern undefined prt_17964_615784ea;
-/* 0001799a */ extern undefined prt_1799a_615784ea;
-/* 000179ba */ extern undefined prt_179ba_615784ea;
-/* 000179de */ extern undefined prt_179de_615784ea;
-/* 000188ce */ extern undefined prt_188ce_8b76f115;
-/* 0001899c */ extern undefined prt_1899c_8b76f115;
-/* 000192de */ extern undefined prt_192de_16842be3;
-/* 0001940a */ extern undefined prt_1940a_16842be3;
-/* 000195e2 */ extern undefined prt_195e2_16842be3;
-/* 00019674 */ extern undefined prt_19674_16842be3;
-/* 00019686 */ extern undefined prt_19686_16842be3;
-/* 000197b0 */ extern undefined prt_197b0_16842be3;
-/* 0001983e */ extern undefined prt_1983e_16842be3;
-/* 000198ea */ extern undefined prt_198ea_16842be3;
-/* 00019984 */ extern undefined prt_19984_16842be3;
-/* 00019a5e */ extern undefined prt_19a5e_16842be3;
-/* 0001a5de */ extern undefined prt_1a5de_615784ea;
-/* 0001a61c */ extern undefined prt_1a61c_615784ea;
-/* 0001c9c6 */ extern undefined prt_1c9c6_615784ea;
-/* 0001ca4e */ extern undefined prt_1ca4e_615784ea;
-/* 0001ca80 */ extern undefined prt_1ca80_615784ea;
-/* 0001cb40 */ extern undefined prt_1cb40_615784ea;
-/* 0001cbca */ extern undefined prt_1cbca_615784ea;
-/* 0001cbfc */ extern undefined prt_1cbfc_615784ea;
-/* 0001cc16 */ extern undefined prt_1cc16_615784ea;
-/* 0001cce8 */ extern undefined prt_1cce8_615784ea;
-/* 0001cd22 */ extern undefined prt_1cd22_437f86a4;
-/* 0001cd32 */ extern undefined prt_1cd32_437f86a4;
-/* 0001cd42 */ extern undefined prt_1cd42_437f86a4;
-/* 0001cdd0 */ extern undefined prt_1cdd0_615784ea;
-/* 0001ce02 */ extern undefined prt_1ce02_615784ea;
-/* 0001f55c */ extern undefined prt_1f55c_615784ea;
-/* 0001f5a4 */ extern undefined prt_1f5a4_615784ea;
-/* 0001fc9c */ extern undefined prt_1fc9c_8b76f115;
-/* 00020864 */ extern undefined prt_20864_16842be3;
-/* 00020876 */ extern undefined prt_20876_16842be3;
-/* 00020bda */ extern undefined prt_20bda_16842be3;
-/* 00020bec */ extern undefined prt_20bec_16842be3;
-/* 000221a4 */ extern undefined prt_221a4_16842be3;
-/* 00022376 */ extern undefined prt_22376_16842be3;
-/* 0002246c */ extern undefined prt_2246c_16842be3;
-/* 000229a6 */ extern undefined prt_229a6_8b76f115;
-/* 000229e0 */ extern undefined prt_229e0_8b76f115;
-/* 000229fe */ extern undefined prt_229fe_8b76f115;
-/* 00022a22 */ extern undefined prt_22a22_8b76f115;
-/* 00022a5a */ extern undefined prt_22a5a_8b76f115;
-/* 00022a78 */ extern undefined prt_22a78_8b76f115;
-/* 00022abc */ extern undefined prt_22abc_8b76f115;
-/* 00023148 */ extern undefined prt_23148_615784ea;
-/* 000231ec */ extern undefined prt_231ec_615784ea;
-/* 0002322e */ extern undefined prt_2322e_615784ea;
-/* 00023436 */ extern undefined prt_23436_615784ea;
-/* 0002346c */ extern undefined prt_2346c_615784ea;
-/* 0002348a */ extern undefined prt_2348a_615784ea;
-/* 000234c0 */ extern undefined prt_234c0_615784ea;
-/* 000234de */ extern undefined prt_234de_615784ea;
-/* 00023514 */ extern undefined prt_23514_615784ea;
-/* 00023532 */ extern undefined prt_23532_615784ea;
-/* 00023568 */ extern undefined prt_23568_615784ea;
-/* 00023586 */ extern undefined prt_23586_615784ea;
-/* 000235a0 */ extern undefined prt_235a0_615784ea;
-/* 00026862 */ extern undefined prt_26862_fa368813;
-/* 00026892 */ extern undefined prt_26892_a17b926a;
-/* 000268cc */ extern undefined prt_268cc_fa368813;
-/* 00026940 */ extern undefined prt_26940_fa368813;
-/* 000269b0 */ extern undefined prt_269b0_954cc13e;
-/* 000269fe */ extern undefined prt_269fe_9348e66e;
-/* 00026af4 */ extern undefined prt_26af4_208dce32;
-/* 00026b48 */ extern undefined prt_26b48_e7dd0a45;
-/* 00026b78 */ extern undefined prt_26b78_1961cfe;
-/* 00026bb4 */ extern undefined prt_26bb4_f87947d4;
-/* 00026bf4 */ extern undefined prt_26bf4_f87947d4;
-/* 00026c3c */ extern undefined prt_26c3c_baaf36ec;
-/* 00026c52 */ extern undefined prt_26c52_f87947d4;
-/* 00026d10 */ extern undefined prt_26d10_f87947d4;
-/* 00026d2c */ extern undefined prt_26d2c_f87947d4;
 /* 0002912e */ extern VDIPB _VDIpb;
 /* 00029142 */ extern AESPB _AESpb;
 /* 0002915a */ extern short contrl[12];
@@ -1320,7 +1396,7 @@ struct ShipListEntry {
 /* 000299ea */ extern int _OSERR;
 /* 000299ee */ extern void *_basepage;
 /* 000299f2 */ extern undefined4 port_count;
-/* 000299f6 */ extern undefined4 update_pending;
+/* 000299f6 */ extern UpdateRequest update_pending;
 /* 00029a6c */ extern void *_heap_size;
 /* 00029f5c */ extern MenuId menu_game;
 /* 00029f60 */ extern MenuId menu_reports;
@@ -1343,8 +1419,8 @@ struct ShipListEntry {
 /* 0002a042 */ extern byte snd_explosion_2[14];
 /* 0002a050 */ extern byte snd_morse_dash[14];
 /* 0002a05e */ extern byte snd_morse_dot[14];
-/* 0002a06c */ extern undefined morse_table;
-/* 0002a098 */ extern undefined atan_table;
+/* 0002a06c */ extern byte morse_table[44];
+/* 0002a098 */ extern short atan_table[91];
 /* 0002a5a2 */ extern undefined g_fsstruct[24];  /* Ghidra type fsstruct */
 /* 0002a69e */ extern char * _devnames;
 /* 0002a6a2 */ extern byte _gemdos_args[176];
@@ -1482,7 +1558,8 @@ struct ShipListEntry {
 /* 0002d116 */ extern Rect helm_up_pos;
 /* 0002d11e */ extern Rect helm_down_pos;
 /* 0002d126 */ extern Rect helm_centre_pos;
-/* 0002d16e */ extern Picture pictures[102];
+/* 0002d16e */ extern Picture chart_pictures[18];
+/* 0002d3ae */ extern Picture view_pictures[84];
 /* 0002de2e */ extern Picture pic_c1;
 /* 0002de4e */ extern Picture pic_c2;
 /* 0002de6e */ extern Rect mine_rects[11];
@@ -1490,8 +1567,8 @@ struct ShipListEntry {
 /* 0002dec6 */ extern Rect mines_left_rect;
 /* 0002ded2 */ extern void *phys_screen;
 /* 0002ded6 */ extern int view_distance[10];
-/* 0002defe */ extern undefined view_bearing;
-/* 0002df26 */ extern undefined view_object;
+/* 0002defe */ extern long view_bearing[10];
+/* 0002df26 */ extern ViewObject view_object[10];
 /* 0002df4e */ extern int view_count;
 /* 0002df52 */ extern char easter_egg_text[26];
 /* 0002df6c */ extern int _argc;

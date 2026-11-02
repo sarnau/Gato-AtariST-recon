@@ -46,6 +46,7 @@ public class GatoHeader extends GhidraScript { public void run() throws Exceptio
   while (it.hasNext()) {
     Symbol s = it.next();
     if (s.getSymbolType() != SymbolType.LABEL || s.getSource() != SourceType.USER_DEFINED) continue;
+    if (!s.isGlobal() || listing.getInstructionAt(s.getAddress()) != null) continue;   // code labels, switch labels
     Data d = listing.getDataAt(s.getAddress());
     String t = (d == null) ? "undefined" : d.getDataType().getDisplayName();
     String decl = t.contains("[") ? t.substring(0, t.indexOf('[')) + " " + s.getName() + t.substring(t.indexOf('['))
