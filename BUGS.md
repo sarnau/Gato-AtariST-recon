@@ -79,6 +79,14 @@ Each ship class takes names from its own range of `SHIPLIST`. When the range is 
 
 Mission › View Current shows the orders as text unless the level is 8 or higher, in which case it calls `stub_a` and shows the text only if that returns non-zero. `stub_a` is a bare `rts`, so the "result" is whatever is left in D0, which is still the level (8 or 9). The text is therefore always shown. Only Mission › New Mission really plays the orders as Morse without text from level 8 *(start_mission)*.
 
+### Lattice runtime: dcreat returns the file handle, not the file
+
+*dcreat, 0x16918*
+
+The C library's level 0 `dcreat` allocates a `DFILE`, creates the file with GEMDOS `Fcreate`, and stores the handle and the `_file_io` handler in the `DFILE`. But it returns with D0 still holding the GEMDOS handle (`return (DFILE *)handle;`), so the caller gets a small integer instead of the `DFILE *` and the `DFILE` itself is lost. `open()` calls it whenever a file has to be created (`O_CREAT` or `O_TRUNC` with no existing file), and the next read or write through that `UFB` would jump through a bogus pointer.
+
+The game never gets there: it opens its files with `O_RAW|O_RDWR` and no create flag, so a save can only overwrite an existing `GAMEn`. The only route is the start-up code's `>file` redirection of stdout to a new file, which `_main` opens with `freopen(..., "w")`.
+
 ### SetFPos: fsAtMark seeks from the start
 
 *SetFPos, 0x2354*

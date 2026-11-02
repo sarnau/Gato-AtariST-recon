@@ -308,6 +308,44 @@ typedef struct DFILE DFILE, *PDFILE;
 
 typedef struct DEVNAME DEVNAME, *PDEVNAME;
 
+typedef enum Errno {
+    EOSERR=-1,
+    EPERM=1,
+    ENOENT=2,
+    ESRCH=3,
+    EINTR=4,
+    EIO=5,
+    ENXIO=6,
+    E2BIG=7,
+    ENOEXEC=8,
+    EBADF=9,
+    ECHILD=10,
+    EAGAIN=11,
+    ENOMEM=12,
+    EACCES=13,
+    EFAULT=14,
+    ENOTBLK=15,
+    EBUSY=16,
+    EEXIST=17,
+    EXDEV=18,
+    ENODEV=19,
+    ENOTDIR=20,
+    EISDIR=21,
+    EINVAL=22,
+    ENFILE=23,
+    EMFILE=24,
+    ENOTTY=25,
+    ETXTBSY=26,
+    EFBIG=27,
+    ENOSPC=28,
+    ESPIPE=29,
+    EROFS=30,
+    EMLINK=31,
+    EPIPE=32,
+    EDOM=33,
+    ERANGE=34
+} Errno;
+
 typedef struct FILE FILE, *PFILE;
 
 typedef enum SeekWhence {
@@ -1604,7 +1642,7 @@ struct ShipListEntry {
 /* 0002a6a2 */ extern byte _gemdos_args[176];
 /* 0002a752 */ extern byte _bios_args[24];
 /* 0002a76a */ extern byte _xbios_args[80];
-/* 0002a7ba */ extern int errno;
+/* 0002a7ba */ extern Errno errno;
 /* 0002a7be */ extern int _bufsiz;
 /* 0002a7c2 */ extern int _mpool;
 /* 0002a7c6 */ extern int _mpool_units;

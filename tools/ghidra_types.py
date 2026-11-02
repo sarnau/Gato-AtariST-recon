@@ -133,6 +133,7 @@ ENUMS = [
     ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
                                  "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
     ("/GATO/Toolbox", "PosMode", 4, {"fsAtMark": 0, "fsFromStart": 1, "fsFromLEOF": 2, "fsFromMark": 3}),   # Mac File Manager positioning modes, SetFPos
+    ("/Lattice", "Errno", 4, {"EOSERR": -1, "EPERM": 1, "ENOENT": 2, "ESRCH": 3, "EINTR": 4, "EIO": 5, "ENXIO": 6, "E2BIG": 7, "ENOEXEC": 8, "EBADF": 9, "ECHILD": 10, "EAGAIN": 11, "ENOMEM": 12, "EACCES": 13, "EFAULT": 14, "ENOTBLK": 15, "EBUSY": 16, "EEXIST": 17, "EXDEV": 18, "ENODEV": 19, "ENOTDIR": 20, "EISDIR": 21, "EINVAL": 22, "ENFILE": 23, "EMFILE": 24, "ENOTTY": 25, "ETXTBSY": 26, "EFBIG": 27, "ENOSPC": 28, "ESPIPE": 29, "EROFS": 30, "EMLINK": 31, "EPIPE": 32, "EDOM": 33, "ERANGE": 34}),   # errno values, Lattice ERROR.H
     ("/Lattice", "UfbType", 1, {"D_DISK": 0, "D_CON": 1, "D_PRN": 2, "D_AUX": 3, "D_NULL": 4}),   # UFB.ufbtyp, Lattice IOS1.H
     ("/Lattice", "UfbFlags", 1, {"UFB_AP": 8, "UFB_NT": 0x10, "UFB_WA": 0x20, "UFB_RA": 0x40, "UFB_OP": 0x80}),   # UFB.ufbflg, Lattice IOS1.H (MSDOS1 values)
     ("/Lattice", "OpenFlags", 4, {"O_RDONLY": 0, "O_WRONLY": 1, "O_RDWR": 2, "O_NDELAY": 4, "O_APPEND": 8, "O_SDRW": 0x10, "O_SDW": 0x20, "O_SDN": 0x40, "O_PVT": 0x80,
@@ -711,7 +712,7 @@ GLOBALS = [
     (0x29772, "ptsout", "s16[256]", "VDI ptsout[]"),
     (0x29972, "global", "s16[15]", "AES global[]"),
     (0x299EA, "_OSERR", "s32", "Last GEMDOS error"),
-    (0x2A7BA, "errno", "s32", None),
+    (0x2A7BA, "errno", "Errno", None),
     (0x299DA, "_heap_start", "s32", "End of BSS: start of the break area"),
     (0x299DE, "_brk", "s32", "Current break, advanced by lsbrk"),
     (0x299E2, "_brk_left", "s32", "Bytes left above the break"),
@@ -1243,7 +1244,8 @@ def body_rest():
     out.append('{ DataType d = dtm.getDataType(new CategoryPath("/Lattice"), "fsstruct"); if (d != null) dtm.remove(java.util.List.of(d), monitor); }')
     for (fn, var, ty) in [(0x10000, "exit_code", "s16"), (0x10000, "keep_size", "s32"),
                           (0x10000, "mshrink_args", "s16[2]"), (0x10224, "size", "s32"),
-                          (0x126C4, "top", "s32"), (0x124FE, "local_14", "s32")]:
+                          (0x126C4, "top", "s32"), (0x124FE, "local_14", "s32"),
+                          (0x26918, "handle", "s32")]:   # dcreat: the Fcreate result, an int handle
         out.append('retype_local(0x%XL, "%s", "%s");' % (fn, var, ty))
     # mission_tick: the compiler spills the old clock into quadrant's stack slot for one comparison
     out.append('currentProgram.getListing().setComment(toAddr(0x18688L), CodeUnit.PRE_COMMENT, "The compiler parks the old clock value in the stack slot of quadrant for the deadline test; quadrant itself is only set further down");')   # loop counter over the 89 names, not a ShipName
