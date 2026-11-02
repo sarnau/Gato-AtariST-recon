@@ -845,7 +845,7 @@ GLOBALS = [
     (0x2DED6, "view_distance", "s32[10]", None),
     # Rects: every global passed where a Rect * is expected (SetRect, PtInRect, CopyBits, ...)
     (0x29F70, "screen_rect", "Rect", "Whole screen, 0,0 to 639,199"),
-    (0x2CCD0, "island_rects", "Rect[12]", "Island outlines on the map (map units / 10)"),
+    (0x2CCD0, "island_rects", "Rect[12]", "Zones on the patrol-area chart (chart pixels: map x / 727 + 22, map y / 1590), about 90 x 50 pixels round each island in island_quadrants order: while the sub is inside one, periscope_islands can show that island's skyline. periscope_islands tests the sub's position with x / 721 instead of 727 (see BUGS.md)"),
     (0x2CF40, "tube_rects", "Rect[11]", "Tube buttons 1-10 on the control panel; index 0 unused"),
     (0x2CF98, "stern_doors_rect", "Rect", "Button that opens/closes the stern torpedo doors"),
     (0x2CFA0, "bow_doors_rect", "Rect", "Button that opens/closes the bow torpedo doors"),

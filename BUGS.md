@@ -65,6 +65,18 @@ if (dist < 1000 && ship_class == SUB_TENDER && rel_course < 51 && ...)
 
 The difference is up to ±35,999 and the signed remainder is often negative, which passes `< 51`. The test fails only when the sub's heading is between 0.01° and 3.09° off the tender's: in practice there is no heading condition, apart from that narrow blind spot when running almost parallel.
 
+### Three different map scales
+
+*periscope_islands, 0x12D68; mines_update, 0x4396*
+
+Most of the program puts a chart pixel at 727 map units in x, which maps the 250,000-unit map onto 344 pixels of the patrol-area chart (`P.1`). Terrain (`island_at`), the sub's and the ships' dots and `plot_sub_on_chart` all divide by 727. Three places use a different number:
+
+- **`periscope_islands` tests the sub's position with `x / 721`.** It then checks that pixel against `island_rects`, the zones from which each island's skyline can be seen. The sub therefore counts as further east than it is: by 1,250 map units at x = 150,000 and 2,080 at the eastern edge. In effect the eastern islands' visibility zones sit up to 3% of their width too far west. 721 matches no other constant in the program, so it is most likely a typo for 727.
+- **`periscope_islands` converts the island's centre back to map units with × 720** (`(island_x − 22) * 72` in units ÷ 10). That places each island up to 2,156 map units west of where the chart shows it (the island in quadrant 5), and so turns its skyline's bearing by up to about 2° at the 60,000-unit viewing limit, more when close.
+- **`mines_update` draws mine dots at `x10 / 72`**, i.e. x ÷ 720. A mine is drawn east of where it lies, by 2 pixels at x = 150,000 and 3.3 at the eastern edge, while the sub's dot uses 727, so a mine laid in the east appears a few pixels off the sub's track.
+
+None of these changes what a torpedo or mine hits: hits are worked out in map units. They only move what you see.
+
 ### A pool that runs out of names changes the ship's class
 
 *assign_ship_name, 0x126D4*

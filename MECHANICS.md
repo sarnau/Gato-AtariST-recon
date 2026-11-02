@@ -12,7 +12,7 @@ This describes the rules that `GATO.PRG` (Atari ST, 1986) enforces. It is based 
   The patrol area chart agrees: it draws quadrant 2's island in its bottom row and quadrant 16's in its top row *(draw_patrol_chart, draw_quadrant_chart)*.
 - **Allied waters are quadrants 1, 2, 6 and 7**, the bottom-left (south-west) corner. After a successful task you have to bring the sub back there to finish the mission *(0x87E4)*.
 - At startup the game loads `GAME0`, which puts the sub at (91,500, 114,000), in **quadrant 7**. Starting a new mission doesn't move the sub.
-- The on-screen map divides X by 727 (then adds 22) and Y by 1,590, so a medium-resolution pixel is much wider in map units than it is tall.
+- The on-screen map divides X by 727 (then adds 22) and Y by 1,590, so a medium-resolution pixel is much wider in map units than it is tall. Two routines use slightly different X factors (720 and 721); see [BUGS.md](BUGS.md#three-different-map-scales).
 - **Terrain** comes from the colour of the map picture `P.1` under that pixel *(island_at)*: colour 3 is `TERRAIN_SHOAL` (the shallows round an island), colour 0 is `TERRAIN_LAND`, colours 1 and 2 are `TERRAIN_WATER`.
 
 To see where every mission's enemies start and go, run `python3 tools/gato_maps.py extracted/GATO decoded/maps`. The starting quadrants agree with the orders: mission 6's convoy leaves quadrant 5, mission 7's troop carriers quadrant 11, and mission 14's supply ships quadrant 10.
