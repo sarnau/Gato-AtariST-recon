@@ -371,6 +371,7 @@ GLOBALS = {
 # Decompiler local names, per function (text offset): {current name: new name}.
 # These follow Ghidra's own local names, so they only apply to an unchanged decompilation.
 LOCALS = {
+    0x15FD8: {'local_8': 'fd', 'local_c': 'dev'},   # open(): UFB slot, index into _devtab
     0x0: {'pcVar10': 'cmdline', 'pcVar11': 'src', 'pcVar13': 'dst', 'uVar9': 'len', 'uVar6': 'ch', 'sVar7': 'name_left', 'uVar5': 'exit_code', 'puVar8': 'heap_bytes', 'local_c': 'mshrink_args', 'local_8': 'mshrink_bp', 'local_4': 'keep_size'},
     0x224: {'pGVar1': 'port', 'iVar2': 'item', 'iVar3': 'menu', 'iVar4': 'menu_off', 'local_8': 'size'},
     0x502: {'bVar1': 'found_end', 'local_18': 'x'},

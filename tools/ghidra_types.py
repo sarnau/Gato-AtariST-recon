@@ -58,8 +58,9 @@ STRUCTS = [
                               (12, "char*", "_base"), (16, "u8", "_flag"), (17, "s8", "_file"),
                               (18, "s32", "_size"), (22, "char", "_cbuff")]),
     ("/Lattice", "DFILE", 8, [(0, "void*", "handler"), (4, "s32", "fh")]),
-    ("/Lattice", "UFB", 6, [(0, "u8", "ufbflg"), (1, "u8", "ufbtyp"), (2, "DFILE*", "ufbfh")]),
-    ("/Lattice", "fsstruct", 9, [(0, "s8", "dev_id"), (1, "char[8]", "name")]),   # device table entry: CON:, AUX:, PRN:, NUL:, ...
+    ("/Lattice", "UFB", 6, [(0, "UfbFlags", "ufbflg"), (1, "UfbType", "ufbtyp"), (2, "DFILE*", "ufbfh")]),
+    # open()'s device-name table entry. The names DEVNAME and _devtab are ours: no Lattice header declares the table
+    ("/Lattice", "DEVNAME", 9, [(0, "UfbType", "type"), (1, "char[8]", "name")]),
     # GATO's Mac Toolbox look-alike layer
     ("/GATO/Toolbox", "Rect", 8, [(0, "s16", "top"), (2, "s16", "left"), (4, "s16", "bottom"), (6, "s16", "right")]),
     ("/GATO/Toolbox", "Point", 4, [(0, "s16", "v"), (2, "s16", "h")]),
@@ -132,6 +133,8 @@ ENUMS = [
     ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
                                  "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
     ("/GATO/Toolbox", "PosMode", 4, {"fsAtMark": 0, "fsFromStart": 1, "fsFromLEOF": 2, "fsFromMark": 3}),   # Mac File Manager positioning modes, SetFPos
+    ("/Lattice", "UfbType", 1, {"D_DISK": 0, "D_CON": 1, "D_PRN": 2, "D_AUX": 3, "D_NULL": 4}),   # UFB.ufbtyp, Lattice IOS1.H
+    ("/Lattice", "UfbFlags", 1, {"UFB_AP": 8, "UFB_NT": 0x10, "UFB_WA": 0x20, "UFB_RA": 0x40, "UFB_OP": 0x80}),   # UFB.ufbflg, Lattice IOS1.H (MSDOS1 values)
     ("/Lattice", "OpenFlags", 4, {"O_RDONLY": 0, "O_WRONLY": 1, "O_RDWR": 2, "O_NDELAY": 4, "O_APPEND": 8, "O_SDRW": 0x10, "O_SDW": 0x20, "O_SDN": 0x40, "O_PVT": 0x80,
                                   "O_CREAT": 0x100, "O_TRUNC": 0x200, "O_EXCL": 0x400, "O_UNIQ": 0x2000, "O_TEMP": 0x4000, "O_RAW": 0x8000}),   # open() flags from Lattice FCNTL.H (O_SDR = 0x30 is two bits)
     ("/Lattice", "SeekWhence", 4, {"SEEK_SET": 0, "SEEK_CUR": 1, "SEEK_END": 2}),   # lseek / Fseek seek mode
@@ -674,7 +677,7 @@ GAME = {
 # (address, name, type, comment)
 GLOBALS = [
     # previously untyped globals
-    (0x2A5A2, "g_fsstruct", "fsstruct[24]", "Lattice device-name table searched by _devmatch"),
+    (0x2A5A2, "_devtab", "DEVNAME[24]", "Device names that open() recognises (con:, prn:/lst:/lpt:/lpt1:, aux:/com:/com1:/rdr:/pun:, nul:/null:, each in lower and upper case) and the UFB type each one gets. Our name: Lattice's headers don't declare this table"),
     (0x299EE, "_basepage", "BASEPAGE*", None),
     (0x29A6C, "_heap_size", "s32", None),
     (0x2DED2, "phys_screen", "void*", None),
@@ -1235,6 +1238,9 @@ def body_rest():
     out.append('retype_local(0x20774L, "date_text", "char[30]");')
     out.append('retype_local(0x20774L, "text", "char[20]");')
     out.append('retype_local(0x20774L, "i", "int");')
+    # names an earlier version used for the device table
+    out.append('for (Symbol s : currentProgram.getSymbolTable().getSymbols(toAddr(0x2A5A2L))) if (s.getName().equals("g_fsstruct") || s.getName().equals("_devnames")) s.delete();')
+    out.append('{ DataType d = dtm.getDataType(new CategoryPath("/Lattice"), "fsstruct"); if (d != null) dtm.remove(java.util.List.of(d), monitor); }')
     for (fn, var, ty) in [(0x10000, "exit_code", "s16"), (0x10000, "keep_size", "s32"),
                           (0x10000, "mshrink_args", "s16[2]"), (0x10224, "size", "s32"),
                           (0x126C4, "top", "s32"), (0x124FE, "local_14", "s32")]:

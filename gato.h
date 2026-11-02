@@ -288,9 +288,25 @@ typedef enum OpenFlags {
 
 typedef struct UFB UFB, *PUFB;
 
+typedef enum UfbFlags {
+    UFB_AP=8,
+    UFB_NT=16,
+    UFB_WA=32,
+    UFB_RA=64,
+    UFB_OP=128
+} UfbFlags;
+
+typedef enum UfbType {
+    D_DISK=0,
+    D_CON=1,
+    D_PRN=2,
+    D_AUX=3,
+    D_NULL=4
+} UfbType;
+
 typedef struct DFILE DFILE, *PDFILE;
 
-typedef struct fsstruct fsstruct, *Pfsstruct;
+typedef struct DEVNAME DEVNAME, *PDEVNAME;
 
 typedef struct FILE FILE, *PFILE;
 
@@ -863,8 +879,8 @@ struct BASEPAGE {
 };
 
 struct UFB {
-    byte ufbflg;
-    byte ufbtyp;
+    enum UfbFlags ufbflg;
+    enum UfbType ufbtyp;
     struct DFILE *ufbfh;
 };
 
@@ -873,8 +889,8 @@ struct DFILE {
     int fh;
 };
 
-struct fsstruct {
-    sbyte dev_id;
+struct DEVNAME {
+    enum UfbType type;
     char name[8];
 };
 
@@ -1583,7 +1599,7 @@ struct ShipListEntry {
 /* 0002a05e */ extern byte snd_morse_dot[14];
 /* 0002a06c */ extern byte morse_table[44];
 /* 0002a098 */ extern short atan_table[91];
-/* 0002a5a2 */ extern fsstruct g_fsstruct[24];
+/* 0002a5a2 */ extern DEVNAME _devtab[24];
 /* 0002a69e */ extern char * _devnames;
 /* 0002a6a2 */ extern byte _gemdos_args[176];
 /* 0002a752 */ extern byte _bios_args[24];
