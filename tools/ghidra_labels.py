@@ -398,7 +398,7 @@ LOCALS = {
     0x2F30: {'iVar1': 'color'},
     0x33FC: {'iVar1': 'slot'},
     0x3542: {'local_10': 'sub', 'local_8': 'now', 'n': 'mine', 'PStack_1c': 'sub_pt', 'RStack_18': 'mine_area', 'iVar1': 'in_mine_area'},
-    0x3766: {'local_10': 'target_speed', 'iVar2': 'scope_drag', 'piVar1': 'speed_p'},
+    0x3766: {'local_10': 'target_speed', 'iVar2': 'scope_drag', 'piVar1': 'speed_p', 'tmp': 'door_drag', 'local_D0_64': 'electric_drag', 'local_D0_94': 'periscope_drag'},
     0x3904: {'iVar3': 'step', 'iVar1': 'old_x', 'iVar2': 'old_y', 'iVar4': 'dx', 'iVar5': 'dy'},
     0x3B72: {'iVar1': 'new_heading'},
     0x3BE2: {'iVar1': 'oxygen_left'},
@@ -443,7 +443,7 @@ LOCALS = {
     0xE91E: {'local_8': 'size', 'local_c': 'done', 'pcVar1': 'end'},
     0xEF70: {'iVar1': 'inside'},
     0xF1DC: {'iVar1': 'inside', 'local_c': 'zone'},
-    0xF2B0: {'local_9': 'tube', 'pTVar3': 'tp', 'bVar1': 'now_open'},
+    0xF2B0: {'local_9': 'tube', 'pTVar3': 'tp', 'bVar1': 'now_open', 'local_D0_318': 'on_tube'},
     0xF4CC: {'local_8': 'periscope', 'sVar1': 'old_direction', 'local_a': 'pel', 'local_c': 'color', 'iVar1': 'on_button'},
     0xF670: {'iVar1': 'button_row'},
     0xF772: {'iVar1': 'inside'},
@@ -462,8 +462,8 @@ LOCALS = {
     0x12188: {'iVar1': 'key_status'},
     0x12244: {'cVar1': 'send_morse', 'local_e': 'key'},
     0x123BE: {'local_12': 'key'},
-    0x12AD0: {'iVar1': 'slot'},
-    0x12D68: {'iVar1': 'island_y', 'local_10': 'course_int', 'local_14': 'rel_bearing'},
+    0x12AD0: {'iVar1': 'slot', 'local_D1_364': 'rel_bearing'},
+    0x12D68: {'local_10': 'course_int', 'local_14': 'rel_bearing', 'sVar1': 'course'},   # inside/island_x/island_y/slot are split in ghidra_types.py
     0x1300E: {'iVar1': 'gap'},
     0x1310A: {'iVar1': 'pic_w', 'iVar2': 'pic_h', 'iVar3': 'slot', 'local_14': 'r', 'local_18': 'width'},
     0x150D6: {'cVar1': 'c', 'ppcVar2': 'argp', 'local_12': 'out_fp', 'out': 'out_fp', 'fp': 'in_fp', 'fp_00': 'err_fp'},   # _main, names after Lattice's _MAIN.C

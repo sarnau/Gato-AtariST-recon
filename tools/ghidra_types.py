@@ -678,6 +678,49 @@ GAME = {
 }
 
 # (address, name, type, comment)
+# (function, register, address where the value is set, name, type)
+SPLITS = [
+    (0x223BE, "D0", 0x22424, "stub_ret", "int"),      # radio_message_box: stub_a() result ...
+    (0x223BE, "D0", 0x2246C, "key_status", "int"),    # ... then the Cconis poll
+    (0x13166, "D0", 0x13182, "old_mixer", "int"),    # main: Giaccess result ...
+    (0x13166, "D0", 0x131EA, "rez", "int"),          # ... then Getrez, called twice
+    (0x13166, "D0", 0x131FA, "rez2", "int"),
+]
+
+# merged values that move between registers and the stack: (function, address where the value is set, name, type)
+HASH_SPLITS = [
+    (0x1C468, 0x1C932, "plume_left", "int"),   # ship_hit: left edge of the explosion plume ...
+    (0x1C468, 0x1C958, "rows_per_step", "int"), # ... how many rows the plume edge takes per step inward ...
+    (0x1C468, 0x1CCE8, "line_y", "int"),       # ... and, much later, the y of the explosion lines
+    (0x1C468, 0x1CD64, "top_y", "int"),        # ... and where they end
+    (0x22D68, 0x22DEA, "inside", "int"),       # periscope_islands: PtInRect result ...
+    (0x22D68, 0x22E3A, "island_x", "int"),     # ... the island's centre x ...
+    (0x22D68, 0x22E78, "island_y", "int"),     # ... and centre y ...
+    (0x22D68, 0x22F2A, "slot", "int"),         # ... and the view_count slot it goes into
+    (0x22D68, 0x22EC6, "dist", "int"),         # ... the distance to it
+    (0x252B2, 0x252BE, "ch", "int"),           # puts: the character as an int ...
+    (0x252B2, 0x25340, "ret", "int"),          # ... and the result of writing the final newline
+    (0x25842, 0x25872, "err", "int"),          # _filbf: _getbuf result ...
+    (0x25842, 0x258D8, "nread", "int"),        # ... read() count ...
+    (0x25842, 0x25942, "left", "int"),         # ... and _rcnt after taking a byte
+    (0x25964, 0x25964, "saved_c", "int"),      # _flsbf: c on entry, the return value ...
+    (0x25964, 0x259AC, "err", "int"),          # ... _getbuf result ...
+    (0x25964, 0x259D4, "left", "int"),         # ... _wcnt after putting a byte ...
+    (0x25964, 0x259FC, "ret", "int"),          # ... and the result
+    (0x26394, 0x2642A, "nwritten", "int"),     # write, untranslated: dwrite count ...
+    (0x26394, 0x26480, "next", "int"),         # ... translated: next input index ...
+    (0x26394, 0x264CA, "nw", "int"),           # ... dwrite count of a full staging buffer ...
+    (0x26394, 0x26512, "nw_end", "int"),       # ... and of the last part
+    (0x13DC6, 0x13F32, "notches", "int"),      # sub_power on electric: throttle + 1 ...
+    (0x13DC6, 0x13F50, "load", "int"),         # sub_power on electric: |throttle + 1| ...
+    (0x13DC6, 0x13F62, "battery", "int"),      # ... and the battery left
+    (0x13DC6, 0x13E24, "throttle", "int"),     # on diesels: the throttle setting ...
+    (0x13DC6, 0x13E3A, "diesel_load", "int"),  # on diesels: |throttle| ...
+    (0x13DC6, 0x13E64, "fuel", "int"),         # ... and the fuel left
+    (0x13DC6, 0x13EB8, "charge_rate", "int"),  # charging: |battery setting| ...
+    (0x13DC6, 0x13ED8, "charged", "int"),      # ... and the new battery level
+]
+
 GLOBALS = [
     # previously untyped globals
     (0x2999A, "_iname", "char[32]", "stdin redirection file name (from '<name' on the command line), as in Lattice's _MAIN.C"),
@@ -919,6 +962,12 @@ import ghidra.app.cmd.function.CreateFunctionCmd;
 import ghidra.app.decompiler.DecompInterface;
 import ghidra.program.model.pcode.HighFunction;
 import ghidra.program.model.pcode.HighSymbol;
+import ghidra.program.model.pcode.PcodeOpAST;
+import java.util.Iterator;
+import ghidra.program.model.pcode.HighVariable;
+import ghidra.program.model.pcode.Varnode;
+import ghidra.program.model.pcode.PcodeOp;
+import ghidra.program.model.pcode.DynamicHash;
 import java.util.*;
 
 public class GatoTypes extends GhidraScript {
@@ -1055,8 +1104,7 @@ public class GatoTypes extends GhidraScript {
   // Give a decompiler local variable a type (by its current name).
   void retype_local(long funcAddr, String name, String type) throws Exception {
     Function f = getFunctionAt(toAddr(funcAddr));
-    DecompInterface di = new DecompInterface();
-    di.openProgram(currentProgram);
+    DecompInterface di = decompiler();
     HighFunction hf = di.decompileFunction(f, 60, monitor).getHighFunction();
     Iterator<HighSymbol> it = hf.getLocalSymbolMap().getSymbols();
     while (it.hasNext()) {
@@ -1069,11 +1117,76 @@ public class GatoTypes extends GhidraScript {
     println("retype_local: no local " + name + " in " + f.getName());
   }
 
+  // one decompiler shared by the helpers below (a new one per call runs out of decompiler processes)
+  DecompInterface sharedDecompiler;
+  DecompInterface decompiler() {
+    if (sharedDecompiler == null) {
+      sharedDecompiler = new DecompInterface();
+      sharedDecompiler.openProgram(currentProgram);
+    }
+    return sharedDecompiler;
+  }
+
+  // Split a register variable that the compiler reuses for unrelated values: a register
+  // variable starting at useAddr takes over that register until the next one starts.
+  void reg_var(long funcAddr, String reg, long useAddr, String name, String type) throws Exception {
+    Function f = getFunctionAt(toAddr(funcAddr));
+    if (f == null) { println("no function at " + Long.toHexString(funcAddr)); return; }
+    Register r = currentProgram.getRegister(reg);
+    int first = (int) (useAddr - funcAddr);
+    for (Variable v : f.getLocalVariables())
+      if (v.isRegisterVariable() && v.getRegister().equals(r) && v.getFirstUseOffset() == first) {
+        if (!v.getName().equals(name)) v.setName(name, SourceType.USER_DEFINED);
+        v.setDataType(T(type), SourceType.USER_DEFINED);
+        return;
+      }
+    f.addLocalVariable(new LocalVariableImpl(name, first, T(type), r, currentProgram), SourceType.USER_DEFINED);
+  }
+
+  // Split merged decompiler variables by naming the values defined at defs[i]: each gets a
+  // dynamic (hash) variable, so the decompiler stops merging them. All hashes of one function
+  // are taken from a single decompile with those variables removed first, so they stay valid.
+  String op_name(HighFunction hf, long at) {
+    Iterator<PcodeOpAST> ops = hf.getPcodeOps(toAddr(at));
+    String r = "";
+    while (ops.hasNext()) { PcodeOp op = ops.next(); r += op.getMnemonic() + " "; }
+    return r.trim();
+  }
+
+  void hash_vars(long funcAddr, long[] defs, String[] names, String type) throws Exception {
+    Function f = getFunctionAt(toAddr(funcAddr));
+    if (f == null) { println("no function at " + Long.toHexString(funcAddr)); return; }
+    Set<String> want = new HashSet<>(Arrays.asList(names));
+    for (Variable v : f.getAllVariables())   // our earlier names, and auto-created register variables that force the merges
+      if (!(v instanceof Parameter) && (want.contains(v.getName()) || (v.getSource() == SourceType.DEFAULT && v.isRegisterVariable())))
+        f.removeVariable(v);
+    HighFunction hf = decompiler().decompileFunction(f, 60, monitor).getHighFunction();
+    List<Variable> add = new ArrayList<>();
+    for (int i = 0; i < defs.length; i++) {
+      Varnode found = null;
+      // several p-code ops can share an address: prefer a COPY, else the first op that isn't INDIRECT
+      Iterator<PcodeOpAST> ops = hf.getPcodeOps(toAddr(defs[i]));
+      while (ops.hasNext()) {
+        PcodeOp op = ops.next();
+        if (op.getOutput() == null || op.getOutput().getHigh() == null || op.getOpcode() == PcodeOp.INDIRECT) continue;
+        if (op.getOpcode() == PcodeOp.COPY) { found = op.getOutput(); break; }
+        if (found == null) found = op.getOutput();
+      }
+      if (found == null) { println("hash_vars: nothing defined at " + Long.toHexString(defs[i]) + " in " + f.getName()); continue; }
+      DynamicHash dh = new DynamicHash(found, 0);
+      VariableStorage st = new VariableStorage(currentProgram,
+          new Varnode(AddressSpace.HASH_SPACE.getAddress(dh.getHash()), found.getSize()));
+      DataType t = found.getSize() == 4 ? T(type) : found.getSize() == 2 ? T("s16") : T("s8");
+      add.add(new LocalVariableImpl(names[i], (int) (dh.getAddress().getOffset() - funcAddr), t, st, currentProgram));
+      println("hash_vars: " + f.getName() + " " + names[i] + " size " + found.getSize() + " from " + op_name(hf, defs[i]));
+    }
+    for (Variable v : add) f.addLocalVariable(v, SourceType.USER_DEFINED);
+  }
+
   // Rename a decompiler local whose current name starts with prefix (e.g. "CVar").
   void rename_local(long funcAddr, String prefix, String name) throws Exception {
     Function f = getFunctionAt(toAddr(funcAddr));
-    DecompInterface di = new DecompInterface();
-    di.openProgram(currentProgram);
+    DecompInterface di = decompiler();
     HighFunction hf = di.decompileFunction(f, 60, monitor).getHighFunction();
     Iterator<HighSymbol> it = hf.getLocalSymbolMap().getSymbols();
     while (it.hasNext()) {
@@ -1243,6 +1356,15 @@ def body_rest():
     out.append('retype_local(0x20774L, "date_text", "char[30]");')
     out.append('retype_local(0x20774L, "text", "char[20]");')
     out.append('retype_local(0x20774L, "i", "int");')
+    # register variables the compiler reuses for unrelated values, split where each value is set
+    for (fn, reg, use, name, ty) in SPLITS:
+        out.append('reg_var(0x%XL, "%s", 0x%XL, "%s", "%s");' % (fn, reg, use, name, ty))
+    by_func = {}
+    for (fn, at, name, ty) in HASH_SPLITS:
+        by_func.setdefault(fn, []).append((at, name))
+    for fn, vals in by_func.items():
+        out.append('hash_vars(0x%XL, new long[]{%s}, new String[]{%s}, "int");'
+                   % (fn, ", ".join("0x%XL" % a for a, _ in vals), ", ".join('"%s"' % n for _, n in vals)))
     # names an earlier version used for the device table
     out.append('for (Symbol s : currentProgram.getSymbolTable().getSymbols(toAddr(0x2A5A2L))) if (s.getName().equals("g_fsstruct") || s.getName().equals("_devnames")) s.delete();')
     out.append('{ DataType d = dtm.getDataType(new CategoryPath("/Lattice"), "fsstruct"); if (d != null) dtm.remove(java.util.List.of(d), monitor); }')
