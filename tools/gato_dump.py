@@ -21,8 +21,8 @@ TYPE_NAMES = {2: "PT Boat", 3: "Destroyer", 4: "Troop Carrier", 5: "Tanker", 6: 
 CLASS_NAMES = ["PT Boat", "Destroyer", "Freighter", "Troop Carrier", "Tanker", "Sub Tender"]
 CATEGORY = {1: "Destroy", 2: "Rescue", 3: "Mine"}
 # GAMEn: blocks written in this order by the save routine
-SAVE_BLOCKS = [("state", 3658), ("block_1baa8", 52), ("block_1ba80", 40), ("block_1ccc3", 11),
-               ("block_1bb04", 17), ("names_used", 178), ("clock", 26)]
+SAVE_BLOCKS = [("state", 3658), ("status", 52), ("condition", 40), ("sub_settings", 11),
+               ("ship_settings", 17), ("names_used", 178), ("progress", 26)]
 STATE_HEADER = 0x4BC   # mission header (264 bytes) inside the state block
 STATE_SHIPS = 0x5C8    # ship slot 0; mission ships are slots 1..8
 
@@ -81,8 +81,8 @@ def save(path, names):
         ships.append("%s (%s)" % (names[s["name_index"]], s["class"]))
     s32 = lambda b, o: struct.unpack(">i", b[o:o + 4])[0]
     sub = {"depth": s32(st, 0x3A4), "battery": s32(st, 0x426), "fuel": s32(st, 0x446),
-           "oxygen": s32(st, 0x466), "detection": s32(blocks["block_1baa8"], 4),
-           "damage": s32(blocks["block_1ba80"], 0), "clock": s32(blocks["clock"], 0)}
+           "oxygen": s32(st, 0x466), "detection": s32(blocks["status"], 4),
+           "damage": s32(blocks["condition"], 0), "clock": s32(blocks["progress"], 0)}
     return h, ships, sub
 
 

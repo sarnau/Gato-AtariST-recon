@@ -118,6 +118,42 @@ STRUCTS = [
                              (0x3B6, "Flash", "power_flash"), (0x3C0, "Flash", "damage_flash"),
                              (0x3CA, "MissionHeader", "mission"), (0x4D6, "ShipSlot[9]", "ships")]),
     ("/GATO", "GameState", 0xE4A, [(0xF2, "Sub", "sub")]),
+    # the save file's status blocks (see FORMATS.md); fields carry what used to be separate globals
+    ("/GATO", "GameStatus", 52, [(0x0, "s32", "alarm_cooldown", "Counts down; the detection alarm sounds at most once per 240"),
+                       (0x4, "s32", "detection", "> 9000 detected; decays every tick"),
+                       (0x8, "s32", "attack_cooldown", "60 ticks between gunfire / depth-charge attempts"),
+                       (0xC, "s32", "last_known_x", "Sub position (map / 10) when last detected"),
+                       (0x10, "s32", "last_known_y"),
+                       (0x14, "s32", "last_known_depth"),
+                       (0x18, "s32", "horizon_y", "Line between sky and sea in the view"),
+                       (0x1C, "RapidSub", "rapid_sub", "Special > Rapid Sub (time x 10); switched off while a ship has the sub spotted"),
+                       (0x1D, "SoundSetting", "sound_on", "Settings > Sound"),
+                       (0x1E, "Daytime", "daytime", "Settings > Day time / Night time; at night visual detection is halved"),
+                       (0x1F, "GameRunState", "suspended", "Game > Suspend / Continue: while suspended the simulation, mission clock, window clicks and keys are ignored"),
+                       (0x20, "MenuLock", "menus_enabled", "MENUS_DISABLED while a ship has the sub spotted (Rapid Sub and some Settings/Mission items greyed out); MENUS_ENABLED again once detection drops below 14400. The saves hold 0 or 255; any non-zero value means enabled"),
+                       (0x21, "s8", "time_scale", "1, or 10 with Rapid Sub"),
+                       (0x22, "GameLevel", "level", "Settings > Level, 0 (easiest) to 9"),
+                       (0x23, "TenderVisit", "tender_visit", "TENDER_RESUPPLIED after a resupply until the sub is 1000 or more from the tender again, so each visit resupplies once"),
+                       (0x24, "u8", "aground", "Sub has run onto an island shoal"),
+                       (0x25, "SubStatus", "sub_afloat", "SUB_LOST ends the game (hull damage over 50, collision, island, oxygen, mine); mission_tick then offers to load a game or quit"),
+                       (0x26, "u8[14]", "damaged_systems", "14 flags; 9 fuel leak, 10 battery, 12 rudder, 13 dive planes")]),
+    ("/GATO", "SubCondition", 40, [(0x0, "s32", "hull_damage", "Hull damage; above 50 the sub is lost"),
+                       (0x4, "s32", "pressure_strain", "Grows below depth 30000 until Hull Strength * 180"),
+                       (0x8, "s32", "mine_slots_used", "Highest mine slot (1-10) laid so far"),
+                       (0xC, "s32[7]", "unused", "Never referenced; 0 in every save")]),
+    ("/GATO", "MissionProgress", 26, [(0x0, "s32", "mission_clock", "Mission clock in screen frames (TickCount), only for timed missions; 3600 frames per unit of the time limit. Not scaled by Rapid Sub, stopped while suspended"),
+                       (0x4, "s32", "destroy_done", "Completed Destroy missions (Growler's Flag)"),
+                       (0x8, "s32", "rescue_done", "Completed Rescue missions (Growler's Flag)"),
+                       (0xC, "s32", "mine_done", "Completed Mine missions (Growler's Flag)"),
+                       (0x10, "s32", "mission_count", "Ships sunk or mines laid in the current mission, compared with the number required"),
+                       (0x14, "s32", "tender_alert", "Detection was caused by a ship near the tender, not by the sub: suppresses the XO's detection messages"),
+                       (0x18, "TaskState", "task_done", "Set when the mission's task succeeds (ships sunk, rescue made, mines laid); the mission completes on returning to allied waters"),
+                       (0x19, "u8", "pad")]),
+    ("/GATO", "ShipSettings", 17, [(0x0, "u8", "turn_rate", "Ship Settings > Turn Rate; stored and saved but never read"),
+                       (0x1, "s8", "cruise_speed", "8/10/24 while the sub is undetected"),
+                       (0x2, "u8[5]", "battle_speed", "Per class (PT, Destroyer, Freighter, Troop, Tanker); only read by the Radar Operator's report"),
+                       (0x7, "u8[5]", "aggressive", "Per class, 0xFF = attacks a detected sub"),
+                       (0xC, "u8[5]", "hull_hardness", "Per class; hit damage scales with 7 - value")]),
     ("/GATO", "SubSettings", 11, [(0, "u8", "acceleration"), (1, "u8", "turn_rate"), (2, "u8", "dive_rate"),
                                   (3, "u8", "battery"), (4, "u8", "fuel"), (5, "u8", "oxygen"),
                                   (6, "u8", "torpedo_speed"), (7, "u8", "diesel_depth"), (8, "u8", "unused_cb"),
@@ -722,7 +758,17 @@ HASH_SPLITS = [
 ]
 
 GLOBALS = [
+    (0x2BAA8, "g_status", "GameStatus", "Save block 2 (52 bytes): detection, cooldowns, last known position, the Settings/Special menu state, aground, sub status and the 14 damaged-system flags"),
+    (0x2BA80, "g_condition", "SubCondition", "Save block 3 (40 bytes): hull damage, pressure strain and the mine slot count"),
+    (0x2BADC, "g_progress", "MissionProgress", "Save block 7 (26 bytes): mission clock, completed missions per category, progress toward the current task, tender alert"),
+    (0x2BB04, "g_ship_settings", "ShipSettings", "Save block 5 (17 bytes): the Ship Settings dialog"),
     # previously untyped globals
+    (0x29CDE, "save_name", "char[6]", "\"GAME \": save_game writes the slot digit into [4] before opening the file"),
+    (0x29CE4, "load_name", "char[6]", "\"GAME \": load_game writes the slot digit into [4] before opening the file"),
+    (0x29EE6, "rapid_sub_key", "char[2]", "\"D\", copied into the Rapid Sub item's shortcut by init_menus"),
+    (0x29F4E, "unused_flag", "u8", "Cleared by load_game, never read"),
+    (0x2A91C, "unused_toolbox_word", "s16", "Cleared by init_toolbox next to cursor_state, never read"),
+    (0x2E1D0, "_xlatbuf", "char[128]", "write()'s staging buffer for CR/LF translation (our name). It starts right after _iob[20], so fopen's end-of-table test &_iob[20] shows as this address"),
     (0x2999A, "_iname", "char[32]", "stdin redirection file name (from '<name' on the command line), as in Lattice's _MAIN.C"),
     (0x299BA, "_oname", "char[32]", "stdout redirection file name (from '>name', or '>>name' kept as '>name' to append), as in Lattice's _MAIN.C"),
     (0x2A5A2, "_devtab", "DEVNAME[24]", "Device names that open() recognises (con:, prn:/lst:/lpt:/lpt1:, aux:/com:/com1:/rdr:/pun:, nul:/null:, each in lower and upper case) and the UFB type each one gets. Our name: Lattice's headers don't declare this table"),
@@ -736,16 +782,6 @@ GLOBALS = [
     (0x2BA74, "dlg_x", "s16", None), (0x2BA76, "dlg_y", "s16", None),
     (0x2BA78, "dlg_h", "s16", None), (0x2BA7A, "dlg_w", "s16", None),
     (0x2BA7C, "dlg_tree", "OBJECT*", None),
-    (0x2BAA8, "g_alarm_cooldown", "s32", None),
-    (0x2BAB0, "g_attack_cooldown", "s32", None),
-    (0x2BAC0, "horizon_y", "s32", None),
-    (0x2BAC9, "g_time_scale", "s8", None),
-    (0x2BACC, "g_aground", "u8", None),
-    (0x2BAE0, "g_destroy_done", "s32", None), (0x2BAE4, "g_rescue_done", "s32", None),
-    (0x2BAE8, "g_mine_done", "s32", None), (0x2BAEC, "g_mission_count", "s32", None),
-    (0x2BAF0, "g_tender_alert", "s32", None),
-    (0x2BB04, "g_ship_turn_rate", "u8", None),
-    (0x2BB05, "g_cruise_speed", "s8", None),
     (0x2CC96, "g_ship_dt", "s32", None), (0x2CC9A, "g_dt", "s32", None),
     (0x2CC9E, "g_last_tick", "s32", None), (0x2CCA2, "g_dt_ticks", "s32", None),
     (0x2CCA6, "radar_tick", "s32", None), (0x2CCAA, "radar_last_tick", "s32", None),
@@ -782,7 +818,6 @@ GLOBALS = [
     (0x2DFF0, "_iob", "FILE[20]", "stdin, stdout, stderr, ..."),
     (0x2E254, "_dfiles", "DFILE[20]", "Level-0 file handles"),
     (0x2E2F8, "_ufbs", "UFB[20]", "Level-1 file table"),
-    (0x2BACE, "g_damaged_systems", "u8[14]", None),
     (0x2A91A, "cursor_state", "CursorState", "Set to CURSOR_ARROW by init_toolbox and InitCursor (with graf_mouse(ARROW)); never read and never given another value"),
     (0x2ADDC, "mouse_latch", "MouseLatch", "MOUSE_HELD once GetNextEvent has reported a mouseDown (or a menu was pulled down), so a held button gives one event; MOUSE_RELEASED when the button comes up"),
     (0x299F6, "update_pending", "UpdateRequest", "Set by dialogs and full-screen pages when they close; GetNextEvent then returns an update event and clears it"),
@@ -792,15 +827,6 @@ GLOBALS = [
     (0x29F68, "menu_mission", "MenuId", None),
     (0x29F6C, "menu_special", "MenuId", None),
     (0x2BA4C, "menu_hit_menu", "MenuId", None),
-    (0x2BACB, "g_tender_visit", "TenderVisit", "TENDER_RESUPPLIED after a resupply until the sub is 1000 or more from the tender again, so each visit resupplies once"),
-    (0x2BAC8, "g_menus_enabled", "MenuLock", "MENUS_DISABLED while a ship has the sub spotted (Rapid Sub and some Settings/Mission items greyed out); MENUS_ENABLED again once detection drops below 14400. The saves hold 0 or 255; any non-zero value means enabled"),
-    (0x2BAC7, "g_suspended", "GameRunState", "Game > Suspend / Continue: while suspended the simulation, mission clock, window clicks and keys are ignored"),
-    (0x2BACD, "g_sub_afloat", "SubStatus", "SUB_LOST ends the game (hull damage over 50, collision, island, oxygen, mine); mission_tick then offers to load a game or quit"),
-    (0x2BAF4, "g_task_done", "TaskState", "Set when the mission's task succeeds (ships sunk, rescue made, mines laid); the mission completes on returning to allied waters"),
-    (0x2BAC6, "g_daytime", "Daytime", "Settings > Day time / Night time; at night visual detection is halved"),
-    (0x2BAC5, "g_sound_on", "SoundSetting", "Settings > Sound"),
-    (0x2BAC4, "g_rapid_sub", "RapidSub", "Special > Rapid Sub (time x 10); switched off while a ship has the sub spotted"),
-    (0x2BACA, "g_level", "GameLevel", "Settings > Level, 0 (easiest) to 9"),
     (0x29FC0, "g_map_mode", "MapScreen", "Key M: map and mine-control screen instead of the main screen"),
     (0x29FC1, "g_periscope_mode", "ViewKind", "Middle view of the main screen: bridge (key C, near the surface) or periscope (key P)"),
     (0x2ADE0, "qd", "QDGlobals*", None),
@@ -885,19 +911,8 @@ GLOBALS = [
     (0x2DEC6, "mines_left_rect", "Rect", "MINES LEFT counter on the mine-control screen"),
     (0x2DF26, "view_object", "ViewObject[10]", "Periscope list: what each entry shows (drawn as pictures[value + 18])"),
     (0x2DF4E, "view_count", "s32", None),
-    (0x2BB06, "g_battle_speed", "u8[5]", None),
-    (0x2BB0B, "g_aggressive", "u8[5]", None),
-    (0x2BB10, "g_hull_hardness", "u8[5]", None),
     (0x2CCC3, "g_sub_settings", "SubSettings", None),
     (0x2CD30, "g_name_used", "s16[89]", None),
-    (0x2BA80, "g_hull_damage", "s32", None),
-    (0x2BA84, "g_pressure_strain", "s32", None),
-    (0x2BA88, "g_mine_slots_used", "s32", None),
-    (0x2BAAC, "g_detection", "s32", None),
-    (0x2BAB4, "g_last_known_x", "s32", None),
-    (0x2BAB8, "g_last_known_y", "s32", None),
-    (0x2BABC, "g_last_known_depth", "s32", None),
-    (0x2BADC, "g_mission_clock", "s32", None),
 ]
 
 # Atari system variables and hardware registers the program touches, as
@@ -1008,11 +1023,11 @@ public class GatoTypes extends GhidraScript {
     types.put(name, dtm.addDataType(e, DataTypeConflictHandler.REPLACE_HANDLER));
   }
 
-  void st(String cat, String name, int size, int[] offs, String[] tys, String[] names) throws Exception {
+  void st(String cat, String name, int size, int[] offs, String[] tys, String[] names, String[] comments) throws Exception {
     StructureDataType s = new StructureDataType(new CategoryPath(cat), name, size, dtm);
     for (int i = 0; i < offs.length; i++) {
       DataType t = T(tys[i]);
-      s.replaceAtOffset(offs[i], t, t.getLength(), names[i], null);
+      s.replaceAtOffset(offs[i], t, t.getLength(), names[i], comments[i]);
     }
     types.put(name, dtm.addDataType(s, DataTypeConflictHandler.REPLACE_HANDLER));
   }
@@ -1295,10 +1310,11 @@ def body_types():
     for cat, name, size, members in ENUMS:
         out.append("en(%s, %s, %d, %s, %s);" % (jstr(cat), jstr(name), size,
                    jarr("String", [jstr(k) for k in members]), jarr("long", ["%dL" % v for v in members.values()])))
-    for cat, name, size, fields in STRUCTS:
-        out.append("st(%s, %s, %d, %s, %s, %s);" % (jstr(cat), jstr(name), size,
-                   jarr("int", [str(o) for o, _, _ in fields]), jarr("String", [jstr(t) for _, t, _ in fields]),
-                   jarr("String", [jstr(n) for _, _, n in fields])))
+    for cat, name, size, fields in STRUCTS:   # fields: (offset, type, name[, comment])
+        out.append("st(%s, %s, %d, %s, %s, %s, %s);" % (jstr(cat), jstr(name), size,
+                   jarr("int", [str(f[0]) for f in fields]), jarr("String", [jstr(f[1]) for f in fields]),
+                   jarr("String", [jstr(f[2]) for f in fields]),
+                   jarr("String", [jstr(f[3]) if len(f) > 3 else "null" for f in fields])))
     out.append('println("types done");')
     for table in (VDI, AES, LATTICE):
         for addr, (name, _) in sorted(table.items()):
@@ -1356,6 +1372,14 @@ def body_rest():
     out.append('retype_local(0x20774L, "date_text", "char[30]");')
     out.append('retype_local(0x20774L, "text", "char[20]");')
     out.append('retype_local(0x20774L, "i", "int");')
+    # the save-file status blocks are structs now: drop the labels of the separate globals they replaced,
+    # the block names an earlier Ghidra session used, and its game_block_N types
+    for start, size, keep in ((0x2BAA8, 52, "g_status"), (0x2BA80, 40, "g_condition"),
+                              (0x2BADC, 26, "g_progress"), (0x2BB04, 17, "g_ship_settings")):
+        out.append('for (Symbol s : currentProgram.getSymbolTable().getSymbols(new AddressSet(toAddr(0x%XL), toAddr(0x%XL)), SymbolType.LABEL, true)) '
+                   'if (s.getSource() == SourceType.USER_DEFINED && !s.getName().equals("%s")) s.delete();' % (start, start + size - 1, keep))
+    out.append('for (int n = 1; n <= 4; n++) { DataType d = dtm.getDataType(new CategoryPath("/"), "game_block_" + n); '
+               'if (d != null) dtm.remove(java.util.List.of(d), monitor); }')
     # register variables the compiler reuses for unrelated values, split where each value is set
     for (fn, reg, use, name, ty) in SPLITS:
         out.append('reg_var(0x%XL, "%s", 0x%XL, "%s", "%s");' % (fn, reg, use, name, ty))

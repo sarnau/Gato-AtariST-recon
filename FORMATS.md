@@ -67,8 +67,8 @@ Output: `decoded/ships.csv`.
 | Offset | Size | Field | Status |
 |---:|---:|---|---|
 | 0x000 | ≤ 0x100 | **Orders** (`orders`), NUL-terminated ASCII, longest is 205 characters. Bytes after the NUL are *junk* | confirmed |
-| 0x100 | u8 | **Number required** (`required`): mines to lay in the target quadrant (Mine; each mine counts when its timer runs out, `mines_update` 0x4396) or ships to sink (Destroy, `ship_hit` 0xC468). Destroy also succeeds once `ship_count` ships are sunk. Rescue ignores it (1 in three of the four rescue missions). Progress is counted in `g_mission_count` (clock block, below) | confirmed (code) |
-| 0x101 | u8 | **Accomplished** (`accomplished`): 0 in the file. `mission_complete` (0x128F2) sets it to 1 once the objective is met (`g_task_done`) and the sub is back in the allied area, quadrant 1, 2, 6 or 7. It stops the mission clock | confirmed (code) |
+| 0x100 | u8 | **Number required** (`required`): mines to lay in the target quadrant (Mine; each mine counts when its timer runs out, `mines_update` 0x4396) or ships to sink (Destroy, `ship_hit` 0xC468). Destroy also succeeds once `ship_count` ships are sunk. Rescue ignores it (1 in three of the four rescue missions). Progress is counted in `g_progress.mission_count` (clock block, below) | confirmed (code) |
+| 0x101 | u8 | **Accomplished** (`accomplished`): 0 in the file. `mission_complete` (0x128F2) sets it to 1 once the objective is met (`g_progress.task_done`) and the sub is back in the allied area, quadrant 1, 2, 6 or 7. It stops the mission clock | confirmed (code) |
 | 0x102 | u8 | **Category** (`category`, `MissionCategory`): 1 `MISSION_DESTROY`, 2 `MISSION_RESCUE`, 3 `MISSION_MINE`. Decides which success check runs; Mine missions also open the loadout dialog | confirmed (code + orders) |
 | 0x103 | u8 | 0 | |
 | 0x104 | u8 | **Target quadrant** (`target_quadrant`), 1–20, where quadrant = X ÷ 50,000 + 1 + (3 − Y ÷ 50,000) × 5. A Rescue succeeds when the sub is in this quadrant shallower than 1,500 over a shoal (`TERRAIN_SHOAL`); a Mine mission counts only mines laid here. It matches the orders of all 7 Rescue and Mine missions (1, 2, 12, 13, 14, 16, 18); Destroy missions don't use it and mostly hold 19 | confirmed (code + orders) |
@@ -190,14 +190,14 @@ The game reads only the palette (32 bytes at offset 4) and the 32,000 pixel byte
 | File offset | Size | Contents | Status |
 |---:|---:|---|---|
 | 0x000 | 3,658 | **Game-state structure** (`GameState`), see below | confirmed |
-| 0xE4A | 52 | Status globals at 0x1BAA8, see below | confirmed (code) |
-| 0xE7E | 40 | Damage globals at 0x1BA80, see below | confirmed (code) |
+| 0xE4A | 52 | Game status (`GameStatus g_status`, 0x1BAA8), see below | confirmed (code) |
+| 0xE7E | 40 | Sub condition (`SubCondition g_condition`, 0x1BA80), see below | confirmed (code) |
 | 0xEA6 | 11 | Submarine Settings at 0x1CCC3 (`g_sub_settings`), see below | confirmed (code) |
-| 0xEB1 | 17 | Ship Settings at 0x1BB04, see below | confirmed (code) |
+| 0xEB1 | 17 | Ship Settings (`ShipSettings g_ship_settings`, 0x1BB04), see below | confirmed (code) |
 | 0xEC2 | 178 | **Name-used table** (`g_name_used`, 0x1CD30): 89 × s16, one per SHIPLIST record: 0 free, −1 in use in the current mission, otherwise the **date the ship was sunk** (`g_date`, the MM/DD typed in at the start, stored as the number MMDD), which the Captain's Log prints as MM-DD-1943. The −1 entries go back to 0 when the next mission starts (`release_names`, 0x1277C). Once 80 entries hold dates, no new mission can start ("You sunk the entire enemy fleet") | confirmed (code) |
-| 0xF74 | 26 | Clock globals at 0x1BADC, see below | confirmed (code) |
+| 0xF74 | 26 | Mission progress (`MissionProgress g_progress`, 0x1BADC), see below | confirmed (code) |
 
-Total 3,982 bytes, which matches the file size exactly. A global at memory address *G* in one of these blocks is saved at file offset (block's file offset) + (*G* − block start).
+Total 3,982 bytes, which matches the file size exactly. A field at memory address *G* in one of these blocks is saved at file offset (block's file offset) + (*G* − block start). The program reads and writes each block as one struct, so the field names below are those structs' members.
 
 ### Game-state structure (3,658 bytes)
 
@@ -270,39 +270,39 @@ Each ship slot also has a radar echo position (+0xE2, +0xE4) and an echo timer (
 | 0x1CCC3 | 0xEA6 | 11 × u8 | **Submarine Settings** (`SubSettings`), 1 = Slow/Weak/10, 2 = Medium/Normal/20, 3 = Fast/Strong/30; all 2 by default. The mapping comes from the dialog handler's jump table (0x9D58 in `sub_settings_dialog`, 0x9B54), which works through the dialog (tree 10): **C3 Acceleration, C4 Turn Rate, C5 Dive Rate, C6 Battery, C7 Fuel, C8 Oxygen, CA Diesel Depth, CC Hull Strength**. **C9 is torpedo speed** (`torpedo_speed`, file 0xEAC; × 1,350 at launch, 0x4740); no dialog sets it, so it stays 2. CB and CD (`unused_cb`, `unused_cd`) are never read. **Bug:** for Turn Rate, "Medium" stores 3 and "Fast" stores 2 | confirmed (code) |
 | 0x1BB04 | 0xEB1 | 17 × u8 | **Ship Settings** (dialog tree 11, `ship_settings_dialog` 0x9F52, handler jump table at 0xA1A6), see below | confirmed (code) |
 
-#### Ship Settings (file 0xEB1, memory 0x1BB04–0x1BB14)
+#### Ship Settings (`ShipSettings g_ship_settings`; file 0xEB1, memory 0x1BB04–0x1BB14)
 
 Dialog rows run PT Boat, Destroyer, Freighter, Troop, Tanker from the top, the same order as the class byte, and the game reads each per-class table as *table + class*. The defaults are the values in `GAME0`.
 
 | Memory | File | Contents | Default |
 |---|---:|---|---|
-| 0x1BB04 | 0xEB1 | **Turn Rate** for all ships (`g_ship_turn_rate`): Slow 1, Medium 2, Fast 3. Only the dialog writes it and only save/load touch it otherwise: **nothing reads it**. Ships actually turn at a rate set by Cruise Speed (`ship_move`) | 2 |
-| 0x1BB05 | 0xEB2 | **Cruise Speed** for all ships (`g_cruise_speed`): 8, 10 or 24. Ships move at this speed (plus the level) while the sub is undetected, and every ship (the tender always) unless it is hunting or fleeing (`ship_move`, 0x603E); the sonar report (0x11AAC) shows it. `ship_move` adds 3 on entry and takes it off on exit | 8 |
-| 0x1BB06–0x1BB0A | 0xEB3 | **Battle Speed** per class (`g_battle_speed`): Slow 8, Medium 15, Fast 30. Only the sonar report reads it, as the speed of the nearest contact once the sub is detected; the ships themselves then move at their slot speed (+238). **Bug:** the Tanker row writes the PT Boat byte (0x1BB06), so choosing a tanker battle speed changes the PT boats instead, and the tanker byte 0x1BB0A stays 0 | 15, 15, 15, 15, 0 |
-| 0x1BB0B–0x1BB0F | 0xEB8 | **Aggressive** per class (`g_aggressive`): 0xFF on, 0 off. Only an aggressive ship hunts a detected sub (heads for the last known position and drops charges); the others steer away from the sub when within 5,000 (`ship_move`, 0x603E) | on for PT boats and destroyers |
-| 0x1BB10–0x1BB14 | 0xEBD | **Hull hardness** per class (`g_hull_hardness`), not in the dialog: damage per hit scales with (7 − value) (`ship_contacts`, 0x6CF0) | 2, 2, 2, 2, 0 |
+| 0x1BB04 | 0xEB1 | **Turn Rate** for all ships (`g_ship_settings.turn_rate`): Slow 1, Medium 2, Fast 3. Only the dialog writes it and only save/load touch it otherwise: **nothing reads it**. Ships actually turn at a rate set by Cruise Speed (`ship_move`) | 2 |
+| 0x1BB05 | 0xEB2 | **Cruise Speed** for all ships (`g_ship_settings.cruise_speed`): 8, 10 or 24. Ships move at this speed (plus the level) while the sub is undetected, and every ship (the tender always) unless it is hunting or fleeing (`ship_move`, 0x603E); the sonar report (0x11AAC) shows it. `ship_move` adds 3 on entry and takes it off on exit | 8 |
+| 0x1BB06–0x1BB0A | 0xEB3 | **Battle Speed** per class (`g_ship_settings.battle_speed`): Slow 8, Medium 15, Fast 30. Only the sonar report reads it, as the speed of the nearest contact once the sub is detected; the ships themselves then move at their slot speed (+238). **Bug:** the Tanker row writes the PT Boat byte (0x1BB06), so choosing a tanker battle speed changes the PT boats instead, and the tanker byte 0x1BB0A stays 0 | 15, 15, 15, 15, 0 |
+| 0x1BB0B–0x1BB0F | 0xEB8 | **Aggressive** per class (`g_ship_settings.aggressive`): 0xFF on, 0 off. Only an aggressive ship hunts a detected sub (heads for the last known position and drops charges); the others steer away from the sub when within 5,000 (`ship_move`, 0x603E) | on for PT boats and destroyers |
+| 0x1BB10–0x1BB14 | 0xEBD | **Hull hardness** per class (`g_ship_settings.hull_hardness`), not in the dialog: damage per hit scales with (7 − value) (`ship_contacts`, 0x6CF0) | 2, 2, 2, 2, 0 |
 
-### Status globals (file 0xE4A, memory 0x1BAA8–0x1BADB)
+### Game status (`GameStatus g_status`; file 0xE4A, memory 0x1BAA8–0x1BADB)
 
 | Memory | File | Size | Contents | Status |
 |---|---:|---:|---|---|
-| 0x1BAA8 | 0xE4A | s32 | Cooldown for the "spotted" alarm sound (`g_alarm_cooldown`), 240 ticks | confirmed (code) |
-| 0x1BAAC | 0xE4E | s32 | **Detection level** (`g_detection`): above 9,000 "We've been detected", above 0 "We might have lost them". Set to 18,000 whenever a ship spots the sub, or an enemy comes within 2,000 of the tender; counts down one per VBL tick. Below 14,400 the locked menus come back | confirmed (code) |
-| 0x1BAB0 | 0xE52 | s32 | Cooldown between attack attempts (`g_attack_cooldown`), 60 ticks | confirmed (code) |
-| 0x1BAB4, 0x1BAB8 | 0xE56 | 2 × s32 | **Last known sub position** (`g_last_known_x`, `g_last_known_y`, ÷ 10), where hunting ships head and drop charges | confirmed (code) |
-| 0x1BABC | 0xE5E | s32 | Last known sub depth (`g_last_known_depth`) | confirmed (code) |
-| 0x1BAC0 | 0xE62 | s32 | `horizon_y`: the horizon line in the periscope view, 0–50, from the depth (45 in every save) | confirmed (code) |
-| 0x1BAC4 | 0xE66 | u8 | **Rapid Sub** (`g_rapid_sub`, `RapidSub`), Special menu item 1; switched off when the sub is spotted | confirmed (code) |
-| 0x1BAC5 | 0xE67 | u8 | **Sound** (`g_sound_on`, `SoundSetting`), Settings menu; also decides whether radio messages are sent in Morse. 0xFF in every save | confirmed (code) |
-| 0x1BAC6 | 0xE68 | u8 | **Day or night** (`g_daytime`, `Daytime`: `NIGHT_TIME` 0, `DAY_TIME` non-zero), Settings menu. At night ships spot the sub at half the score. 0xFF in every save | confirmed (code) |
-| 0x1BAC7 | 0xE69 | u8 | **Game suspended** (`g_suspended`, `GameRunState`: `GAME_RUNNING` 0, `GAME_SUSPENDED` 1), Game menu. The mission clock stops while suspended | confirmed (code) |
-| 0x1BAC8 | 0xE6A | u8 | **Menu lock** (`g_menus_enabled`, `MenuLock`: `MENUS_DISABLED` 0, `MENUS_ENABLED` non-zero). Cleared when a ship spots the sub, which greys out the Settings, Rapid Sub and mission menu items; set again once detection falls below 14,400. 0xFF in four saves, 0 in `GAME3`/`GAME4` | confirmed (code) |
-| 0x1BAC9 | 0xE6B | u8 | **Time scale** (`g_time_scale`): 1, or 10 with Rapid Sub (the menu item toggles it as 11 − value); multiplies the simulation time step. Reset to 1 when the sub is spotted | confirmed (code) |
-| 0x1BACA | 0xE6C | s8 | **Level** (`g_level`, `GameLevel`) 0–9, from the Select Level dialog (`level_dialog`, 0x8C5C). Added to enemy speed, widens the enemy gun range, makes torpedo hits weaker and the sub easier to spot | confirmed (code) |
-| 0x1BACB | 0xE6D | u8 | **Tender visit** (`g_tender_visit`, `TenderVisit`): `TENDER_RESUPPLIED` 1 after a resupply at the sub tender (within 1,000, shallower than 2,001, on a similar course); `TENDER_AWAY` 0 once the sub is 1,000 or more away, so it resupplies once per visit | confirmed (code) |
-| 0x1BACC | 0xE6E | u8 | **Aground** (`g_aground`): 1 while the sub is over a shoal or land; speed is quartered and the planes can't be set to dive | confirmed (code) |
-| 0x1BACD | 0xE6F | u8 | **Sub status** (`g_sub_afloat`, `SubStatus`): `SUB_AFLOAT` 3, `SUB_LOST` 0. Set to lost by a collision, hull damage above 50, one of its own mines, running onto land or running out of oxygen; the main loop then offers a new game | confirmed (code) |
-| 0x1BACE–0x1BADB | 0xE70 | 14 × u8 | **Damaged systems** (`g_damaged_systems`, indexed by `DamageSystem`), one flag each, set by `damage_system` (0x5946); see the table below | confirmed (code) |
+| 0x1BAA8 | 0xE4A | s32 | Cooldown for the "spotted" alarm sound (`g_status.alarm_cooldown`), 240 ticks | confirmed (code) |
+| 0x1BAAC | 0xE4E | s32 | **Detection level** (`g_status.detection`): above 9,000 "We've been detected", above 0 "We might have lost them". Set to 18,000 whenever a ship spots the sub, or an enemy comes within 2,000 of the tender; counts down one per VBL tick. Below 14,400 the locked menus come back | confirmed (code) |
+| 0x1BAB0 | 0xE52 | s32 | Cooldown between attack attempts (`g_status.attack_cooldown`), 60 ticks | confirmed (code) |
+| 0x1BAB4, 0x1BAB8 | 0xE56 | 2 × s32 | **Last known sub position** (`g_status.last_known_x`, `g_status.last_known_y`, ÷ 10), where hunting ships head and drop charges | confirmed (code) |
+| 0x1BABC | 0xE5E | s32 | Last known sub depth (`g_status.last_known_depth`) | confirmed (code) |
+| 0x1BAC0 | 0xE62 | s32 | `g_status.horizon_y`: the horizon line in the periscope view, 0–50, from the depth (45 in every save) | confirmed (code) |
+| 0x1BAC4 | 0xE66 | u8 | **Rapid Sub** (`g_status.rapid_sub`, `RapidSub`), Special menu item 1; switched off when the sub is spotted | confirmed (code) |
+| 0x1BAC5 | 0xE67 | u8 | **Sound** (`g_status.sound_on`, `SoundSetting`), Settings menu; also decides whether radio messages are sent in Morse. 0xFF in every save | confirmed (code) |
+| 0x1BAC6 | 0xE68 | u8 | **Day or night** (`g_status.daytime`, `Daytime`: `NIGHT_TIME` 0, `DAY_TIME` non-zero), Settings menu. At night ships spot the sub at half the score. 0xFF in every save | confirmed (code) |
+| 0x1BAC7 | 0xE69 | u8 | **Game suspended** (`g_status.suspended`, `GameRunState`: `GAME_RUNNING` 0, `GAME_SUSPENDED` 1), Game menu. The mission clock stops while suspended | confirmed (code) |
+| 0x1BAC8 | 0xE6A | u8 | **Menu lock** (`g_status.menus_enabled`, `MenuLock`: `MENUS_DISABLED` 0, `MENUS_ENABLED` non-zero). Cleared when a ship spots the sub, which greys out the Settings, Rapid Sub and mission menu items; set again once detection falls below 14,400. 0xFF in four saves, 0 in `GAME3`/`GAME4` | confirmed (code) |
+| 0x1BAC9 | 0xE6B | u8 | **Time scale** (`g_status.time_scale`): 1, or 10 with Rapid Sub (the menu item toggles it as 11 − value); multiplies the simulation time step. Reset to 1 when the sub is spotted | confirmed (code) |
+| 0x1BACA | 0xE6C | s8 | **Level** (`g_status.level`, `GameLevel`) 0–9, from the Select Level dialog (`level_dialog`, 0x8C5C). Added to enemy speed, widens the enemy gun range, makes torpedo hits weaker and the sub easier to spot | confirmed (code) |
+| 0x1BACB | 0xE6D | u8 | **Tender visit** (`g_status.tender_visit`, `TenderVisit`): `TENDER_RESUPPLIED` 1 after a resupply at the sub tender (within 1,000, shallower than 2,001, on a similar course); `TENDER_AWAY` 0 once the sub is 1,000 or more away, so it resupplies once per visit | confirmed (code) |
+| 0x1BACC | 0xE6E | u8 | **Aground** (`g_status.aground`): 1 while the sub is over a shoal or land; speed is quartered and the planes can't be set to dive | confirmed (code) |
+| 0x1BACD | 0xE6F | u8 | **Sub status** (`g_status.sub_afloat`, `SubStatus`): `SUB_AFLOAT` 3, `SUB_LOST` 0. Set to lost by a collision, hull damage above 50, one of its own mines, running onto land or running out of oxygen; the main loop then offers a new game | confirmed (code) |
+| 0x1BACE–0x1BADB | 0xE70 | 14 × u8 | **Damaged systems** (`g_status.damaged_systems`, indexed by `DamageSystem`), one flag each, set by `damage_system` (0x5946); see the table below | confirmed (code) |
 
 #### Damaged systems
 
@@ -325,26 +325,26 @@ The numbers come from where the damage-panel routine (`draw_damage_panel`, 0x5B0
 | 12 | 0x1BADA | Rudder (`SYS_RUDDER`) | Rudder stuck where it is |
 | 13 | 0x1BADB | Dive planes (`SYS_DIVE_PLANES`) | Planes stuck where they are |
 
-### Damage globals (file 0xE7E, memory 0x1BA80–0x1BAA7)
+### Sub condition (`SubCondition g_condition`; file 0xE7E, memory 0x1BA80–0x1BAA7)
 
 | Memory | File | Size | Contents | Status |
 |---|---:|---:|---|---|
-| 0x1BA80 | 0xE7E | s32 | **Hull damage** (`g_hull_damage`): 1–19 "lightly damaged", 20–29 "moderately", 30–39 "heavily", 40 and up "extreme damage". Each newly damaged system *n* adds *n* + 1; above 50 the sub is lost. Reset to 0 on a restart after the sub is lost | confirmed (code) |
-| 0x1BA84 | 0xE82 | s32 | **Pressure strain** (`g_pressure_strain`): grows while deeper than 30,000 until it reaches Hull Strength × 180, then a random system is damaged | confirmed (code) |
-| 0x1BA88 | 0xE86 | s32 | Number of laid-mine slots in use (`g_mine_slots_used`, 1–10): raised as mines are laid, lowered when a mine goes off (`remove_mine`) | confirmed (code) |
+| 0x1BA80 | 0xE7E | s32 | **Hull damage** (`g_condition.hull_damage`): 1–19 "lightly damaged", 20–29 "moderately", 30–39 "heavily", 40 and up "extreme damage". Each newly damaged system *n* adds *n* + 1; above 50 the sub is lost. Reset to 0 on a restart after the sub is lost | confirmed (code) |
+| 0x1BA84 | 0xE82 | s32 | **Pressure strain** (`g_condition.pressure_strain`): grows while deeper than 30,000 until it reaches Hull Strength × 180, then a random system is damaged | confirmed (code) |
+| 0x1BA88 | 0xE86 | s32 | Number of laid-mine slots in use (`g_condition.mine_slots_used`, 1–10): raised as mines are laid, lowered when a mine goes off (`remove_mine`) | confirmed (code) |
 | 0x1BA8C–0x1BAA7 | 0xE8A | 28 bytes | Nothing references them; 0 in every save | confirmed (code + saves) |
 
-### Clock globals (file 0xF74, memory 0x1BADC–0x1BAF5)
+### Mission progress (`MissionProgress g_progress`; file 0xF74, memory 0x1BADC–0x1BAF5)
 
 | Memory | File | Size | Contents | Status |
 |---|---:|---:|---|---|
-| 0x1BADC | 0xF74 | s32 | **Mission clock** (`g_mission_clock`) in VBL ticks (`_vbclock`), compared with hours × 3,600, so a mission "hour" is 3,600 ticks (about a minute). It runs only for missions with a time limit, while not accomplished and not suspended; Rapid Sub doesn't speed it up. Reset when a mission starts | confirmed (code) |
-| 0x1BAE0 | 0xF78 | s32 | Destroy missions completed (`g_destroy_done`), shown by Growler's Flag (0x10D0E) | confirmed (code) |
-| 0x1BAE4 | 0xF7C | s32 | Rescue missions completed (`g_rescue_done`) | confirmed (code) |
-| 0x1BAE8 | 0xF80 | s32 | Mine missions completed (`g_mine_done`) | confirmed (code) |
-| 0x1BAEC | 0xF84 | s32 | **Mission progress** (`g_mission_count`): mines that went live in the target quadrant, or ships sunk, compared with the header's `required`. Reset when a mission starts | confirmed (code) |
-| 0x1BAF0 | 0xF88 | s32 | **Tender alert** (`g_tender_alert`): 1 while an enemy is within 2,000 of the sub tender (the detection then refers to the tender); the XO report then suppresses the detection messages. Cleared when the sub itself is spotted or the tender sinks | confirmed (code) |
-| 0x1BAF4 | 0xF8C | u8 | **Objective met** (`g_task_done`, `TaskState`: `TASK_IN_PROGRESS` 0, `TASK_DONE` 1): set by the Mine, Rescue and Destroy success checks ("Return to allied area"); `mission_complete` follows once the sub reaches quadrant 1, 2, 6 or 7. Cleared when a mission starts | confirmed (code) |
+| 0x1BADC | 0xF74 | s32 | **Mission clock** (`g_progress.mission_clock`) in VBL ticks (`_vbclock`), compared with hours × 3,600, so a mission "hour" is 3,600 ticks (about a minute). It runs only for missions with a time limit, while not accomplished and not suspended; Rapid Sub doesn't speed it up. Reset when a mission starts | confirmed (code) |
+| 0x1BAE0 | 0xF78 | s32 | Destroy missions completed (`g_progress.destroy_done`), shown by Growler's Flag (0x10D0E) | confirmed (code) |
+| 0x1BAE4 | 0xF7C | s32 | Rescue missions completed (`g_progress.rescue_done`) | confirmed (code) |
+| 0x1BAE8 | 0xF80 | s32 | Mine missions completed (`g_progress.mine_done`) | confirmed (code) |
+| 0x1BAEC | 0xF84 | s32 | **Mission progress** (`g_progress.mission_count`): mines that went live in the target quadrant, or ships sunk, compared with the header's `required`. Reset when a mission starts | confirmed (code) |
+| 0x1BAF0 | 0xF88 | s32 | **Tender alert** (`g_progress.tender_alert`): 1 while an enemy is within 2,000 of the sub tender (the detection then refers to the tender); the XO report then suppresses the detection messages. Cleared when the sub itself is spotted or the tender sinks | confirmed (code) |
+| 0x1BAF4 | 0xF8C | u8 | **Objective met** (`g_progress.task_done`, `TaskState`: `TASK_IN_PROGRESS` 0, `TASK_DONE` 1): set by the Mine, Rescue and Destroy success checks ("Return to allied area"); `mission_complete` follows once the sub reaches quadrant 1, 2, 6 or 7. Cleared when a mission starts | confirmed (code) |
 | 0x1BAF5 | 0xF8D | u8 | Not referenced | |
 
 Slots in this copy of the disk:

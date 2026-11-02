@@ -35,7 +35,7 @@ Dialog tree 10 has Slow, Medium and Fast buttons at objects 30, 31 and 32. The h
 
 *ship_settings_dialog, 0x9F52*
 
-The Tanker row's three Battle Speed buttons (dialog cases 0x17–0x19) store into `g_battle_speed[0]`, the PT boat byte, instead of `g_battle_speed[4]`. The tanker byte keeps its saved value, 0 in every save.
+The Tanker row's three Battle Speed buttons (dialog cases 0x17–0x19) store into `g_ship_settings.battle_speed[0]`, the PT boat byte, instead of `g_ship_settings.battle_speed[4]`. The tanker byte keeps its saved value, 0 in every save.
 
 The visible effect is small, because Battle Speed never moves a ship (next entry): it only changes the speed the Radar Operator reports.
 
@@ -43,14 +43,14 @@ The visible effect is small, because Battle Speed never moves a ship (next entry
 
 *ship_move, 0x603E; sonar_report, 0x11AAC*
 
-- **Battle Speed:** `g_battle_speed` is written by the dialog and read only by `sonar_report`, which prints it as the contact's speed. Ships that hunt or flee the sub move at their class's own speed + 8 + level, whatever the dialog says.
-- **Turn Rate:** `g_ship_turn_rate` is written by the dialog and saved and loaded, but nothing reads it. Ships turn at 2 × (Cruise Speed + 3) per frame.
+- **Battle Speed:** `g_ship_settings.battle_speed` is written by the dialog and read only by `sonar_report`, which prints it as the contact's speed. Ships that hunt or flee the sub move at their class's own speed + 8 + level, whatever the dialog says.
+- **Turn Rate:** `g_ship_settings.turn_rate` is written by the dialog and saved and loaded, but nothing reads it. Ships turn at 2 × (Cruise Speed + 3) per frame.
 
 ### Ship Settings: Cancel clears every Aggressive box
 
 *ship_settings_dialog, 0x9F52*
 
-The handler zeroes all five `g_aggressive` flags before it tests which exit button was clicked. Only the OK path sets them again from the dialog. Opening Ship Settings and pressing Cancel therefore leaves no ship class aggressive: no ship hunts or attacks the sub until the dialog is confirmed with OK.
+The handler zeroes all five `g_ship_settings.aggressive` flags before it tests which exit button was clicked. Only the OK path sets them again from the dialog. Opening Ship Settings and pressing Cancel therefore leaves no ship class aggressive: no ship hunts or attacks the sub until the dialog is confirmed with OK.
 
 ### Resupply heading check mixes degrees and hundredths
 

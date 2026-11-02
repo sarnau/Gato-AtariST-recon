@@ -393,9 +393,9 @@ typedef enum CursorState {
     CURSOR_ARROW=0
 } CursorState;
 
-typedef struct Picture Picture, *PPicture;
-
 typedef struct Rect Rect, *PRect;
+
+typedef struct Picture Picture, *PPicture;
 
 typedef struct QDGlobals QDGlobals, *PQDGlobals;
 
@@ -764,6 +764,13 @@ typedef enum DamageSystem {
     SYS_DIVE_PLANES=13
 } DamageSystem;
 
+typedef struct MissionProgress MissionProgress, *PMissionProgress;
+
+typedef enum TaskState {
+    TASK_IN_PROGRESS=0,
+    TASK_DONE=1
+} TaskState;
+
 typedef enum DialogTree {
     TREE_ABOUT=0,
     TREE_LEVEL=1,
@@ -780,16 +787,32 @@ typedef enum DialogTree {
     TREE_LOADOUT=12
 } DialogTree;
 
+typedef struct ShipSettings ShipSettings, *PShipSettings;
+
 typedef enum Terrain {
     TERRAIN_WATER=0,
     TERRAIN_SHOAL=1,
     TERRAIN_LAND=2
 } Terrain;
 
-typedef enum TaskState {
-    TASK_IN_PROGRESS=0,
-    TASK_DONE=1
-} TaskState;
+typedef struct SubCondition SubCondition, *PSubCondition;
+
+typedef struct GameStatus GameStatus, *PGameStatus;
+
+typedef enum RapidSub {
+    RAPID_SUB_OFF=0,
+    RAPID_SUB_ON=1
+} RapidSub;
+
+typedef enum Daytime {
+    NIGHT_TIME=0,
+    DAY_TIME=1
+} Daytime;
+
+typedef enum GameRunState {
+    GAME_RUNNING=0,
+    GAME_SUSPENDED=1
+} GameRunState;
 
 typedef enum MenuLock {
     MENUS_DISABLED=0,
@@ -809,17 +832,7 @@ typedef enum GameLevel {
     LEVEL_9=9
 } GameLevel;
 
-typedef enum RapidSub {
-    RAPID_SUB_OFF=0,
-    RAPID_SUB_ON=1
-} RapidSub;
-
 typedef struct GameState GameState, *PGameState;
-
-typedef enum Daytime {
-    NIGHT_TIME=0,
-    DAY_TIME=1
-} Daytime;
 
 typedef enum HitResult {
     HIT_DAMAGED=0,
@@ -850,11 +863,6 @@ typedef enum ViewKind {
     VIEW_BRIDGE=0,
     VIEW_PERISCOPE=1
 } ViewKind;
-
-typedef enum GameRunState {
-    GAME_RUNNING=0,
-    GAME_SUSPENDED=1
-} GameRunState;
 
 struct OBJECT {
     short ob_next;
@@ -1199,6 +1207,53 @@ struct SubSettings {
     byte unused_cb;
     byte hull_strength;
     byte unused_cd;
+};
+
+struct MissionProgress {
+    int mission_clock; /* Mission clock in screen frames (TickCount), only for timed missions; 3600 frames per unit of the time limit. Not scaled by Rapid Sub, stopped while suspended */
+    int destroy_done; /* Completed Destroy missions (Growler's Flag) */
+    int rescue_done; /* Completed Rescue missions (Growler's Flag) */
+    int mine_done; /* Completed Mine missions (Growler's Flag) */
+    int mission_count; /* Ships sunk or mines laid in the current mission, compared with the number required */
+    int tender_alert; /* Detection was caused by a ship near the tender, not by the sub: suppresses the XO's detection messages */
+    enum TaskState task_done; /* Set when the mission's task succeeds (ships sunk, rescue made, mines laid); the mission completes on returning to allied waters */
+    byte pad;
+};
+
+struct ShipSettings {
+    byte turn_rate; /* Ship Settings > Turn Rate; stored and saved but never read */
+    sbyte cruise_speed; /* 8/10/24 while the sub is undetected */
+    byte battle_speed[5]; /* Per class (PT, Destroyer, Freighter, Troop, Tanker); only read by the Radar Operator's report */
+    byte aggressive[5]; /* Per class, 0xFF = attacks a detected sub */
+    byte hull_hardness[5]; /* Per class; hit damage scales with 7 - value */
+};
+
+struct SubCondition {
+    int hull_damage; /* Hull damage; above 50 the sub is lost */
+    int pressure_strain; /* Grows below depth 30000 until Hull Strength * 180 */
+    int mine_slots_used; /* Highest mine slot (1-10) laid so far */
+    int unused[7]; /* Never referenced; 0 in every save */
+};
+
+struct GameStatus {
+    int alarm_cooldown; /* Counts down; the detection alarm sounds at most once per 240 */
+    int detection; /* > 9000 detected; decays every tick */
+    int attack_cooldown; /* 60 ticks between gunfire / depth-charge attempts */
+    int last_known_x; /* Sub position (map / 10) when last detected */
+    int last_known_y;
+    int last_known_depth;
+    int horizon_y; /* Line between sky and sea in the view */
+    enum RapidSub rapid_sub; /* Special > Rapid Sub (time x 10); switched off while a ship has the sub spotted */
+    enum SoundSetting sound_on; /* Settings > Sound */
+    enum Daytime daytime; /* Settings > Day time / Night time; at night visual detection is halved */
+    enum GameRunState suspended; /* Game > Suspend / Continue: while suspended the simulation, mission clock, window clicks and keys are ignored */
+    enum MenuLock menus_enabled; /* MENUS_DISABLED while a ship has the sub spotted (Rapid Sub and some Settings/Mission items greyed out); MENUS_ENABLED again once detection drops below 14400. The saves hold 0 or 255; any non-zero value means enabled */
+    sbyte time_scale; /* 1, or 10 with Rapid Sub */
+    enum GameLevel level; /* Settings > Level, 0 (easiest) to 9 */
+    enum TenderVisit tender_visit; /* TENDER_RESUPPLIED after a resupply until the sub is 1000 or more from the tender again, so each visit resupplies once */
+    byte aground; /* Sub has run onto an island shoal */
+    enum SubStatus sub_afloat; /* SUB_LOST ends the game (hull damage over 50, collision, island, oxygen, mine); mission_tick then offers to load a game or quit */
+    byte damaged_systems[14]; /* 14 flags; 9 fuel leak, 10 battery, 12 rudder, 13 dive planes */
 };
 
 struct GameState {
@@ -1640,6 +1695,10 @@ struct ShipListEntry {
 /* 000299f2 */ extern int port_count;
 /* 000299f6 */ extern UpdateRequest update_pending;
 /* 00029a6c */ extern int _heap_size;
+/* 00029cde */ extern char save_name[6];
+/* 00029ce4 */ extern char load_name[6];
+/* 00029ee6 */ extern char rapid_sub_key[2];
+/* 00029f4e */ extern byte unused_flag;
 /* 00029f5c */ extern MenuId menu_game;
 /* 00029f60 */ extern MenuId menu_reports;
 /* 00029f64 */ extern MenuId menu_settings;
@@ -1690,6 +1749,7 @@ struct ShipListEntry {
 /* 0002a90e */ extern short desk_h;
 /* 0002a910 */ extern short desk_w;
 /* 0002a91a */ extern CursorState cursor_state;
+/* 0002a91c */ extern short unused_toolbox_word;
 /* 0002ad36 */ extern short work_in[11];
 /* 0002ad4c */ extern short work_out[57];
 /* 0002add8 */ extern short psg_mixer;
@@ -1710,39 +1770,10 @@ struct ShipListEntry {
 /* 0002ba78 */ extern short dlg_h;
 /* 0002ba7a */ extern short dlg_w;
 /* 0002ba7c */ extern OBJECT * dlg_tree;
-/* 0002ba80 */ extern int g_hull_damage;
-/* 0002ba84 */ extern int g_pressure_strain;
-/* 0002ba88 */ extern int g_mine_slots_used;
-/* 0002baa8 */ extern int g_alarm_cooldown;
-/* 0002baac */ extern int g_detection;
-/* 0002bab0 */ extern int g_attack_cooldown;
-/* 0002bab4 */ extern int g_last_known_x;
-/* 0002bab8 */ extern int g_last_known_y;
-/* 0002babc */ extern int g_last_known_depth;
-/* 0002bac0 */ extern int horizon_y;
-/* 0002bac4 */ extern RapidSub g_rapid_sub;
-/* 0002bac5 */ extern SoundSetting g_sound_on;
-/* 0002bac6 */ extern Daytime g_daytime;
-/* 0002bac7 */ extern GameRunState g_suspended;
-/* 0002bac8 */ extern MenuLock g_menus_enabled;
-/* 0002bac9 */ extern sbyte g_time_scale;
-/* 0002baca */ extern GameLevel g_level;
-/* 0002bacb */ extern TenderVisit g_tender_visit;
-/* 0002bacc */ extern byte g_aground;
-/* 0002bacd */ extern SubStatus g_sub_afloat;
-/* 0002bace */ extern byte g_damaged_systems[14];
-/* 0002badc */ extern int g_mission_clock;
-/* 0002bae0 */ extern int g_destroy_done;
-/* 0002bae4 */ extern int g_rescue_done;
-/* 0002bae8 */ extern int g_mine_done;
-/* 0002baec */ extern int g_mission_count;
-/* 0002baf0 */ extern int g_tender_alert;
-/* 0002baf4 */ extern TaskState g_task_done;
-/* 0002bb04 */ extern byte g_ship_turn_rate;
-/* 0002bb05 */ extern sbyte g_cruise_speed;
-/* 0002bb06 */ extern byte g_battle_speed[5];
-/* 0002bb0b */ extern byte g_aggressive[5];
-/* 0002bb10 */ extern byte g_hull_hardness[5];
+/* 0002ba80 */ extern SubCondition g_condition;
+/* 0002baa8 */ extern GameStatus g_status;
+/* 0002badc */ extern MissionProgress g_progress;
+/* 0002bb04 */ extern ShipSettings g_ship_settings;
 /* 0002cc96 */ extern int g_ship_dt;
 /* 0002cc9a */ extern int g_dt;
 /* 0002cc9e */ extern int g_last_tick;
@@ -1816,6 +1847,7 @@ struct ShipListEntry {
 /* 0002df6c */ extern int _argc;
 /* 0002df70 */ extern char * _argv[32];
 /* 0002dff0 */ extern FILE _iob[20];
+/* 0002e1d0 */ extern char _xlatbuf[128];
 /* 0002e254 */ extern DFILE _dfiles[20];
 /* 0002e2f4 */ extern int _os_sp;
 /* 0002e2f8 */ extern UFB _ufbs[20];

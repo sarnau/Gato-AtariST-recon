@@ -27,13 +27,13 @@ Each mission header ([FORMATS.md](FORMATS.md#mission-header-264-bytes)) sets a *
 | **Mine** (`MISSION_MINE`, 3) | Mines laid equals the number required: 8 in all three mining missions | "Mines laid successfully" then "Return to allied area." *(mines_update, 0x4470)* |
 | **Rescue** (`MISSION_RESCUE`, 2) | The sub is in the **target quadrant**, shallower than depth 1,500, and over `TERRAIN_SHOAL`, the shallows round an island | "Rescue successful." *(mission_tick, 0x8742)* |
 
-After any success, Destroy included, the game says "Return to allied area" and sets `g_task_done` to `TASK_DONE`. The mission is complete ("Congratulations, mission complete", *mission_complete*) once the sub is back in quadrants 1, 2, 6 or 7, still within the time limit if there is one. Only mines in the **target quadrant** count toward a Mine mission, and a mine counts only once it has armed (see [Mines](#mines)).
+After any success, Destroy included, the game says "Return to allied area" and sets `g_progress.task_done` to `TASK_DONE`. The mission is complete ("Congratulations, mission complete", *mission_complete*) once the sub is back in quadrants 1, 2, 6 or 7, still within the time limit if there is one. Only mines in the **target quadrant** count toward a Mine mission, and a mine counts only once it has armed (see [Mines](#mines)).
 
 **Which mission you get.** Mission › New Mission picks one at random from the frame counter: from missions 1–15 below level 6, and from all 20 at level 6 and above. So missions 16–20 only come up on the harder levels. Mission › Extra Missions first asks for the additional missions disk (it looks for a file `SEANH`), then picks from all 20 *(do_menu_command, extra_missions_dialog)*. A Mine mission also shows the torpedo/mine loadout dialog when it starts *(start_mission)*.
 
 ### The clock
 
-- The mission clock (`g_mission_clock`) counts **screen frames** (the VBL counter that `TickCount` reads), not game time: Rapid Sub doesn't speed it up, and it stops while the game is suspended *(mission_tick)*.
+- The mission clock (`g_progress.mission_clock`) counts **screen frames** (the VBL counter that `TickCount` reads), not game time: Rapid Sub doesn't speed it up, and it stops while the game is suspended *(mission_tick)*.
 - The time byte is a limit **only when it is 15 or more** (30, 45, 60 or 75). The Reports › Mission Time box calls it minutes, and the limit is 3,600 frames per unit, which is one minute at 60 Hz (72 s at 50 Hz). Past it, "Your mission time has expired." appears and the Mission Time item is greyed out *(0x864E)*.
 - When the byte is **1–3, the mission has no time limit**: the clock doesn't advance and the success checks skip the deadline. That applies to missions 4–7, 14, 17, 19 and 20, which are mostly convoy and escort jobs.
 - Every success check also requires the clock to be under the limit (when there is one). A rescue completed after the deadline doesn't count.
@@ -64,9 +64,9 @@ Every mission has 5–8 enemy ships, in ship slots 1–8. Each follows a fixed r
 The Ship Settings dialog *(ship_settings_dialog, 0x9F52)* has several bugs:
 
 - **The Tanker row's Battle Speed buttons write the PT Boat byte** *(handler 0xA1A6)*. Choosing a tanker battle speed changes the PT boats' value instead, and the tanker byte stays at its saved value of 0.
-- That matters less than it looks, because **the Battle Speed bytes (`g_battle_speed`) are never used for movement**. Their only reader is the Radar Operator's report, which gives the nearest contact's speed as level + battle speed once the sub is detected *(sonar_report, 0x11C5C)*. So the bug only makes tankers report a speed equal to the level.
-- **Turn Rate** (`g_ship_turn_rate`) is stored and saved but never read.
-- **Cancel clears every Aggressive box:** the dialog zeroes all five `g_aggressive` flags before it looks at which button closed it, and only OK sets them again. After a Cancel, no ship attacks.
+- That matters less than it looks, because **the Battle Speed bytes (`g_ship_settings.battle_speed`) are never used for movement**. Their only reader is the Radar Operator's report, which gives the nearest contact's speed as level + battle speed once the sub is detected *(sonar_report, 0x11C5C)*. So the bug only makes tankers report a speed equal to the level.
+- **Turn Rate** (`g_ship_settings.turn_rate`) is stored and saved but never read.
+- **Cancel clears every Aggressive box:** the dialog zeroes all five `g_ship_settings.aggressive` flags before it looks at which button closed it, and only OK sets them again. After a Cancel, no ship attacks.
 
 ## The submarine
 
@@ -80,9 +80,9 @@ The Ship Settings dialog *(ship_settings_dialog, 0x9F52)* has several bugs:
 - **Depth** is stored in hundredths of a foot. That makes the numbers line up with the manual and the real boat: oxygen is used below 21 ft (2,100), the diesels need 20 ft or less (Diesel Depth 2 × 1,000), the radar works above 46 ft (4,600), and "extreme pressure" starts at 300 ft (30,000), the Gato class's test depth.
 - **Periscope:** the view works only at depth 5,100 or less and while the periscope isn't damaged. Raised between 2,000 and 5,000, it makes the sub easier to spot *(state 0x40E, ship_detect_sub)*. Raised deeper than 14 ft (1,400) it also costs 5% of speed *(sub_speed)*.
 - **Depth** 0 means surfaced. From 30,000 (300 ft) the Executive Officer reports "Extreme Pressure on hull". Rescues need a depth under 1,500.
-- **Detection** (`g_detection`) is a single level. Above 9,000 the report is "We've been detected"; above 0 it is "We might have lost them". The main loop subtracts the frames elapsed every tick *(mission_tick, 0x8644)*, so it decays. Whenever a ship spots the sub, it jumps back to 18,000 and the sub's position and depth become the **last known position**. See [How ships spot the sub](#how-ships-spot-the-sub).
+- **Detection** (`g_status.detection`) is a single level. Above 9,000 the report is "We've been detected"; above 0 it is "We might have lost them". The main loop subtracts the frames elapsed every tick *(mission_tick, 0x8644)*, so it decays. Whenever a ship spots the sub, it jumps back to 18,000 and the sub's position and depth become the **last known position**. See [How ships spot the sub](#how-ships-spot-the-sub).
 - **Damage** has a hull level (1–19 "lightly damaged", 20–29 moderate, 30–39 heavy, 40+ extreme) and 14 system flags, including fuel leaking, battery, rudder and dive planes; see [Damage to the sub](#damage-to-the-sub). With the fuel-tank flag set, an extra drain of Fuel setting × time is applied *(sub_power, 0x3DC6)*.
-- **Running aground:** on `TERRAIN_SHOAL` or `TERRAIN_LAND` the sub's speed is quartered and it can't dive *(g_aground, sub_speed, sub_depth)*. On `TERRAIN_LAND` the sub is lost.
+- **Running aground:** on `TERRAIN_SHOAL` or `TERRAIN_LAND` the sub's speed is quartered and it can't dive *(g_status.aground, sub_speed, sub_depth)*. On `TERRAIN_LAND` the sub is lost.
 - **Settings:** the Submarine Settings dialog stores each choice as 1, 2 or 3 in the 11-byte `g_sub_settings`, and the game uses that number as a multiplier:
   - Diesel Depth × 1,000
   - Hull Strength × 180
@@ -139,7 +139,7 @@ Each tick, every torpedo in flight is checked against each ship *(ship_contacts,
 
    > (51 − distance, with the distance capped at 50) + (9 − level) × (7 − hull hardness)
 
-   hit points. Hull hardness (`g_hull_hardness`) is 2 for every class except tankers (0), and is not in any dialog.
+   hit points. Hull hardness (`g_ship_settings.hull_hardness`) is 2 for every class except tankers (0), and is not in any dialog.
 3. **Sunk.** At 0 hit points or less the ship sinks (`HIT_SUNK`). With the defaults, a close hit at level 0 does 51 + 45 = 96, enough for any ship. At level 9 the second term is 0, so a hit does at most 51, which beats any ship's hit points only from very close.
 
 ### Damage to the sub
@@ -171,7 +171,7 @@ A hunting ship aims at where the sub was last seen, not where it is, and sets it
 
 ### Resupply
 
-Coming within 1,000 of the **sub tender**, shallower than 2,000, starts a resupply once per visit (`g_tender_visit`; it resets once you are 1,000 or more away) *(ship_contacts, 0x6D94 → tender_resupply, 0x113EA)*. The code also means to require that the sub's heading be within 50° of the tender's course, but both headings are in hundredths of a degree and it takes their difference mod 360 with a signed remainder. The check therefore passes for any heading **except** one between 0.01° and 3.09° off the tender's course: in practice there is no heading condition, apart from a small blind spot when you run almost parallel to the tender.
+Coming within 1,000 of the **sub tender**, shallower than 2,000, starts a resupply once per visit (`g_status.tender_visit`; it resets once you are 1,000 or more away) *(ship_contacts, 0x6D94 → tender_resupply, 0x113EA)*. The code also means to require that the sub's heading be within 50° of the tender's course, but both headings are in hundredths of a degree and it takes their difference mod 360 with a signed remainder. The check therefore passes for any heading **except** one between 0.01° and 3.09° off the tender's course: in practice there is no heading condition, apart from a small blind spot when you run almost parallel to the tender.
 
 - fuel is pumped back up to 400,000 and the battery to 1,000,000, 10,000 at a time with a sound per step
 - all 14 damaged systems are repaired and hull damage goes back to 0
