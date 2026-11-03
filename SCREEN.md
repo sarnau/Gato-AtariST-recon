@@ -162,7 +162,7 @@ The Rects in `Dial`, `LevelGauge`, `OxygenGauge`, `Periscope`, `PowerPanel` and 
 | 0 | S | 39 | 39–45 | `W` (360,42) |
 | −1 | R | 46 | 46–52 | `Q` (360,48) |
 
-The painted labels A, F, 2, 1, S, R are read from `1.1`. What A and F stand for isn't stated anywhere; S and R are presumably Stop and Reverse *(inferred)*. Row 53, the zone's bottom row, gives (53 − 11) ÷ 7 = 6 and so **throttle −2**. `sub_speed` multiplies the setting by 495 without a range check, so a click on that one row gives double reverse speed, and the knob is drawn at y = 53, below the slot *(from the code, not tried in the game)*.
+The painted labels A, F, 2, 1, S, R are read from `1.1`. What A and F stand for isn't stated anywhere; S and R are presumably Stop and Reverse *(inferred)*. Row 53, the zone's bottom row, gives (53 − 11) ÷ 7 = 6 and so **throttle −2**. `sub_speed` multiplies the setting by 495 without a range check, so a click on that one row gives double reverse speed, and the knob is drawn at y = 53, below the slot. Seen in Hatari: the readout shows −4 instead of −2.
 
 **Helm cross.** `init_tables` keeps three sets of rectangles: where a click counts (`helm_*_rect`), where the picture goes (`helm_*_pos`), and the lit picture in `P.1` (`helm_*_lit`) and unlit picture in `1.1` (`helm_*_unlit`).
 

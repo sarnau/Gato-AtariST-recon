@@ -1,6 +1,6 @@
 # Bugs in Gato (Atari ST, 1986)
 
-Every defect found in `GATO.PRG` 1.01 and its data files, each checked against the decompiled code in the Ghidra project. Offsets are into the program's text segment (Ghidra address − 0x10000). [MECHANICS.md](MECHANICS.md) describes the rules these bugs bend.
+Every defect found in `GATO.PRG` 1.01 and its data files, each checked against the decompiled code in the Ghidra project. Offsets are into the program's text segment (Ghidra address − 0x10000). [MECHANICS.md](MECHANICS.md) describes the rules these bugs bend. Entries marked **Seen in Hatari** were also reproduced in the running game (Hatari, Atari ST with TOS 1.04).
 
 ## Bugs you notice in play
 
@@ -73,7 +73,7 @@ Most of the program puts a chart pixel at 727 map units in x, which maps the 250
 
 - **`periscope_islands` tests the sub's position with `x / 721`.** It then checks that pixel against `island_rects`, the zones from which each island's skyline can be seen. The sub therefore counts as further east than it is: by 1,250 map units at x = 150,000 and 2,080 at the eastern edge. In effect the eastern islands' visibility zones sit up to 3% of their width too far west. 721 matches no other constant in the program, so it is most likely a typo for 727.
 - **`periscope_islands` converts the island's centre back to map units with × 720** (`(island_x − 22) * 72` in units ÷ 10). That places each island up to 2,156 map units west of where the chart shows it (the island in quadrant 5), and so turns its skyline's bearing by up to about 2° at the 60,000-unit viewing limit, more when close.
-- **`mines_update` draws mine dots at `x10 / 72`**, i.e. x ÷ 720. A mine is drawn east of where it lies, by 2 pixels at x = 150,000 and 3.3 at the eastern edge, while the sub's dot uses 727, so a mine laid in the east appears a few pixels off the sub's track.
+- **`mines_update` draws mine dots at `x10 / 72`**, i.e. x ÷ 720. A mine is drawn east of where it lies, by 2 pixels at x = 150,000 and 3.3 at the eastern edge, while the sub's dot uses 727, so a mine laid in the east appears a few pixels off the sub's track. **Seen in Hatari:** a mine laid at x = 91,500 (`x10` 9,150) was drawn at screen x 397, while the sub's track through the same point is at x 395.
 
 None of these changes what a torpedo or mine hits: hits are worked out in map units. They only move what you see.
 
@@ -83,11 +83,36 @@ None of these changes what a torpedo or mine hits: hits are worked out in map un
 
 The throttle slider's click zone runs from y 7 to 53, and the game's `PtInRect` counts the bottom edge as inside (the Macintosh original does not). `click_slider` turns the click into a setting with `4 − (y − 11) ÷ 7`, which gives 4 down to −1 for the slider's six positions but **−2 for a click on the zone's bottom row**. Nothing clamps it: `sub_speed` multiplies by the setting, so the sub backs up at twice the reverse speed, and the knob is drawn one step below the slider's last position. The keys only click the six real positions.
 
+**Seen in Hatari:** a click on screen row 193 (port row 53) sets `throttle.setting` to −2, one row higher gives −1. At −2 the speed needle settles at −495 and the readout shows −4; at −1 it settles at −247 and shows −2. The knob is drawn below the slot.
+
 ### A pool that runs out of names changes the ship's class
 
 *assign_ship_name, 0x126D4*
 
 Each ship class takes names from its own range of `SHIPLIST`. When the range is used up, the search carries on into the next class's range, wrapping from 88 to 0, and the ship then takes the **class of the name it got** (`class_of_shiplist_index`). Late in a campaign a mission's PT boat can turn up as a destroyer, or a freighter as a tanker.
+
+### The Captain's Log prints dates from January to September wrongly
+
+*captains_log, 0x10774*
+
+The start-up date is stored as the number MMDD (`g_date`): 06/03 becomes 603. The log prints a sinking date by turning the number into text and taking characters 0–1 as the month and 2–3 as the day, which assumes four digits. For months 1–9 there are only three, so 603 prints as **"60-3 -1943"** instead of 06-03-1943. Only dates from October to December come out right.
+
+**Seen in Hatari** with the date 06/03.
+
+### Long alert texts are cut off
+
+*alert, 0x829A*
+
+`alert` puts its text on one line of a GEM `form_alert`, and the TOS 1.04 alert box shows at most 31 characters of a line. Four of the game's messages are longer:
+
+| Text | Length | Shown as |
+|---|---:|---|
+| Your sub was destroyed by a mine | 32 | …destroyed by a min |
+| Congratulations, mission complete | 33 | …mission complet |
+| You expired due to the lack of oxygen | 37 | …the lack of o |
+| Required number of ships have been sunk. | 40 | …ships have be |
+
+**Seen in Hatari** for the mine message; the other three follow from the same limit.
 
 ## Code defects with no visible effect
 
@@ -126,6 +151,8 @@ Some routines pause by counting to 6,000, 12,000, 16,000 or 400,000 in an empty 
 *captains_log, 0x10774*
 
 The function zeroes its other counters on entry but not `sunk_count` (stack slot −0x14), then adds one for every sunk ship. The count only decides whether "[press a key to continue]" is offered after ten lines (`shown < sunk_count + 1`), so with stack leftovers the prompt can appear after the last page, or not at all, letting more than ten lines run down the screen.
+
+**Seen in Hatari:** with 25 sunk ships the log paged correctly (10, 10, 5 lines), so in that run the leftover value was harmless. The total at the bottom uses `shown`, not `sunk_count`, and is always right.
 
 ### Nine ports for an eight-entry list
 

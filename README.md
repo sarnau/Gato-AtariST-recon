@@ -104,5 +104,5 @@ Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets in
 
 ## Still open
 
-- **Editors not tested in the game:** the save and mission editors reproduce the original files exactly, but no edited file has been loaded in the running game yet.
+- **Editor fields not tried in the game:** in Hatari (TOS 1.04), saves edited with `gato_save.py` loaded with the new torpedo count, fuel, battery, heading, depth and propulsion, and missions rewritten with `gato_mission.py` came up with the new orders. The other fields are confirmed from the code only.
 - **Inferred details:** a few file fields and Ghidra names are marked *inferred* where the code or data suggests them but doesn't prove them.

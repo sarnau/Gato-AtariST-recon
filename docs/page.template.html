@@ -195,8 +195,9 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
       <tr><td>Mission › View Current</td><td>Meant to hide the orders' text from level 8, but tests the result of an empty function, which still holds the level; the text always shows.</td></tr>
       <tr><td>Map scales</td><td>Most code puts a chart pixel at 727 map units; the island-visibility test uses 721 and the mine dots and island bearings 720, so those are a few pixels off in the east.</td></tr>
       <tr><td>Lattice runtime</td><td><code>dcreat</code> returns the GEMDOS file handle instead of the file structure. The game never creates a file, so it never meets it.</td></tr>
-      <tr><td>Throttle</td><td>A click on the slider zone's bottom row sets the throttle to −2, which nothing clamps: the sub backs up at twice the reverse speed.</td></tr>
-      <tr><td>Captain's Log</td><td>Counts the sunk ships from an uninitialised variable, so the "press a key" prompt between pages can come at the wrong time.</td></tr>
+      <tr><td>Throttle</td><td>A click on the slider zone's bottom row sets the throttle to −2, which nothing clamps: the sub backs up at twice the reverse speed (seen in Hatari: the readout shows −4).</td></tr>
+      <tr><td>Captain's Log</td><td>Counts the sunk ships from an uninitialised variable, so the "press a key" prompt between pages can come at the wrong time. It also prints dates from January to September wrongly: June 3 comes out as "60-3 -1943" (seen in Hatari).</td></tr>
+      <tr><td>Alerts</td><td>The TOS alert box shows 31 characters a line, so four messages are cut off, among them "Your sub was destroyed by a min" (seen in Hatari).</td></tr>
       <tr><td>Exit</td><td>The key click, key repeat and bell are switched off at start-up and never switched back on.</td></tr>
     </tbody>
   </table></div>

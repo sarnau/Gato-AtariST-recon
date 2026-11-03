@@ -21,7 +21,7 @@ SIZE = 3982
 FIELDS = {
     "mines":       (0x0F2, ">B", "mines carried"),
     "torpedoes":   (0x1D2, ">i", "torpedoes remaining, one is taken per launch"),
-    "depth":       (0x3A4, ">i", "depth, 0 = surfaced"),
+    "depth":       (0x3A4, ">i", "depth in hundredths of a foot, 0 = surfaced"),
     "heading":     (0x3F0, ">i", "heading x 100"),
     "periscope":   (0x40E, ">B", "periscope raised"),
     "view":        (0x40F, ">b", "view direction, quarter turns from the bow"),
