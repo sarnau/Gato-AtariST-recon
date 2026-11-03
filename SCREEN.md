@@ -103,7 +103,7 @@ A click anywhere else on the panel does nothing: on the dials, the Batt/Fuel/Cha
 | Depth dial | centre (54,30), needle length 20 | `draw_round_gauge` (0x45FA) / `draw_dial_needle` (0x8AE6) | — |
 | Speed dial | centre (149,30) | same | — |
 | Heading dial | centre (244,30) | same | — |
-| Broken-gauge picture | `C1.GEX` at its frame + (20,15) depth, (114,15) speed, (208,15) heading | `redraw_port`, `draw_damage_panel` | drawn while system 4 / 3 / 5 is damaged; the needle and readout of that gauge are then no longer drawn |
+| Broken-gauge picture | `pic_cracked_gauge` (`C1.GEX`) at its frame + (20,15) depth, (114,15) speed, (208,15) heading | `redraw_port`, `draw_damage_panel` | drawn while system 4 / 3 / 5 is damaged; the needle and readout of that gauge are then no longer drawn |
 | Battery lamp | (298,4)–(311,11) | `draw_level_readout` (0x748C) | lit (red dot from `P.1`) while `battery.value` < `low_level` (50,000) |
 | Battery figure | box (339,4)–(369,11), text at (339,10) | `update_level_readout` (0x8BB8) → `draw_level_readout` | `battery.value / 1000`: 1,000 when full |
 | Fuel lamp | (298,13)–(311,20) | `draw_level_readout` | lit while `fuel.value` < 50,000 |
@@ -268,7 +268,7 @@ Each picture is drawn with `DrawPicture` into this rectangle:
 
 The list is meant to be drawn far to near, but it is never sorted ([BUGS.md](BUGS.md)), so it is drawn in reverse collection order. Before the objects, `draw_periscope_view` repaints the whole view white, then sky and sea. `ship_hit` (0xC468) uses the same placement for the hit animation: a blue water column rising from the horizon, white lines as it falls back, and, if the ship sinks, 30 red lines from the waterline. It redraws the masks whenever the column reaches x < 94 or x > 545.
 
-**Sub lost.** `show_sub_lost` (0xC2AE, called from `mission_tick`) is the game-over wipe. It returns to the main screen and the periscope view, draws `C2.GEX` into the view at its frame + (50,15), then draws a dotted line (`0xAAAA`, blue, `MD_ERASE` mode) across every row of the screen from 199 up to 0, with a delay loop after each line, so the picture dissolves from the bottom up.
+**Sub lost.** `show_sub_lost` (0xC2AE, called from `mission_tick`) is the game-over wipe. It returns to the main screen and the periscope view, draws the crack `pic_cracked_view` (`C2.GEX`) into the view at its frame + (50,15), then draws a dotted line (`0xAAAA`, blue, `MD_ERASE` mode) across every row of the screen from 199 up to 0, with a delay loop after each line, so the picture dissolves from the bottom up.
 
 ## Charts
 

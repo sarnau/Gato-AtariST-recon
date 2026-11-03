@@ -134,7 +134,7 @@ FUNCTIONS = {
     0x48EC: ("draw_tube_panel", "Torpedo tubes, doors and torpedo count"),
     0xA662: ("draw_patrol_chart", "Patrol area chart with islands and traces"),
     0xB01E: ("draw_quadrant_chart", None),
-    0xC2AE: ("show_sub_lost", "Sub lost: back to the main screen and the periscope view, then the C2 picture and the screen wipe"),
+    0xC2AE: ("show_sub_lost", "Sub lost: back to the main screen and the periscope view, then the crack across the view (pic_cracked_view) and the screen wipe"),
     0xC468: ("ship_hit", "A torpedo or mine hit on a ship: water-plume animation on the periscope view (bigger for HIT_SUNK than HIT_DAMAGED), the sinking date into the name table, the subtender message, the Destroy-mission check"),
     0x8EEE: ("target_book", "Ship identification book: PT Boat, Destroyer, Freighter, Troop Carrier, Tanker, Subtender"),
     0x9346: ("show_history", "Page through the text file H"),

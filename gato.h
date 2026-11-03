@@ -1306,7 +1306,6 @@ struct ShipListEntry {
 /* 00010e4e */ void DrawPicture(Picture * pic, Rect * r);
 /* 00010e6c */ int draw_metafile(short * data, Rect * r, Picture * pic);
 /* 000118a4 */ void load_gex_picture(Picture * pic, char * name);
-/* 000119f6 */ void unused_empty_1(void);
 /* 000119fe */ void DrawString(char * s);
 /* 00011a50 */ void DrawChar(int c);
 /* 00011b16 */ void GetPen(Point * pt);
@@ -1316,10 +1315,6 @@ struct ShipListEntry {
 /* 00011e50 */ int metafile_bounds(short * data, int * left, int * top, int * right, int * bottom);
 /* 000121e0 */ int load_resource_file(char * name);
 /* 000121f4 */ GrafPort * NewPort(int id, Rect * bounds);
-/* 00012266 */ void unused_empty_2(void);
-/* 0001226e */ void unused_empty_3(void);
-/* 00012276 */ void unused_empty_4(void);
-/* 0001227e */ void unused_empty_5(void);
 /* 00012286 */ WindowPart FindWindow(Point * where, GrafPort * * window);
 /* 000122b6 */ void draw_string_at_pen(char * s);
 /* 000122ca */ void SetPt(Point * pt, int h, int v);
@@ -1833,8 +1828,8 @@ struct ShipListEntry {
 /* 0002d126 */ extern Rect helm_centre_pos;
 /* 0002d16e */ extern Picture chart_pictures[18];
 /* 0002d3ae */ extern Picture view_pictures[84];
-/* 0002de2e */ extern Picture pic_c1;
-/* 0002de4e */ extern Picture pic_c2;
+/* 0002de2e */ extern Picture pic_cracked_gauge;
+/* 0002de4e */ extern Picture pic_cracked_view;
 /* 0002de6e */ extern Rect mine_rects[11];
 /* 0002dec6 */ extern Rect chart_number_rect;
 /* 0002dec6 */ extern Rect mines_left_rect;

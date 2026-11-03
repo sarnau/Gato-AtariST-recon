@@ -14,6 +14,7 @@ Status labels:
 
 - **confirmed**: checked against the data in several independent ways.
 - **inferred**: consistent with the data, but not proven.
+- **unused**: the game never reads it, so its meaning can't be recovered.
 - **unknown**: not decoded.
 
 Field names in `code` are those of the Ghidra project ([`tools/ghidra_types.py`](tools/ghidra_types.py), exported to [`gato.h`](gato.h)). The data files are read through small Mac-style wrappers: `FSOpen` is `open(name, O_RAW|O_RDWR)`, `FSRead`/`FSWrite` are `read`/`write`, and `SetFPos(fd, fsFromStart, n)` is `lseek(fd, n, SEEK_SET)`.
@@ -32,9 +33,11 @@ Field names in `code` are those of the Ghidra project ([`tools/ghidra_types.py`]
 | +18 | u32 | Pointer, *junk*. Names of 12 or more characters overwrite it (`Fujikawa Maru` → `...Mar` + `u\0`) | confirmed |
 | +22 | u32 ×2 | 0 | |
 | +30 | u32 | Pointer, *junk* | |
-| +34 | u16 | 0x0007 | |
+| +34 | u16 | 0x0007 in all 89 records; never read | unused |
 | +36 | u8 | **Ship type** (`type`) | confirmed |
-| +37 | u8 | 0x08 | unknown |
+| +37 | u8 | 0x08 in all 89 records; never read | unused |
+
+The constant bytes at +34 and +37, like the stale pointers, are left over from whatever program wrote the file. `GATO.PRG` reads only +0 and +6 (below), so their meaning can't be recovered from the game.
 
 The 12-byte name field is too short for the longer names. In memory the overflow spills into the next field, and the game only ever shows the first 12 characters.
 
@@ -138,8 +141,8 @@ Coordinates are in a virtual space of about 0–12,800 by 0–3,600, with y poin
 | File | Pictures | Content |
 |---|---:|---|
 | `SHIPS.GEP` | 66 | 0–41: ship views for the periscope, 7 per class. 42–53: 12 island skylines (wide, low profiles). 54–65: the same 12 islands seen from above, for the quadrant chart. See below |
-| `C1.GEX` | 1 | Line drawing, 85 records |
-| `C2.GEX` | 1 | Wide line drawing, 180 records; looks like waves or a horizon |
+| `C1.GEX` | 1 | Cracked glass over a damaged dial (`pic_cracked_gauge`), 85 records |
+| `C2.GEX` | 1 | Crack across the periscope view when the sub is lost (`pic_cracked_view`), 180 records |
 
 `load_pictures` (0xE1CA) reads `ships.gep` in one go (up to 56,050 bytes); `load_gex_picture` (0x18A4) reads `c1.gex` and `c2.gex` (up to 10,000 bytes each).
 

@@ -82,7 +82,7 @@ def main():
         for n in pics:
             out.append(figure(svg("SHIPS_GEP_%02d.svg" % n), picture_caption(n)))
         out.append("</div>")
-    out.append("<h2>Other drawings</h2><p>C1.GEX and C2.GEX, one picture each.</p><div class='grid wide'>")
+    out.append("<h2>Other drawings</h2><p>C1.GEX (cracked glass over a damaged dial) and C2.GEX (the crack across the periscope view when the sub is lost).</p><div class='grid wide'>")
     for f in ("C1_GEX_00.svg", "C2_GEX_00.svg"):
         out.append(figure(svg(f), f[:6].replace("_", ".")))
     out.append("</div></main></body></html>")

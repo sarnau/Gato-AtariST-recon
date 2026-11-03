@@ -32,7 +32,7 @@ Data formats are documented in [FORMATS.md](FORMATS.md). Extracted to [`extracte
 | `M` | 44,000 | 20 × 2,200-byte records | Mission orders and initial state |
 | `SHIPLIST` | 3,382 | Records | 69 Japanese ship names |
 | `SHIPS.GEP` | 42,822 | Graphics data | Ship outlines for the periscope |
-| `C1.GEX`, `C2.GEX` | 1,018 / 2,278 | Graphics data | Additional shapes |
+| `C1.GEX`, `C2.GEX` | 1,018 / 2,278 | Graphics data | Cracked glass: over a damaged dial (`C1`), across the periscope view when the sub is lost (`C2`) |
 | `H` | 3,787 | Text | Gato-class history ([`extracted/H.txt`](extracted/H.txt)) |
 | `GAME0`–`GAME5` | 3,982 each | Save games | New game + slots 1–5 |
 | `DESKTOP.INF` | 478 | GEM desktop config | Standard |
@@ -132,7 +132,7 @@ All 402 functions in `GATO.PRG` are named in the Ghidra project (no `FUN_` names
 | `port_map`, `port_mine_control` | the map screen (key M) |
 | `port_view_alt`, `port_lower_right` | created by `new_port_set` but never used |
 
-The panel graphics come from `1.1` and `P.1`, held as MFDBs and copied with `CopyBits`. Button positions and picture areas are global `Rect`s, set up once by `init_tables` and `init_island_chart_rects`: `tube_rects[1..10]`, `mine_rects[1..10]`, the door buttons, `island_rects[12]` and about 40 single Rects. The vector pictures are a table of 32-byte `Picture` records: size, left, top, width, height, a `frame` Rect and a data pointer. These are 102 from SHIPS.GEP (with mirrored copies: `chart_pictures[18]` and `view_pictures[84]`), then `pic_c1` and `pic_c2`. A second 32 KB screen is used for page flipping (`Setscreen`).
+The panel graphics come from `1.1` and `P.1`, held as MFDBs and copied with `CopyBits`. Button positions and picture areas are global `Rect`s, set up once by `init_tables` and `init_island_chart_rects`: `tube_rects[1..10]`, `mine_rects[1..10]`, the door buttons, `island_rects[12]` and about 40 single Rects. The vector pictures are a table of 32-byte `Picture` records: size, left, top, width, height, a `frame` Rect and a data pointer. These are 102 from SHIPS.GEP (with mirrored copies: `chart_pictures[18]` and `view_pictures[84]`), then `pic_cracked_gauge` and `pic_cracked_view`. A second 32 KB screen is used for page flipping (`Setscreen`).
 
 **Main loop.** `main` → `game_tick`. For each ship slot, `game_tick` calls:
 1. `handle_event`

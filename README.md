@@ -56,6 +56,40 @@ python3 tools/gato_save.py extracted/GATO/GAME4
 python3 tools/gato_mission.py extracted/GATO/M --mission 6 --export m6.json
 ```
 
+### Rebuilding from the disk image
+
+Every generated file in the folder comes from the disk image with these commands, run from this folder in this order. Each one reproduces the committed files byte for byte. Only `extracted/*.txt` was written by hand.
+
+```bash
+python3 tools/fat.py "Gato - WWII Submarine Simulator (1986)(Spectrum Holobyte).st" extracted
+```
+
+```bash
+python3 tools/neo.py images extracted/GATO/T.0 extracted/GATO/1.1 extracted/GATO/P.1
+```
+
+```bash
+python3 tools/gato_dump.py extracted/GATO decoded
+```
+
+```bash
+python3 tools/gato_maps.py extracted/GATO decoded/maps
+```
+
+```bash
+python3 tools/rsc_dump.py extracted/GATO/GATORSC.RSC > decoded/gatorsc.txt
+```
+
+```bash
+python3 tools/build_gallery.py
+```
+
+```bash
+python3 tools/build_page.py
+```
+
+`gato_dump.py` writes `ships.csv`, `missions.csv` and `shapes/`; `build_gallery.py` needs `shapes/` and `images/`; `build_page.py` needs `missions.csv` and `maps/`. The Ghidra project and `gato.h` come from the scripts below.
+
 ### Ghidra
 
 These talk to a running Ghidra with the GhidraMCP plugin (HTTP on port 8089, inline scripts enabled) and the `Gato` project open. Run them in this order to rebuild all names and types:
