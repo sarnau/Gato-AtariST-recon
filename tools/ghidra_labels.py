@@ -283,9 +283,9 @@ GLOBALS = {
     0x1BA7A: ("dlg_w", None),
     0x1BA7C: ("dlg_tree", None),
     # --- screens and pictures
-    0x1CDE4: ("pic_1_1", "MFDB: control-room panel picture 1.1"),
-    0x1CDF8: ("pic_t_0", "MFDB: title picture T.0, loaded straight to the screen"),
-    0x1CE0C: ("pic_p_1", "MFDB: picture P.1 (mine control, lit buttons and lamps)"),
+    0x1CDE4: ("pic_main_screen", "MFDB: main screen background 1.1 (instruments, damage list, view frame, control panel)"),
+    0x1CDF8: ("pic_title", "MFDB: title picture T.0, loaded straight to the screen at startup"),
+    0x1CE0C: ("pic_map_screen", "MFDB: map screen background P.1 (patrol chart, mine control); also holds the lit buttons and lamps, throttle knob, compass hit map, and serves as the terrain map"),
     0x1CE20: ("back_screen", "MFDB of the second 32 KB screen (512-byte aligned) used for page flipping"),
     0x1CF1C: ("port_instruments", "Top left: radar and readouts"),
     0x1CF20: ("port_minichart", "Top middle: small chart"),

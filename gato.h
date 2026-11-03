@@ -1785,9 +1785,9 @@ struct ShipListEntry {
 /* 0002ccd0 */ extern Rect island_rects[12];
 /* 0002cd30 */ extern short g_name_used[89];
 /* 0002cde2 */ extern short g_date;
-/* 0002cde4 */ extern MFDB pic_1_1;
-/* 0002cdf8 */ extern MFDB pic_t_0;
-/* 0002ce0c */ extern MFDB pic_p_1;
+/* 0002cde4 */ extern MFDB pic_main_screen;
+/* 0002cdf8 */ extern MFDB pic_title;
+/* 0002ce0c */ extern MFDB pic_map_screen;
 /* 0002ce20 */ extern MFDB back_screen;
 /* 0002ce34 */ extern Rect panel_zones[5];
 /* 0002ce5c */ extern Rect island_chart_rects[12];
