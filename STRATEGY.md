@@ -74,6 +74,7 @@ Detection jumps to 18,000 and the ships record your **position and depth at that
 
 ## Mines
 
+- **Leave mines loaded in the tubes when you resupply.** The loadout sets the mine store without counting the tubes, so loaded mines come on top: 3 in the tubes plus 19:10 gave 13 mines in Hatari.
 - A mine arms after 7,200 time units. Under Rapid Sub that fuse runs ten times faster.
 - **Get away, or go below 30 ft, before it arms.** A live mine destroys the sub within ±91 when it is shallower than 30 ft.
 - Live mines sink any enemy ship that comes within ±91, and those kills count toward Destroy missions too. Mines across a convoy's route do the work for you.

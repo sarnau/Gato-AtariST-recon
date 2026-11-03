@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Play-throughs and measurements in Hatari, beyond hatari_check.py's checks.
 
-    python3 tools/hatari_play.py [--shots DIR] [shoal] [rescue] [mine] [attack] [detect] [save]
+    python3 tools/hatari_play.py [--shots DIR] [--keep] [NAME ...]
 
 Each experiment boots its own copy of the game (see hatari_check.py for what
 Hatari needs) and prints what it saw:
@@ -17,6 +17,14 @@ Hatari needs) and prints what it saw:
            the exact positions, checked against the formulas in MECHANICS.md
   save     File > Game 2 > Save, change things, Load; then Save and Load with
            slots whose files are missing
+  resupply come alongside the tender low, damaged, with mines in three tubes
+  radio    Special > Radio for help: the meeting point, the tender's speed
+  timeout  let mission 2's time limit run out, then reach the shoal
+  oxygen   run out of oxygen at 50 ft, from 9,000 and from 9,001
+  speed    throttle 1 on the battery with and without Rapid Sub
+
+Each experiment ends in PASS/FAIL lines like hatari_check.py's; the exit
+status is 1 if any failed. hatari_check.py --play runs them after its own.
 
 New Mission picks a mission from the frame counter, so for rescue and mine
 missions 1-15 in the work copy of M are all replaced by the one wanted.
@@ -49,6 +57,7 @@ SIGHT_SCORE = 0x15858         # ship_detect_sub: cmpi.l #900,-24(A6); D0 holds t
 DAMAGE_SYSTEM = 0x15946
 CHARGE_MISS = 0x164A4         # ship_move: cmpi.l #300,D0, D0 = the depth charge's miss distance
 # g_status fields
+ST_TENDER_VISIT = 0x23
 ST_ALARM, ST_DETECTION, ST_ATTACK, ST_LAST_X, ST_LAST_Y, ST_LAST_DEPTH = 0, 4, 8, 0xC, 0x10, 0x14
 ST_DAYTIME, ST_TIME_SCALE, ST_LEVEL, ST_AGROUND, ST_AFLOAT, ST_DAMAGED = 0x1E, 0x21, 0x22, 0x24, 0x25, 0x26
 # g_progress fields
@@ -56,7 +65,8 @@ PR_CLOCK, PR_DESTROY, PR_RESCUE, PR_MINE, PR_COUNT, PR_TASK = 0, 4, 8, 0xC, 0x10
 # GameState
 GS_MINES, GS_LAID, GS_TUBES, TUBE = 0x0F2, 0x13C, 0x1D6, 0x26
 GS_ACCOMPLISHED = 0x5BD
-GS_FUEL = 0x446
+GS_FUEL, GS_BATTERY, GS_OXYGEN = 0x446, 0x426, 0x466
+WAYPOINT_X, WAYPOINT_Y = 34, 118   # ShipSlot: s32 x 21 each; entry 0 is Radio for help's meeting point
 SYSTEMS = ["periscope", "control room", "radar", "speed gauge", "depth gauge", "heading gauge", "aft torpedo room",
            "forward torpedo room", "radio", "fuel tank", "battery", "engine room", "rudder", "dive planes"]
 
@@ -276,6 +286,16 @@ def say(*a):
     print(*a, flush=True)
 
 
+FAILED = []
+
+
+def check(name, ok, detail=""):
+    """One PASS/FAIL line, as hatari_check.py prints them."""
+    print("%s  %-16s %s" % ("PASS" if ok else "FAIL", name, detail), flush=True)
+    if not ok:
+        FAILED.append(name)
+
+
 # --- experiments ---------------------------------------------------------------------------------
 
 def exp_shoal(args):
@@ -300,6 +320,7 @@ def exp_shoal(args):
         east, west = max(row), min(row)
         open(os.path.join(g.work, "d0.txt"), "w").write("r\n")
         h.cmd("debug b pc = $%x :trace :quiet :file d0.txt" % h.g(SHOAL_COURSE))
+        seen = {}
         for side, (ex, ey) in (("east", (east, mid)), ("west", (west, mid))):
             h.cmd("pause")
             g.kill_ships()
@@ -326,7 +347,11 @@ def exp_shoal(args):
                                    " ".join("%s/%d/%s" % (p, c, k[0]) for p, c, k in track[::6]),
                                    "crossed onto land" if on_land else "never on land"))
             g.shot("shoal_%s" % side)
+            seen[side] = (courses, on_land)
         h.cmd("debug b all")
+        (ce, le), (cw, lw) = seen["east"], seen["west"]
+        check("shoal steering", ce and all(270 < c < 360 for c in ce) and le and not lw,
+              "east shoal steered to %s and onto land: %s; west shoal onto land: %s" % (ce, le, lw))
     finally:
         g.close()
 
@@ -364,8 +389,13 @@ def play_mission(args, n, act):
         h.wait(200)
         g.shot("m%d_complete" % n)
         g.ok()
+        done = g.pr(PR_DESTROY), g.pr(PR_RESCUE), g.pr(PR_MINE)
         say("crossed into quadrant 7 after %d frames: accomplished %d; destroy/rescue/mine done %d/%d/%d"
-            % (frames, g.gsv(GS_ACCOMPLISHED, ">B"), g.pr(PR_DESTROY), g.pr(PR_RESCUE), g.pr(PR_MINE)))
+            % ((frames, g.gsv(GS_ACCOMPLISHED, ">B")) + done))
+        kind = {2: "Rescue", 3: "Mine"}[hd["category"]]
+        check("%s mission" % kind, g.gsv(GS_ACCOMPLISHED, ">B") == 1 and done == ((0, 1, 0) if kind == "Rescue"
+                                                                                  else (0, 0, 1)),
+              "mission %d accomplished, Growler's Flag destroy/rescue/mine %d/%d/%d" % ((n,) + done))
         g.throttle("w")
         g.report("flag")
         g.shot("m%d_flag" % n)
@@ -499,6 +529,7 @@ def exp_attack(args):
         hits = g.log_since(mark).count("DAMAGE")
         say("gunfire while the destroyer closed from %d to %d: %d hits, damaged %s"
             % (samples[0][0], samples[-1][0], hits, g.damaged()))
+        check("gunfire", spotted and hits > 0, "level 5, surfaced: %d hits on the way in" % hits)
         g.shot("attack_gunfire")
         g.report("exec")
         g.shot("attack_exec")
@@ -532,10 +563,18 @@ def exp_attack(args):
             say("level %d, %s: sub at %d, last known depth %d -> %s; charges with miss %s; damage_system called"
                 " %d times, damaged %s" % (level, label, depth, last_depth, sorted(set(s[0] for s in seen)), misses,
                                  log.count("DAMAGE"), g.damaged()))
+            return sorted(set(s[0] for s in seen)), misses, log.count("DAMAGE")
+        got = {}
         for level in (5, 0):
-            charges(level, 4500, 4500, "at the last known depth")
-            charges(level, 4500 + 1500, 4500, "15 ft below it")
-            charges(level, 4500 + 1300, 4500, "13 ft below it")
+            got[level, 0] = charges(level, 4500, 4500, "at the last known depth")
+            got[level, 15] = charges(level, 4500 + 1500, 4500, "15 ft below it")
+            got[level, 13] = charges(level, 4500 + 1300, 4500, "13 ft below it")
+        check("depth charges", got[0, 0][2] > 0 and got[0, 15][0] == [4500] and got[0, 15][1]
+              and min(got[0, 15][1]) >= 14 and got[0, 15][2] == 0 and min(got[0, 13][1] or [99]) < 14,
+              "level 0: on the spot %d hits; 15 ft off misses %s, %d hits; 13 ft off misses %s"
+              % (got[0, 0][2], got[0, 15][1], got[0, 15][2], got[0, 13][1]))
+        check("charges re-aimed", got[5, 15][0] == [6000] and got[5, 15][2] > 0,
+              "level 5: the ship heard the sub 15 ft off and set its charges to %s" % got[5, 15][0])
         h.cmd("debug b all")
     finally:
         g.close()
@@ -606,15 +645,17 @@ def isqrt(n):
 
 
 def check_detection(results):
+    total, skipped = [0, 0], [0]
     for label in dict.fromkeys(r[0] for r in results):
         rows = [r for r in results if r[0] == label]
         lines, bad = [], 0
         for (_, level, engine, thr, depth, scope, night, d, speed, detected, log) in rows:
             for body, kind in re.findall(r"(.*?)(SOUND|SIGHT)", log, re.S):
-                d0 = int(re.search(r"D0 ([0-9A-Fa-f]{8})", body).group(1), 16)
                 m = re.findall(r"^[0-9A-Fa-f]{6,8}: ([0-9a-f ]{11})", body, re.M)
-                if len(m) < 6:
+                if body.count("D0 ") != 1 or len(m) != 6:
+                    skipped[0] += 1                              # the log lines of two stops interleaved
                     continue
+                d0 = int(re.search(r"D0 ([0-9A-Fa-f]{8})", body).group(1), 16)
                 depth = struct.unpack(">i", bytes.fromhex(m[2].replace(" ", "")))[0]
                 thr, engine, level = (struct.unpack(">b", bytes.fromhex(v[:2]))[0] for v in m[3:6])
                 sx, sy = struct.unpack(">hh", bytes.fromhex(m[0].replace(" ", "")))
@@ -636,12 +677,17 @@ def check_detection(results):
                 if not ok:
                     say("    off: %s score %d, ship %s sub %s, horizontal %d, speed %d" % (kind, d0, (px, py), (sx, sy), hd, speed))
         say("%-30s %d samples, %d off the formula" % (label, len(lines), bad))
+        total[0] += len(lines)
+        total[1] += bad
         for kind in ("sound", "sight"):
             for d in sorted(set(l[1] // 100 * 100 for l in lines if l[0] == kind)):
                 s = [l for l in lines if l[0] == kind and l[1] // 100 * 100 == d]
                 say("    %s at %4d-%4d: scores %s, over the threshold %d of %d"
                     % (kind, d, d + 99, sorted(l[2] for l in s), sum(l[3] for l in s), len(s)))
         say("    detected after the pass: %s" % ["%d:%s" % (r[7], "y" if r[9] else "n") for r in rows])
+    check("detection", total[0] > 150 and total[1] == 0,
+          "%d sound and sight scores logged, %d off the formulas (%d log entries skipped as garbled)"
+          % (total[0], total[1], skipped[0]))
 
 
 def exp_save(args):
@@ -675,6 +721,8 @@ def exp_save(args):
         h.park()
         say("Load Game 2: position %s, fuel %d, torpedoes %d"
             % (g.sub_xy(), g.gsv(GS_FUEL), g.gsv(GS_TORPEDOES)))
+        check("save and load", g.sub_xy() == (111111, 122222) and g.gsv(GS_FUEL) == 234567
+              and g.gsv(GS_TORPEDOES) == 13, "Game 2 saved and loaded back")
         g.shot("save_loaded")
         h.menu(90, 63)                       # File > Game 5, whose file was deleted
         h.click(400, 112, 300)               # Save
@@ -697,12 +745,237 @@ def exp_save(args):
         say("Load Game 3 with no GAME3: %s; position %s, fuel %d, sub status %d"
             % ("GAME3 created, %d bytes" % os.path.getsize(path) if os.path.exists(path) else "no file",
                g.sub_xy(), g.gsv(GS_FUEL), g.st(ST_AFLOAT, ">B")))
+        five = os.path.join(game, "GAME5")
+        check("empty slots", os.path.exists(five) and os.path.getsize(five) == 3982 and os.path.exists(path)
+              and os.path.getsize(path) == 0 and g.sub_xy() == (50000, 50000) and g.gsv(GS_FUEL) == 1000,
+              "Save to a missing GAME5 creates it; Load from a missing GAME3 leaves a 0-byte file and changes nothing")
     finally:
         g.close()
 
 
+def exp_resupply(args):
+    """Come alongside the sub tender low on fuel, battery and torpedoes, damaged, with three tubes holding mines."""
+    g = Game(args)
+    h = g.h
+    try:
+        g.any_mission()
+        h.cmd("pause")
+        g.kill_ships()
+        h.write("l", g.gs + GS_FUEL, 100000)
+        h.write("l", g.gs + GS_BATTERY, 300000)
+        h.write("l", g.gs + GS_TORPEDOES, 5)
+        h.write("b", h.g(G_STATUS) + ST_DAMAGED + 2, 1)          # radar
+        h.write("b", h.g(G_STATUS) + ST_DAMAGED + 9, 1)          # fuel tank
+        h.write("l", h.g(G_HULL_DAMAGE), 13)
+        tx, ty = g.ship_xy(0)
+        g.place_sub(tx + 40000, ty, 0, 0)
+        h.cmd("resume")
+        g.key("m", 120)                                          # mine control: tubes 1-3 get mines
+        for k in (1, 2, 3):
+            h.click(49 + 37 * (k - 1), 100, 30)
+        tubes = sum(h.mem(g.gs + GS_TUBES + k * TUBE + 1, 1)[0] for k in range(1, 11))
+        before = dict(mines=g.gsv(GS_MINES, ">B"), tubes=tubes)
+        g.key("p", 120)
+        h.cmd("pause")
+        tx, ty = g.ship_xy(0)
+        course = g.gsv(GS_SHIPS + SHIP_COURSE)
+        heading = (course + 9000) % 36000                         # 90 degrees off the tender's course
+        g.place_sub(tx + 9000, ty, heading, 0)                   # 900 (map units / 10) east of it
+        h.cmd("resume")
+        frames = g.until(lambda: g.gsv(GS_FUEL) == 400000 and g.gsv(GS_BATTERY) == 1000000, 6000, step=30)
+        h.wait(200)
+        g.shot("resupply_loadout")
+        after = dict(fuel=g.gsv(GS_FUEL), battery=g.gsv(GS_BATTERY), damaged=g.damaged(),
+                     hull=struct.unpack(">i", h.mem(h.g(G_HULL_DAMAGE), 4))[0])
+        h.click(383, 112, 15)                                    # 19:10
+        h.click(267, 128, 60)                                    # OK
+        h.park()
+        loaded = g.until(lambda: g.gsv(GS_TORPEDOES) == 19, 3000, step=30)
+        tubes = sum(h.mem(g.gs + GS_TUBES + k * TUBE + 1, 1)[0] for k in range(1, 11))
+        mines = g.gsv(GS_MINES, ">B")
+        say("tender course %d, sub heading %d: resupply after %d frames: %s" % (course, heading, frames, after))
+        say("before: %d mines in store, %d tubes holding mines; after 19:10: %d torpedoes (loaded within %d frames),"
+            " %d mines in store, %d tubes still holding mines" % (before["mines"], before["tubes"],
+                                                                  g.gsv(GS_TORPEDOES), loaded, mines, tubes))
+        check("resupply", after["fuel"] == 400000 and after["battery"] == 1000000 and not after["damaged"]
+              and after["hull"] == 0 and g.gsv(GS_TORPEDOES) == 19,
+              "90 deg off the tender's course: refuelled, recharged, repaired, 19 torpedoes")
+        check("mines kept", mines == 10 and tubes == 3,
+              "loadout gives %d mines in store while %d tubes still hold theirs: %d mines in all"
+              % (mines, tubes, mines + tubes))
+    finally:
+        g.close()
+
+
+def exp_radio(args):
+    """Special > Radio for help with the tender far away: where it goes, how fast, and the resupply."""
+    g = Game(args)
+    h = g.h
+    try:
+        g.any_mission()
+        h.cmd("pause")
+        g.kill_ships()
+        h.write("l", g.gs + GS_FUEL, 100000)
+        x, y = 120000, 160000                                    # quadrant 3, open water
+        g.place_sub(x, y, 0, 0)
+        h.cmd("resume")
+        g.rapid_sub()
+        def rate():
+            """Map units a frame along the tender's path (it may be turning), over 1,200 frames."""
+            p, v0, length = g.ship_xy(0), h.vbl(), 0
+            for _ in range(60):
+                h.wait(20)
+                q = g.ship_xy(0)
+                length += ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5
+                p = q
+            return length / (h.vbl() - v0)
+        route = rate()
+        h.menu(448, 31)                                          # Special > Radio for help
+        h.fast(3000)                                             # the MAYDAY in Morse
+        g.shot("radio_for_help")
+        h.type(" ")
+        h.wait(60)
+        h.park()
+        slot = g.ship(0)
+        meet = struct.unpack(">i", h.mem(slot + WAYPOINT_X, 4))[0], struct.unpack(">i", h.mem(slot + WAYPOINT_Y, 4))[0]
+        nxt = h.mem(slot, 1)[0]
+        h.wait(600)                                              # let it turn towards the sub
+        called = rate()
+        t3 = g.ship_xy(0)
+        dist = int(((t3[0] - x) ** 2 + (t3[1] - y) ** 2) ** 0.5)
+        frames = g.until(lambda: g.gsv(GS_FUEL) == 400000, 60000, step=200)
+        h.wait(200)
+        g.shot("radio_resupply")
+        tx, ty = g.ship_xy(0)
+        h.click(267, 128, 60)                                    # loadout: OK
+        h.park()
+        h.wait(200)
+        after = h.mem(slot, 1)[0]
+        say("tender on its route: %.1f map units a frame; after the call %.1f (Rapid Sub on both times)"
+            % (route, called))
+        say("meeting point %s = sub - (%d, %d); next waypoint %d; %d map units away" %
+            (meet, x - meet[0], y - meet[1], nxt, dist))
+        say("resupplied after %d frames with the tender %d map units from the sub; next waypoint afterwards %d"
+            % (frames, int(((tx - x) ** 2 + (ty - y) ** 2) ** 0.5), after))
+        check("radio for help", meet == (x - 1800, y - 1800) and nxt == 0 and 1.6 < called / route < 2.4
+              and g.gsv(GS_FUEL) == 400000 and after == 1,
+              "tender sent to (sub - 1800, sub - 1800) at %.1fx its speed; resupplied; back on its route" %
+              (called / route))
+    finally:
+        g.close()
+
+
+def exp_timeout(args):
+    """Mission 2 (Rescue, limit 45): let the clock run out, then reach the shoal anyway."""
+    t = Terrain()
+    g = Game(args, mission=2)
+    h = g.h
+    try:
+        g.new_mission()
+        hd = g.header()
+        limit = hd["hours"] * 3600
+        h.write("l", h.g(G_PROGRESS) + PR_CLOCK, limit - 120)
+        g.until(lambda: g.pr(PR_CLOCK) > limit, 1200, step=20, turbo=False)
+        h.wait(150)
+        g.shot("time_expired")
+        g.ok()
+        h.cmd("mouse abs 200 5")                                 # show the Reports menu
+        h.wait(150)
+        g.shot("time_expired_reports")
+        h.park()
+        x, y, heading = find_spot(t, hd["quadrant"], "shoal")
+        h.cmd("pause")
+        g.kill_ships()
+        g.place_sub(x, y, heading, 0)
+        h.cmd("resume")
+        g.engine("d")
+        g.throttle("r")
+        g.until(lambda: g.st(ST_AGROUND, ">B") == 1, 3000, step=20, turbo=False)
+        h.wait(600)
+        task = g.pr(PR_TASK, ">B")
+        say("clock %d frames past a limit of %d; on the shoal of quadrant %d: task_done %d"
+            % (g.pr(PR_CLOCK), limit, hd["quadrant"], task))
+        check("time limit", task == 0 and g.pr(PR_CLOCK) > limit,
+              "after \"Your mission time has expired.\" the rescue no longer counts")
+    finally:
+        g.close()
+
+
+def exp_oxygen(args):
+    """At 50 ft with little oxygen: once with an amount that ends exactly on 0, once one more."""
+    g = Game(args)
+    h = g.h
+    try:
+        h.cmd("pause")
+        g.place_sub(120000, 160000, 0, 5000)
+        h.write("b", g.gs + GS_ENGINE, 1)
+        h.write("l", g.gs + GS_OXYGEN, 9000)
+        h.cmd("resume")
+        h.wait(120)
+        g.shot("oxygen_low")
+        g.until(lambda: g.gsv(GS_OXYGEN) <= 0, 20000, step=60)
+        h.cmd("turbo on")
+        h.wait(3000)
+        h.cmd("turbo off")
+        zero = g.gsv(GS_OXYGEN), g.st(ST_AFLOAT, ">B")
+        say("from 9,000 at 50 ft: oxygen %d and sub status %d after 3,000 more frames" % zero)
+        check("oxygen at 0", zero == (0, 3), "oxygen that lands exactly on 0 never runs out: the sub lives on")
+        h.write("l", g.gs + GS_OXYGEN, 9001)
+        frames = g.until(lambda: g.st(ST_AFLOAT, ">B") == 0, 20000, step=30)
+        h.wait(150)
+        g.shot("oxygen_expired")
+        g.ok(200)
+        g.shot("oxygen_new_game")
+        h.click(271, 112, 300)                                   # OK
+        g.shot("oxygen_loadout")
+        h.click(267, 128, 120)
+        h.park()
+        say("from 9,001: lost after %d frames; after OK: sub at %s, oxygen %d, afloat %d"
+            % (frames, g.sub_xy(), g.gsv(GS_OXYGEN), g.st(ST_AFLOAT, ">B")))
+        check("oxygen", g.st(ST_AFLOAT, ">B") == 3 and g.sub_xy() == (91500, 114000),
+              "lost for lack of oxygen; OK on \"Start a New Game?\" reloads GAME0")
+    finally:
+        g.close()
+
+
+def exp_speed(args):
+    """Throttle 1 on the battery (target speed 247), at normal speed and under Rapid Sub: sample the speed."""
+    g = Game(args)
+    h = g.h
+    try:
+        got = {}
+        for label in ("normal", "Rapid Sub"):
+            h.cmd("pause")
+            g.place_sub(120000, 160000, 0, 0)
+            h.write("l", g.gs + GS_BATTERY, 900000)
+            h.cmd("resume")
+            if label == "Rapid Sub":
+                g.rapid_sub()
+            g.engine("b")
+            g.throttle("e")
+            h.wait(600)
+            v = []
+            for _ in range(120):
+                h.wait(5)
+                v.append(g.gsv(GS_SPEED))
+            shown = sorted(set(int(s / 100) for s in v))          # the readout: C division, towards zero
+            got[label] = (min(v), max(v), sum(v) / len(v), shown)
+            say("%s, throttle 1 on the battery: speed %d..%d, mean %.0f (target 247); readout shows %s"
+                % ((label,) + got[label]))
+            g.throttle("w")
+            if label == "Rapid Sub":
+                g.rapid_sub()
+        n, r = got["normal"], got["Rapid Sub"]
+        check("speed overshoot", 150 < n[2] < 350 and n[1] - n[0] < 200 and r[0] < 0 and abs(r[2]) < 150,
+              "throttle 1: speed %d..%d normally, %d..%d (mean %.0f, readout %s) under Rapid Sub"
+              % (n[0], n[1], r[0], r[1], r[2], r[3]))
+    finally:
+        g.close()
+
 EXPERIMENTS = {"shoal": exp_shoal, "rescue": exp_rescue, "mine": exp_mine, "attack": exp_attack,
-               "detect": exp_detect, "save": exp_save}
+               "detect": exp_detect, "save": exp_save,
+               "resupply": exp_resupply, "radio": exp_radio, "timeout": exp_timeout, "oxygen": exp_oxygen,
+               "speed": exp_speed}
 
 
 def main():
@@ -716,9 +989,16 @@ def main():
     unknown = set(args.which) - set(EXPERIMENTS)
     if unknown:
         ap.error("unknown experiment %s" % ", ".join(sorted(unknown)))
-    for name in args.which or EXPERIMENTS:
+    run(args, args.which or list(EXPERIMENTS))
+    sys.exit(1 if FAILED else 0)
+
+
+def run(args, names):
+    """Run the named experiments; returns the names of the failed checks."""
+    for name in names:
         say("== %s" % name)
         EXPERIMENTS[name](args)
+    return FAILED
 
 
 if __name__ == "__main__":

@@ -161,6 +161,24 @@ A ship that finds itself on a shoal heads straight away from the island in its q
 
 **Seen in Hatari** (`tools/hatari_play.py shoal`): a freighter put on the east shoal of quadrant 6's island at chart (60,80), heading north, was given 320–322° by `ship_move` (logged at the `course_to` call, 0x6262). It turned north-west, crossed the shoal and sailed onto the island at chart (55,77); away from the island would have been about 90°. On the west shoal, at (29,80), it was given 283–285° and left the island behind, as intended. Ships don't test for land, so the one on the east side carried straight on across the island.
 
+### The loadout dialog forgets the mines already in the tubes
+
+*loadout_dialog, 0xA366; tender_resupply, 0x113EA*
+
+Loading a tube with a mine on the mine-control panel takes the mine out of the store (`sub.mines`). The loadout dialog then sets the store outright (19:10 gives 10) without looking at the tubes, and the tubes keep their mines. So every resupply with mines in the tubes adds them again. **Seen in Hatari** (`tools/hatari_play.py resupply`): with tubes 1–3 holding mines and 7 in the store, a resupply with 19:10 left 10 in the store and the 3 still in the tubes, 13 in all.
+
+### Oxygen that runs out exactly at zero never runs out
+
+*sub_oxygen, 0x3BE2*
+
+Below 21 ft the sub uses oxygen only while it has more than 0, and the crew dies only when a step takes it below 0. The step is the Oxygen setting × the elapsed time, mostly 2 × 20 = 40, so a supply that is a multiple of the step comes down to exactly 0 and stays there: the "O2 low" lamp is lit and nothing else happens. **Seen in Hatari** (`tools/hatari_play.py oxygen`): from 9,000 at 50 ft the oxygen reached 0 and the sub went on for another 3,000 frames; from 9,001 it was lost with "You expired due to the lack of" ([screenshots/oxygen-expired.png](screenshots/oxygen-expired.png)), after which "Start a New Game?" › OK reloaded `GAME0` and the loadout dialog. Cancel there quits to the desktop *(mission_tick, 0x85BE)*.
+
+### Rapid Sub makes the speed jump around its target
+
+*sub_speed, 0x3766*
+
+The speed moves towards the throttle's target by the elapsed time × Acceleration per step when speeding up and × (Acceleration + 1) when slowing down, and is never clamped at the target, so it swings round it. At normal speed the steps are 40 and 60 (Acceleration 2) and the swing is small, though it sits a little below the target. Under Rapid Sub the elapsed time is ten times larger, and so are the steps. **Seen in Hatari** (`tools/hatari_play.py speed`): at throttle 1 on the battery (target 247) the speed stayed between 200 and 240 normally, but under Rapid Sub it jumped between −280 and 120, averaging −85: the sub crept backwards, and the Speed readout flickered between −2 and 1. Stop still gives 0, because 0 is reached exactly.
+
 ### Loading an empty slot does nothing, and leaves an empty file
 
 *load_game, 0xBEEC; dopen, 0x1675E*

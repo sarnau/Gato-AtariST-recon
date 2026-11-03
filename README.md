@@ -29,7 +29,7 @@ The game itself is not reproduced here. These files describe how it works and co
 | `Gato - WWII Submarine Simulator (1986)(Spectrum Holobyte).st` | The original disk image |
 | `extracted/GATO/` | The 18 files from the disk's `GATO` folder; `extracted/*.txt` are the text ones as plain text |
 | `images/` | The three NEOchrome screens as PNG |
-| `screenshots/` | The running game in Hatari (TOS 1.04): main and map screens, every menu, the settings and loadout dialogs, a mission's orders, and a mission played through: a torpedo hit, the ships-sunk alert, mission complete, Growler's Flag and the Captain's Log; a rescue, and the mine-control panel and mines laid in a Mine mission |
+| `screenshots/` | The running game in Hatari (TOS 1.04): main and map screens, every menu, the settings and loadout dialogs, a mission's orders, and a mission played through: a torpedo hit, the ships-sunk alert, mission complete, Growler's Flag and the Captain's Log; a rescue, the mine-control panel and mines laid in a Mine mission, a resupply's loadout dialog, the time limit expiring and oxygen running out |
 | `decoded/` | Ship list and missions as CSV, every vector picture as SVG, mission route maps, the GEM resource listing (`gatorsc.txt`), the picture gallery, the terrain map laid over the map screen |
 | `Gato.gpr`, `Gato.rep/` | The Ghidra project with `GATO.PRG` fully named and typed |
 | `lattice304/`, `build/` | Lattice C 3.04 and the Hatari work folder used to identify the compiler |
@@ -50,7 +50,7 @@ All are Python 3 with no extra packages (except the shell script `lcrun.sh`), ru
 | `tools/rsc_dump.py` | List every dialog object in `GATORSC.RSC` (the menus are built in code, not in the resource) |
 | `tools/build_gallery.py` | Build `decoded/gallery.html` |
 | `tools/build_page.py` | Build `docs/gato-teardown.html` from `docs/page.template.html` |
-| `tools/hatari_play.py` | Play-throughs and measurements in Hatari: a Rescue and a Mine mission, gunfire and depth charges at level 5, the shoal-steering bug, the detection scores against their formulas, and save/load (same requirements as `hatari_check.py`) |
+| `tools/hatari_play.py` | Play-throughs and measurements in Hatari, each with PASS/FAIL lines: a Rescue and a Mine mission, gunfire and depth charges, the shoal-steering bug, the detection scores against their formulas, save/load, resupply, Radio for help, a time limit and oxygen running out, and the speed under Rapid Sub (same requirements as `hatari_check.py`, which runs them with `--play`) |
 | `tools/terrain_overlay.py` | Lay the hidden terrain map from `P.1` over the map-screen screenshot, write `decoded/terrain-overlay.png` and print how the two agree |
 | `tools/hatari_check.py` | Boot the game in Hatari and check the editors, the documented bugs and the game-loop timing in the running program (needs a Hatari build with the MCP control socket and TOS 1.04; the paths are options) |
 | `tools/lcrun.sh` | Run an Atari compiler under Hatari (compiler fingerprinting); the Hatari, config and TOS paths are hard-coded |
@@ -116,6 +116,6 @@ Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets in
 
 - **Editor fields not tried in the game:** `tools/hatari_check.py` loads a save edited with `gato_save.py` (torpedoes, fuel, battery, heading, depth, propulsion) and missions rewritten with `gato_mission.py`, and checks them in the running game. The other fields are confirmed from the code only.
 - **Bugs known only from the code:** `dcreat` and `SetFPos` can't be reached by the game, the Captain's Log counter depends on stack leftovers, and the nine-port overrun has no visible effect. Every other bug in [BUGS.md](BUGS.md) is marked **Seen in Hatari** or **Measured in Hatari**.
-- **Played in Hatari:** one mission of each kind (Destroy, Rescue, Mine), gunfire and depth charges, detection and save/load (`hatari_check.py`, `hatari_play.py`). Mission time limits running out, oxygen running out, the sub tender's resupply and Special › Radio for help were not played.
+- **Played in Hatari:** one mission of each kind (Destroy, Rescue, Mine), gunfire and depth charges, detection, save/load, resupply, Special › Radio for help, a time limit running out and oxygen running out (`hatari_check.py`, `hatari_play.py`; `hatari_check.py --play` runs them all as PASS/FAIL checks).
 - **Inferred details:** two statements remain *inferred*: what the throttle's "A" stands for, and whether `island_chart_rects` really is the Mac version's map (it fits a Mac screen, not an ST or PC one). SCREEN.md also infers how TOS's `vro_cpyfm` places the Battery lamp.
 - **Timing on other machines:** the real-time figures in [MECHANICS.md](MECHANICS.md#timing) were measured on an emulated 8 MHz ST at 60 Hz (TOS 1.04) and 50 Hz (TOS 2.06 UK). An accelerated ST would give other numbers.

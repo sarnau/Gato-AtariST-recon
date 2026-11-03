@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check GATO.PRG's documented behaviour in the running game under Hatari.
 
-    python3 tools/hatari_check.py [--hatari PATH] [--tos PATH] [--keep] [--overflow]
+    python3 tools/hatari_check.py [--hatari PATH] [--tos PATH] [--keep] [--overflow] [--play [NAME ...]]
 
 Boots a copy of extracted/GATO on an emulated ST (TOS 1.04, medium
 resolution), drives the game through Hatari's MCP control socket (keys, mouse,
@@ -24,7 +24,11 @@ memory reads and writes, screenshots) and prints PASS or FAIL for each check:
   * key click:       conterm is 0 on the desktop after File > Quit
 
 --overflow also forces 9 ships and 2 islands into the periscope view to see
-what an 11th view entry does (BUGS.md). Needs a Hatari build with the MCP
+what an 11th view entry does (BUGS.md). --play then runs the play-throughs
+and measurements of hatari_play.py (all of them, or those named), each in its
+own emulator, and adds their PASS/FAIL lines: missions, attacks, detection,
+saves, resupply, Radio for help, the time limit, oxygen and speed. They take
+about 25 minutes in all. Needs a Hatari build with the MCP
 control socket (--mcp-socket) and a TOS 1.04 image. Screenshots and the work
 folder go to a temporary directory, kept with --keep.
 """
@@ -505,7 +509,14 @@ def main():
     ap.add_argument("--tos", default=TOS)
     ap.add_argument("--keep", action="store_true", help="keep the work folder and screenshots")
     ap.add_argument("--overflow", action="store_true", help="also run the periscope list experiment")
+    ap.add_argument("--play", nargs="*", metavar="NAME", help="also run hatari_play.py's checks (all, or those named)")
     args = ap.parse_args()
+    if args.play:
+        import hatari_play
+        unknown = set(args.play) - set(hatari_play.EXPERIMENTS)
+        if unknown:
+            ap.error("unknown --play experiment %s; known: %s" % (", ".join(sorted(unknown)),
+                                                                  " ".join(hatari_play.EXPERIMENTS)))
 
     work = tempfile.mkdtemp(prefix="gato_")
     open(os.path.join(work, "empty.cfg"), "w").close()
@@ -567,7 +578,12 @@ def main():
         print("work folder and screenshots:", work)
     else:
         shutil.rmtree(work)
-    sys.exit(1 if c.failed else 0)
+    failed = c.failed
+    if args.play is not None:
+        import hatari_play
+        args.shots = None
+        failed += len(hatari_play.run(args, args.play or list(hatari_play.EXPERIMENTS)))
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

@@ -380,7 +380,7 @@ Also, enemy ships don't fire their guns at level 0; missions 16–20 come up onl
 
 ## Tips
 
-- **Use Rapid Sub for every long run.** It costs no mission time.
+- **Use Rapid Sub for every long run.** It costs no mission time. Don't use it at throttle 1 on the battery: the speed then jumps about so much that the sub creeps backwards.
 - **Run on diesels on the surface** to get there and charge the battery. **Switch to electric** and slow down before you get near the enemy.
 - **Stay below 45 ft when you aren't looking.** Raise the periscope briefly, then lower it.
 - **Attack before you are spotted.** Once found, a convoy scatters and the escorts come for you.
@@ -415,6 +415,9 @@ The program has a few bugs that affect play. All are described in full in [BUGS.
 | Late in a long campaign a ship can change class | A "PT boat" in the orders may turn up as a destroyer |
 | Captain's Log dates from January to September print wrongly | Cosmetic: 06/03 shows as "60-3 -1943" |
 | A ship on the shallows round some islands is steered onto the island | Don't expect ships to keep clear of the shoals |
+| Under Rapid Sub the speed jumps about, at throttle 1 on the battery enough to back the sub up | Use a higher throttle, or switch Rapid Sub off |
+| A resupply sets the mine store without counting mines already in the tubes | Leave mines loaded: they come on top of the new ones |
+| Oxygen that comes down to exactly 0 never runs out | Don't count on it: one unit more and the crew dies |
 | Loading a slot that has no saved game does nothing, without a message | Check the slot was saved first; an empty file is left behind |
 | Some long messages are cut off | "…destroyed by a min" means a mine sank you; "…lack of o", oxygen |
 | The key click and key repeat stay off after you quit | Reset them in the Control Panel, or reboot |
