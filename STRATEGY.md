@@ -44,7 +44,7 @@ Advice that follows from the rules in [MECHANICS.md](MECHANICS.md), not from the
 - Engine is 0 with the power off, 1 on electric, 2 on diesels. **Diesels are twice as loud.**
 - **Throttle 1 on electric** adds only 62. Throttle 4 on diesels adds 496 and is heard from about 2,900–3,400 at level 0.
 - Even stopped you can be heard close in: within about 575 at level 0, about 1,600 at level 9.
-- Depth counts in the distance (every foot as 10 units), so running deep helps: 100 ft adds 1,000.
+- Depth counts in the distance (every foot as 10 units), so running deep helps: 100 ft adds 1,000. **Deep enough, you can't be heard at all**, even right under a ship: stopped or with the power off, below 58 ft at level 0, 116 ft at level 5, 162 ft at level 9; on the battery at throttle 1, below 94, 152 and 198 ft ([table](MECHANICS.md#how-ships-spot-the-sub)).
 
 **Sight** is checked only if you weren't heard, by ships within 2,500 horizontally, and only when you are shallower than 45 ft:
 
@@ -57,7 +57,7 @@ Advice that follows from the rules in [MECHANICS.md](MECHANICS.md), not from the
 Detection jumps to 18,000 and the ships record your **position and depth at that moment**. It then falls by one per frame. Rapid Sub, and a few menu items, come back once it drops below 14,400, about a minute later.
 
 - **Hunting ships go to where you were, not where you are.** Leave the spot: gunfire and depth charges need the ship close to that last known position.
-- **Change depth by at least 14 ft.** A depth charge is set to your last known depth and only damages within 140 in three dimensions, with every foot of depth counting as 10. So 14 ft of depth change alone puts you out of reach.
+- **Change depth by at least 14 ft, and don't be heard again.** A depth charge is set to your last known depth and only damages within 140 in three dimensions, with every foot of depth counting as 10. So 14 ft of depth change alone puts you out of reach, but only while the ship can't hear you: each time it does, your last known depth is updated. Seen in Hatari: at level 0 a silent sub 15 ft below the last known depth was missed by 15; at level 5 the destroyer heard the same sub as it came in and its charges followed it down. Go deep enough to be inaudible (above), with the power off or at throttle 1.
 - **Depth charges** only come when you are deeper than 25 ft. **Gunfire** only comes shallower than 30 ft, and never at level 0. All attacks share one 60-unit cooldown.
 - Ships that aren't aggressive simply turn away from you within 5,000, so a convoy scatters once it knows where you are. Attack before you're detected.
 

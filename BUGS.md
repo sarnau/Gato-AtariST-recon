@@ -157,7 +157,15 @@ A ship that finds itself on a shoal heads straight away from the island in its q
 | Steering point − island centre, x | +7,704 | −1,401 | +5,238 | +16,399 | −6,262 | +1,439 | −5,836 | +7,896 | +4,534 | +13,276 | +6,545 | −5,438 |
 | y | −310 | +3,750 | +4,120 | +7,915 | +55 | −5,890 | +7,735 | +10,120 | +2,760 | −2,940 | +14,375 | −3,025 |
 
-(island centres from the islands as drawn on the patrol chart, which match the terrain map.) In quadrants 6 and 16 the point lies east of the whole shoal ring, so a ship on the island's east side is turned west, **towards** the island, and in quadrant 18 the point is 14,375 units south of the centre, so most of the south shoal lies north of it and a ship there is turned north, over the island. Only shoal triggers the turn. *(Worked out from the tables and the terrain map; not seen in play.)*
+(island centres from the islands as drawn on the patrol chart, which match the terrain map.) In quadrants 6 and 16 the point lies east of the whole shoal ring, so a ship on the island's east side is turned west, **towards** the island, and in quadrant 18 the point is 14,375 units south of the centre, so most of the south shoal lies north of it and a ship there is turned north, over the island. Only shoal triggers the turn.
+
+**Seen in Hatari** (`tools/hatari_play.py shoal`): a freighter put on the east shoal of quadrant 6's island at chart (60,80), heading north, was given 320–322° by `ship_move` (logged at the `course_to` call, 0x6262). It turned north-west, crossed the shoal and sailed onto the island at chart (55,77); away from the island would have been about 90°. On the west shoal, at (29,80), it was given 283–285° and left the island behind, as intended. Ships don't test for land, so the one on the east side carried straight on across the island.
+
+### Loading an empty slot does nothing, and leaves an empty file
+
+*load_game, 0xBEEC; dopen, 0x1675E*
+
+`load_game` opens `GAMEn` for reading and writing. When the file isn't there, the C library's `dopen` falls back to `Fcreate` for a read/write open, so the game creates an empty `GAMEn`, reads nothing from it and carries on with the game as it was. There is no message. **Seen in Hatari:** with `GAME3` deleted, File › Game 3 › Load left the sub, its fuel and everything else unchanged and created a 0-byte `GAME3`. Saving to that slot later writes a full save over it.
 
 ### A pool that runs out of names changes the ship's class
 
@@ -206,7 +214,7 @@ Mission › View Current shows the orders as text unless the level is 8 or highe
 
 The C library's level 0 `dcreat` allocates a `DFILE`, creates the file with GEMDOS `Fcreate`, and stores the handle and the `_file_io` handler in the `DFILE`. But it returns with D0 still holding the GEMDOS handle (`return (DFILE *)handle;`), so the caller gets a small integer instead of the `DFILE *` and the `DFILE` itself is lost. `open()` calls it whenever a file has to be created (`O_CREAT` or `O_TRUNC` with no existing file), and the next read or write through that `UFB` would jump through a bogus pointer.
 
-The game never gets there: it opens its files with `O_RAW|O_RDWR` and no create flag, so a save can only overwrite an existing `GAMEn`. The only route is the start-up code's `>file` redirection of stdout to a new file, which `_main` opens with `freopen(..., "w")`.
+The game never gets there: it opens its files with `O_RAW|O_RDWR` and no create flag, so `open()` never calls `dcreat`. A missing `GAMEn` is still created, but by `dopen`, which falls back to `Fcreate` when `Fopen` fails on a read/write open and returns a proper `DFILE`. **Seen in Hatari:** with `GAME5` deleted, File › Game 5 › Save created a full 3,982-byte `GAME5`. The only route to `dcreat` is the start-up code's `>file` redirection of stdout to a new file, which `_main` opens with `freopen(..., "w")`.
 
 ### SetFPos: fsAtMark seeks from the start
 
@@ -241,6 +249,12 @@ The function zeroes its other counters on entry but not `sunk_count` (stack slot
 *NewPort, 0x21F4; init_menus*
 
 `init_menus` creates nine drawing ports, and `NewPort` appends each to `port_list`, which holds eight. The ninth pointer lands on the next global, `menu_hit_menu` (0x2BA4C). Nothing reads `port_list`, and `menu_hit_menu` is set before it is used, so nothing goes wrong.
+
+### The square root is often one short
+
+*isqrt, used by distance (0x6B06)*
+
+`isqrt` finds the root by bisection and stops one step early for many perfect squares: it gives 398 for 399², 1,998 for 1,999² and 600 for 601². Every distance in the game goes through it, so a distance can come out one unit (÷ 10) short. The difference is too small to notice. **Seen in Hatari:** the detection scores logged by `tools/hatari_play.py detect` only match the formulas when the distance is worked out with the game's `isqrt`.
 
 ### Things created and never used
 

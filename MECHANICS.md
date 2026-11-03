@@ -31,6 +31,11 @@ After any success, Destroy included, the game says "Return to allied area" and s
 
 **Played in Hatari** from orders to Growler's Flag, at level 0: Mission › New Mission gave mission 8 (*Nerka*, Destroy, 4 ships required, time limit 75). The approaches were shortened by moving the sub in memory to 1,500 map units south of each target, heading north; everything else was the game's own. Esc opened the bow doors, and tubes 1–4 each sank a ship with one torpedo (two PT boats, the tanker *Genyo Maru* and a destroyer), the column of water rising in the periscope view ([screenshots/torpedo-hit.png](screenshots/torpedo-hit.png)). After the fourth, `g_progress.mission_count` was 4 and the game showed "Required number of ships have b" and "Return to allied area." Sailing west on the diesels across the line into quadrant 7 brought "Congratulations, mission comple" at once; `destroy_done` became 1 and the header's accomplished byte 1. Growler's Flag then read "Destroy : 1 … You have completed 1 mission", and the Captain's Log listed the four ships with their tonnage (12,755 in all) in name-table order, not the order they were sunk ([screenshots/captains-log.png](screenshots/captains-log.png)). No ship fired back during the attack; at level 0 the ships have no guns.
 
+**The other two kinds were played in Hatari too** (`tools/hatari_play.py rescue` and `mine`, level 0; New Mission was made to pick the wanted mission by copying it over missions 1–15 in a work copy of `M`, and the sub was moved in memory for the approach and the return):
+
+- **Rescue**, mission 2 (quadrant 10, limit 45). The sub came in from the east on the diesels at throttle 2, surfaced. On the first pass over the island's shoal `g_status.aground` went to 1 and the game showed "Rescue successful." and "Return to allied area" ([screenshots/rescue-successful.png](screenshots/rescue-successful.png)), 9,310 frames into the mission. Crossing west into quadrant 7 brought "Congratulations, mission comple", and Growler's Flag read "Rescue : 1". The enemy ships had been removed for the approach; the success check doesn't involve them.
+- **Mine**, mission 14 (quadrant 19, no time limit). The loadout dialog came up after the orders; 19:10 gave 10 mines and 19 torpedoes. On the map screen, clicking tubes 1–8 on the mine-control panel loaded them with mines ("MINES LEFT 2", and the tube buttons on the control panel turned to M, [screenshots/mine-control.png](screenshots/mine-control.png)). At 40 ft on the battery, throttle 1, with both doors open, keys 1–8 laid eight mines a little apart in quadrant 19. The fuses ran down by `g_ship_dt` per pass; under Rapid Sub all eight armed within 1,000 frames, `g_progress.mission_count` went from 0 to 7 to 8 between two samples, and the game showed "Mines laid successfully" ([screenshots/mines-laid.png](screenshots/mines-laid.png)) and "Return to allied area." Back in quadrant 7 the mission was complete, and Growler's Flag read "Mine : 1".
+
 **Which mission you get.** Mission › New Mission picks one at random from the frame counter: from missions 1–15 below level 6, and from all 20 at level 6 and above. So missions 16–20 only come up on the harder levels. Mission › Extra Missions first asks for the additional missions disk (it looks for a file `SEANH`), then picks from all 20 *(do_menu_command, extra_missions_dialog)*. A Mine mission also shows the torpedo/mine loadout dialog when it starts *(start_mission)*.
 
 ### The clock
@@ -116,6 +121,28 @@ The score is (visibility + speed ÷ 28 + random(0–150) + level × 20) × 2,500
 
 Either way, detection jumps to 18,000 and the position and depth are recorded. Being heard also sounds the alarm, at most once every 240 time units. Both checks use XBIOS `Random`, as do depth-charge and pressure damage; gunfire and the mission choice use the frame counter.
 
+**Measured in Hatari** (`tools/hatari_play.py detect`): the game was stopped at the two comparisons (0x5688 for sound, 0x5858 for sight) with a ship at set distances from the sub, and the score was logged with both positions, the depth, throttle, power and level as the game had them. Every score, about 200 a run, over six set-ups (power off on the surface and at level 5; battery, throttle 2, at 50 ft; diesels flank; periscope up at 30 ft; surfaced at night), matched the formulas above for some value of the random term, once the distance was taken with the game's own square root ([BUGS.md](BUGS.md#the-square-root-is-often-one-short)). Whether the ship then had the sub detected followed the 780 and 900 thresholds:
+
+| Set-up | Formula range | Seen in Hatari (ship at … ÷ 10 map units) |
+|---|---|---|
+| Stopped, power off, surfaced, level 0 | heard within 577; seen within 1,347–1,763 | seen every time at 400, 800 and 1,200; never at 2,000 |
+| Stopped, power off, 30 ft, level 5 | heard within 577–1,153 (3-D) | heard 5 of 6 at 600; never at 1,200 |
+| Battery, throttle 2, 50 ft, level 0 | heard within 715–1,292 (3-D) | heard 5 of 14 at 800; never at 1,500 |
+| Diesels, throttle 4, surfaced, level 0 | heard within 2,861–3,438 | heard every time at 2,000, 2 of 5 at 3,000, never at 4,400 |
+| Periscope up, 30 ft, level 0 | seen within 555–972 | seen every time at 500, 4 of 5 at 700, never at 900 |
+| Surfaced at night, level 0 | seen within 673–882 | seen every time at 600; never at 900 |
+
+**Depth hides you from the sound check.** The depth goes into the distance as depth ÷ 10, and depth is in hundredths of a foot, so every foot counts as 10 units. A ship right overhead is then at least depth ÷ 10 away, and below the depth in feet of one tenth of the hearing range the sub can't be heard at all:
+
+| Power and throttle | Level 0 | Level 5 | Level 9 |
+|---|---:|---:|---:|
+| Power off, or stopped | 58 ft | 116 ft | 162 ft |
+| Battery, throttle 1 | 94 ft | 152 ft | 198 ft |
+| Battery, throttle 2 | 130 ft | 187 ft | 234 ft |
+| Battery, throttle 4 | 201 ft | 259 ft | 305 ft |
+
+Below 45 ft the sub can't be seen either, so deeper than these figures no ship can find it.
+
 **In practice:**
 - Keep the throttle low, or run on electric rather than diesels, near enemy ships.
 - Don't loiter at periscope depth with the periscope up, or on the surface, within 2,500 of a ship.
@@ -170,7 +197,11 @@ Because hull damage grows by the system number + 1, losing the dive planes (14 p
 | **Pressure** | Deeper than 30,000, a strain counter grows each tick until it reaches Hull Strength × 180 | A creaking sound and a random one of the 14 systems; the counter starts again *(sub_depth, 0x41EA)* |
 | **Mines** | Running into a live mine shallower than 30 ft | "Your sub was destroyed by a mine" *(sub_update, 0x3744)* |
 
-A hunting ship aims at where the sub was last seen, not where it is, and sets its charges to the depth the sub was last seen at. So after being spotted, **change depth** as well as moving away. A charge only damages within 140 (÷ 10 units) in three dimensions, so being 14 ft (1,400) off the last known depth is already enough to avoid damage.
+A hunting ship aims at where the sub was last seen, not where it is, and sets its charges to the depth the sub was last seen at. So after being spotted, **change depth** as well as moving away. A charge only damages within 140 (÷ 10 units) in three dimensions, so being 14 ft (1,400) off the last known depth is already enough to avoid damage, **as long as the ship doesn't hear the sub again** on its way in: every time it does, the last known position and depth are set to where the sub is now. Go deep and quiet enough not to be heard (the table in [How ships spot the sub](#how-ships-spot-the-sub)).
+
+**Seen in Hatari** (`tools/hatari_play.py attack`):
+- **Gunfire.** At level 5 a destroyer 1,200 east of a stopped, surfaced sub spotted it at 1,187 and closed in. On the way, to 226, it hit three to five times in three runs, each hit marking a random system (the speed gauge, periscope, control room, aft torpedo room, fuel tank). A hit on a system already damaged changed nothing.
+- **Depth charges.** With the sub stopped at 45 ft, power off, and its last known position set to that spot, a destroyer passing over dropped two charges (misses 2 and 7), each damaging a system. At level 5 it did the same with the sub 13 or 15 ft below the last known depth: the destroyer heard the sub as it came in and the last known depth followed it to 58 and 60 ft. At level 0, where a silent sub at that depth can't be heard, the last known depth stayed at 45 ft: 15 ft below it the charges missed by 15 and did nothing; 13 ft below, they missed by 14 (nothing) and 13 (a system damaged), as the 14 limit says.
 
 ### Resupply
 

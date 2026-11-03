@@ -188,7 +188,7 @@ The game reads only the palette (32 bytes at offset 4) and the 32,000 pixel byte
 
 ## GAME0–GAME5: saved games
 
-3,982 bytes each. `save_game` (0xBDE6) builds the file name by overwriting the 5th character of `"GAME "` with the slot digit. It then writes seven memory blocks back to back, and `load_game` (0xBEEC) reads them in the same order. Both open the file with `FSOpen` (`O_RAW|O_RDWR`, no create or truncate flag), so a save can only overwrite an existing `GAMEn`. `GAME0` is the new-game template: `main` loads it at start-up, and File › New Game and the "sub lost" restart load it again; the save dialog writes slots 1–5.
+3,982 bytes each. `save_game` (0xBDE6) builds the file name by overwriting the 5th character of `"GAME "` with the slot digit. It then writes seven memory blocks back to back, and `load_game` (0xBEEC) reads them in the same order. Both open the file with `FSOpen` (`O_RAW|O_RDWR`, no create or truncate flag), but the C library's `dopen` creates the file when it is missing, so a save to an empty slot makes a new `GAMEn`, and a load from one leaves a 0-byte file and changes nothing (both seen in Hatari; see [BUGS.md](BUGS.md#loading-an-empty-slot-does-nothing-and-leaves-an-empty-file)). `GAME0` is the new-game template: `main` loads it at start-up, and File › New Game and the "sub lost" restart load it again; the save dialog writes slots 1–5.
 
 | File offset | Size | Contents | Status |
 |---:|---:|---|---|

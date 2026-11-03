@@ -254,7 +254,7 @@ Aggressive ships attack where they **last saw you**, not where you are:
 - **Gunfire** reaches you only shallower than 30 ft, and never at level 0.
 - **Depth charges** come only when you are deeper than 25 ft, and they go off at the depth where you were last seen.
 
-So after being spotted: **change depth by at least 15 ft and move away**. A charge set for 60 ft does nothing to a sub at 80 ft.
+So after being spotted: **change depth by at least 15 ft and move away**. A charge set for 60 ft does nothing to a sub at 80 ft. But a ship that hears you on its way in learns your new depth, so go deep and slow: stopped or at throttle 1 on the battery, a sub below about 100 ft can't be heard at level 0 even right under a ship (at higher levels you need to go deeper, about 150 ft at level 5).
 
 Other dangers:
 
@@ -384,7 +384,7 @@ Also, enemy ships don't fire their guns at level 0; missions 16–20 come up onl
 - **Run on diesels on the surface** to get there and charge the battery. **Switch to electric** and slow down before you get near the enemy.
 - **Stay below 45 ft when you aren't looking.** Raise the periscope briefly, then lower it.
 - **Attack before you are spotted.** Once found, a convoy scatters and the escorts come for you.
-- **After being spotted, change depth and move.** At least 15 ft up or down, away from the spot where they saw you.
+- **After being spotted, change depth and move.** At least 15 ft up or down, away from the spot where they saw you, and deep and slow enough that they can't hear you again.
 - **Use several tubes.** A tube is busy for the whole run of its torpedo.
 - **Lay mines across a convoy's route** and let the ships run into them. Then get clear before the mines arm.
 - **Use the night.** It halves the distance at which you can be seen.
@@ -414,6 +414,8 @@ The program has a few bugs that affect play. All are described in full in [BUGS.
 | Reverse on the electric motors uses no battery | Back away on the battery for free |
 | Late in a long campaign a ship can change class | A "PT boat" in the orders may turn up as a destroyer |
 | Captain's Log dates from January to September print wrongly | Cosmetic: 06/03 shows as "60-3 -1943" |
+| A ship on the shallows round some islands is steered onto the island | Don't expect ships to keep clear of the shoals |
+| Loading a slot that has no saved game does nothing, without a message | Check the slot was saved first; an empty file is left behind |
 | Some long messages are cut off | "…destroyed by a min" means a mine sank you; "…lack of o", oxygen |
 | The key click and key repeat stay off after you quit | Reset them in the Control Panel, or reboot |
 | Pauses are shorter on a fast or accelerated ST | Harmless |
