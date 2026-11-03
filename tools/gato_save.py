@@ -61,13 +61,13 @@ def put(d, name, value):
 def show(d, names):
     h = gato_dump.header(d[gato_dump.STATE_HEADER:gato_dump.STATE_HEADER + gato_dump.MISSION_HEADER])
     if not h["orders"]:
-        print("empty slot")
-        return
-    limit = "limit %d min" % h["hours"] if h["hours"] >= 15 else "no time limit"
-    print("mission:  %s, quadrant %d, %s (clock %d frames = %.1f min at 60 Hz)"
-          % (h["category"], h["quadrant"], limit, get(d, "clock"), get(d, "clock") / 3600))
-    print("orders:   %s" % h["orders"])
-    for i in range(1, h["ships"] + 1):
+        print("mission:  none (no orders yet)")
+    else:
+        limit = "limit %d min" % h["hours"] if h["hours"] >= 15 else "no time limit"
+        print("mission:  %s, quadrant %d, %s (clock %d frames = %.1f min at 60 Hz)"
+              % (h["category"], h["quadrant"], limit, get(d, "clock"), get(d, "clock") / 3600))
+        print("orders:   %s" % h["orders"])
+    for i in range(1, (h["ships"] if h["orders"] else 0) + 1):
         o = gato_dump.STATE_SHIPS + i * gato_dump.SHIP_SLOT
         s = gato_dump.slot(d[o:o + gato_dump.SHIP_SLOT])
         x, y = struct.unpack(">ii", d[o + 202:o + 210])

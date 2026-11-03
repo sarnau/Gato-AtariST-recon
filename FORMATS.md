@@ -357,7 +357,7 @@ Slots in this copy of the disk:
 | `GAME0` | New-game template: no orders, name table cleared, all settings at their defaults |
 | `GAME1`, `GAME2` | Empty: no orders, name table cleared |
 | `GAME3` | Mission 2 (rescue, quadrant 10), 6 PT boats |
-| `GAME4` | Mission 4 (*Indianapolis* rescue), 4 PT boats + 2 destroyers |
+| `GAME4` | Mission 4 (the *Indianapolis* orders, which ask for a rescue, but a Destroy mission), 4 PT boats + 2 destroyers |
 | `GAME5` | Mission 8 (*Nerka*), 8 ships including the tanker *Genyo Maru* |
 
 `gato_dump.py` prints a summary of each slot.

@@ -1,6 +1,6 @@
 # Gato controls (Atari ST)
 
-Every menu item and keyboard command in `GATO.PRG`, read from the menu setup (`init_menus`), the menu dispatcher (`do_menu_command`), the keyboard handler (`do_key_command`) and the Ctrl-key table (`do_ctrl_key`). See [MECHANICS.md](MECHANICS.md) for what the controls do to the game, and [manual/Gato_Manual_MS-DOS.pdf](manual/Gato_Manual_MS-DOS.pdf) for the PC version's manual, whose keys differ.
+Every menu item and keyboard command in `GATO.PRG`, read from the menu setup (`init_menus`), the menu dispatcher (`do_menu_command`), the keyboard handler (`do_key_command`) and the Ctrl-key table (`do_ctrl_key`). See [MECHANICS.md](MECHANICS.md) for what the controls do to the game, and [manual/Gato_Manual_MS-DOS.pdf](manual/Gato_Manual_MS-DOS.pdf) for the PC version's manual, whose keys differ (key by key in [PC_MANUAL.md](PC_MANUAL.md#controls-and-keys)). For a player's introduction, see [MANUAL.md](MANUAL.md).
 
 Most keys work by "clicking" a fixed point on the control panel, so a key does exactly what clicking that button does. That includes being ignored when the system behind it is damaged. System numbers below are the damage-table indices (`DamageSystem` in `gato.h`).
 
@@ -15,7 +15,7 @@ The menus are built in code, not in `GATORSC.RSC`. Item names are as spelled in 
 | File | Game 1 … Game 5 | | Asks Load or Save, for that slot (`GAME1`–`GAME5`) |
 | File | Quit | Ctrl+Q | Confirm, restore the palette and exit. The menu shows no key letter, but Ctrl+Q works |
 | Game | Suspend / Continue | | Pause and resume. Mouse clicks in the windows and all keys (Ctrl keys too) are ignored while suspended |
-| Reports | Radar | Ctrl+R | Radar operator's report: how many ships are within 3,500 units, and the nearest one's heading, speed and range. "Radar damaged" if system 2 is hit, "Sub too deep for radar" at 46 ft or deeper |
+| Reports | Radar | Ctrl+R | Radar operator's report: how many ships are within 3,500 (map units ÷ 10, i.e. 35,000 map units), and the nearest one's heading, speed and range. "Radar damaged" if system 2 is hit, "Sub too deep for radar" at 46 ft or deeper |
 | Reports | Exec | Ctrl+E | Executive Officer's status report: battery, fuel, oxygen, rudder and dive planes, detection, hull damage |
 | Reports | TargetBook | | Identification pictures of each ship type and the subtender |
 | Reports | TimeLeft | Ctrl+T | Mission time: limit, elapsed, left. Greyed out when the mission has no time limit (a limit under 15) and once the time has run out |
@@ -26,7 +26,7 @@ The menus are built in code, not in `GATORSC.RSC`. Item names are as spelled in 
 | Settings | Day time / Night time | | Visual detection is halved at night; the view is drawn darker. The current one is greyed out |
 | Settings | Submarine | | Submarine Settings dialog (see FORMATS.md; has the Turn Rate bug) |
 | Settings | Ships | | Ship Settings dialog (has the Tanker battle-speed bug) |
-| Mission | New Mission | Ctrl+M | A random mission: 1–15 below level 6, 1–20 from level 6. The orders come as a radio message, sent in Morse when sound is on; from level 8 the text isn't printed, so there is only the Morse. Greyed out while a ship has you spotted; refused ("You sunk the entire enemy fleet") once 80 ship names are used |
+| Mission | New Mission | Ctrl+M | A random mission: 1–15 below level 6, 1–20 from level 6. The orders come as a radio message, sent in Morse when sound is on; from level 8 the text isn't printed, so there is only the Morse, and with sound off as well the page stays blank until a key is pressed (seen in Hatari). View Current still shows the text. Greyed out while a ship has you spotted; refused ("You sunk the entire enemy fleet") once 80 ship names are used |
 | Mission | View Current | Ctrl+V | The current orders again, as text and without Morse, at every level (the level-8 test calls an empty stub whose leftover result keeps the text on). Greyed out until a mission has been given |
 | Mission | Extra Missions... | | "Requires an additional missions disk": OK looks for a file `SEANH` and, if it is there, starts a random mission 1–20 |
 | Special | Rapid Sub | Ctrl+D | Time × 10 (ticked when on). Switched off and greyed out, together with Level and New Mission, while a ship has you spotted; enabled again when the detection timer falls below 14,400 or the mission ends |
@@ -106,7 +106,7 @@ All other keys are ignored.
 
 ### Outside the game screen
 
-- At start-up the game asks for the month and day: four digits (month 00–12, day 00–31; nothing else is checked), then lower-case `y` to accept or `n` to type again.
+- At start-up the game asks for the month and day: four digits (month 00–12, day 00–31; nothing else is checked), then lower-case `y` to accept or `n` to type again. The torpedo/mine loadout dialog follows.
 - TargetBook, History, radio messages and the Captain's Log wait for a key. History pages with any key and stops on Esc; a key pressed while a radio message is being sent cuts it short. TargetBook, History and the radio messages close without reading that key, so it then also acts as a game command.
 
 ## Mouse

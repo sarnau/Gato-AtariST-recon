@@ -32,6 +32,8 @@ Advice that follows from the rules in [MECHANICS.md](MECHANICS.md), not from the
 - **Missions 4–7, 14, 17, 19 and 20 have no time limit.** In the others the limit is 30–75 units of 3,600 frames (minutes at 60 Hz).
 - **Stay off the shallows.** On the light shallows round an island, speed drops to a quarter and you can't dive; on land the sub is lost.
 - Run on **diesels** on the surface to recharge the battery, and switch to **electric** before you close with the enemy.
+- **Backing up is free on the battery** (a bug): Reverse on electric uses no charge at all, while Stop still uses a little.
+- **You are faster than the numbers say.** On a real ST the main loop is slow and the enemy ships get only a quarter to an eighth of the time the sub gets, so even a slow sub overtakes a "fast" convoy ([Timing](MECHANICS.md#timing)).
 
 ## Not being found
 
@@ -63,9 +65,9 @@ Detection jumps to 18,000 and the ships record your **position and depth at that
 
 - **Torpedoes fire only shallower than 60 ft**, with that end's doors open: Esc for the bow, `-` for the stern.
 - **A tube stays busy for the torpedo's whole run**, 2,700 time units, even after a hit. Fire from different tubes instead of waiting on one.
-- **Get close.** A hit does (51 − distance, capped at 50) + (9 − level) × (7 − hull hardness).
+- **Damage per hit.** A hit does (51 − d, with d capped at 50) + (9 − level) × (7 − hull hardness), where d is how far the torpedo is from the ship when the hit registers, not the range you fire from. A hit registers as soon as the torpedo comes inside the hit radius (50–200), so d is usually large and the first term small.
   - At level 0, any hit sinks any ship: at least 46 damage against at most 45 hit points.
-  - At level 9 only the first term is left, so you must hit within 6 of a destroyer (45 hit points) or 14 of a PT boat (37).
+  - At level 9 only the first term is left: a destroyer (45 hit points) needs d of 6 or less, a PT boat (37) 14 or less, so expect to need two or more hits.
   - Tankers have hull hardness 0, so at middle levels they die most easily.
 - **The angle on the bow doesn't matter.** Because of a bug, the hit radius (50–200) depends on an unrelated ship's course, not your target's. A beam shot is no better than a bow shot, so take whatever shot gets you close.
 - **Don't get too close on the surface:** a ship within 100 rams and sinks you if you are shallower than 25 ft. Between 25 and 40 ft it only wrecks the radar, and the periscope if it is up.

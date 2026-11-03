@@ -19,11 +19,15 @@ with `i` the **torpedo tube** loop counter, not the ship being checked. So:
 
 The formula itself is the one `periscope_scan` uses to choose a ship's silhouette, which is probably where it was copied from.
 
+**Seen in Hatari:** a torpedo from tube 1 was put 125 (map units ÷ 10) east of a target, with ship 1 far away. With ship 1 on course 90° the sector came out as 3 (radius 200) for every ship checked, and the torpedo hit and sank the target. With the same geometry and ship 1 on course 0°, the sector was 0 (radius 50) and the torpedo ran past. The target's own course was 0° both times.
+
 ### The periscope view is never sorted
 
 *sort_by_distance, 0x1300E; swap_stub, 0xEF6E*
 
 The ships in the periscope view are meant to be sorted by distance (`view_distance`) so they are drawn in depth order. The Shell sort's loops and comparisons are complete, but each swap is three calls to `swap_stub`, and `swap_stub` is a bare `rts`. Nothing is ever swapped, so the ships are drawn in slot order and a far ship can cover a near one.
+
+**Seen in Hatari:** with a ship 600 (map units ÷ 10) ahead in slot 1 and one 2,000 ahead in slot 2, `view_distance` read 593, 1,977; with the two slots swapped it read 1,974, 579. Either way the list stays in slot order, so it is not sorted in either direction.
 
 ### The periscope list can overrun
 
@@ -87,7 +91,7 @@ rel_course = ((ship->course + 360) - sub->heading) % 360;   // or the mirror cas
 if (dist < 1000 && ship_class == SUB_TENDER && rel_course < 51 && ...)
 ```
 
-The difference is up to ±35,999 and the signed remainder is often negative, which passes `< 51`. The test fails only when the sub's heading is between 0.01° and 3.09° off the tender's: in practice there is no heading condition, apart from that narrow blind spot when running almost parallel.
+The difference is up to ±35,999 and the signed remainder is often negative, which passes `< 51`. The test fails only when the sub's heading is between 0.01° and 3.09° off the tender's: in practice there is no heading condition, apart from that narrow blind spot when running almost parallel. That is why the PC manual's advice to run alongside the tender is the one way resupply can fail on the ST ([PC_MANUAL.md](PC_MANUAL.md#resupply)).
 
 **Seen in Hatari:** with the sub placed 2,000 map units from the tender at eight different headings, every outcome matched this formula. The tender was steering between two courses, 134.00° and 139.20°, from tick to tick, so the sub resupplied whenever its heading was outside the blind spot of either one. At 136.20°, inside both, it did not resupply; at 90° off, or exactly on course, it did.
 
@@ -102,6 +106,8 @@ Most of the program puts a chart pixel at 727 map units in x, which maps the 250
 - **`mines_update` draws mine dots at `x10 / 72`**, i.e. x ÷ 720. A mine is drawn east of where it lies, by 2 pixels at x = 150,000 and 3.3 at the eastern edge, while the sub's dot uses 727, so a mine laid in the east appears a few pixels off the sub's track. **Seen in Hatari:** a mine laid at x = 91,500 (`x10` 9,150) was drawn at screen x 397, while the sub's track through the same point is at x 395.
 
 None of these changes what a torpedo or mine hits: hits are worked out in map units. They only move what you see.
+
+**Seen in Hatari** for `periscope_islands`: for each of nine islands, the sub was put on the island zone's west edge as `x / 721` counts it, 2 or 3 chart pixels west of that edge as the chart (÷ 727) shows it. Every island was in the periscope list there, and none was one pixel further west. The distance stored for the island always matched the × 720 position (e.g. 3,220), never the × 727 one (3,385).
 
 ### The bottom row of the throttle gives double reverse
 
@@ -121,11 +127,32 @@ At Cruise Speed 10 with `g_ship_dt` at 20 the step is 520, so a ship weaves 5.2�
 
 **Seen in Hatari:** the sub tender's course alternated between 134.00° and 139.20° at Cruise Speed 10, and between 98.80° and 103.20° (step 440) at Cruise Speed 8 (`tools/hatari_check.py`).
 
+### Backing up on the battery costs nothing
+
+*sub_power, 0x3DC6*
+
+On electric drive the battery drains by (Battery setting + 3) × |throttle + 1| per time unit. The `+ 1` was surely meant to make a stopped sub use a little power, but it was put inside the absolute value: Flank costs 5 units, Full 4, ⅔ 3, ⅓ 2, Stop 1, and **Reverse 0**. The double reverse from the [throttle's bottom row](#the-bottom-row-of-the-throttle-gives-double-reverse) costs 1, like Stop.
+
+**Seen in Hatari:** at 50 ft on electric, the battery fell by 6,925 in 340 frames at Flank and 1,465 stopped, but stayed exactly the same at Reverse while the sub backed 215 map units. At throttle −2 it fell by 1,365.
+
+### The game loses time, and the ships lose most of it
+
+*mission_tick, 0x85BE; sub_update, 0x3542; game_tick, 0x33FC*
+
+The game measures time in screen frames (`_vbclock`) and caps every step at 20 frames. That cap is meant for the odd slow moment, but on an 8 MHz ST the main loop is always slower than that:
+
+- `mission_tick` works out `g_ship_dt`, the time the ships, the attack and alarm timers and the mine fuses move on by, once per pass of the main loop, capped at 20. **Measured in Hatari**, one pass (one `game_tick`) took 61–75 frames with no live enemy ships and 135–169 frames (up to 2.8 s) with eight, and `g_ship_dt` was 20 in every sample. So the ships get only 12–27% of the real time: they sail, turn and fire at a quarter to an eighth of their intended rate.
+- The sub keeps its own clock: `sub_update` takes the frames since its last call, also capped at 20, and `game_tick` calls it once per ship slot, so it runs several times a pass. Only the gap between the last call of one pass and the first of the next, when the periscope view and charts are redrawn, often runs over 20 frames. **Measured in Hatari** with no live ships, the sub at flank on the diesels covered 1,325 map units in 341 frames, 57% of the 6.93 units a frame it should make. Fuel use and battery charging fell short by the same factor.
+
+The two clocks therefore drift apart: relative to the sub, every enemy ship is about two to four times slower than its speed setting says, and more so the more ships a mission has. The mission clock and the detection level, which use real frames without the cap, run at full speed, so time limits are tighter than the sub's speed suggests. See [Timing](MECHANICS.md#timing) for the real-time figures.
+
 ### A pool that runs out of names changes the ship's class
 
 *assign_ship_name, 0x126D4*
 
 Each ship class takes names from its own range of `SHIPLIST`. When the range is used up, the search carries on into the next class's range, wrapping from 88 to 0, and the ship then takes the **class of the name it got** (`class_of_shiplist_index`). Late in a campaign a mission's PT boat can turn up as a destroyer, or a freighter as a tanker.
+
+**Seen in Hatari:** with names 0–64 (freighters to PT boats) marked as sunk, mission 13's four PT boats and four destroyers all came up as destroyers, with names 65–72.
 
 ### The Captain's Log prints dates from January to September wrongly
 
@@ -158,6 +185,8 @@ The start-up date is stored as the number MMDD (`g_date`): 06/03 becomes 603. Th
 
 Mission › View Current shows the orders as text unless the level is 8 or higher, in which case it calls `stub_a` and shows the text only if that returns non-zero. `stub_a` is a bare `rts`, so the "result" is whatever is left in D0, which is still the level (8 or 9). The text is therefore always shown. Only Mission › New Mission really plays the orders as Morse without text from level 8 *(start_mission)*.
 
+**Seen in Hatari** at level 8: New Mission left the radio page blank, and View Current then showed "TO: GROWLER", "FROM: COMSUBPAC" and the orders.
+
 ### Lattice runtime: dcreat returns the file handle, not the file
 
 *dcreat, 0x16918*
@@ -178,9 +207,13 @@ The game's Macintosh-style `SetFPos` maps `fsAtMark` (stay where you are) to `SE
 
 The game writes 0 to the system variable `conterm` (0x484) at startup, which turns off the key click, key repeat and the bell. It never writes the old value back (`main` is the only writer), so after quitting, the desktop keeps those off until the Control Panel or a reset sets them again.
 
+**Seen in Hatari:** `conterm` was 7 (click, repeat and bell on) while TOS booted, 0 in the game, and still 0 on the desktop after File › Quit.
+
 ### Delays depend on the CPU speed
 
 Some routines pause by counting to 6,000, 12,000, 16,000 or 400,000 in an empty loop, for example after saving a game. On an accelerated ST or a fast emulator the pauses are much shorter.
+
+**Measured in Hatari** (8 MHz ST): the 400,000 loop in `start_mission` took 210 frames, 3.5 s at 60 Hz, about 70 cycles per count. So the others last about 0.05, 0.1 and 0.14 s.
 
 ### The Captain's Log counts from an uninitialised variable
 
@@ -207,3 +240,5 @@ The function zeroes its other counters on entry but not `sunk_count` (stack slot
 ## Data
 
 - **Typos in `M`:** "DAMAGRF" and "CONSTRUCTIONON" appear in mission orders.
+- **Mission 4 asks for a rescue but is a Destroy mission.** Its orders report the *Indianapolis* damaged and ask for survivors to be rescued in quadrant 16, but the header says Destroy (6 ships required, quadrant 19). Going to quadrant 16 does nothing; the mission is won by sinking ships. Mission 8 (*Nerka*) also mentions survivors, but its orders do end with "sink tanker", so Destroy fits.
+- **Orders and header quadrants disagree:** mission 3's orders name quadrant 13, its header 19 (harmless, as only Rescue and Mine missions read the quadrant). Mission 13's orders say "quadrant 9, 13 or 14", but only 14, the header's, counts for the rescue.

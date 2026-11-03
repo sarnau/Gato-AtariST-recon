@@ -15,6 +15,8 @@ The game itself is not reproduced here. These files describe how it works and co
 | Every window and control on screen, with its coordinates and the code that draws it | [SCREEN.md](SCREEN.md) |
 | Every bug found in the program and its data | [BUGS.md](BUGS.md) |
 | How to play well, from the rules in the code | [STRATEGY.md](STRATEGY.md) |
+| How to play the ST version, as a player's manual | [MANUAL.md](MANUAL.md) |
+| Where the PC manual is wrong for the ST version | [PC_MANUAL.md](PC_MANUAL.md) |
 | Every type, function and global as C declarations | [gato.h](gato.h) |
 | A shareable summary | [docs/gato-teardown.html](docs/gato-teardown.html) |
 | The pictures, labelled | [decoded/gallery.html](decoded/gallery.html) (local only: it contains the game's art) |
@@ -48,7 +50,7 @@ All are Python 3 with no extra packages (except the shell script `lcrun.sh`), ru
 | `tools/rsc_dump.py` | List every dialog object in `GATORSC.RSC` (the menus are built in code, not in the resource) |
 | `tools/build_gallery.py` | Build `decoded/gallery.html` |
 | `tools/build_page.py` | Build `docs/gato-teardown.html` from `docs/page.template.html` |
-| `tools/hatari_check.py` | Boot the game in Hatari and check the editors and the documented bugs in the running program (needs a Hatari build with the MCP control socket and TOS 1.04; the paths are options) |
+| `tools/hatari_check.py` | Boot the game in Hatari and check the editors, the documented bugs and the game-loop timing in the running program (needs a Hatari build with the MCP control socket and TOS 1.04; the paths are options) |
 | `tools/lcrun.sh` | Run an Atari compiler under Hatari (compiler fingerprinting); the Hatari, config and TOS paths are hard-coded |
 
 For example:
@@ -107,5 +109,6 @@ Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets in
 ## Still open
 
 - **Editor fields not tried in the game:** `tools/hatari_check.py` loads a save edited with `gato_save.py` (torpedoes, fuel, battery, heading, depth, propulsion) and missions rewritten with `gato_mission.py`, and checks them in the running game. The other fields are confirmed from the code only.
-- **Bugs known only from the code:** the torpedo hit radius, the unsorted periscope view, ship names changing class, View Current, the periscope islands' 721/720 scales, `dcreat`, `SetFPos`, the key click and the CPU-speed delays have not been reproduced in the game. [BUGS.md](BUGS.md) marks the ones that have with **Seen in Hatari**.
-- **Inferred details:** a few statements are marked *inferred* where the code or data suggests them but doesn't prove them: what the throttle's "A" stands for, the menu font width, the Battery lamp's offset, the origin of `island_chart_rects`, and how a grounded sub gets free.
+- **Bugs known only from the code:** `dcreat` and `SetFPos` can't be reached by the game, the Captain's Log counter depends on stack leftovers, and the nine-port overrun has no visible effect. Every other bug in [BUGS.md](BUGS.md) is marked **Seen in Hatari** or **Measured in Hatari**.
+- **Inferred details:** two statements remain *inferred*: what the throttle's "A" stands for, and where `island_chart_rects`' square-pixel scale came from. SCREEN.md also infers how TOS's `vro_cpyfm` places the Battery lamp, and leaves open whether the hidden terrain map lines up exactly with the island pictures.
+- **Timing on other machines:** the real-time figures in [MECHANICS.md](MECHANICS.md#timing) were measured on an emulated 8 MHz ST at 60 Hz with TOS 1.04. A 50 Hz ST or a faster CPU will give other numbers.

@@ -1,6 +1,6 @@
 # How Gato plays: mechanics from the code
 
-This describes the rules that `GATO.PRG` (Atari ST, 1986) enforces. It is based on the routines named below, the data layouts in [FORMATS.md](FORMATS.md), and the shipped missions and save games. Addresses are offsets in the program's text segment.
+This describes the rules that `GATO.PRG` (Atari ST, 1986) enforces. It is based on the routines named below, the data layouts in [FORMATS.md](FORMATS.md), and the shipped missions and save games. Addresses are offsets in the program's text segment. [PC_MANUAL.md](PC_MANUAL.md) lists every point where the PC manual's rules differ from these.
 
 ## The map
 
@@ -33,8 +33,8 @@ After any success, Destroy included, the game says "Return to allied area" and s
 
 ### The clock
 
-- The mission clock (`g_progress.mission_clock`) counts **screen frames** (the VBL counter that `TickCount` reads), not game time: Rapid Sub doesn't speed it up, and it stops while the game is suspended *(mission_tick)*.
-- The time byte is a limit **only when it is 15 or more** (30, 45, 60 or 75). The Reports › Mission Time box calls it minutes, and the limit is 3,600 frames per unit, which is one minute at 60 Hz (72 s at 50 Hz). Past it, "Your mission time has expired." appears and the Mission Time item is greyed out *(0x864E)*.
+- The mission clock (`g_progress.mission_clock`) counts **screen frames** (the VBL counter that `TickCount` reads), not game time: Rapid Sub doesn't speed it up, and it stops while the game is suspended *(mission_tick)*. It does **not** stop while a report, alert or full-page message is open: the simulation waits, but when play resumes `mission_tick` adds all the frames that went by, so reading reports costs mission time. The detection level decays by the same amount.
+- The time byte is a limit **only when it is 15 or more** (30, 45, 60 or 75). The Reports › TimeLeft box calls it minutes, and the limit is 3,600 frames per unit, which is one minute at 60 Hz (72 s at 50 Hz). Past it, "Your mission time has expired." appears and the TimeLeft item is greyed out *(0x864E)*.
 - When the byte is **1–3, the mission has no time limit**: the clock doesn't advance and the success checks skip the deadline. That applies to missions 4–7, 14, 17, 19 and 20, which are mostly convoy and escort jobs.
 - Every success check also requires the clock to be under the limit (when there is one). A rescue completed after the deadline doesn't count.
 
@@ -82,12 +82,13 @@ The Ship Settings dialog *(ship_settings_dialog, 0x9F52)* has several bugs:
 - **Depth** 0 means surfaced. From 30,000 (300 ft) the Executive Officer reports "Extreme Pressure on hull". Rescues need a depth under 1,500.
 - **Detection** (`g_status.detection`) is a single level. Above 9,000 the report is "We've been detected"; above 0 it is "We might have lost them". The main loop subtracts the frames elapsed every tick *(mission_tick, 0x8644)*, so it decays. Whenever a ship spots the sub, it jumps back to 18,000 and the sub's position and depth become the **last known position**. See [How ships spot the sub](#how-ships-spot-the-sub).
 - **Damage** has a hull level (1–19 "lightly damaged", 20–29 moderate, 30–39 heavy, 40+ extreme) and 14 system flags, including fuel leaking, battery, rudder and dive planes; see [Damage to the sub](#damage-to-the-sub). With the fuel-tank flag set, an extra drain of Fuel setting × time is applied *(sub_power, 0x3DC6)*.
-- **Running aground:** on `TERRAIN_SHOAL` or `TERRAIN_LAND` the sub's speed is quartered and it can't dive *(g_status.aground, sub_speed, sub_depth)*. On `TERRAIN_LAND` the sub is lost.
+- **Power use:** on electric the battery drains by (Battery setting + 3) × \|throttle + 1\| per time unit, so a stopped sub still uses some and reverse uses none ([BUGS.md](BUGS.md#backing-up-on-the-battery-costs-nothing)). On the diesels fuel drains by (Fuel setting + \|throttle\| − 1) × time ÷ 2 and the battery charges by (Battery setting + 1) × 20 × time up to 1,000,000 *(sub_power)*. [Timing](#timing) has the rates in real time.
+- **Running aground:** on `TERRAIN_SHOAL` or `TERRAIN_LAND` the sub's speed is quartered and it can't dive *(g_status.aground, sub_speed, sub_depth)*. On `TERRAIN_LAND` the sub is lost. To get free, drive off the shoal at the reduced speed; nothing else frees the sub.
 - **Settings:** the Submarine Settings dialog stores each choice as 1, 2 or 3 in the 11-byte `g_sub_settings`, and the game uses that number as a multiplier:
   - Diesel Depth × 1,000
   - Hull Strength × 180
   - Battery, Fuel and Oxygen scale their consumption
-  - Turn Rate, Dive Rate and Acceleration scale the handling
+  - Turn Rate, Dive Rate and Acceleration scale the handling. The sub turns by (Turn Rate × 10 + 5) × rudder × speed × time ÷ 10,000 hundredths of a degree, so it **only turns while it moves**, faster at higher speed, and the other way round when backing *(sub_turn, 0x3B72)*
   - one more byte, `torpedo_speed`, is not in the dialog and stays at 2; two bytes are unused
 
   **There's a bug in the dialog:** for Turn Rate, "Medium" stores 3 and "Fast" stores 2. Choosing "Fast" therefore gives you medium turning, and "Medium" gives you the fastest *(sub_settings_dialog, jump table at 0x9D8E)*.
@@ -171,20 +172,47 @@ A hunting ship aims at where the sub was last seen, not where it is, and sets it
 
 ### Resupply
 
-Coming within 1,000 of the **sub tender**, shallower than 2,000, starts a resupply once per visit (`g_status.tender_visit`; it resets once you are 1,000 or more away) *(ship_contacts, 0x6D94 → tender_resupply, 0x113EA)*. The code also means to require that the sub's heading be within 50° of the tender's course, but both headings are in hundredths of a degree and it takes their difference mod 360 with a signed remainder. The check therefore passes for any heading **except** one between 0.01° and 3.09° off the tender's course: in practice there is no heading condition, apart from a small blind spot when you run almost parallel to the tender.
+Coming within 1,000 (map units ÷ 10) of the **sub tender**, shallower than 2,000 (20 ft), starts a resupply once per visit (`g_status.tender_visit`; it resets once you are 1,000 or more away) *(ship_contacts, 0x6D94 → tender_resupply, 0x113EA)*. The code also means to require that the sub's heading be within 50° of the tender's course, but both headings are in hundredths of a degree and it takes their difference mod 360 with a signed remainder. The check therefore passes for any heading **except** one between 0.01° and 3.09° off the tender's course: in practice there is no heading condition, apart from a small blind spot when you run almost parallel to the tender.
 
 - fuel is pumped back up to 400,000 and the battery to 1,000,000, 10,000 at a time with a sound per step
 - all 14 damaged systems are repaired and hull damage goes back to 0
 - the torpedo/mine loadout dialog appears again *(loadout_dialog, 0xA366)*: 24:0, 23:2, 22:4, 21:6, 20:8 or 19:10. The mine count is set at once; torpedoes are then loaded one at a time up to the new count
 - Special › Radio for help is enabled again
 
+## Timing
+
+The game's clock is the VBL counter `_vbclock`: 60 frames a second on a US ST or in Hatari with TOS 1.04 US (50 on a European colour ST). There are two step sizes, both capped at 20 frames and multiplied by 10 under Special › Rapid Sub:
+
+- `g_dt` is the sub's: the frames since `sub_update` last ran. `game_tick` calls `sub_update` once per ship slot, so it runs several times a pass.
+- `g_ship_dt` is the ships', the attack and alarm timers' and the mine fuses': the frames since the last pass of the main loop *(mission_tick)*.
+
+On an 8 MHz ST the main loop is slow, so both lose time, the ships far more ([BUGS.md](BUGS.md#the-game-loses-time-and-the-ships-lose-most-of-it)). Measured in Hatari on the main screen, 60 Hz:
+
+| | Measured | Nominal |
+|---|---|---|
+| One pass of the main loop | 61–75 frames (no live enemy ships), 135–169 frames (eight), over two runs | |
+| Ship time per pass | 20 frames (always capped) | the whole pass |
+| Delay loop of 400,000 counts | 210 frames (3.5 s) | |
+
+And for the sub, with no live enemy ships (more ships make it a little slower):
+
+| Running | Per frame | So |
+|---|---|---|
+| Diesels, flank, surfaced | 3.9 map units, fuel −1.4, battery +35 | a quadrant (50,000) in 3.6 min; a full tank (400,000) lasts 78 min; an empty battery is full in 8 min |
+| Diesels, flank, Rapid Sub | 38 map units | a quadrant in 22 s |
+| Electric, flank, at 50 ft | 2.5 map units, battery −21 | a full battery (1,000,000) lasts 13 min |
+| Electric, stopped, at 50 ft | battery −4 | a full battery lasts 69 min |
+| Any drive, below 21 ft | oxygen −1.6 | a full tank (about 100,000) lasts 17 min, under 2 min with Rapid Sub |
+
+The nominal figure for the diesels at flank is 6.93 map units a frame (1,980 × 35 ÷ 10,000); the shortfall is time lost to the cap and to rounding each small step down. Rapid Sub multiplies everything by about ten, including fuel, battery and oxygen use, while the mission clock still runs in real frames.
+
 ## Other rules found along the way
 
-- **Time:** each tick the game advances by the frames since the last tick (at most 20), times 10 with Special › Rapid Sub *(g_dt, g_ship_dt)*.
+- **Time:** each tick the game advances by the frames since the last tick (at most 20), times 10 with Special › Rapid Sub *(g_dt, g_ship_dt)*. See [Timing](#timing) for what that means in real time.
 - **Spotted means no Rapid Sub:** when a ship spots the sub, Rapid Sub is unticked and greyed out, and the time scale drops back to 1. One Settings item and two Mission items are greyed out too. They come back once the detection level falls below 14,400, when every enemy ship is sunk, or when the mission is complete *(ship_detect_sub, game_tick, ship_hit, mission_complete)*.
 - **Mines sink enemy ships:** every tick, each ship is checked against the live mines (±91 units ÷ 10). A ship that runs onto one sinks at once and counts like a torpedo kill *(ship_contacts)*.
 - **Radio for help:** Special › Radio for help sends a MAYDAY and sends the sub tender, at double speed, to a point 1,800 map units north-west of where the sub is; it then resumes its route *(radio_for_help, ship_move)*. Once the tender has been sunk, or the radio is damaged, the item is greyed out.
-- **Running aground:** see [The submarine](#the-submarine). The manual says the tide frees the sub after a while; in the code it can simply crawl off at a quarter of its speed *(inferred from sub_speed)*.
+- **Running aground:** see [The submarine](#the-submarine). The manual says the tide frees the sub after a while. On the ST nothing frees it: it simply crawls off at a quarter of its speed *(sub_speed)*. Seen in Hatari: put on a shoal at flank, the sub kept moving, its speed falling from 1,980 towards 495, and crossed three chart pixels of shoal in 600 frames with `g_status.aground` set the whole time.
 
 - **Sinking your own sub tender** gives "That was a good shot" and then "Too bad it was your subtender!" *(ship_hit, 0xCEA8)*. In every mission, an enemy that gets within 200 of the tender sinks it with a MAYDAY *(ship_detect_sub, 0x5554)*.
 - **The date:** the ST has no clock, so the game asks for the month and day at the start *(ask_date)*. Those dates go into the Captain's Log ("Date Sunk").
