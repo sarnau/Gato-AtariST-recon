@@ -30,7 +30,7 @@ Advice that follows from the rules in [MECHANICS.md](MECHANICS.md), not from the
 - **Use Rapid Sub for every transit.** The mission clock counts screen frames, not game time, so ten times the speed costs you no mission time. It is greyed out while a ship has you spotted.
 - Suspending the game stops the mission clock too.
 - **Missions 4–7, 14, 17, 19 and 20 have no time limit.** In the others the limit is 30–75 units of 3,600 frames (minutes at 60 Hz).
-- **Stay off the shallows.** On the light shallows round an island, speed drops to a quarter and you can't dive; on land the sub is lost.
+- **Stay off the shallows.** The shoal reaches up to 7 chart pixels (usually 1–4) beyond the drawn coast, invisible on the charts: there speed drops to a quarter and you can't dive. Land is exactly the island as drawn; on it the sub is lost.
 - Run on **diesels** on the surface to recharge the battery, and switch to **electric** before you close with the enemy.
 - **Backing up is free on the battery** (a bug): Reverse on electric uses no charge at all, while Stop still uses a little.
 - **You are faster than the numbers say.** On a real ST the main loop is slow and the enemy ships get only a quarter to an eighth of the time the sub gets, so even a slow sub overtakes a "fast" convoy ([Timing](MECHANICS.md#timing)).

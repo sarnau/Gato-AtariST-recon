@@ -146,6 +146,19 @@ The game measures time in screen frames (`_vbclock`) and caps every step at 20 f
 
 The two clocks therefore drift apart: relative to the sub, every enemy ship is about two to four times slower than its speed setting says, and more so the more ships a mission has. The mission clock and the detection level, which use real frames without the cap, run at full speed, so time limits are tighter than the sub's speed suggests. See [Timing](MECHANICS.md#timing) for the real-time figures.
 
+### Ships on a shoal steer by another map's islands
+
+*ship_move, 0x603E; init_island_chart_rects, 0xD004*
+
+A ship that finds itself on a shoal heads straight away from the island in its quadrant. The island's position comes from `island_chart_rects`, a table on a square-pixel scale (920 map units a pixel) that no ST chart uses. Its points are not where the ST's islands are: converted to map units they miss the islands' centres by 1,400 to 16,400 map units:
+
+| Quadrant | 2 | 4 | 5 | 6 | 9 | 10 | 11 | 13 | 14 | 16 | 18 | 19 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Steering point − island centre, x | +7,704 | −1,401 | +5,238 | +16,399 | −6,262 | +1,439 | −5,836 | +7,896 | +4,534 | +13,276 | +6,545 | −5,438 |
+| y | −310 | +3,750 | +4,120 | +7,915 | +55 | −5,890 | +7,735 | +10,120 | +2,760 | −2,940 | +14,375 | −3,025 |
+
+(island centres from the islands as drawn on the patrol chart, which match the terrain map.) In quadrants 6 and 16 the point lies east of the whole shoal ring, so a ship on the island's east side is turned west, **towards** the island, and in quadrant 18 the point is 14,375 units south of the centre, so most of the south shoal lies north of it and a ship there is turned north, over the island. Only shoal triggers the turn. *(Worked out from the tables and the terrain map; not seen in play.)*
+
 ### A pool that runs out of names changes the ship's class
 
 *assign_ship_name, 0x126D4*
@@ -171,11 +184,11 @@ The start-up date is stored as the number MMDD (`g_date`): 06/03 becomes 603. Th
 | Text | Length | Shown as |
 |---|---:|---|
 | Your sub was destroyed by a mine | 32 | …destroyed by a min |
-| Congratulations, mission complete | 33 | …mission complet |
-| You expired due to the lack of oxygen | 37 | …the lack of o |
-| Required number of ships have been sunk. | 40 | …ships have be |
+| Congratulations, mission complete | 33 | …mission comple |
+| You expired due to the lack of oxygen | 37 | …the lack of |
+| Required number of ships have been sunk. | 40 | …ships have b |
 
-**Seen in Hatari** for the mine message; the other three follow from the same limit.
+**Seen in Hatari** for the mine message, the ships-sunk message and the mission-complete message (see [screenshots/mission-complete.png](screenshots/mission-complete.png)); the oxygen message follows from the same limit.
 
 ## Code defects with no visible effect
 

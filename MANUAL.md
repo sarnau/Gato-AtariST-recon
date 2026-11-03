@@ -174,7 +174,13 @@ This walks you through one mission from start to finish. Set **Settings › Leve
 9. **Line up the shot.** Look ahead (Shift+I) and turn the sub until the target sits in the crosshair. Torpedoes run straight along your heading.
 10. **Open the doors and fire.** Press Esc to open the bow doors, then fire a tube with `1`–`6`. A hit throws up a column of water; a sinking ship flashes red.
 11. **Get away.** If they find you, change depth by at least 15 ft and leave the spot. See [Getting attacked](#getting-attacked).
-12. **Go home.** When the task is done the message says "Return to allied area." Steer back to quadrant 1, 2, 6 or 7. "Congratulations, mission complete" ends the mission. Then ask for the next one.
+12. **Go home.** When the task is done the message says "Return to allied area." Steer back to quadrant 1, 2, 6 or 7. "Congratulations, mission complete" (cut off on screen as "mission comple") ends the mission the moment you cross the line. Reports › Growler's Flag counts your completed missions and the Captain's Log lists what you sank. Then ask for the next one.
+
+   ![Mission complete](screenshots/mission-complete.png)
+
+   ![Growler's Flag](screenshots/growlers-flag.png)
+
+   ![Captain's Log](screenshots/captains-log.png)
 
 ## Missions
 
@@ -254,7 +260,7 @@ Other dangers:
 
 - **Collision.** A ship passing over you shallower than 25 ft rams and sinks you. Between 25 and 40 ft it wrecks your radar, and the periscope if it is up.
 - **Depth.** Below 300 ft the hull strains, and every so often something breaks. The Exec warns "Extreme Pressure on hull".
-- **Running aground.** In the shallows round an island the sub slows to a quarter speed and can't dive. Running onto land loses the sub. Slow down and steer clear.
+- **Running aground.** In the shallows round an island the sub slows to a quarter speed and can't dive. The charts don't show the shallows: they reach up to 7 chart pixels beyond an island's drawn coast (mostly 1–4). The land itself is exactly the island as drawn, and running onto it loses the sub. Give islands a wide berth; if you do run aground, just drive off at the reduced speed.
 
 ## Damage and repairs
 

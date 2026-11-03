@@ -178,7 +178,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 <section>
   <h2>How the program is built</h2>
   <div class="prose"><p>Gato started on the PC and the Mac, and the ST version keeps the Mac program almost unchanged. Underneath it is a small layer that imitates the Mac's built-in routines with GEM calls. It has QuickDraw-style rectangles, points and drawing ports, with <code>SetPort</code>, <code>MoveTo</code>, <code>LineTo</code>, <code>FillRect</code> and <code>CopyBits</code>, and a global block laid out byte for byte like the Mac's. There is a home-made menu bar instead of GEM menus, and a Mac-style <code>GetNextEvent</code> built from keyboard and mouse polling. Only the dialog boxes use real GEM dialog calls.</p>
-  <p>The screen is split into nine drawing areas: instruments and radar, a small chart, the damage diagram, the periscope or bridge view, the control panel, and a separate map and mine-control screen. The main loop moves every ship, updates the sub and redraws the view each tick. Time comes from the frame counter, multiplied by 10 with Special › Rapid Sub, and Rapid Sub is switched off automatically while a ship has you spotted. Each step is capped at 20 frames, but on an 8 MHz ST one pass of the main loop takes 60 to 170 frames (measured in Hatari). The sub keeps a separate clock and gets about half the real time; the enemy ships get only an eighth to a quarter of it, so they are far slower than their speed settings say.</p>
+  <p>The screen is split into nine drawing areas: instruments and radar, a small chart, the damage diagram, the periscope or bridge view, the control panel, and a separate map and mine-control screen. The main loop moves every ship, updates the sub and redraws the view each tick. Time comes from the frame counter, multiplied by 10 with Special › Rapid Sub, and Rapid Sub is switched off automatically while a ship has you spotted. Each step is capped at 20 frames, but on an 8 MHz ST one pass of the main loop takes 60 to 170 frames (measured in Hatari). The sub keeps a separate clock and gets about half the real time; the enemy ships get only an eighth to a quarter of it, so they are far slower than their speed settings say. A 50 Hz European ST behaves almost the same in real time, because the game is limited by the CPU; only the mission time limits last 20% longer.</p>
   <p>All 402 functions are named and typed in a Ghidra project, with structs for the game state, ships, gauges and menus, and the official Atari names for every GEM, GEMDOS and XBIOS call.</p></div>
   <div class="callout"><p><strong>Curiosities.</strong> Ctrl + Alt + right Shift + N shows an alert reading "Nancy - I Love You". The periscope sorts its targets by distance through a swap routine that is an empty function, so the list is never actually sorted (seen in Hatari). Radio messages are also tapped out in Morse code on the sound chip. Enemy ships that run over your mines sink (once a mine has armed, 7,200 ticks after laying), and Special › Radio for help brings the sub tender to you. Electric motors give half the top speed of the diesels. The name table records the date each ship was sunk, which is how the Captain's Log knows. The first 242 bytes of every save are leftover memory from the machine the template save was made on.</p></div>
 </section>
@@ -204,6 +204,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
       <tr><td>Exit</td><td>The key click, key repeat and bell are switched off at start-up and never switched back on (seen in Hatari).</td></tr>
       <tr><td>Battery</td><td>The drain is (setting + 3) × |throttle + 1|, so Reverse on electric uses no charge at all, less than Stop (seen in Hatari).</td></tr>
       <tr><td>Game clock</td><td>Every time step is capped at 20 frames, but the main loop takes 60–170, so the game runs slower than real time and the enemy ships, which get one capped step per pass, lose most of it (measured in Hatari).</td></tr>
+      <tr><td>Ships on a shoal</td><td>They steer away from an island position taken from another map (it fits a Mac screen, not the ST's); in quadrants 6, 16 and 18 that turns them towards the island.</td></tr>
       <tr><td>Mission 4</td><td>Its orders ask for the <em>Indianapolis</em> survivors to be rescued in quadrant 16, but it is a Destroy mission: going there does nothing.</td></tr>
     </tbody>
   </table></div>
@@ -218,6 +219,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
     <li>After being spotted, change depth by 14 ft or more: charges are set to where you were seen.</li>
     <li>The angle on the bow doesn't matter, and at high levels expect to need two hits.</li>
     <li>You are faster than the enemy ships really are, and backing up on the battery is free.</li>
+    <li>Give islands a wide berth: the hidden shoal reaches up to seven chart pixels beyond the drawn coast.</li>
   </ul>
 </section>
 
@@ -241,6 +243,11 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 </section>
 
 <section>
+  <h2>Played through</h2>
+  <div class="prose"><p>A whole mission was played in Hatari to check the end of the game. Mission 8 asked for four ships to be sunk; four torpedoes from tubes 1–4 sank two PT boats, a tanker and a destroyer (at level 0 one hit sinks anything), the game announced "Required number of ships have b…", and sailing back across the line into quadrant 7 brought "Congratulations, mission comple…" at once. Growler's Flag then counted one Destroy mission, and the Captain's Log listed the four ships and 12,755 tons. The hidden terrain map was also laid over the map screen: the land is exactly the islands as drawn, and an invisible shoal one to seven pixels wide surrounds each one.</p></div>
+</section>
+
+<section>
   <h2>Saved games</h2>
   <div class="prose"><p>A save is seven memory blocks written back to back: the 3,658-byte game state (sub, current mission header, eight named enemy ships), then the game status (detection, last known position, menu settings, damaged systems), the sub's condition (hull damage, pressure strain), the eleven Submarine Settings, the Ship Settings, the 89-entry name table and the mission progress (clock, completed missions). In the program each block is one struct, <code>GameStatus</code>, <code>SubCondition</code>, <code>SubSettings</code>, <code>ShipSettings</code> and <code>MissionProgress</code>. They add up to exactly 3,982 bytes, the size of every <code>GAMEn</code> file. Saving only overwrites an existing file: the game opens it without a create flag.</p></div>
 </section>
@@ -258,6 +265,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
       <tr><td><code>tools/gato_mission.py</code></td><td>Exports a mission as JSON and writes an edited one back into a copy of <code>M</code></td></tr>
       <tr><td><code>tools/rsc_dump.py</code></td><td>Lists every dialog object in a GEM resource file</td></tr>
       <tr><td><code>tools/hatari_check.py</code></td><td>Boots the game in Hatari and checks the editors, the bugs and the timing in the running program</td></tr>
+      <tr><td><code>tools/terrain_overlay.py</code></td><td>Lays the hidden terrain map over the map screen and reports how they agree</td></tr>
       <tr><td><code>tools/lcrun.sh</code></td><td>Runs an Atari compiler under Hatari for fingerprinting</td></tr>
       <tr><td><code>tools/ghidra_labels.py</code></td><td>Names and comments every function and global in a running Ghidra</td></tr>
       <tr><td><code>tools/ghidra_header.py</code></td><td>Exports every type, prototype and global as <code>gato.h</code></td></tr>
@@ -272,8 +280,8 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
   <h2>Still open</h2>
   <ul class="prose">
     <li>Four code defects can't be seen in play (<code>dcreat</code>, <code>SetFPos</code>, the Captain's Log counter, the ninth port); every other bug has been reproduced in Hatari.</li>
-    <li>What the throttle's "A" stands for, and where one island table's square-pixel scale came from.</li>
-    <li>The timing figures are for an 8 MHz ST at 60 Hz; other machines will differ.</li>
+    <li>What the throttle's "A" stands for, and whether one island table really is the Mac version's map.</li>
+    <li>The timing figures are for an 8 MHz ST at 60 and 50 Hz; an accelerated ST will differ.</li>
   </ul>
 </section>
 

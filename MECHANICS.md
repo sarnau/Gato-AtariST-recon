@@ -29,6 +29,8 @@ Each mission header ([FORMATS.md](FORMATS.md#mission-header-264-bytes)) sets a *
 
 After any success, Destroy included, the game says "Return to allied area" and sets `g_progress.task_done` to `TASK_DONE`. The mission is complete ("Congratulations, mission complete", *mission_complete*) once the sub is back in quadrants 1, 2, 6 or 7, still within the time limit if there is one. Only mines in the **target quadrant** count toward a Mine mission, and a mine counts only once it has armed (see [Mines](#mines)).
 
+**Played in Hatari** from orders to Growler's Flag, at level 0: Mission › New Mission gave mission 8 (*Nerka*, Destroy, 4 ships required, time limit 75). The approaches were shortened by moving the sub in memory to 1,500 map units south of each target, heading north; everything else was the game's own. Esc opened the bow doors, and tubes 1–4 each sank a ship with one torpedo (two PT boats, the tanker *Genyo Maru* and a destroyer), the column of water rising in the periscope view ([screenshots/torpedo-hit.png](screenshots/torpedo-hit.png)). After the fourth, `g_progress.mission_count` was 4 and the game showed "Required number of ships have b" and "Return to allied area." Sailing west on the diesels across the line into quadrant 7 brought "Congratulations, mission comple" at once; `destroy_done` became 1 and the header's accomplished byte 1. Growler's Flag then read "Destroy : 1 … You have completed 1 mission", and the Captain's Log listed the four ships with their tonnage (12,755 in all) in name-table order, not the order they were sunk ([screenshots/captains-log.png](screenshots/captains-log.png)). No ship fired back during the attack; at level 0 the ships have no guns.
+
 **Which mission you get.** Mission › New Mission picks one at random from the frame counter: from missions 1–15 below level 6, and from all 20 at level 6 and above. So missions 16–20 only come up on the harder levels. Mission › Extra Missions first asks for the additional missions disk (it looks for a file `SEANH`), then picks from all 20 *(do_menu_command, extra_missions_dialog)*. A Mine mission also shows the torpedo/mine loadout dialog when it starts *(start_mission)*.
 
 ### The clock
@@ -205,6 +207,19 @@ And for the sub, with no live enemy ships (more ships make it a little slower):
 | Any drive, below 21 ft | oxygen −1.6 | a full tank (about 100,000) lasts 17 min, under 2 min with Rapid Sub |
 
 The nominal figure for the diesels at flank is 6.93 map units a frame (1,980 × 35 ÷ 10,000); the shortfall is time lost to the cap and to rounding each small step down. Rapid Sub multiplies everything by about ten, including fuel, battery and oxygen use, while the mission clock still runs in real frames.
+
+**At 50 Hz** (Hatari with TOS 2.06 UK, the only European TOS of 1.04 or later at hand; same 8 MHz ST) almost nothing changes in real time, because the game is limited by the CPU, not the frame rate:
+
+| | 60 Hz | 50 Hz |
+|---|---|---|
+| One pass, no live enemy ships / eight | 1.0–1.25 s / 2.25–2.8 s | 1.25 s / 2.8 s (63 / 141 frames) |
+| Delay loop of 400,000 counts | 3.5 s | 3.5 s (173 frames) |
+| Diesels, flank: map units a second | 233 (a quadrant in 3.6 min) | 219 (3.8 min) |
+| Electric, flank: map units, battery a second | 152, −1,240 (battery lasts 13 min) | 145, −1,175 (14 min) |
+| Oxygen a second, submerged | −97 (17 min) | −93 (18 min) |
+| One unit of a mission's time limit (3,600 frames) | 60 s | 72 s |
+
+The enemy ships get 20 frames per pass at either rate, so they move about as fast in real time; the sub, which counts every frame up to the cap, is about 6% slower at 50 Hz; and the time limits last 20% longer. On balance a European ST is slightly easier.
 
 ## Other rules found along the way
 
