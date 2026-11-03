@@ -25,6 +25,16 @@ The formula itself is the one `periscope_scan` uses to choose a ship's silhouett
 
 The ships in the periscope view are meant to be sorted by distance (`view_distance`) so they are drawn in depth order. The Shell sort's loops and comparisons are complete, but each swap is three calls to `swap_stub`, and `swap_stub` is a bare `rts`. Nothing is ever swapped, so the ships are drawn in slot order and a far ship can cover a near one.
 
+### The periscope list can overrun
+
+*periscope_scan, 0x12AD0; periscope_islands, 0x12D68*
+
+The objects in the periscope view go into three 10-entry arrays, `view_distance`, `view_bearing` and `view_object`, followed directly by `view_count`. Neither routine checks the count. The view accepts bearings from 89° left to 45° right of where the periscope looks. A mission can have 8 ships plus the sub tender, and up to four islands' visibility zones overlap (around patrol-chart point (290, 95)). So 11 or more objects can be in view at once.
+
+The 11th entry writes its distance over `view_bearing[0]`, its bearing over `view_object[0]` and its picture number over `view_count`. The count then jumps to that number, 60 or more, and the next entries are written far past the arrays, into the C library's `_argv` and `_iob` tables. The drawing loop then walks that many entries and draws whatever picture numbers it finds.
+
+**Seen in Hatari** with the situation forced in memory: 9 ships north of the sub at chart point (300, 92), heading 10°, with two islands in the arc. `view_count` reached 78. The game kept running and drew stray pictures at the left edge of the view. In a real mission this needs a large convoy close by near the islands, so it should be rare.
+
 ### Submarine Settings: Turn Rate Medium and Fast are swapped
 
 *sub_settings_dialog, 0x9B54, jump table at 0x9D8E*
@@ -56,7 +66,7 @@ Both dialogs draw their resource tree as it is and read the selected buttons bac
 *ship_move, 0x603E; sonar_report, 0x11AAC*
 
 - **Battle Speed:** `g_ship_settings.battle_speed` is written by the dialog and read only by `sonar_report`, which prints it as the contact's speed. Ships that hunt or flee the sub move at their class's own speed + 8 + level, whatever the dialog says.
-- **Turn Rate:** `g_ship_settings.turn_rate` is written by the dialog and saved and loaded, but nothing reads it. Ships turn at 2 × (Cruise Speed + 3) per frame.
+- **Turn Rate:** `g_ship_settings.turn_rate` is written by the dialog and saved and loaded, but nothing reads it. Ships turn at 2 × (Cruise Speed + 3) × `g_ship_dt` per move.
 
 ### Ship Settings: Cancel clears every Aggressive box
 
@@ -100,6 +110,16 @@ None of these changes what a torpedo or mine hits: hits are worked out in map un
 The throttle slider's click zone runs from y 7 to 53, and the game's `PtInRect` counts the bottom edge as inside (the Macintosh original does not). `click_slider` turns the click into a setting with `4 − (y − 11) ÷ 7`, which gives 4 down to −1 for the slider's six positions but **−2 for a click on the zone's bottom row**. Nothing clamps it: `sub_speed` multiplies by the setting, so the sub backs up at twice the reverse speed, and the knob is drawn one step below the slider's last position. The keys only click the six real positions.
 
 **Seen in Hatari:** a click on screen row 193 (port row 53) sets `throttle.setting` to −2, one row higher gives −1. At −2 the speed needle settles at −495 and the readout shows −4; at −1 it settles at −247 and shows −2. The knob is drawn below the slot.
+
+### Ships zigzag around their course
+
+*ship_move, 0x603E*
+
+Each move, a ship works out the course to its target in whole degrees and turns toward it by a fixed step: 2 × (Cruise Speed + 3) × `g_ship_dt` hundredths of a degree, where `g_ship_dt` is the frames since the last move (at most 20). The step is never cut down to the remaining difference, so the ship overshoots the target course, turns back the next move and overshoots again. It never settles: its course flips between two values one step apart, either side of the target.
+
+At Cruise Speed 10 with `g_ship_dt` at 20 the step is 520, so a ship weaves 5.2° each way. At Cruise Speed 24 it is 1,080 (10.8°). Under Rapid Sub `g_ship_dt` is ten times larger and the step becomes 52° or more, so ships zigzag wildly and lose some of their headway. Everything that reads a ship's course sees the jitter: the periscope silhouette (chosen in 30° steps of the angle on the bow), the Radar Operator's report, the torpedo hit radius bug above, and the resupply heading test.
+
+**Seen in Hatari:** the sub tender's course alternated between 134.00° and 139.20° at Cruise Speed 10, and between 98.80° and 103.20° (step 440) at Cruise Speed 8 (`tools/hatari_check.py`).
 
 ### A pool that runs out of names changes the ship's class
 

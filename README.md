@@ -48,6 +48,7 @@ All are Python 3 with no extra packages (except the shell script `lcrun.sh`), ru
 | `tools/rsc_dump.py` | List every dialog object in `GATORSC.RSC` (the menus are built in code, not in the resource) |
 | `tools/build_gallery.py` | Build `decoded/gallery.html` |
 | `tools/build_page.py` | Build `docs/gato-teardown.html` from `docs/page.template.html` |
+| `tools/hatari_check.py` | Boot the game in Hatari and check the editors and the documented bugs in the running program (needs a Hatari build with the MCP control socket and TOS 1.04; the paths are options) |
 | `tools/lcrun.sh` | Run an Atari compiler under Hatari (compiler fingerprinting); the Hatari, config and TOS paths are hard-coded |
 
 For example:
@@ -105,5 +106,6 @@ Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets in
 
 ## Still open
 
-- **Editor fields not tried in the game:** in Hatari (TOS 1.04), saves edited with `gato_save.py` loaded with the new torpedo count, fuel, battery, heading, depth and propulsion, and missions rewritten with `gato_mission.py` came up with the new orders. The other fields are confirmed from the code only.
-- **Inferred details:** a few file fields and Ghidra names are marked *inferred* where the code or data suggests them but doesn't prove them.
+- **Editor fields not tried in the game:** `tools/hatari_check.py` loads a save edited with `gato_save.py` (torpedoes, fuel, battery, heading, depth, propulsion) and missions rewritten with `gato_mission.py`, and checks them in the running game. The other fields are confirmed from the code only.
+- **Bugs known only from the code:** the torpedo hit radius, the unsorted periscope view, ship names changing class, View Current, the periscope islands' 721/720 scales, `dcreat`, `SetFPos`, the key click and the CPU-speed delays have not been reproduced in the game. [BUGS.md](BUGS.md) marks the ones that have with **Seen in Hatari**.
+- **Inferred details:** a few statements are marked *inferred* where the code or data suggests them but doesn't prove them: what the throttle's "A" stands for, the menu font width, the Battery lamp's offset, the origin of `island_chart_rects`, and how a grounded sub gets free.
