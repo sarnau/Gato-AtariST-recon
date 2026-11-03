@@ -115,7 +115,7 @@ FUNCTIONS = {
     0x89D2: ("update_gauges", "Depth, speed and heading dials, battery and fuel bars, oxygen"),
     0x8A80: ("draw_dial_value", None),
     0x8AE6: ("draw_dial_needle", None),
-    0x8BB8: ("draw_level_bar", "Battery or fuel bar"),
+    0x8BB8: ("update_level_readout", "Battery or fuel: redraw the figure and lamp when value / 1000 changes"),
     0x3C68: ("draw_oxygen_gauge", None),
     # --- views, panels and windows
     0xB7E4: ("redraw_all", "Redraw every visible port"),
@@ -125,7 +125,7 @@ FUNCTIONS = {
     0x1300E: ("sort_by_distance", "Shell sort of the periscope target list"),
     0x1310A: ("draw_periscope_view", None),
     0x75E6: ("draw_view_background", None),
-    0x1361A: ("draw_view_mask_1", "Hard-coded lines rounding one corner of the round view (inferred)"),
+    0x1361A: ("draw_view_mask_1", "Hard-coded black lines rounding one corner of the round view"),
     0x13C7C: ("draw_view_mask_2", None),
     0x142F8: ("draw_view_mask_3", None),
     0x1499C: ("draw_view_mask_4", None),
@@ -134,7 +134,7 @@ FUNCTIONS = {
     0x48EC: ("draw_tube_panel", "Torpedo tubes, doors and torpedo count"),
     0xA662: ("draw_patrol_chart", "Patrol area chart with islands and traces"),
     0xB01E: ("draw_quadrant_chart", None),
-    0xC2AE: ("draw_view_frame", None),
+    0xC2AE: ("show_sub_lost", "Sub lost: back to the main screen and the periscope view, then the C2 picture and the screen wipe"),
     0xC468: ("ship_hit", "A torpedo or mine hit on a ship: water-plume animation on the periscope view (bigger for HIT_SUNK than HIT_DAMAGED), the sinking date into the name table, the subtender message, the Destroy-mission check"),
     0x8EEE: ("target_book", "Ship identification book: PT Boat, Destroyer, Freighter, Troop Carrier, Tanker, Subtender"),
     0x9346: ("show_history", "Page through the text file H"),
@@ -161,7 +161,7 @@ FUNCTIONS = {
     0xBC72: ("save_load_dialog", None),
     0xBCF4: ("quit_dialog", "Confirm, restore the palette, close VDI and AES, exit"),
     0xBD76: ("load_game_dialog", None),
-    0xD004: ("init_panel_rects", "Control-panel button rects"),
+    0xD004: ("init_island_chart_rects", "Island outlines on the small quadrant chart (island_chart_rects), in island_quadrants order"),
     0xD21C: ("init_tables", "Island table, control-panel and tube-button rects; also copies the 'Nancy - I Love You' easter-egg text"),
     0xDB98: ("init_tender", "Ship slot 0: the subtender's route"),
     0xDC4E: ("init_menus", "Menu titles and items: Desk, File, Game, ..."),
@@ -181,8 +181,8 @@ FUNCTIONS = {
     0x4D62: ("draw_needle", "Line from (x, y) of the given length at the given angle"),
     0x6B9A: ("atan2_deg", "Angle of (dx, dy) in degrees, from a tangent table"),
     0x7290: ("draw_crosshair", "Periscope crosshair"),
-    0x7432: ("draw_radar_range", None),
-    0x748C: ("draw_bar_value", "Value / 1000 as digits, plus the low-warning lamp"),
+    0x7432: ("draw_dial_digits", "A dial's value / 100 as digits in its readout box: depth, speed or heading"),
+    0x748C: ("draw_level_readout", "Value / 1000 as digits, plus the low-warning lamp"),
     0x7DA8: ("draw_slider_knob", None),
     0x7E28: ("draw_sea", "Fill the lower part of the view"),
     0x7FE8: ("draw_tube_button", "Tube number, or M for a tube loaded with a mine"),
@@ -487,7 +487,7 @@ JAVA = """import ghidra.app.script.GhidraScript;
 import ghidra.program.model.symbol.*;
 import ghidra.program.model.listing.*;
 public class GatoLabels extends GhidraScript {
-  static final String[] RENAMED = {"random", "torpedo_hits", "draw_speed_setting", "draw_door_lamp", "draw_panel_button", "draw_chart_number", "update_chart_number", "random_mission_dialog", "growler_mayday", "mission_over", "score_alert", "init_islands"};  // names an earlier version of this script gave
+  static final String[] RENAMED = {"random", "torpedo_hits", "draw_speed_setting", "draw_door_lamp", "draw_panel_button", "draw_chart_number", "update_chart_number", "random_mission_dialog", "growler_mayday", "mission_over", "score_alert", "init_islands", "init_panel_rects", "draw_radar_range", "draw_level_bar", "draw_bar_value", "draw_view_frame"};  // names an earlier version of this script gave
   public void run() throws Exception {
   String[][] fns = %s; String[][] gls = %s;
   for (String[] e : fns) {

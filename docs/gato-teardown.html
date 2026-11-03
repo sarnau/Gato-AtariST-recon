@@ -63,6 +63,7 @@ figure svg { width: 100%; height: auto; display: block; }
 figcaption { font-size: .85rem; color: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: .8rem var(--mono); color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+a { color: var(--accent); text-underline-offset: 2px; }
 .callout { border-left: 4px solid var(--accent); background: var(--paper); padding: 14px 18px; max-width: 68ch; }
 ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .formula { font: 500 1.05rem var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 12px 16px; overflow-x: auto; }
@@ -96,7 +97,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
       <tr><td><code>SHIPS.GEP</code>, <code>C1/C2.GEX</code></td><td>Headerless GEM VDI metafile records, little-endian</td><td>66 vector pictures: ship silhouettes, island skylines, island outlines</td></tr>
       <tr><td><code>T.0</code>, <code>1.1</code>, <code>P.1</code></td><td>NEOchrome + chunked trailer</td><td>Title, control panel, sprite sheet; trailer adds palette cycling</td></tr>
       <tr><td><code>GAME0</code>–<code>GAME5</code></td><td>Seven memory blocks, 3,982 bytes</td><td>Saved games; slots 3–5 hold missions 2, 4 and 8</td></tr>
-      <tr><td><code>GATORSC.RSC</code></td><td>GEM resource, 13 trees</td><td>Menus and dialogs</td></tr>
+      <tr><td><code>GATORSC.RSC</code></td><td>GEM resource, 13 trees</td><td>Dialogs only; the menu bar is built in code</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -202,8 +203,55 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
 </section>
 
 <section>
+  <h2>More bugs</h2>
+  <div class="prose"><p>Besides the torpedo aim, the unsorted periscope list and the two settings dialogs, the code has these slips. None of them crashes the game.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Where</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Ship Settings › Cancel</td><td>Every Aggressive box is cleared before the dialog checks which button closed it, so after a Cancel no ship attacks until the dialog is confirmed with OK.</td></tr>
+      <tr><td>Resupply</td><td>Meant to need a heading within 50° of the tender's, but compares hundredths of a degree with degrees; it passes for any heading except one 0.01°–3.09° off the tender's course.</td></tr>
+      <tr><td>Ship names</td><td>When a class runs out of names the search runs into the next class's names, and the ship takes that class: a PT boat can turn up as a destroyer.</td></tr>
+      <tr><td>Mission › View Current</td><td>Meant to hide the orders' text from level 8, but tests the result of an empty function, which still holds the level; the text always shows.</td></tr>
+      <tr><td>Map scales</td><td>Most code puts a chart pixel at 727 map units; the island-visibility test uses 721 and the mine dots and island bearings 720, so those are a few pixels off in the east.</td></tr>
+      <tr><td>Lattice runtime</td><td><code>dcreat</code> returns the GEMDOS file handle instead of the file structure. The game never creates a file, so it never meets it.</td></tr>
+      <tr><td>Throttle</td><td>A click on the slider zone's bottom row sets the throttle to −2, which nothing clamps: the sub backs up at twice the reverse speed.</td></tr>
+      <tr><td>Captain's Log</td><td>Counts the sunk ships from an uninitialised variable, so the "press a key" prompt between pages can come at the wrong time.</td></tr>
+      <tr><td>Exit</td><td>The key click, key repeat and bell are switched off at start-up and never switched back on.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Playing it well</h2>
+  <ul class="prose">
+    <li>Pick Turn Rate <em>Medium</em> in Submarine Settings: it is the fastest, because of the swap.</li>
+    <li>Use Rapid Sub for every passage: the mission clock counts screen frames, not game time.</li>
+    <li>Below 45 ft no ship can see you; on electric at low throttle they can barely hear you.</li>
+    <li>After being spotted, change depth by 14 ft or more: charges are set to where you were seen.</li>
+    <li>Get close before firing: damage falls by one point per unit of distance, and the angle on the bow doesn't matter.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Read more</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Document</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/MECHANICS.md">MECHANICS.md</a></td><td>Every rule of the game, from the code</td></tr>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/FORMATS.md">FORMATS.md</a></td><td>Every data file and save game, byte by byte</td></tr>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/CONTROLS.md">CONTROLS.md</a></td><td>Every menu item and key</td></tr>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/SCREEN.md">SCREEN.md</a></td><td>Every window and control on screen, with its coordinates</td></tr>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/BUGS.md">BUGS.md</a></td><td>Every bug found, with the function and offset</td></tr>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/STRATEGY.md">STRATEGY.md</a></td><td>How to play well, from the rules in the code</td></tr>
+      <tr><td><a href="https://github.com/sarnau/gato-atari-st/blob/main/ANALYSIS.md">ANALYSIS.md</a></td><td>The disk, the compiler and how the program is organised</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose" style="color:var(--muted)">The repository is private; the links work for people it has been shared with.</p>
+</section>
+
+<section>
   <h2>Saved games</h2>
-  <div class="prose"><p>A save is seven memory blocks written back to back: the 3,658-byte game state (sub, current mission header, eight named enemy ships), then status flags and detection level, hull damage, the eleven Submarine Settings, Ship Settings, the 89-entry name table and the mission clock. They add up to exactly 3,982 bytes, the size of every <code>GAMEn</code> file.</p></div>
+  <div class="prose"><p>A save is seven memory blocks written back to back: the 3,658-byte game state (sub, current mission header, eight named enemy ships), then the game status (detection, last known position, menu settings, damaged systems), the sub's condition (hull damage, pressure strain), the eleven Submarine Settings, the Ship Settings, the 89-entry name table and the mission progress (clock, completed missions). In the program each block is one struct, <code>GameStatus</code>, <code>SubCondition</code>, <code>SubSettings</code>, <code>ShipSettings</code> and <code>MissionProgress</code>. They add up to exactly 3,982 bytes, the size of every <code>GAMEn</code> file. Saving only overwrites an existing file: the game opens it without a create flag.</p></div>
 </section>
 
 <section>
@@ -217,11 +265,13 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
       <tr><td><code>tools/gato_maps.py</code></td><td>Draws every mission's routes on the quadrant grid</td></tr>
       <tr><td><code>tools/gato_save.py</code></td><td>Shows a saved game and edits named fields byte-exactly</td></tr>
       <tr><td><code>tools/gato_mission.py</code></td><td>Exports a mission as JSON and writes an edited one back into a copy of <code>M</code></td></tr>
-      <tr><td><code>tools/rsc_dump.py</code></td><td>Lists every menu and dialog object in a GEM resource file</td></tr>
+      <tr><td><code>tools/rsc_dump.py</code></td><td>Lists every dialog object in a GEM resource file</td></tr>
       <tr><td><code>tools/lcrun.sh</code></td><td>Runs an Atari compiler under Hatari for fingerprinting</td></tr>
       <tr><td><code>tools/ghidra_labels.py</code></td><td>Names and comments every function and global in a running Ghidra</td></tr>
       <tr><td><code>tools/ghidra_header.py</code></td><td>Exports every type, prototype and global as <code>gato.h</code></td></tr>
-      <tr><td><code>tools/ghidra_types.py</code></td><td>GEM, Lattice and game structs and enums, prototypes, and the official name on every OS call</td></tr>
+      <tr><td><code>tools/ghidra_types.py</code></td><td>GEM, Lattice and game structs and enums, prototypes, the official name on every OS call, and the split of variables the compiler reuses</td></tr>
+      <tr><td><code>tools/ghidra_autolocals.py</code></td><td>Pattern-based names for the remaining local variables</td></tr>
+      <tr><td><code>tools/ghidra_decimal.py</code></td><td>Shows screen coordinates and the game's quantities in decimal in the decompiler</td></tr>
     </tbody>
   </table></div>
 </section>

@@ -77,6 +77,12 @@ Most of the program puts a chart pixel at 727 map units in x, which maps the 250
 
 None of these changes what a torpedo or mine hits: hits are worked out in map units. They only move what you see.
 
+### The bottom row of the throttle gives double reverse
+
+*click_slider, 0xFA58; PtInRect, 0x0AE4*
+
+The throttle slider's click zone runs from y 7 to 53, and the game's `PtInRect` counts the bottom edge as inside (the Macintosh original does not). `click_slider` turns the click into a setting with `4 − (y − 11) ÷ 7`, which gives 4 down to −1 for the slider's six positions but **−2 for a click on the zone's bottom row**. Nothing clamps it: `sub_speed` multiplies by the setting, so the sub backs up at twice the reverse speed, and the knob is drawn one step below the slider's last position. The keys only click the six real positions.
+
 ### A pool that runs out of names changes the ship's class
 
 *assign_ship_name, 0x126D4*
@@ -114,6 +120,18 @@ The game writes 0 to the system variable `conterm` (0x484) at startup, which tur
 ### Delays depend on the CPU speed
 
 Some routines pause by counting to 6,000, 12,000, 16,000 or 400,000 in an empty loop, for example after saving a game. On an accelerated ST or a fast emulator the pauses are much shorter.
+
+### The Captain's Log counts from an uninitialised variable
+
+*captains_log, 0x10774*
+
+The function zeroes its other counters on entry but not `sunk_count` (stack slot −0x14), then adds one for every sunk ship. The count only decides whether "[press a key to continue]" is offered after ten lines (`shown < sunk_count + 1`), so with stack leftovers the prompt can appear after the last page, or not at all, letting more than ten lines run down the screen.
+
+### Nine ports for an eight-entry list
+
+*NewPort, 0x21F4; init_menus*
+
+`init_menus` creates nine drawing ports, and `NewPort` appends each to `port_list`, which holds eight. The ninth pointer lands on the next global, `menu_hit_menu` (0x2BA4C). Nothing reads `port_list`, and `menu_hit_menu` is set before it is used, so nothing goes wrong.
 
 ### Things created and never used
 

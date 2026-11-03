@@ -27,7 +27,7 @@ GROUPS = [("Ship views", "SHIPS.GEP pictures 0–41, seen through the periscope.
 SLOTS = ([18] + list(range(24, 31)) + [33, 36, 37, 38, 40, 41, 42] + list(range(48, 55)) + list(range(60, 67))
          + list(range(72, 79)) + list(range(84, 102)) + [0, 1, 3, 5, 6, 8, 9, 10, 13, 14, 15, 17])
 CLASSES = ["PT boat", "Destroyer", "Freighter", "Troop carrier", "Tanker", "Subtender"]
-ISLAND_QUADRANTS = [2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18, 19]   # island_quadrants[] in init_panel_rects
+ISLAND_QUADRANTS = [2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18, 19]   # island_quadrants[] in init_island_chart_rects
 
 
 def picture_caption(n):

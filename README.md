@@ -12,6 +12,7 @@ The game itself is not reproduced here. These files describe how it works and co
 | The layout of every data file and save game, byte by byte | [FORMATS.md](FORMATS.md) |
 | How the game plays: map, missions, detection, combat, damage, resupply | [MECHANICS.md](MECHANICS.md) |
 | Every menu item and key | [CONTROLS.md](CONTROLS.md) |
+| Every window and control on screen, with its coordinates and the code that draws it | [SCREEN.md](SCREEN.md) |
 | Every bug found in the program and its data | [BUGS.md](BUGS.md) |
 | How to play well, from the rules in the code | [STRATEGY.md](STRATEGY.md) |
 | Every type, function and global as C declarations | [gato.h](gato.h) |

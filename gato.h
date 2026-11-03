@@ -1385,8 +1385,8 @@ struct ShipListEntry {
 /* 00016cf0 */ void ship_contacts(ShipSlot * ship, GameState * gs);
 /* 000171fa */ void remove_mine(Sub * sub, int n);
 /* 00017290 */ void draw_crosshair(void);
-/* 00017432 */ void draw_radar_range(Dial * d);
-/* 0001748c */ void draw_bar_value(LevelGauge * g);
+/* 00017432 */ void draw_dial_digits(Dial * d);
+/* 0001748c */ void draw_level_readout(LevelGauge * g);
 /* 00017532 */ void reverse_string(char * s);
 /* 00017576 */ void DrawNumber(int n, char * buf);
 /* 000175e6 */ void draw_view_background(GameState * gs);
@@ -1405,7 +1405,7 @@ struct ShipListEntry {
 /* 000189d2 */ void update_gauges(Sub * sub);
 /* 00018a80 */ void draw_dial_value(Dial * d);
 /* 00018ae6 */ void draw_dial_needle(Dial * d);
-/* 00018bb8 */ void draw_level_bar(LevelGauge * g);
+/* 00018bb8 */ void update_level_readout(LevelGauge * g);
 /* 00018c22 */ void about_dialog(void);
 /* 00018c5c */ int level_dialog(void);
 /* 00018eee */ void target_book(void);
@@ -1427,9 +1427,9 @@ struct ShipListEntry {
 /* 0001bd76 */ char load_game_dialog(GameState * gs);
 /* 0001bde6 */ void save_game(GameState * gs, int slot);
 /* 0001beec */ void load_game(GameState * gs, int slot);
-/* 0001c2ae */ void draw_view_frame(GameState * gs);
+/* 0001c2ae */ void show_sub_lost(GameState * gs);
 /* 0001c468 */ void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * gs, HitResult kind);
-/* 0001d004 */ void init_panel_rects(void);
+/* 0001d004 */ void init_island_chart_rects(void);
 /* 0001d21c */ void init_tables(GameState * gs);
 /* 0001db98 */ void init_tender(GameState * gs);
 /* 0001dc4e */ void init_menus(void);

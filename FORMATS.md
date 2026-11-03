@@ -235,7 +235,7 @@ Most routines are not passed the start of this structure but a pointer to its of
 | 0x482 | s16 | Sub X ÷ 10 (`x10`), the units the course and distance code works in | confirmed |
 | 0x484 | s16 | Sub Y ÷ 10 (`y10`) | confirmed |
 | 0x4A6 | u8 | **Propulsion** (`power.mode`, `Propulsion`): `PROP_ELECTRIC` 0, `PROP_OFF` 1, `PROP_DIESEL` 2. Diesels need depth below Diesel Depth × 1,000 + 100, fuel, and an intact engine room (system 11). Diving deeper than Diesel Depth × 1,000 switches the diesels off (`sub_depth`, 0x3F80); an empty battery or fuel tank stops the drive that uses it, and damage to the battery or engine room stops electric drive or the diesels | confirmed (code + saves) |
-| 0x4A9 | u8 | `power_flash.count`, 1 while the diesel button is lit because the diesels are charging the battery. The XO report says "Battery charging" while it is non-zero. 0 in every save | confirmed (code) |
+| 0x4A9 | u8 | `power_flash.count`, 1 while the "Charge" box beside the battery figure is inverted (red) because the diesels are charging the battery. The XO report says "Battery charging" while it is non-zero. 0 in every save | confirmed (code) |
 | 0x4BC | 264 | Current **mission header** (`mission`), same layout as in `M` | confirmed |
 | 0x5C8 | 242 | Ship slot 0 (`ships[0]`): the **sub tender** (class 5), set up by `init_tender` (0xDB98) with a fixed 7-point route, not loaded from `M`. Its hit points (+31, file 0x5E7) drop to 0 if an enemy gets within 200 of it | confirmed (code) |
 | 0x6BA | 8 × 242 | **Enemy ship slots** 1–8 (`ships[1..8]`), same layout as in `M`, with names assigned | confirmed |
@@ -259,7 +259,7 @@ Several of the fields above belong to small records that the drawing and simulat
 | 0x334, 0x354 | 0x426, 0x446 | `LevelGauge` × 2: battery, fuel | **value**, shown value, low level, bar Rect, lamp Rect, text y/x |
 | 0x374 | 0x466 | `OxygenGauge` | **value**, shown value, lamp Rect |
 | 0x394 | 0x486 | `PowerPanel` | 3 button Rects, then the propulsion mode at +0x20 (state 0x4A6) |
-| 0x3B6, 0x3C0 | 0x4A8, 0x4B2 | `Flash` × 2 | `power_flash`, `damage_flash`: `FlashKind` kind (`FLASH_OFF` 1, `FLASH_ON` 2, the request to `flash_button`), u8 count (1 while inverted), Rect: a highlighted panel button (diesel charging; a damage lamp lit). Both are kind 1, count 0 in every save |
+| 0x3B6, 0x3C0 | 0x4A8, 0x4B2 | `Flash` × 2 | `power_flash`, `damage_flash`: `FlashKind` kind (`FLASH_OFF` 1, `FLASH_ON` 2, the request to `flash_button`), u8 count (1 while inverted), Rect: a panel box inverted in red: the "Charge" box while the diesels charge the battery, the "Damage" box while a damage lamp is lit. Both are kind 1, count 0 in every save |
 
 Each ship slot also has a radar echo position (+0xE2, +0xE4) and an echo timer (+0xE6). The byte at +0x21 is the waypoint the ship returns to when it reaches the end of its route.
 

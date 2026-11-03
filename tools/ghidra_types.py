@@ -650,8 +650,8 @@ GAME = {
     0x148EC: (None, "void draw_tube_panel(TubePanel *tp)"),
     0x14C40: (None, "void flash_button(Flash *f)"),
     0x14CEA: (None, "void draw_power_buttons(PowerPanel *pp)"),
-    0x17432: (None, "void draw_radar_range(Dial *d)"),
-    0x1748C: (None, "void draw_bar_value(LevelGauge *g)"),
+    0x17432: (None, "void draw_dial_digits(Dial *d)"),
+    0x1748C: (None, "void draw_level_readout(LevelGauge *g)"),
     0x17A08: (None, "void draw_control_panel(Sub *sub)"),
     0x17B34: (None, "void draw_helm_buttons(Helm *helm)"),
     0x17DA8: (None, "void draw_slider_knob(Throttle *t)"),
@@ -661,9 +661,9 @@ GAME = {
     0x189D2: (None, "void update_gauges(Sub *sub)"),
     0x18A80: (None, "void draw_dial_value(Dial *d)"),
     0x18AE6: (None, "void draw_dial_needle(Dial *d)"),
-    0x18BB8: (None, "void draw_level_bar(LevelGauge *g)"),
+    0x18BB8: (None, "void update_level_readout(LevelGauge *g)"),
     0x1B01E: (None, "void draw_quadrant_chart(int quadrant)"),
-    0x1C2AE: (None, "void draw_view_frame(GameState *gs)"),
+    0x1C2AE: (None, "void show_sub_lost(GameState *gs)"),
     0x205E8: (None, "void plot_sub_on_chart(int x, int y)"),
     0x1A5B8: (None, "Terrain island_at(int x, int y)"),
     0x1F670: (None, "void click_power_buttons(Sub *sub, Point *pt)"),
@@ -755,6 +755,26 @@ HASH_SPLITS = [
     (0x13DC6, 0x13E64, "fuel", "int"),         # ... and the fuel left
     (0x13DC6, 0x13EB8, "charge_rate", "int"),  # charging: |battery setting| ...
     (0x13DC6, 0x13ED8, "charged", "int"),      # ... and the new battery level
+]
+
+# names for jump targets, so the decompiler's gotos read as what they do
+CODE_LABELS = [
+    # do_key_command: upper- and lower-case keys share one body, which Ghidra can only reach with a goto
+    (0x203D6, "key_b_electric"), (0x204FE, "key_c_bridge"), (0x2043A, "key_d_diesel"),
+    (0x2030E, "key_e_throttle_1"), (0x20554, "key_g_plot_sub"), (0x204BE, "key_m_map"),
+    (0x20408, "key_o_power_off"), (0x2046C, "key_p_periscope"), (0x202AA, "key_q_reverse"),
+    (0x20340, "key_r_throttle_2"), (0x20568, "key_s_plot_tender"), (0x20372, "key_t_throttle_3"),
+    (0x202DC, "key_w_stop"), (0x203A4, "key_y_throttle_4"),
+    # ship_contacts: the hit-radius sector table
+    (0x16F70, "radius_50"), (0x16F80, "radius_150"), (0x16F8A, "radius_200"),
+    (0x16F9A, "check_hit"), (0x170D4, "next_tube"),
+    (0x213DC, "menu_done"),            # do_menu_command: unhighlight the menu title and return
+    (0x26908, "fail"),                 # dopen
+    (0x1FC52, "run_menu_item"),        # do_ctrl_key
+    (0x254FA, "check_update"),         # freopen
+    (0x13222, "medium_rez_ok"),        # main
+    (0x22434, "wrap_set"),             # radio_message_box
+    (0x10E7E, "next_record"),          # draw_metafile
 ]
 
 GLOBALS = [
@@ -1372,6 +1392,8 @@ def body_rest():
     out.append('retype_local(0x20774L, "date_text", "char[30]");')
     out.append('retype_local(0x20774L, "text", "char[20]");')
     out.append('retype_local(0x20774L, "i", "int");')
+    for addr, name in CODE_LABELS:
+        out.append('{ Symbol s = currentProgram.getSymbolTable().createLabel(toAddr(0x%XL), "%s", SourceType.USER_DEFINED); s.setPrimary(); }' % (addr, name))
     # the save-file status blocks are structs now: drop the labels of the separate globals they replaced,
     # the block names an earlier Ghidra session used, and its game_block_N types
     for start, size, keep in ((0x2BAA8, 52, "g_status"), (0x2BA80, 40, "g_condition"),
