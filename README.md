@@ -27,6 +27,7 @@ The game itself is not reproduced here. These files describe how it works and co
 | `Gato - WWII Submarine Simulator (1986)(Spectrum Holobyte).st` | The original disk image |
 | `extracted/GATO/` | The 18 files from the disk's `GATO` folder; `extracted/*.txt` are the text ones as plain text |
 | `images/` | The three NEOchrome screens as PNG |
+| `screenshots/` | The running game in Hatari (TOS 1.04): main and map screens, every menu, the settings and loadout dialogs, a mission's orders |
 | `decoded/` | Ship list and missions as CSV, every vector picture as SVG, mission route maps, the GEM resource listing (`gatorsc.txt`), the picture gallery |
 | `Gato.gpr`, `Gato.rep/` | The Ghidra project with `GATO.PRG` fully named and typed |
 | `lattice304/`, `build/` | Lattice C 3.04 and the Hatari work folder used to identify the compiler |

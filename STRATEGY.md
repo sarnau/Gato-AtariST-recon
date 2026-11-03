@@ -11,6 +11,7 @@ Advice that follows from the rules in [MECHANICS.md](MECHANICS.md), not from the
 - **Dive Rate and Acceleration: Fast** for a sub that answers quickly.
 - **Hull Strength: Strong.** Below 300 ft a strain counter grows until it reaches Hull Strength × 180, then damages a system. Strong gives you three times as long as Weak.
 - **Diesel Depth: 30.** The diesels run shallower than Diesel Depth + 1 ft, so 30 lets you run them, and recharge, deeper.
+- **Check every row before pressing OK.** The dialogs don't show the settings in force, only the choices last made in them, and OK applies everything shown. This matters most after loading a saved game.
 
 **Ship Settings** (Settings › Ships):
 

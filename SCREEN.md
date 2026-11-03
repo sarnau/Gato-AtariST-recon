@@ -2,11 +2,13 @@
 
 Every window and on-screen element of `GATO.PRG`, with its rectangle, what draws it and what a click on it does. It is read from the port set-up (`init_menus`, `new_port_set`, `port_rects`), the rectangle tables (`init_tables`, `init_island_chart_rects`), the redraw code (`redraw_all`, `redraw_port`, the `draw_*` routines) and the click handlers (`do_content_click`, `click_control_panel` and below). Which key does what is in [CONTROLS.md](CONTROLS.md); the port list in [ANALYSIS.md](ANALYSIS.md#program-structure) is the short version of this file. Function names are followed by their text offset (Ghidra address − 0x10000), as in the other documents.
 
+Screenshots of the running game are in [`screenshots/`](screenshots/).
+
 **Conventions.** The game draws through a small QuickDraw look-alike (see [ANALYSIS.md](ANALYSIS.md#program-structure)). A `Rect` is stored `{top, left, bottom, right}`, but `SetRect` takes `(left, top, right, bottom)`, and this file writes every rectangle in that order, as **(left,top)–(right,bottom)**. `PtInRect` includes all four edges. Each port (`GrafPort`) has its own origin, the top left corner of its `portRect`: `MoveTo`, `LineTo`, `EraseRect`, `FillRect`, `InvertRect`, `CopyBits` and `DrawString` all add it. So most rectangles in the code are **port-local**. Where both are given, "screen" means the 640 × 200 medium-resolution screen. `CopyBits(src, dst, srcRect)` (0x2DBC) copies `srcRect` out of a 640 × 200 picture (`pic_main_screen` = `1.1`, `pic_map_screen` = `P.1`) to `dst` in the current port. `vro_cpyfm` on the ST takes the size from the source rectangle, so only `dst`'s top left corner counts *(VDI behaviour, not from the game's code)*.
 
 ## Screen layout
 
-The screen is split into nine ports. `init_menus` (0xDC4E) creates them with `new_port_set` (0x45B0) from the static table `port_rects[9]` (0x29F78). There are no window frames: `FindWindow` (0x2286) returns `inMenuBar` for any click with v < 11 and `inContent` for the rest. `do_content_click` (0xEF70) then works out the port by testing `port_rects` in a fixed order.
+The screen is split into nine ports. `init_menus` (0xDC4E) creates them with `new_port_set` (0x45B0) from the static table `port_rects[9]` (0x19F78). There are no window frames: `FindWindow` (0x2286) returns `inMenuBar` for any click with v < 11 and `inContent` for the rest. `do_content_click` (0xEF70) then works out the port by testing `port_rects` in a fixed order.
 
 | `port_rects[]` | Port | Screen rect | Size | Shows | Drawn by (`redraw_port`, 0xB8BC) | Click |
 |---|---|---|---|---|---|---|
@@ -14,7 +16,7 @@ The screen is split into nine ports. `init_menus` (0xDC4E) creates them with `ne
 | 0 | `port_instruments` | (0,11)–(247,74) | 248 × 64 | radar scope; depth, speed and heading readouts | `1.1` background, `radar_draw_scope`, `draw_dial_digits` × 3 | Radar report (`sonar_report`) |
 | 1 | `port_minichart` | (248,11)–(385,74) | 138 × 64 | quadrant chart | `draw_quadrant_chart` | map screen |
 | 2 | `port_damage` | (386,11)–(639,74) | 254 × 64 | sub silhouette, compartment list, 10 damage lamps | `1.1` background, `draw_damage_panel` × 14 | Exec report (`xo_report`) |
-| 3 | `port_view` | (0,75)–(639,139) | 640 × 65 | periscope or bridge view | `draw_view_background` | periscope ↔ bridge |
+| 3 | `port_view` | (0,75)–(639,139) | 640 × 65 | periscope or bridge view | `draw_view_background` | periscope ↔ bridge (to the bridge only shallower than 15 ft) |
 | 4 | `port_panel` | (0,140)–(639,199) | 640 × 60 | control panel | `1.1` background, `draw_control_panel` | `click_control_panel` |
 | 5 | `port_map` | (248,11)–(639,140) | 392 × 130 | patrol-area chart (map screen only) | `draw_patrol_chart` | back to the main screen |
 | 6 | `port_view_alt` | (0,75)–(639,139) | | never used | | |
@@ -72,7 +74,7 @@ Rows 0–10 of `screen_port`. `DrawMenuBar` (0x502) draws the titles at baseline
 | Mission | 335–415 |
 | Special | 415–495 |
 
-The system font is 8 pixels wide, so the titles are spaced out with gaps between them *(inferred: font width not read from the code)*. `track_menu_bar` (0x24FE) inverts the title under the mouse. `pull_down_menu` (0x26C4) saves the area (title left, 11)–(title left + 160, 11 + 8 × items) to `menu_save_mfdb`, erases it and lists the items 8 pixels apart from baseline y = 18. Shortcut letters go at title left + 150. Disabled items and separators are drawn with text effect 2 (light). The item under the mouse is inverted over the rows (left, 12 + 8n)–(right, 19 + 8n), or 11–19 for the first item. A click below row 11 picks it, and the saved area is copied back.
+The code never sets a font or text size (there is no `vst_height` or `vst_point` call, and the `gl_wchar` that `init_toolbox` gets from `graf_handle` is never read), so the titles are in the default system font, 8 pixels wide in medium resolution, and are spaced out with gaps between them *(inferred: the 8-pixel width is the ST system font's, not a number in the code)*. `track_menu_bar` (0x24FE) inverts the title under the mouse. `pull_down_menu` (0x26C4) saves the area (title left, 11)–(title left + 160, 11 + 8 × items) to `menu_save_mfdb`, erases it and lists the items 8 pixels apart from baseline y = 18. Shortcut letters go at title left + 150. Disabled items and separators are drawn with text effect 2 (light). The item under the mouse is inverted over the rows (left, 12 + 8n)–(right, 19 + 8n), or 11–19 for the first item. A click below row 11 picks it, and the saved area is copied back.
 
 ## Control panel (`port_panel`, screen y 140–199)
 
@@ -112,7 +114,7 @@ A click anywhere else on the panel does nothing: on the dials, the Batt/Fuel/Cha
 | "Damage" box | (370,13)–(415,20) = `damage_flash.rect` | `flash_button` | inverted in red when a damage lamp is lit |
 | Stern door button | `stern_doors_rect` (300,26)–(321,35) | `draw_tube_panel` (0x48EC) | toggles `stern_open` unless system 6 is damaged; key `-` = (305,30) |
 | Bow door button | `bow_doors_rect` (300,44)–(321,53) | `draw_tube_panel` | toggles `bow_open` unless system 7 is damaged; Esc = (305,45) |
-| Tubes 1–10 | `tube_rects[n]`, see below | `draw_tube_panel`, `draw_tube_button` (0x7FE8), `launch_torpedo` (0x465A) | fire the tube (`fire_tubes`) |
+| Tubes 1–10 | `tube_rects[n]`, see below | `draw_tube_panel`, `draw_tube_button` (0x7FE8), `launch_torpedo` (0x465A) | fire the tube (`fire_tubes`): only with the doors at that end open and the sub shallower than 60 ft |
 | Torpedo count | box (387,22)–(414,37), text at (394,32) | `draw_torpedo_count` (0x4774) | — |
 | Throttle slider | zone (421,7)–(452,53); knob (435,y)–(450,y+4) | `draw_slider_knob` (0x7DA8) | setting = 4 − (v − 11) ÷ 7 |
 | Helm cross | see below | `draw_helm_buttons` (0x7B34) | rudder and dive planes |
@@ -132,7 +134,7 @@ The Rects in `Dial`, `LevelGauge`, `OxygenGauge`, `Periscope`, `PowerPanel` and 
 | Speed | `sub.speed` | 2,000 | 0, 5, 10, 15 |
 | Heading | `sub.heading` | 36,000 = 360° | 0, 90, 180, 270 |
 
-`max`, the centre (`x`, `y`) and `needle_length` also come from the save. `update_gauges` (0x89D2) redraws a dial when its angle changes, the battery and fuel figures when `value / 1000` changes, and the oxygen marker when `value / 2857` changes.
+`max`, the centre (`x`, `y`) and `needle_length` also come from the save. `update_gauges` (0x89D2) redraws a dial when its angle changes and its readout (`draw_dial_value`) when `value / 100` changes, the battery and fuel figures when `value / 1000` changes, and the oxygen marker when `value / 2857` changes.
 
 **Tubes.** Tubes 7 and 8 are in the top row, 9 and 10 below them, 1–3 in the third row and 4–6 in the bottom row. The bow tubes are next to the bow door button and the stern tubes next to the stern door button.
 
@@ -149,20 +151,20 @@ The Rects in `Dial`, `LevelGauge`, `OxygenGauge`, `Periscope`, `PowerPanel` and 
 | 9 | (326,31)–(354,38) | `9` | (330,35) |
 | 10 | (356,31)–(384,38) | `0` | (358,35) |
 
-`draw_tube_panel` erases each tube box and writes its number at left + 12, or left + 8 for tube 10. A mine-loaded tube shows `M` at left + 4. All labels sit on baseline bottom − 1. A tube that is still running (`run_time` ≥ 1) is filled blue instead, which `launch_torpedo` also does when it fires. When the run ends, `torpedo_update` (0x4264) redraws the box with `draw_tube_button`, which puts the number at left + 9 (`M` at left + 3 for tube 10 only). So a tube's number shifts 3 pixels left after its first shot. The door buttons show `door_button_lit` from `P.1` (11,3)–(32,14) when open and `door_button_unlit` from `1.1` (300,166)–(321,175) when closed.
+`draw_tube_panel` erases each tube box and writes its number at left + 12, or left + 8 for tube 10. A mine-loaded tube shows `M` at left + 4. All labels sit on baseline bottom − 1. A tube that is still running (`run_time` ≥ 1) is filled blue instead, which `launch_torpedo` also does when it fires. When the run ends, `torpedo_update` (0x4264) redraws the box with `draw_tube_button`, which puts the number, or `M`, at left + 9 (`M` at left + 3 for tube 10). So the numbers of tubes 1–9 shift 3 pixels left after their first shot, and tube 10's 1 pixel right. The door buttons show `door_button_lit` from `P.1` (11,3)–(32,14) when open and `door_button_unlit` from `1.1` (300,166)–(321,175) when closed.
 
 **Throttle.** `click_slider` sets `throttle.setting = 4 − (v − 11) ÷ 7` (C division, rounding toward zero). The knob is the `P.1` picture (15,29)–(30,33), copied to (435, 11 + 7 × (4 − setting)). The old knob is erased with the `1.1` artwork from the same place, 140 rows lower.
 
-| Setting | Painted label | Knob top (local) | Rows that select it | Key, key point |
-|---|---|---|---|---|
-| 4 | A | 11 | 7–17 | `Y` (360,14) |
-| 3 | F | 18 | 18–24 | `T` (360,20) |
-| 2 | 2 | 25 | 25–31 | `R` (360,26) |
-| 1 | 1 | 32 | 32–38 | `E` (360,35) |
-| 0 | S | 39 | 39–45 | `W` (360,42) |
-| −1 | R | 46 | 46–52 | `Q` (360,48) |
+| Setting | Painted label | Target speed | Knob top (local) | Rows that select it | Key, key point |
+|---|---|---|---|---|---|
+| 4 | A | 1,980 | 11 | 7–17 | `Y` (360,14) |
+| 3 | F | 1,485 | 18 | 18–24 | `T` (360,20) |
+| 2 | 2 | 990 | 25 | 25–31 | `R` (360,26) |
+| 1 | 1 | 495 | 32 | 32–38 | `E` (360,35) |
+| 0 | S | 0 | 39 | 39–45 | `W` (360,42) |
+| −1 | R | −495 | 46 | 46–52 | `Q` (360,48) |
 
-The painted labels A, F, 2, 1, S, R are read from `1.1`. What A and F stand for isn't stated anywhere; S and R are presumably Stop and Reverse *(inferred)*. Row 53, the zone's bottom row, gives (53 − 11) ÷ 7 = 6 and so **throttle −2**. `sub_speed` multiplies the setting by 495 without a range check, so a click on that one row gives double reverse speed, and the knob is drawn at y = 53, below the slot. Seen in Hatari: the readout shows −4 instead of −2.
+The painted labels A, F, 2, 1, S, R are read from `1.1`. The target speed is setting × 495 (`sub_speed`, 0x3766), before the drag for electric drive (−50%), open doors at the moving end (−10%) and a raised periscope below 14 ft (−5%); the dial's full turn is 2,000. The PC manual's command list (page 3) has the same six throttle commands in the same order: F1 "All ahead flank", F3 "All ahead full", F5 "All ahead ⅔", F7 "All ahead ⅓", F9 "All stop", F10 "All back (Reverse)". So F is Full, 2 and 1 are ⅔ and ⅓ (on the ST the steps are even quarters, not thirds), S is Stop and R is Reverse; A is flank *(inferred: the letter itself is not explained, perhaps "All ahead")*. Row 53, the zone's bottom row, gives (53 − 11) ÷ 7 = 6 and so **throttle −2**. `sub_speed` multiplies the setting by 495 without a range check, so a click on that one row gives double reverse speed, and the knob is drawn at y = 53, below the slot. Seen in Hatari: the readout shows −4 instead of −2.
 
 **Helm cross.** `init_tables` keeps three sets of rectangles: where a click counts (`helm_*_rect`), where the picture goes (`helm_*_pos`), and the lit picture in `P.1` (`helm_*_lit`) and unlit picture in `1.1` (`helm_*_unlit`).
 
@@ -229,7 +231,7 @@ The background is `1.1`: a submarine silhouette across the top and the compartme
 | Rudder | 12 | (150,46)–(163,53) | (536,57)–(549,64) |
 | Aft Torpedo | 6 | (150,53)–(163,60) | (536,64)–(549,71) |
 
-The speed, depth and heading gauges (3, 4, 5) and the radio (8) have no lamp of their own. They share the Control Room lamp, which is lit while any of systems 1, 3, 4, 5 or 8 is damaged. The Battery lamp's top is 41, where the pattern of the other rows gives 39. Because the copy uses the source size (13 × 7), the lamp covers rows 41–48 and overlaps the top of the Rudder lamp *(inferred: probably a typo for 39)*. Each lamp that lights also sets `damage_flash` to `FLASH_ON`, which inverts the "Damage" box on the control panel in red. System numbers are the `DamageSystem` values in `gato.h`. `damage_system` (0x5946) marks a system and calls `draw_damage_panel`.
+The speed, depth and heading gauges (3, 4, 5) and the radio (8) have no lamp of their own. They share the Control Room lamp, which is lit while any of systems 1, 3, 4, 5 or 8 is damaged. The Battery lamp's top is 41, where the pattern of the other rows gives 39. Because the copy uses the source size (`lamp_lit` (44,6)–(57,13), 14 × 8 pixels), the lamp covers rows 41–48 and overlaps the top of the Rudder lamp. The "Battery" label on `1.1` is on the same row as "Fuel Tank", whose lamp starts at 39 *(inferred: probably a typo for 39)*. Each lamp that lights also sets `damage_flash` to `FLASH_ON`, which inverts the "Damage" box on the control panel in red. System numbers are the `DamageSystem` values in `gato.h`. `damage_system` (0x5946) marks a system and calls `draw_damage_panel`.
 
 ## The view (`port_view`, screen (0,75)–(639,139))
 
@@ -240,18 +242,18 @@ The speed, depth and heading gauges (3, 4, 5) and the radio (8) have no lamp of 
 | Case | Drawn |
 |---|---|
 | Bridge | `draw_sky` + `draw_sea` |
-| Periscope up, depth ≤ 5,100 and system 0 intact | `draw_sky` + `draw_sea` + `draw_crosshair` + the four frame masks |
+| Periscope up and system 0 intact | `draw_sky` + `draw_sea` + `draw_crosshair` + the four frame masks (there is no depth test here: below 50 ft the horizon is 0, so this is all sea) |
 | Periscope down or damaged | whole view (0,0)–(639,64) filled with blue pattern `PAT_SHADE_4`, then the masks |
 
-- **Horizon:** `g_status.horizon_y`, set by `sub_depth` (0x3F80) while the dive planes are moving: `50 − (depth − 4,500) × 50 ÷ 500`. It is 50 at 45 ft or shallower and falls to 0 at 50 ft. Diving below 50 ft sets it to 0, so the whole view is sea.
+- **Horizon:** `g_status.horizon_y`, set by `sub_depth` (0x3F80) while the dive planes are moving: `50 − (depth − 4,500) × 50 ÷ 500`. It is 50 at 45 ft or shallower and falls to 0 at 50 ft. Diving below 50 ft sets it to 0, so the whole view is sea. Rising from below 50 ft, the formula is not clamped at 0 and gives a negative value, which also shows only sea.
 - **Sky** (`draw_sky`, 0x8154): rows 0 to `horizon_y − 1`. By day it is filled white, then the blue `PAT_SHADE_4` pattern is laid over it in transparent mode, giving a light dither. At night it is solid black.
 - **Sea** (`draw_sea`, 0x7E28): rows `horizon_y` to 64, solid blue.
-- **Crosshair** (`draw_crosshair`, 0x7290), periscope only, black by day and white at night: two horizontal bars on row 35 (x 267–306 and 323–362), a vertical bar x = 315 from row 22 to 30, a short bar on row 26 from x 307 to 322, and tick marks at x = 280, 292, 336 and 348 (rows 32–38). The crosshair's centre gap is x 307–322, a few pixels left of x = 319, where a target at bearing 0 is drawn.
-- **Round frame** (`draw_view_mask_1`–`4`, 0x1361A, 0x13C7C, 0x142F8, 0x1499C): runs of black horizontal lines drawn with `v_pline` in screen coordinates, which round off the four corners. Top left x 0–94, screen rows 75–107; bottom left rows 108–140; top right x 545–639; bottom right, plus a vertical line at x = 0. The bottom masks also draw screen row 140, the panel's first row. That row is invisible when the view comes from `back_screen`, because only rows 75–139 are copied; `damage_system` draws the masks straight to the screen.
+- **Crosshair** (`draw_crosshair`, 0x7290), periscope only, black by day and white at night: two horizontal bars on row 35 (x 267–306 and 323–362), a vertical bar x = 315 from row 22 to 30, a short bar on row 26 from x 307 to 322, and tick marks at x = 292 and 336 (rows 32–38) and x = 280 and 348 (rows 33–37). The crosshair's centre gap is x 307–322, a few pixels left of x = 319, where a target at bearing 0 is drawn.
+- **Round frame** (`draw_view_mask_1`–`4`, 0x1361A, 0x13C7C, 0x142F8, 0x1499C): runs of black horizontal lines drawn with `v_pline` in screen coordinates, which round off the four corners. Top left x 0–94, screen rows 75–107; bottom left rows 108–140; top right x 545–639; bottom right (`draw_view_mask_4`), which then draws two **white** vertical lines at x = 0 and x = 639, rows 75–140. The bottom masks also draw screen row 140, the panel's first row. That row is invisible when the view comes from `back_screen`, because only rows 75–139 are copied; `damage_system` draws the masks straight to the screen.
 
-**Ships and islands** (`periscope_scan` 0x12AD0, `periscope_islands` 0x12D68, `draw_periscope_view` 0x1310A). Each tick the game collects up to 10 objects in `view_object`, `view_bearing` and `view_distance`:
+**Ships and islands** (`periscope_scan` 0x12AD0, `periscope_islands` 0x12D68, `draw_periscope_view` 0x1310A). Each tick the game collects the objects in view in `view_object`, `view_bearing` and `view_distance` (10 entries each; `view_count` is not checked against that):
 
-- ships within distance 3,150 (in ÷ 10 units, i.e. 31,500 map units), islands within 6,000;
+- ships within distance 3,150 (in ÷ 10 units, i.e. 31,500 map units), only while the periscope is up, intact and shallower than 5,100 (51 ft), or on the bridge (`periscope_scan`); islands within 6,000 whose `island_rects` zone holds the sub (`periscope_islands`);
 - relative bearing b = (bearing − (heading + 90° × direction)) mod 360, accepted when 0 ≤ b ≤ 45 or 271 ≤ b ≤ 359 (stored as b − 360). The test is lopsided: objects up to 89° to the left are accepted but drawn off the left edge, where the port clips them, and they still take one of the 10 slots *(from the code)*;
 - a ship's picture is `view_pictures[class × 12 + aspect]`, aspect = ((ship course − sub heading − 9,000 × direction + 73,500) mod 36,000) ÷ 3,000, the angle on the bow in 30° steps. An island is `VIEW_ISLAND_Q2 + n`.
 
@@ -299,7 +301,7 @@ The map is 250,000 × 200,000 units, 5 × 4 quadrants of 50,000. y grows southwa
 - The sea, local (20,1)–(370,128), is filled solid blue.
 - Grid: a solid white line along row 0. Dotted rows (`0xAAAA`) at y = 32, 64, 96 and 128. Solid columns at x = 90, 160, 230, 300 and 370, plus one at x = 440 that falls outside the port and is clipped. This gives 5 columns of 70 pixels from x = 20 and 4 rows of 32 pixels.
 - The 12 islands are drawn at half size: the rectangle is (frame.left + dx, frame.top + dy)–(frame.right ÷ 2 + dx, frame.bottom ÷ 2 + dy).
-- Position: **x ÷ 727 + 22, y ÷ 1,590**. This scale doesn't quite match the grid. Quadrant edges fall at x = 22, 90.8, 159.5, 228.2, 297.0 and 365.9 against the drawn lines at 20, 90, 160, 230, 300 and 370, and at y = 31.4, 62.9, 94.3 and 125.8 against 32, 64, 96 and 128.
+- Position: **x ÷ 727 + 22, y ÷ 1,590**. This scale doesn't quite match the grid. Quadrant edges fall at x = 22, 90.8, 159.6, 228.3, 297.1 and 365.9 against the drawn lines at 20, 90, 160, 230, 300 and 370, and at y = 31.4, 62.9, 94.3 and 125.8 against 32, 64, 96 and 128.
 
 | Drawn here (map screen only) | Condition | By |
 |---|---|---|
@@ -308,7 +310,7 @@ The map is 250,000 × 200,000 units, 5 × 4 quadrants of 50,000. y grows southwa
 | Armed mines, XOR dot at `x10 ÷ 72 + 22, y10 ÷ 159` (x ÷ 720, see [BUGS.md](BUGS.md#three-different-map-scales)) | level < 3 | `mines_update` (0x4396) |
 | Position marker | keys `G`, `S` (`S` for the tender anywhere) | `plot_sub_on_chart` |
 
-**The hidden terrain map.** The coloured island picture in `P.1`'s lower right, (248,70)–(639,199), is **never copied to the screen**, apart from its two side strips. It is the terrain map: `island_at` (0xA5B8) reads its pixel at (X + 248, Y + 70), where X, Y is the patrol-chart position above, so the hidden map lies exactly under `port_map`. VDI index 3 (red, the outlines) is `TERRAIN_SHOAL`, 0 (black) `TERRAIN_LAND`, and 1 or 2 is water. The islands you see are the vector pictures, placed by the offsets below. Whether they line up exactly with the hidden bitmap was not checked *(inferred)*.
+**The hidden terrain map.** The coloured island picture in `P.1`'s lower right, (248,70)–(639,199), is **never copied to the screen**, apart from its two side strips. It is the terrain map: `island_at` (0xA5B8) reads its pixel at (X + 248, Y + 70), where X, Y is the patrol-chart position above. So the hidden map has the same local coordinates as `port_map`: `P.1` (248,70)–(639,199) is port-local (0,0)–(391,129), which is also where the side strips are copied from. VDI index 3 (red, the outlines) is `TERRAIN_SHOAL`, 0 (black) `TERRAIN_LAND`, and 1 or 2 is water. The islands you see are the vector pictures, placed by the offsets below. Whether they line up exactly with the hidden bitmap was not checked *(inferred)*.
 
 | Quadrant | `chart_pictures[]` | Quadrant chart offset | Patrol chart offset |
 |---|---|---|---|
@@ -325,7 +327,7 @@ The map is 250,000 × 200,000 units, 5 × 4 quadrants of 50,000. y grows southwa
 | 18 | 15 | (36,12) | (178,6) |
 | 19 | 17 | (30,20) | (245,10) |
 
-Two more island tables use other coordinate spaces. `island_rects[12]` (`init_tables`) are the zones from which each island's skyline can be seen. They are in patrol-chart pixels and are tested against the sub at x ÷ 721 + 22 (the 721 is in [BUGS.md](BUGS.md#three-different-map-scales)). `island_chart_rects[12]` (`init_island_chart_rects`, 0xD004, the function's Ghidra comment "Control-panel button rects" is wrong) are used only by `ship_move`, to steer a ship that has strayed onto a shoal away from the island in its quadrant. It turns their centres into ÷ 10 units with `(left + right − 38) × 46` and `(top + bottom) × 46`, i.e. 920 map units per pixel in both directions. This is a square-pixel scale that matches no chart on the ST screen, perhaps left over from another version's map *(inferred)*.
+Two more island tables use other coordinate spaces. `island_rects[12]` (`init_tables`) are the zones from which each island's skyline can be seen. They are in patrol-chart pixels and are tested against the sub at x ÷ 721 + 22 (the 721 is in [BUGS.md](BUGS.md#three-different-map-scales)). `island_chart_rects[12]` (`init_island_chart_rects`, 0xD004) are used only by `ship_move`, to steer a ship that has strayed onto a shoal away from the island in its quadrant. It turns their centres into ÷ 10 units with `(left + right − 38) × 46` and `(top + bottom) × 46`, i.e. 920 map units per pixel in both directions. This is a square-pixel scale that matches no chart on the ST screen, perhaps left over from another version's map *(inferred)*.
 
 ## Map screen: mine control (`port_mine_control`, screen (0,75)–(247,140))
 
@@ -381,7 +383,7 @@ The game uses medium resolution's four colours. Its own `GameColor` enum (`gato.
 | `GameColor` (VDI index) | Register / pixel value | RGB (ST, 0–7) | Used for |
 |---|---|---|---|
 | `COLOR_BLACK` 0 | 0 | 000 black | `EraseRect` (it clears to black, not white as on the Mac), night sky, day crosshair, periscope frame masks, panel and chart backgrounds in the artwork, land on the terrain map |
-| `COLOR_WHITE` 1 | 3 | 777 white | text *(inferred: the VDI default text colour, never set)*, menu highlight, chart grid, sub and ship dots, position marker, dotted island ellipse, day sky base, night crosshair, falling part of the hit plume |
+| `COLOR_WHITE` 1 | 3 | 777 white | text (`open_vwork`, 0x1C8, opens the workstation with text colour index 1, and the only `vst_color` calls are the pictures' own text-colour records in `draw_metafile`, which all set 1), menu highlight, chart grid, sub and ship dots, position marker, dotted island ellipse, day sky base, night crosshair, the view's left and right border lines, falling part of the hit plume |
 | `COLOR_BLUE` 2 | 1 | 235 grey-blue | sea, day sky pattern, periscope-down shading, running tubes, patrol-chart sea, quadrant-chart box, rising hit plume, mine-control highlights |
 | `COLOR_RED` 3 | 2 | 701 red | lit lamps, "Charge"/"Damage" boxes (`flash_button`), explosion lines when a ship sinks, shoal outlines on the terrain map, ahead/astern quarters of the compass hit map |
 

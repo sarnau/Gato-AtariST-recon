@@ -31,13 +31,25 @@ The ships in the periscope view are meant to be sorted by distance (`view_distan
 
 Dialog tree 10 has Slow, Medium and Fast buttons at objects 30, 31 and 32. The handler stores 1 for Slow, **3 for Medium and 2 for Fast**. Since the value is a multiplier, "Medium" turns fastest and "Fast" gives medium turning. The other rows of the dialog store 1, 2, 3 in order.
 
+**Seen in Hatari:** Slow stored 1, Medium 3 and Fast 2 in `g_sub_settings.turn_rate`.
+
 ### Ship Settings: the Tanker Battle Speed writes the PT boat byte
 
 *ship_settings_dialog, 0x9F52*
 
 The Tanker row's three Battle Speed buttons (dialog cases 0x17–0x19) store into `g_ship_settings.battle_speed[0]`, the PT boat byte, instead of `g_ship_settings.battle_speed[4]`. The tanker byte keeps its saved value, 0 in every save.
 
+**Seen in Hatari:** after Tanker › Fast and OK, `battle_speed[0]` held 30 and `battle_speed[4]` was still 0.
+
 The visible effect is small, because Battle Speed never moves a ship (next entry): it only changes the speed the Radar Operator reports.
+
+### The Settings dialogs don't show the current settings
+
+*sub_settings_dialog, 0x9B54; ship_settings_dialog, 0x9F52*
+
+Both dialogs draw their resource tree as it is and read the selected buttons back after OK. Neither sets the buttons from `g_sub_settings` or `g_ship_settings` first. So the dialog shows the choices last made in it (or the resource's defaults), not the values in force. After loading a saved game with other settings, opening Settings › Ships or Submarine and pressing OK puts the old choices back.
+
+**Seen in Hatari:** with `cruise_speed` at 8, the Ship Settings dialog showed 10 selected, and OK set `cruise_speed` to 10 although Cruise Speed was never clicked.
 
 ### Ship Settings: Battle Speed and Turn Rate do nothing
 
@@ -52,6 +64,8 @@ The visible effect is small, because Battle Speed never moves a ship (next entry
 
 The handler zeroes all five `g_ship_settings.aggressive` flags before it tests which exit button was clicked. Only the OK path sets them again from the dialog. Opening Ship Settings and pressing Cancel therefore leaves no ship class aggressive: no ship hunts or attacks the sub until the dialog is confirmed with OK.
 
+**Seen in Hatari:** the flags went from `FF FF 00 00 00` (PT boat and destroyer aggressive) to all zero after Cancel.
+
 ### Resupply heading check mixes degrees and hundredths
 
 *ship_contacts, 0x6D3A*
@@ -64,6 +78,8 @@ if (dist < 1000 && ship_class == SUB_TENDER && rel_course < 51 && ...)
 ```
 
 The difference is up to ±35,999 and the signed remainder is often negative, which passes `< 51`. The test fails only when the sub's heading is between 0.01° and 3.09° off the tender's: in practice there is no heading condition, apart from that narrow blind spot when running almost parallel.
+
+**Seen in Hatari:** with the sub placed 2,000 map units from the tender at eight different headings, every outcome matched this formula. The tender was steering between two courses, 134.00° and 139.20°, from tick to tick, so the sub resupplied whenever its heading was outside the blind spot of either one. At 136.20°, inside both, it did not resupply; at 90° off, or exactly on course, it did.
 
 ### Three different map scales
 
