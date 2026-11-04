@@ -189,6 +189,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
   <div class="tbl"><table>
     <thead><tr><th>Where</th><th>What happens</th></tr></thead>
     <tbody>
+      <tr><td>Ship Settings › OK</td><td>The search for the ticked buttons walks past the end of the dialog's object list. Under TOS 1.04 that is harmless; under TOS 2.06 it reads unmapped memory and the game crashes with a bus error (seen in Hatari, every time).</td></tr>
       <tr><td>Ship Settings › Cancel</td><td>Every Aggressive box is cleared before the dialog checks which button closed it, so after a Cancel no ship attacks until the dialog is confirmed with OK.</td></tr>
       <tr><td>Resupply</td><td>Meant to need a heading within 50° of the tender's, but compares hundredths of a degree with degrees; it passes for any heading except one 0.01°–3.09° off the tender's course.</td></tr>
       <tr><td>Ship names</td><td>When a class runs out of names the search runs into the next class's names, and the ship takes that class: a PT boat can turn up as a destroyer (seen in Hatari: with those names used up, a whole mission came up as destroyers).</td></tr>

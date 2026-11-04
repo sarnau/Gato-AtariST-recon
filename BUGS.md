@@ -57,6 +57,14 @@ The Tanker row's three Battle Speed buttons (dialog cases 0x17–0x19) store int
 
 The visible effect is small, because Battle Speed never moves a ship (next entry): it only changes the speed the Radar Operator reports.
 
+### Ship Settings › OK crashes the game on TOS 2.06
+
+*ship_settings_dialog, 0x9F52 (crash at 0xA134); sub_settings_dialog, 0x9B54*
+
+After OK, both settings dialogs look for the selected buttons by walking the dialog's top-level boxes and their children. The walk goes `box = tree + box->ob_next` for as many steps as there are object numbers between the root's first and last child: 45 steps in Ship Settings, whose root has 22 children, and 42 in Submarine Settings, whose root has 14. Past the last child, `ob_next` leads back to the root, then to `tree[-1]`, the 24 bytes in front of the resource, and from there through whatever those bytes point to. Under TOS 1.04 that memory happens to lead nowhere harmful. Under TOS 2.06 the resource lies elsewhere in memory, and the Ship Settings walk reads an object at `$ffff5cbc`: a bus error that ends the game and drops back to the desktop.
+
+**Seen in Hatari:** with TOS 2.06 (UK and US), Settings › Ships › OK crashed the game every time, even with nothing changed (bus error reading `$ffff5cbc` at 0xA134); Cancel was safe. Submarine Settings › OK did not crash, and with TOS 1.04 neither dialog did. On a TOS 2.06 machine (a later ST, Mega STE), leave Ship Settings with Cancel only.
+
 ### The Settings dialogs don't show the current settings
 
 *sub_settings_dialog, 0x9B54; ship_settings_dialog, 0x9F52*

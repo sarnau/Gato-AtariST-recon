@@ -900,7 +900,7 @@ GLOBALS = [
     (0x2DE2E, "pic_cracked_gauge", "Picture", "C1.GEX: cracked glass drawn over a damaged depth, speed or heading dial"),
     (0x2DE4E, "pic_cracked_view", "Picture", "C2.GEX: crack drawn across the periscope view when the sub is lost"),
     (0x2CE34, "panel_zones", "Rect[5]", "Control-panel click zones: 0 tubes, 1 throttle, 2 helm, 3 periscope, 4 power (click_control_panel)"),
-    (0x2CE5C, "island_chart_rects", "Rect[12]", "Island outlines on the small quadrant chart, one per island_quadrants entry; ship_move steers away from their centre"),
+    (0x2CE5C, "island_chart_rects", "Rect[12]", "Square-pixel island rects (920 map units a pixel), one per island_quadrants entry, on a scale no ST chart uses (probably the Mac version's map). ship_move steers a ship on a shoal away from their centre, which can point it at the island (seen in Hatari)"),
     (0x2D05E, "helm_up_rect", "Rect", "Click area: dive planes up (rise)"),
     (0x2D066, "helm_left_rect", "Rect", "Click area: rudder left"),
     (0x2D06E, "helm_right_rect", "Rect", "Click area: rudder right"),
@@ -1241,7 +1241,7 @@ public class GatoTypes extends GhidraScript {
     SymbolTable sym = currentProgram.getSymbolTable();
     Symbol s = sym.getPrimarySymbol(a);
     if (name != null && (s == null || !s.getName().equals(name))) sym.createLabel(a, name, SourceType.USER_DEFINED).setPrimary();
-    if (comment != null && getPlateComment(a) == null) setPlateComment(a, comment);
+    if (comment != null && !comment.equals(getPlateComment(a))) setPlateComment(a, comment);
   }
 
   void ublock(String name, long start, long len) throws Exception {

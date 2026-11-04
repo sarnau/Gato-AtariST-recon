@@ -6,7 +6,8 @@
 Talks to the GhidraMCP HTTP server (run_script_inline must be enabled).
 Ghidra loads TEXT at 0x10000, so every address here is the text offset used
 in FORMATS.md and MECHANICS.md plus 0x10000. Only default FUN_/DAT_ names
-are replaced; anything renamed by hand is left alone.
+are replaced; anything renamed by hand is left alone. Comments are set to the
+table's text wherever they differ, so the table is the one place to edit them.
 """
 import json
 import os
@@ -43,7 +44,7 @@ FUNCTIONS = {
     0x0CF8: ("LineTo", None),
     0x0D84: ("MoveTo", None),
     0x0DA6: ("Line", "Relative LineTo"),
-    0x0DD6: ("TickCount", "The VBL counter _vbclock, read in supervisor mode. Used as the event time and as the game's random source"),
+    0x0DD6: ("TickCount", "Pseudo-random number: the VBL counter _vbclock, read in supervisor mode (not XBIOS Random)"),
     0x0E12: ("set_fill_color", None),
     0x0E30: ("set_line_color", None),
     0x0CBC: ("set_write_mode", None),
@@ -84,14 +85,14 @@ FUNCTIONS = {
     0x590E: ("draw_dot", None),
     0x829A: ("alert", "form_alert with [3][text][OK]"),
     0x45B0: ("new_port_set", "NewPort and SetPort"),
-    0x6A90: ("isqrt", "Integer square root by bisection"),
+    0x6A90: ("isqrt", "Integer square root by bisection; stops one short for many perfect squares (399*399 gives 398)"),
     0x6B52: ("atan_sector", None),
     0x6CCC: ("copy_rect", None),
     0x7532: ("reverse_string", None),
     0x7576: ("DrawNumber", "Convert a signed number to decimal in a buffer and draw it"),
     0x9AF4: ("parse_number", "Decimal digits to int"),
     # --- game loop and events
-    0x33FC: ("game_tick", "One simulation step: per ship handle events, update the sub, move and detect; then periscope, islands and view"),
+    0x33FC: ("game_tick", "One simulation step: per ship slot handle events, update the sub (so the sub and torpedoes move once per slot), move and detect; then periscope, islands and view"),
     0x3542: ("sub_update", "Per tick: elapsed ticks x time scale, then motion, turning, depth, oxygen, power, radar, torpedoes, mines, gauges and mine collisions"),
     0x530A: ("handle_event", "GetNextEvent and dispatch: update, menu, content click, key (Ctrl+Alt+RShift+N shows the easter egg)"),
     0x10F1C: ("do_menu_command", "Menu dispatcher"),
@@ -100,14 +101,14 @@ FUNCTIONS = {
     0xFB28: ("do_ctrl_key", "Ctrl+key shortcuts: searches ctrl_key_table from the end for the key and selects that menu item (if it isn't greyed out). case_off is the entry offset + 8, typed as CtrlKeyCase; in 'case_off - CTRL_D' the CTRL_D is just the 8-byte entry size"),
     0xFCDA: ("do_key_command", "Keyboard commands: speed, rudder, dive, periscope, radar, tubes, charts"),
     # --- sub simulation
-    0x3766: ("sub_speed", "Target speed = throttle x 495, less 10% for torpedo doors open at the moving end, 50% on electric, 5% for a raised periscope below 14 ft; a shoal quarters it (aground), an island wrecks the sub"),
+    0x3766: ("sub_speed", "Target speed = throttle x 495, less 10% for torpedo doors open at the moving end, 50% on electric, 5% for a raised periscope below 14 ft; a shoal quarters it (aground), an island wrecks the sub. The speed steps towards the target by dt x Acceleration (up) or dt x (Acceleration + 1) (down) and is never clamped, so it swings round it; under Rapid Sub enough to back the sub up at throttle 1 (seen in Hatari)"),
     0x3904: ("sub_move_position", "Advance X/Y along the heading"),
     0x3B72: ("sub_turn", "Heading += (Turn Rate x 10 + 5) x rudder x speed x dt"),
-    0x3BE2: ("sub_oxygen", "Use oxygen below depth 2100 (21 ft); refill above it"),
+    0x3BE2: ("sub_oxygen", "Use oxygen below depth 2100 (21 ft), setting x dt; refill above it by (setting + 6) x dt. The crew dies only when a step goes below 0, so oxygen that lands on exactly 0 lasts for ever (seen in Hatari)"),
     0x3DC6: ("sub_power", "Drain battery (electric) or fuel (diesels), fuel leak; power goes off when empty"),
     0x3F80: ("sub_depth", "Dive/surface and the pressure-strain damage below 300 ft"),
     0x4264: ("torpedo_update", "Move torpedoes in flight and count down mine timers"),
-    0x4396: ("mines_update", "Mine-laying mission progress and success check"),
+    0x4396: ("mines_update", "Mine fuses (count down by g_ship_dt) and the Mine mission count: each mine that goes live in the target quadrant adds one; at the required number, 'Mines laid successfully'"),
     0x4EB4: ("radar_update", "Radar works above 46 ft and while system 2 is intact; sweep and echoes"),
     0x504A: ("radar_draw_scope", None),
     0x5128: ("radar_sweep", "Echo for each ship in range, with a ping sound"),
@@ -160,8 +161,8 @@ FUNCTIONS = {
     0x8C22: ("about_dialog", None),
     0xBC72: ("save_load_dialog", None),
     0xBCF4: ("quit_dialog", "Confirm, restore the palette, close VDI and AES, exit"),
-    0xBD76: ("load_game_dialog", None),
-    0xD004: ("init_island_chart_rects", "Island outlines on the small quadrant chart (island_chart_rects), in island_quadrants order"),
+    0xBD76: ("load_game_dialog", "After the sub is lost: 'Start a New Game?' OK reloads GAME0 (then the loadout dialog), Cancel quits to the desktop"),
+    0xD004: ("init_island_chart_rects", "island_chart_rects: square-pixel island rects (920 map units a pixel) in island_quadrants order, used only by ship_move to steer ships off shoals; no ST chart uses this scale (probably the Mac version's map)"),
     0xD21C: ("init_tables", "Island table, control-panel and tube-button rects; also copies the 'Nancy - I Love You' easter-egg text"),
     0xDB98: ("init_tender", "Ship slot 0: the subtender's route"),
     0xDC4E: ("init_menus", "Menu titles and items: Desk, File, Game, ..."),
@@ -198,7 +199,7 @@ FUNCTIONS = {
     0x105E8: ("plot_sub_on_chart", None),
     0x125E6: ("read_mission_header", "Read the 264-byte header of mission n from M"),
     0x1282A: ("read_ship_slot", "Read ship slot n of mission m from M"),
-    0x128B6: ("radio_for_help", "Special > Radio for help: MAYDAY message, then the subtender (slot 0) is moved to just short of the sub"),
+    0x128B6: ("radio_for_help", "Special > Radio for help: MAYDAY message, then the subtender (slot 0) gets waypoint 0 = sub position - (1800, 1800) and heads there at double speed; it resumes its route at waypoint 1 (seen in Hatari)"),
     0x1B36: ("swap16", None),
     0x22B6: ("draw_string_at_pen", None),
     0xEF6A: ("stub_a", "Empty (rts only). The radio and menu code test its 'result', which is just whatever was left in D0"),
@@ -209,8 +210,8 @@ FUNCTIONS = {
     0x226E: ("unused_empty_3", "Empty function, never called"),
     0x2276: ("unused_empty_4", "Empty function, never called"),
     0x227E: ("unused_empty_5", "Empty function, never called"),
-    0x170F6: ("ldiv", "Lattice 32-bit divide: d0 / d1, quotient in d0, remainder in d1"),
-    0x1713A: ("lmul", "Lattice 32-bit multiply: d0 * d1 in d0"),
+    0x170F6: ("ldiv", "Lattice 32-bit signed divide: D0 / D1, quotient in D0, remainder in D1. Decompiled as / and % via the lattice_ldiv call fixup"),
+    0x1713A: ("lmul", "Lattice 32-bit multiply: D0 * D1 in D0"),
     0x12A86: ("play_sound", "Writes a 14-byte YM2149 register set via XBIOS Giaccess, if sound is on (0x1BAC5)"),
     0x465A: ("launch_torpedo", "Fire tube n: copy sub position and heading (+180 for tubes 7-10), run_time = torpedo speed setting * 1350, one less torpedo"),
     0x4774: ("draw_torpedo_count", None),
@@ -218,21 +219,21 @@ FUNCTIONS = {
     0x5B0E: ("draw_damage_panel", "Marks system n on the damage panel; 3/4/5 are the speed/depth/heading gauges"),
     0x5F10: ("ship_init", "Set up a mission ship: start position, hit points, speed, armed flag"),
     0x548A: ("ship_detect_sub", "Can this ship see the sub? Sets detection 18000 and the last known position/depth; also ships attacking the tender (slot 0)"),
-    0x603E: ("ship_move", "One ship's move: waypoints, island avoidance, fleeing or hunting the last known position, gunfire, depth charges"),
+    0x603E: ("ship_move", "One ship's move: waypoints, steering off shoals (away from island_chart_rects' centre, which can point at the island), fleeing or hunting the last known position, gunfire, depth charges"),
     0x6A4C: ("course_to", "Course from one point to another, map units / 10"),
-    0x6B06: ("distance", None),
+    0x6B06: ("distance", "Distance between two points of 16-bit (map units / 10) coordinates, via isqrt"),
     0x6CF0: ("ship_contacts", "Torpedo hits, collisions and the tender resupply check for one ship"),
     0x7EAE: ("lay_mine", None),
     0x85BE: ("mission_tick", "Clock, time limit, rescue and return-to-allied-waters checks"),
     0x8C5C: ("level_dialog", "Select Level, 0-9 into 0x1BACA"),
     0x9B54: ("sub_settings_dialog", "Submarine Settings (tree 10). Bug: Turn Rate Medium/Fast swapped"),
     0x9F52: ("ship_settings_dialog", "Ship Settings (tree 11). Bug: Tanker battle speed writes the PT Boat byte"),
-    0xA366: ("loadout_dialog", "Torpedo:mine 24:0 23:2 22:4 21:6 20:8 19:10 into state 0x1D2 / 0xF2"),
+    0xA366: ("loadout_dialog", "Torpedo:mine 24:0 23:2 22:4 21:6 20:8 19:10 into state 0x1D2 / 0xF2. Sets the mine store outright, ignoring mines already loaded in tubes; Cancel keeps the old mix"),
     0xA5B8: ("island_at", "Terrain at a point on the map, from the colour of the map picture P.1 there: colour 3 TERRAIN_SHOAL (the shallows round an island: the sub runs aground, ships steer away, rescues happen here), 0 TERRAIN_LAND (the sub is lost), 1/2 TERRAIN_WATER"),
-    0xBDE6: ("save_game", "GAMEn: state 3658, 0x1BAA8 52, 0x1BA80 40, 0x1CCC3 11, 0x1BB04 17, 0x1CD30 178, 0x1BADC 26"),
-    0xBEEC: ("load_game", None),
+    0xBDE6: ("save_game", "GAMEn: state 3658, 0x1BAA8 52, 0x1BA80 40, 0x1CCC3 11, 0x1BB04 17, 0x1CD30 178, 0x1BADC 26. A missing GAMEn is created (dopen falls back to Fcreate)"),
+    0xBEEC: ("load_game", "Read GAMEn's seven blocks; a missing file is created empty (dopen falls back to Fcreate) and nothing is loaded"),
     0xF2B0: ("fire_tubes", "Pick a free tube at the enabled end of the boat, then launch a torpedo or lay a mine"),
-    0x113EA: ("tender_resupply", "Refuel, recharge, repair all systems, choose loadout again and reload torpedoes"),
+    0x113EA: ("tender_resupply", "Refuel, recharge, repair all systems, choose loadout again and reload torpedoes; puts the tender back on its route (waypoint 1) after Radio for help"),
     0x11610: ("xo_report", "Executive Officer's status report"),
     0x12650: ("load_mission", "Read one 2200-byte record from M"),
     0x126D4: ("assign_ship_name", "First unused SHIPLIST name in the class's range, wrapping to the start of the list. name is a ShipName, so its '+ FR_ASAHI_MARU' is just + 1 and 'DD_UMIKAZE|FR_ASAHI_MARU' is 89, the number of names"),
@@ -330,7 +331,7 @@ GLOBALS = {
     0x1CCAA: ("radar_last_tick", None),
     0x1CCCE: ("mine_hit_reported", "A ship hit a mine this tick (report it once)"),
     0x1CDE2: ("g_date", "Date typed in at the start (month and day as a number), written into the Captain's Log"),
-    0x1CEEC: ("island_quadrants", "Quadrants that contain islands, for ship_move's island avoidance"),
+    0x1CEEC: ("island_quadrants", "Quadrants that contain islands, in the order of island_rects and island_chart_rects (ship_move's steering off shoals)"),
     0x1CCC3: ("g_sub_settings", "C3 accel, C4 turn, C5 dive, C6 battery, C7 fuel, C8 oxygen, C9 torpedo speed, CA diesel depth, CC hull"),
     0x1CD30: ("g_name_used", "89 x s16, -1 when the SHIPLIST name is in use"),
 }
@@ -495,14 +496,14 @@ public class GatoLabels extends GhidraScript {
     if (f == null) { println("NO FUNCTION at " + e[0] + " (" + e[1] + ")"); continue; }
     if (f.getName().startsWith("FUN_") || java.util.Arrays.asList(RENAMED).contains(f.getName()))
       f.setName(e[1], SourceType.USER_DEFINED);
-    if (!e[2].isEmpty() && f.getComment() == null) f.setComment(e[2]);
+    if (!e[2].isEmpty() && !e[2].equals(f.getComment())) f.setComment(e[2]);   // the table is the source
     println(e[0] + " " + f.getName());
   }
   SymbolTable st = currentProgram.getSymbolTable();
   for (String[] e : gls) {
     var a = toAddr(e[0]); Symbol s = st.getPrimarySymbol(a);
     if (s == null || s.getSource() == SourceType.DEFAULT) st.createLabel(a, e[1], SourceType.USER_DEFINED).setPrimary();
-    if (!e[2].isEmpty() && getPlateComment(a) == null) setPlateComment(a, e[2]);
+    if (!e[2].isEmpty() && !e[2].equals(getPlateComment(a))) setPlateComment(a, e[2]);
     println(e[0] + " " + st.getPrimarySymbol(a).getName());
   }
 }}"""

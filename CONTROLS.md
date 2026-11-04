@@ -25,7 +25,7 @@ The menus are built in code, not in `GATORSC.RSC`. Item names are as spelled in 
 | Settings | Sound | Ctrl+S | Sound on/off (ticked when on) |
 | Settings | Day time / Night time | | Visual detection is halved at night; the view is drawn darker. The current one is greyed out |
 | Settings | Submarine | | Submarine Settings dialog (see FORMATS.md; has the Turn Rate bug) |
-| Settings | Ships | | Ship Settings dialog (has the Tanker battle-speed bug) |
+| Settings | Ships | | Ship Settings dialog (has the Tanker battle-speed bug). With TOS 2.06, OK crashes the game ([BUGS.md](BUGS.md#ship-settings--ok-crashes-the-game-on-tos-206)) |
 | Mission | New Mission | Ctrl+M | A random mission: 1–15 below level 6, 1–20 from level 6. The orders come as a radio message, sent in Morse when sound is on; from level 8 the text isn't printed, so there is only the Morse, and with sound off as well the page stays blank until a key is pressed (seen in Hatari). View Current still shows the text. Greyed out while a ship has you spotted; refused ("You sunk the entire enemy fleet") once 80 ship names are used |
 | Mission | View Current | Ctrl+V | The current orders again, as text and without Morse, at every level (the level-8 test calls an empty stub whose leftover result keeps the text on). Greyed out until a mission has been given |
 | Mission | Extra Missions... | | "Requires an additional missions disk": OK looks for a file `SEANH` and, if it is there, starts a random mission 1–20 |

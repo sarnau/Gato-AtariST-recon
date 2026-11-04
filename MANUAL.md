@@ -403,6 +403,7 @@ The program has a few bugs that affect play. All are described in full in [BUGS.
 | Bug | What to do |
 |---|---|
 | Ship Settings: Cancel turns off every Aggressive box | Close the dialog with OK |
+| With TOS 2.06 (later STs, the Mega STE), Ship Settings › OK crashes the game | Leave Ship Settings with Cancel on those machines, and tick the Aggressive boxes on a TOS 1.0x machine if you need them |
 | Neither Settings dialog shows the settings in force | Check every row before OK, especially after loading a game |
 | Submarine Settings: Turn Rate Medium and Fast are swapped | Pick Medium for the fastest turn |
 | Ship Settings: the Tanker's Battle Speed changes the PT boats' | Harmless: Battle Speed only changes the radar report |

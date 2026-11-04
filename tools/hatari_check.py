@@ -248,6 +248,9 @@ class Checks:
         print("%s  %-16s %s" % ("PASS" if ok else "FAIL", name, detail), flush=True)
         self.failed += not ok
 
+    def skip(self, name, detail):
+        print("SKIP  %-16s %s" % (name, detail), flush=True)
+
     def date(self):
         v = struct.unpack(">h", self.h.mem(self.h.g(G_DATE), 2))[0]
         self.report("date", v == 603, "g_date = %d after typing 06/03 (the Captain's Log prints it as 60-3)" % v)
@@ -297,6 +300,13 @@ class Checks:
         after_cancel = h.frozen(a, 17)
         self.report("Cancel/Aggressive", before[7:12] != bytes(5) and after_cancel[7:12] == bytes(5),
                     "aggressive %s -> %s" % (before[7:12].hex(" "), after_cancel[7:12].hex(" ")))
+        if self.tos >= 0x200:
+            # OK walks past the end of the dialog's object list and, with TOS 2.x's memory layout, into
+            # unmapped memory: a bus error that ends the game (BUGS.md). Cancel is safe.
+            self.skip("Tanker speed", "TOS %x.%02x: Ship Settings > OK crashes the game (bus error), see BUGS.md"
+                      % (self.tos >> 8, self.tos & 0xFF))
+            h.park()
+            return
         h.menu(285, 71)
         h.click(376, 156, 15)                # Tanker > Fast
         h.click(271, 180, 60)                # OK
@@ -312,10 +322,15 @@ class Checks:
         h, a = self.h, self.h.g(G_SUB_SETTINGS) + 1
         got = {}
         for label, x in (("Slow", 335), ("Medium", 415), ("Fast", 495)):
-            h.menu(285, 63)                  # Settings > Submarine
-            h.click(x, 60, 15)
-            h.click(271, 180, 60)
-            got[label] = h.mem(a, 1)[0]
+            before = h.mem(a, 1)[0]
+            for _ in range(3):               # each choice stores a new value; if not, a click was missed
+                h.menu(285, 63)              # Settings > Submarine
+                h.click(x, 60, 15)
+                h.click(271, 180, 60)
+                got[label] = h.mem(a, 1)[0]
+                if got[label] != before:
+                    break
+                h.click(383, 180, 60)        # Cancel, in case the dialog is still open
         h.park()
         self.report("Turn Rate", got == {"Slow": 1, "Medium": 3, "Fast": 2},
                     " ".join("%s=%d" % kv for kv in got.items()))
@@ -584,6 +599,7 @@ def main():
         gs = find_game_state(h)
         print("text at $%x, GameState at $%x" % (h.tbase, gs), flush=True)
         c = Checks(h, gs)
+        c.tos = struct.unpack(">H", h.mem(struct.unpack(">I", h.mem(0x4F2, 4))[0] + 2, 2))[0]
         c.conterm_boot = conterm_boot
         c.date()
         c.mission_editor()
