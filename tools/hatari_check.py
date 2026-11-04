@@ -27,8 +27,11 @@ memory reads and writes, screenshots) and prints PASS or FAIL for each check:
 what an 11th view entry does (BUGS.md). --play then runs the play-throughs
 and measurements of hatari_play.py (all of them, or those named), each in its
 own emulator, and adds their PASS/FAIL lines: missions, attacks, detection,
-saves, resupply, Radio for help, the time limit, oxygen and speed. They take
-about 25 minutes in all. Needs a Hatari build with the MCP
+saves, resupply, Radio for help, the time limit, oxygen and speed. They share
+one emulator, restoring a saved machine state between experiments, and run
+in turbo; --jobs N spreads them over N emulators. Every emulator runs with
+--frameskips 8: the host draws one frame in nine, which makes turbo about
+three times faster without changing anything the ST sees. Needs a Hatari build with the MCP
 control socket (--mcp-socket) and a TOS 1.04 image. Screenshots and the work
 folder go to a temporary directory, kept with --keep.
 """
@@ -69,14 +72,17 @@ SCAN.update({" ": 0x39, "\n": 0x1C, "\x1b": 0x01})
 class Hatari:
     """One emulator and its control socket."""
 
-    def __init__(self, work, hatari, tos):
+    # Draw only every ninth frame on the host: about three times faster in turbo, and the ST sees no difference
+    FAST = ("--frameskips", "8")
+
+    def __init__(self, work, hatari, tos, extra=FAST):
         self.work = work
         self.proc = subprocess.Popen(
             [hatari, "--configfile", os.path.join(work, "empty.cfg"), "--machine", "st", "--memsize", "1024",
              "--monitor", "rgb", "--tos", tos, "--tos-res", "stmed", "--harddrive", os.path.join(work, "C"),
              "--gemdos-drive", "C", "--auto", "C:\\GATO\\GATO.PRG", "--mcp-socket", "mcp.sock",
              "--confirm-quit", "false", "--sound", "off", "-w", "--fast-boot", "true",
-             "--debug-except", "none"],
+             "--debug-except", "none"] + list(extra),
             cwd=work, stdin=subprocess.DEVNULL, stdout=open(os.path.join(work, "hatari.log"), "w"),
             stderr=subprocess.STDOUT)
         for _ in range(100):
@@ -93,6 +99,7 @@ class Hatari:
         self.sock.settimeout(600)
         self.f = self.sock.makefile("rwb")
         self.tbase = None
+        self.always_turbo = False            # keep turbo on throughout; turbo(False) then does nothing
 
     def cmd(self, c):
         self.f.write((c + "\n").encode())
@@ -106,13 +113,33 @@ class Hatari:
         return first, lines
 
     def wait(self, frames):
-        self.cmd("wait %d" % frames)
+        while frames > 0:                    # the socket takes at most 10,000 frames a request
+            self.cmd("wait %d" % min(frames, 10000))
+            frames -= 10000
+
+    def turbo(self, on):
+        """Run the emulator as fast as the host allows. Emulated time is unchanged, only wall-clock time."""
+        if on or not self.always_turbo:
+            self.cmd("turbo %s" % ("on" if on else "off"))
 
     def fast(self, frames):
-        self.cmd("turbo on")
+        self.turbo(True)
         self.wait(frames)
-        self.cmd("turbo off")
+        self.turbo(False)
         self.wait(3)
+
+    def save_state(self, path):
+        """Snapshot the whole machine (Hatari's statesave)."""
+        _, lines = self.cmd("debug statesave %s" % path)
+        if any("ERROR" in l for l in lines):
+            raise RuntimeError("statesave: %s" % lines)
+
+    def restore_state(self, path):
+        """Put the machine back as save_state left it; the restore takes effect a few frames later."""
+        _, lines = self.cmd("debug stateload %s" % path)
+        if any("ERROR" in l for l in lines):
+            raise RuntimeError("stateload: %s" % lines)
+        self.wait(4)
 
     def type(self, text):
         for ch in text:
@@ -510,6 +537,7 @@ def main():
     ap.add_argument("--keep", action="store_true", help="keep the work folder and screenshots")
     ap.add_argument("--overflow", action="store_true", help="also run the periscope list experiment")
     ap.add_argument("--play", nargs="*", metavar="NAME", help="also run hatari_play.py's checks (all, or those named)")
+    ap.add_argument("--jobs", type=int, default=1, help="with --play: experiments to run at once, each in its own emulator")
     args = ap.parse_args()
     if args.play:
         import hatari_play

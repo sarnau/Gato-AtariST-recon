@@ -63,6 +63,8 @@ Detection jumps to 18,000 and the ships record your **position and depth at that
 
 ## Attacking
 
+- **Above level 0, be ready for a second shot.** Only at level 0 does one hit always sink: a hit does (51 − distance) + (9 − level) × 5, and measured hits did 22–69 at level 5 and mostly 10–30 at level 9.
+- **Shoot at ships coming towards you or crossing, not running away.** A torpedo is only about twice as fast as a cruising destroyer, so a stern chase takes a long time.
 - **Torpedoes fire only shallower than 60 ft**, with that end's doors open: Esc for the bow, `-` for the stern.
 - **A tube stays busy for the torpedo's whole run**, 2,700 time units, even after a hit. Fire from different tubes instead of waiting on one.
 - **Damage per hit.** A hit does (51 − d, with d capped at 50) + (9 − level) × (7 − hull hardness), where d is how far the torpedo is from the ship when the hit registers, not the range you fire from. A hit registers as soon as the torpedo comes inside the hit radius (50–200), so d is usually large and the first term small.

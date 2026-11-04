@@ -195,6 +195,10 @@ The ST version differs in places:
 - the DOS sub has 4 forward tubes and a fixed 24 torpedoes; the ST code has 6 bow and 4 stern tubes, and a loadout that trades torpedoes for up to 10 mines
 - the ST version has Submarine and Ship Settings dialogs and mine-laying missions, which this manual doesn't mention
 
+The Internet Archive also has the **Atari 8-bit (XE) manual** ([gato-atari](https://archive.org/details/gato-atari), not stored here). Two points from it bear on the ST version:
+- its speed orders are "All ahead flank (top speed)", "All ahead full", "All ahead 2/3", "All ahead 1/3", "All ahead slow", "All back (reverse)" and "All stop", flank first, as in the PC manual. The ST throttle's six labels A, F, 2, 1, S, R follow the same list, which is the best evidence for A meaning "All ahead flank": F was already taken by Full ([SCREEN.md](SCREEN.md), control panel).
+- its patrol-area chart (page 8) is a schematic drawing, but its islands sit in the same 12 quadrants as on the ST (2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18 and 19), where the PC manual's map differs. It is too rough to show where inside a quadrant an island lies, so it can't say whether `island_chart_rects` follows another version's map.
+
 ## Curiosities
 
 - Easter egg string: **"Nancy - I Love You"**.

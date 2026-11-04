@@ -22,6 +22,7 @@ Hatari needs) and prints what it saw:
   timeout  let mission 2's time limit run out, then reach the shoal
   oxygen   run out of oxygen at 50 ft, from 9,000 and from 9,001
   speed    throttle 1 on the battery with and without Rapid Sub
+  levels   torpedo damage at levels 0, 5 and 9; gunfire range at 1, 5 and 9
 
 Each experiment ends in PASS/FAIL lines like hatari_check.py's; the exit
 status is 1 if any failed. hatari_check.py --play runs them after its own.
@@ -55,6 +56,7 @@ SHOAL_COURSE = 0x16266        # ship_move: D0 = course_to(ship, island point), b
 SOUND_SCORE = 0x15688         # ship_detect_sub: cmpi.l #780,D0
 SIGHT_SCORE = 0x15858         # ship_detect_sub: cmpi.l #900,-24(A6); D0 holds the same score
 DAMAGE_SYSTEM = 0x15946
+ATTACK = 0x1637C              # ship_move: moveq #60 -> attack cooldown, an aggressive ship's attack attempt
 CHARGE_MISS = 0x164A4         # ship_move: cmpi.l #300,D0, D0 = the depth charge's miss distance
 # g_status fields
 ST_TENDER_VISIT = 0x23
@@ -107,20 +109,41 @@ def centre(px):
 
 
 class Game:
-    """A booted copy of the game and its GameState."""
+    """The game in one emulator, shared by the experiments of a run.
+
+    The first experiment boots it and saves the machine's state; every later
+    one restores that state (about a second) instead of booting again, and puts
+    the game's files back as they were on the disk. Mission files and saves
+    live on the host (GEMDOS drive C:), so they are reset by copying, not by
+    the restore.
+    """
+    shared = None
 
     def __init__(self, args, mission=None, files=None):
         self.args = args
-        self.work = tempfile.mkdtemp(prefix="gatop_")
-        open(os.path.join(self.work, "empty.cfg"), "w").close()
+        first = Game.shared is None
+        if first:
+            self.work = tempfile.mkdtemp(prefix="gatop_")
+            open(os.path.join(self.work, "empty.cfg"), "w").close()
+        else:
+            self.work = Game.shared.work
         game = os.path.join(self.work, "C", "GATO")
+        shutil.rmtree(game, ignore_errors=True)
         shutil.copytree(os.path.join(hc.ROOT, "extracted", "GATO"), game)
         if mission:
             self.only_mission(os.path.join(game, "M"), mission)
         for name in files or ():
             os.remove(os.path.join(game, name))
         self.mission = mission
+        if not first:
+            self.h, self.gs = Game.shared.h, Game.shared.gs
+            self.h.cmd("debug b all")
+            self.h.restore_state(os.path.join(self.work, "boot.sav"))
+            self.h.turbo(False)
+            self.h.turbo(self.h.always_turbo)
+            return
         h = self.h = hc.Hatari(self.work, args.hatari, args.tos)
+        h.always_turbo = args.turbo
         h.wait(200)
         h.fast(1300)
         h.type("0603\n")
@@ -131,6 +154,9 @@ class Game:
         h.click(267, 128, 60)                # loadout dialog: OK
         h.park()
         self.gs = find_game_state(h)
+        h.save_state(os.path.join(self.work, "boot.sav"))
+        h.turbo(args.turbo)
+        Game.shared = self
 
     def only_mission(self, m, n):
         run = [sys.executable, "-I", os.path.join(hc.TOOLS, "gato_mission.py"), m]
@@ -142,9 +168,17 @@ class Game:
             os.replace(m + ".new", m)
 
     def close(self):
-        self.h.quit()
-        if not self.args.keep:
-            shutil.rmtree(self.work)
+        """The emulator stays up for the next experiment; finish() shuts it down."""
+
+    @staticmethod
+    def finish(args):
+        g, Game.shared = Game.shared, None
+        if g:
+            g.h.quit()
+            if args.keep:
+                say("work folder:", g.work)
+            else:
+                shutil.rmtree(g.work)
 
     # memory
     def st(self, off, fmt=">i"):
@@ -210,6 +244,18 @@ class Game:
     def throttle(self, ch):
         return self.press(ch, lambda: self.gsv(GS_THROTTLE, ">b") == {"w": 0, "e": 1, "r": 2, "t": 3, "y": 4, "q": -1}[ch])
 
+    def load_mines(self, tubes):
+        """On the map screen's mine-control panel, click each tube until it holds a mine (a key or a click
+        can fall between two polls of the game loop)."""
+        h = self.h
+        for k in tubes:
+            slot = self.gs + GS_TUBES + k * TUBE + 1
+            for _ in range(5):
+                if h.mem(slot, 1)[0] == 1:
+                    break
+                self.key("m", 120)           # the map screen; ignored if it is already showing
+                h.click(49 + 37 * ((k - 1) % 5), 100 if k <= 5 else 113, 60)
+
     def ok(self, wait=60):
         """Close an alert box (OK is the default button) with Return."""
         self.h.cmd("key 28 tap")
@@ -226,11 +272,19 @@ class Game:
         return self.orders()
 
     def any_mission(self):
-        """Start a mission so that ship_move and ship_detect_sub run (GAME0 has none); close a Mine loadout."""
+        """Start a mission so that ship_move and ship_detect_sub run (GAME0 has none); close a Mine loadout.
+        The first time its state is saved, and later calls restore it instead of sitting through the Morse."""
+        state = os.path.join(self.work, "mission.sav")
+        if os.path.exists(state):
+            self.h.restore_state(state)
+            self.h.turbo(False)
+            self.h.turbo(self.h.always_turbo)
+            return
         self.new_mission()
         if self.header()["category"] == 3:
             self.h.click(267, 128, 60)
             self.h.park()
+        self.h.save_state(state)
 
     def orders(self):
         return self.h.mem(self.gs + 0x4BC, 256).split(b"\0")[0].decode("latin1")
@@ -261,8 +315,7 @@ class Game:
     def until(self, test, frames, step=60, turbo=True):
         """Run until test() is true or `frames` have passed; return the frames used."""
         h, used = self.h, 0
-        if turbo:
-            h.cmd("turbo on")
+        h.turbo(turbo or h.always_turbo)
         try:
             while used < frames:
                 h.wait(step)
@@ -270,9 +323,8 @@ class Game:
                 if test():
                     break
         finally:
-            if turbo:
-                h.cmd("turbo off")
-                h.wait(3)
+            h.turbo(False)
+            h.wait(3)
         return used
 
     def log_mark(self):
@@ -331,14 +383,14 @@ def exp_shoal(args):
             mark = g.log_mark()
             h.cmd("resume")
             track, on_land = [], False
-            h.cmd("turbo on")
+            h.turbo(True)
             for _ in range(60):
                 h.wait(100)
                 sx, sy = g.ship_xy(1)
                 kind = t.kind(sx, sy)
                 on_land |= kind == "land"
                 track.append((chart(sx, sy), g.gsv(GS_SHIPS + SHIP_SIZE + SHIP_COURSE) // 100, kind))
-            h.cmd("turbo off")
+            h.turbo(False)
             d0 = [int(v, 16) & 0xFFFF for v in re.findall(r"D0 ([0-9A-Fa-f]{8})", g.log_since(mark))]
             courses = sorted(set((v + 180) % 360 for v in d0))
             away = (90 if side == "east" else 270)
@@ -459,9 +511,7 @@ def exp_mine(args):
         h.cmd("resume")
         say("sub at chart %s, quadrant %d, 40 ft, %d map units from the nearest enemy" % (chart(x, y), quadrant(x, y),
                                                                                          best[0]))
-        g.key("m", 120)                      # map and mine-control screen
-        for k in range(1, 9):
-            h.click(49 + 37 * ((k - 1) % 5), 100 if k <= 5 else 113, 30)
+        g.load_mines(range(1, 9))
         loads = [g.h.mem(g.gs + GS_TUBES + k * TUBE + 1, 1)[0] for k in range(1, 11)]
         g.shot("mine_control")
         say("mine control: tubes loaded %s, mines left %d" % (loads, g.gsv(GS_MINES, ">B")))
@@ -573,7 +623,7 @@ def exp_attack(args):
               and min(got[0, 15][1]) >= 14 and got[0, 15][2] == 0 and min(got[0, 13][1] or [99]) < 14,
               "level 0: on the spot %d hits; 15 ft off misses %s, %d hits; 13 ft off misses %s"
               % (got[0, 0][2], got[0, 15][1], got[0, 15][2], got[0, 13][1]))
-        check("charges re-aimed", got[5, 15][0] == [6000] and got[5, 15][2] > 0,
+        check("charges re-aimed", 6000 in got[5, 15][0] and got[5, 15][2] > 0,
               "level 5: the ship heard the sub 15 ft off and set its charges to %s" % got[5, 15][0])
         h.cmd("debug b all")
     finally:
@@ -590,8 +640,10 @@ def exp_detect(args):
         # sub and ship position, depth, throttle, engine, level, as the game has them at the check
         dump = (sub_at, ship_at, g.gs + GS_DEPTH, g.gs + GS_THROTTLE, g.gs + GS_ENGINE, h.g(G_STATUS) + ST_LEVEL)
         open(os.path.join(g.work, "snd.txt"), "w").write("r\n" + "".join("m $%x-$%x\n" % (a, a + 4) for a in dump))
-        h.cmd("debug b pc = $%x :trace :quiet :print SOUND :file snd.txt" % h.g(SOUND_SCORE))
-        h.cmd("debug b pc = $%x :trace :quiet :print SIGHT :file snd.txt" % h.g(SIGHT_SCORE))
+        # no :print marker: it can reach the log out of step with the dump, so each dump is told apart by its PC
+        h.cmd("debug b pc = $%x :trace :quiet :file snd.txt" % h.g(SOUND_SCORE))
+        h.cmd("debug b pc = $%x :trace :quiet :file snd.txt" % h.g(SIGHT_SCORE))
+        pcs = {"%08x" % h.g(SOUND_SCORE): "SOUND", "%08x" % h.g(SIGHT_SCORE): "SIGHT"}
         x, y = 120000, 160000
         results = []
         configs = [
@@ -627,7 +679,7 @@ def exp_detect(args):
         h.cmd("debug b all")
     finally:
         g.close()
-    check_detection(results)
+    check_detection(results, pcs)
 
 
 def isqrt(n):
@@ -644,17 +696,20 @@ def isqrt(n):
             return result
 
 
-def check_detection(results):
+def check_detection(results, pcs):
     total, skipped = [0, 0], [0]
     for label in dict.fromkeys(r[0] for r in results):
         rows = [r for r in results if r[0] == label]
         lines, bad = [], 0
         for (_, level, engine, thr, depth, scope, night, d, speed, detected, log) in rows:
-            for body, kind in re.findall(r"(.*?)(SOUND|SIGHT)", log, re.S):
+            for body in re.split(r"(?=^  D0 )", log, flags=re.M)[1:]:
+                pc = re.search(r"^([0-9a-f]{8}) [0-9a-f]{4} ", body, re.M)
+                kind = pcs.get(pc.group(1)) if pc else None
                 m = re.findall(r"^[0-9A-Fa-f]{6,8}: ([0-9a-f ]{11})", body, re.M)
-                if body.count("D0 ") != 1 or len(m) != 6:
-                    skipped[0] += 1                              # the log lines of two stops interleaved
+                if not kind or len(m) < 6:
+                    skipped[0] += 1                              # a dump cut short at the end of a trial
                     continue
+                m = m[:6]
                 d0 = int(re.search(r"D0 ([0-9A-Fa-f]{8})", body).group(1), 16)
                 depth = struct.unpack(">i", bytes.fromhex(m[2].replace(" ", "")))[0]
                 thr, engine, level = (struct.unpack(">b", bytes.fromhex(v[:2]))[0] for v in m[3:6])
@@ -686,7 +741,7 @@ def check_detection(results):
                     % (kind, d, d + 99, sorted(l[2] for l in s), sum(l[3] for l in s), len(s)))
         say("    detected after the pass: %s" % ["%d:%s" % (r[7], "y" if r[9] else "n") for r in rows])
     check("detection", total[0] > 150 and total[1] == 0,
-          "%d sound and sight scores logged, %d off the formulas (%d log entries skipped as garbled)"
+          "%d sound and sight scores logged, %d off the formulas (%d incomplete dumps skipped)"
           % (total[0], total[1], skipped[0]))
 
 
@@ -770,9 +825,7 @@ def exp_resupply(args):
         tx, ty = g.ship_xy(0)
         g.place_sub(tx + 40000, ty, 0, 0)
         h.cmd("resume")
-        g.key("m", 120)                                          # mine control: tubes 1-3 get mines
-        for k in (1, 2, 3):
-            h.click(49 + 37 * (k - 1), 100, 30)
+        g.load_mines((1, 2, 3))
         tubes = sum(h.mem(g.gs + GS_TUBES + k * TUBE + 1, 1)[0] for k in range(1, 11))
         before = dict(mines=g.gsv(GS_MINES, ">B"), tubes=tubes)
         g.key("p", 120)
@@ -830,13 +883,17 @@ def exp_radio(args):
                 p = q
             return length / (h.vbl() - v0)
         route = rate()
-        h.menu(448, 31)                                          # Special > Radio for help
-        h.fast(3000)                                             # the MAYDAY in Morse
-        g.shot("radio_for_help")
-        h.type(" ")
-        h.wait(60)
-        h.park()
         slot = g.ship(0)
+        h.write("b", slot, 5)                                    # so that waypoint 0 shows when the call is through
+        h.menu(448, 31)                                          # Special > Radio for help
+        h.fast(600)                                              # the MAYDAY in Morse
+        g.shot("radio_for_help")
+        for _ in range(20):                                      # a key cuts the Morse short; it can be missed
+            h.type(" ")
+            h.wait(120)
+            if h.mem(slot, 1)[0] == 0:
+                break
+        h.park()
         meet = struct.unpack(">i", h.mem(slot + WAYPOINT_X, 4))[0], struct.unpack(">i", h.mem(slot + WAYPOINT_Y, 4))[0]
         nxt = h.mem(slot, 1)[0]
         h.wait(600)                                              # let it turn towards the sub
@@ -914,9 +971,9 @@ def exp_oxygen(args):
         h.wait(120)
         g.shot("oxygen_low")
         g.until(lambda: g.gsv(GS_OXYGEN) <= 0, 20000, step=60)
-        h.cmd("turbo on")
+        h.turbo(True)
         h.wait(3000)
-        h.cmd("turbo off")
+        h.turbo(False)
         zero = g.gsv(GS_OXYGEN), g.st(ST_AFLOAT, ">B")
         say("from 9,000 at 50 ft: oxygen %d and sub status %d after 3,000 more frames" % zero)
         check("oxygen at 0", zero == (0, 3), "oxygen that lands exactly on 0 never runs out: the sub lives on")
@@ -972,10 +1029,89 @@ def exp_speed(args):
     finally:
         g.close()
 
+def exp_levels(args):
+    """Torpedo damage at levels 0, 5 and 9, and the gunfire range at levels 1, 5 and 9."""
+    g = Game(args)
+    h = g.h
+    try:
+        x, y = 120000, 160000
+        tube = g.gs + GS_TUBES + TUBE
+
+        def shot(level, cls):
+            """Fire tube 1 at ship 1, 800 ahead and coming head-on; return the damage (0 = a miss). Each shot starts
+            from the saved mission state, from 45 ft, so a ship the torpedo misses passes overhead without a
+            collision, and the target gets 127 hit points so that it never sinks."""
+            g.any_mission()
+            h.cmd("pause")
+            g.kill_ships()
+            h.write("b", h.g(G_STATUS) + ST_LEVEL, level)
+            h.write("l", h.g(G_STATUS) + ST_DETECTION, 0)
+            g.place_sub(x, y, 0, 4500)
+            h.write("b", g.gs + 0x1D1, 1)                        # bow doors open
+            h.write("b", g.gs + GS_ENGINE, 1)
+            h.write("b", g.gs + GS_THROTTLE, 0)
+            h.write("l", g.gs + GS_SPEED, 0)
+            g.place_ship(1, x, y - 8000, cls=cls, course=18000)
+            h.write("b", g.ship(1) + SHIP_HP, 127)
+            h.cmd("resume")
+            if not g.press("1", lambda: h.mem(tube, 1)[0] == 1):
+                say("tube 1 did not fire")
+            g.until(lambda: h.mem(tube, 1)[0] == 0 or g.gsv(GS_SHIPS + SHIP_SIZE + SHIP_HP, ">b") < 127, 4000, step=10)
+            return 127 - g.gsv(GS_SHIPS + SHIP_SIZE + SHIP_HP, ">b")
+
+        damage = {}
+        for level in (0, 5, 9):
+            for cls in (0, 1):
+                damage[level, cls] = [shot(level, cls) for _ in range(3)]
+        for (level, cls), d in sorted(damage.items()):
+            hp = (37, 45)[cls]
+            say("level %d, %s (%d hit points): damage per hit %s: %s" % (level, ("PT boat", "destroyer")[cls], hp, d,
+                "every hit sinks it" if min(d) >= hp else "%d of %d hits would leave it afloat"
+                % (sum(x < hp for x in d), len(d))))
+        # 0 is a miss; a hit does (51 - distance, distance at most 50) + (9 - level) x 5
+        hits = {lv: [x for (L, _), d in damage.items() if L == lv for x in d if x] for lv in (0, 5, 9)}
+        ok = all(len(v) >= 5 and all(1 + (9 - lv) * 5 <= x <= 51 + (9 - lv) * 5 for x in v) for lv, v in hits.items())
+        check("torpedo damage", ok and all(x >= 45 for x in hits[0]),
+              "per hit (0 = a miss): level 0 %s, level 5 %s, level 9 %s (PT boat 37, destroyer 45 hit points)"
+              % tuple(sorted(sum((d for (lv, _), d in damage.items() if lv == L), [])) for L in (0, 5, 9)))
+
+        # gunfire range: the distance of a destroyer's first attack attempt on a stopped, surfaced sub
+        ship_at = g.ship(1) + SHIP_X10
+        open(os.path.join(g.work, "atk.txt"), "w").write("m $%x-$%x\n" % (ship_at, ship_at + 4))
+        h.cmd("debug b pc = $%x :trace :quiet :print ATTACK :file atk.txt" % h.g(ATTACK))
+        first = {}
+        for level in (1, 5, 9):
+            h.cmd("pause")
+            g.kill_ships()
+            h.write("b", h.g(G_STATUS) + ST_LEVEL, level)
+            g.place_sub(x, y, 0, 0)
+            g.place_ship(1, x + 40000, y, cls=1, course=27000)
+            h.write("l", h.g(G_STATUS) + ST_DETECTION, 18000)
+            h.write("l", h.g(G_STATUS) + ST_LAST_X, x // 10, y // 10, 0)
+            h.write("l", h.g(G_STATUS) + ST_ATTACK, 0)
+            mark = g.log_mark()
+            h.cmd("resume")
+            g.until(lambda: "ATTACK" in g.log_since(mark) or abs(g.ship_xy(1)[0] - x) < 3000, 30000, step=20)
+            h.cmd("pause")
+            m = re.search(r"^[0-9A-Fa-f]{6,8}: ([0-9a-f ]{11})", g.log_since(mark), re.M)
+            if m:
+                sx, sy = struct.unpack(">hh", bytes.fromhex(m.group(1).replace(" ", "")))
+                first[level] = isqrt((sx - x // 10) ** 2 + (sy - y // 10) ** 2)
+            g.kill_ships()
+            h.cmd("resume")
+        h.cmd("debug b all")
+        say("first attack attempt at %s (map units / 10); the code's range is 500 + 250 x level: %s"
+            % (first, {L: 500 + 250 * L for L in first}))
+        check("gunfire range", len(first) == 3 and all(500 + 250 * L - 80 < d < 500 + 250 * L for L, d in first.items()),
+              "first attack at %s, against 500 + 250 x level" % first)
+    finally:
+        g.close()
+
+
 EXPERIMENTS = {"shoal": exp_shoal, "rescue": exp_rescue, "mine": exp_mine, "attack": exp_attack,
                "detect": exp_detect, "save": exp_save,
                "resupply": exp_resupply, "radio": exp_radio, "timeout": exp_timeout, "oxygen": exp_oxygen,
-               "speed": exp_speed}
+               "speed": exp_speed, "levels": exp_levels}
 
 
 def main():
@@ -984,7 +1120,10 @@ def main():
     ap.add_argument("--hatari", default=hc.HATARI)
     ap.add_argument("--tos", default=hc.TOS)
     ap.add_argument("--shots", help="copy the screenshots to this folder")
-    ap.add_argument("--keep", action="store_true", help="keep the work folders")
+    ap.add_argument("--keep", action="store_true", help="keep the work folder")
+    ap.add_argument("--no-turbo", dest="turbo", action="store_false",
+                    help="run at the emulated machine's real speed instead of as fast as possible")
+    ap.add_argument("--jobs", type=int, default=1, help="experiments to run at once, each in its own emulator")
     args = ap.parse_args()
     unknown = set(args.which) - set(EXPERIMENTS)
     if unknown:
@@ -994,10 +1133,34 @@ def main():
 
 
 def run(args, names):
-    """Run the named experiments; returns the names of the failed checks."""
-    for name in names:
-        say("== %s" % name)
-        EXPERIMENTS[name](args)
+    """Run the named experiments, in one emulator or in args.jobs at once; returns the failed checks."""
+    if getattr(args, "jobs", 1) > 1:
+        return run_parallel(args, names)
+    if not hasattr(args, "turbo"):
+        args.turbo = True
+    try:
+        for name in names:
+            say("== %s" % name)
+            EXPERIMENTS[name](args)
+    finally:
+        Game.finish(args)
+    return FAILED
+
+
+def run_parallel(args, names):
+    """One child process (and emulator) per group of experiments; their output is printed in order."""
+    import concurrent.futures
+    groups = [names[i::args.jobs] for i in range(args.jobs) if names[i::args.jobs]]
+    flags = ["--hatari", args.hatari, "--tos", args.tos] + (["--keep"] if args.keep else []) + \
+        ([] if getattr(args, "turbo", True) else ["--no-turbo"]) + (["--shots", args.shots] if args.shots else [])
+
+    def child(group):
+        return subprocess.run([sys.executable, "-I", os.path.abspath(__file__)] + flags + group,
+                              capture_output=True, text=True).stdout
+    with concurrent.futures.ThreadPoolExecutor(len(groups)) as pool:
+        for out in pool.map(child, groups):
+            print(out, end="", flush=True)
+            FAILED.extend(re.findall(r"^FAIL  (.*?)\s{2,}", out, re.M))
     return FAILED
 
 

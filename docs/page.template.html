@@ -222,7 +222,8 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
     <li>Use Rapid Sub for every passage: the mission clock counts screen frames, not game time.</li>
     <li>Below 45 ft no ship can see you; on electric at low throttle they can barely hear you.</li>
     <li>After being spotted, change depth by 14 ft or more, and go deep and slow enough not to be heard again: charges are set to where you were last heard or seen.</li>
-    <li>The angle on the bow doesn't matter, and at high levels expect to need two hits.</li>
+    <li>The angle on the bow doesn't matter. Only at level 0 does one hit always sink; in Hatari hits did 22–69 at level 5 and mostly 10–30 at level 9, so above level 0 be ready for a second shot.</li>
+    <li>Shoot at ships coming towards you or crossing: a torpedo is only about twice as fast as a cruising destroyer.</li>
     <li>You are faster than the enemy ships really are, and backing up on the battery is free.</li>
     <li>Give islands a wide berth: the hidden shoal reaches up to seven chart pixels beyond the drawn coast.</li>
   </ul>
@@ -270,7 +271,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
       <tr><td><code>tools/gato_mission.py</code></td><td>Exports a mission as JSON and writes an edited one back into a copy of <code>M</code></td></tr>
       <tr><td><code>tools/rsc_dump.py</code></td><td>Lists every dialog object in a GEM resource file</td></tr>
       <tr><td><code>tools/hatari_check.py</code></td><td>Boots the game in Hatari and checks the editors, the bugs and the timing in the running program</td></tr>
-      <tr><td><code>tools/hatari_play.py</code></td><td>Plays a Rescue and a Mine mission, attacks, the shoal steering, detection, saves, resupply, Radio for help, a time limit and oxygen running out in Hatari, with PASS/FAIL lines (also run by <code>hatari_check.py --play</code>)</td></tr>
+      <tr><td><code>tools/hatari_play.py</code></td><td>Plays a Rescue and a Mine mission, attacks, torpedo damage and gunfire range by level, the shoal steering, detection, saves, resupply, Radio for help, a time limit and oxygen running out in Hatari, with PASS/FAIL lines. One emulator is booted once and restored from a saved state for each experiment, in turbo with the host drawing one frame in nine; <code>--jobs</code> runs several at once, all 35 checks in about 4 minutes (also run by <code>hatari_check.py --play</code>)</td></tr>
       <tr><td><code>tools/terrain_overlay.py</code></td><td>Lays the hidden terrain map over the map screen and reports how they agree</td></tr>
       <tr><td><code>tools/lcrun.sh</code></td><td>Runs an Atari compiler under Hatari for fingerprinting</td></tr>
       <tr><td><code>tools/ghidra_labels.py</code></td><td>Names and comments every function and global in a running Ghidra</td></tr>
@@ -286,7 +287,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rul
   <h2>Still open</h2>
   <ul class="prose">
     <li>Four code defects can't be seen in play (<code>dcreat</code>, <code>SetFPos</code>, the Captain's Log counter, the ninth port); every other bug has been reproduced in Hatari.</li>
-    <li>What the throttle's "A" stands for, and whether one island table really is the Mac version's map.</li>
+    <li>What the throttle's "A" stands for (most likely "All ahead flank", from the Atari 8-bit manual's list of orders), and whether one island table really is the Mac version's map.</li>
     <li>The timing figures are for an 8 MHz ST at 60 and 50 Hz; an accelerated ST will differ.</li>
   </ul>
 </section>
