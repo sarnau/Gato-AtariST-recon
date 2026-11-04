@@ -1,0 +1,18 @@
+{
+  "address": "0x2282a",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Read ship slot n of mission m from M */\n\nvoid read_ship_slot(ShipSlot *ship,int mission,int slot)\n\n{\n  int fd;\n  \n  FSOpen(\"M\",0,&fd);\n  SetFPos(fd,fsFromStart,(slot + -1) * 242 + (mission + -1) * 2200 + 264);\n  FSRead(fd,0xf2,ship);\n  FSClose(fd);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "read_ship_slot",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

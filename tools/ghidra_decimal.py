@@ -86,10 +86,10 @@ public class GatoDecimal extends GhidraScript {
 
   static final Set<String> NOT_GAME = new HashSet<>(Arrays.asList(
     "init_toolbox","DrawMenuBar","EnableItem","DisableItem","CheckItem","pull_down_menu","GetNextEvent",
-    "draw_metafile","normalise_metafile","metafile_bounds","unpack_picture","atan2_deg","toggle_shifter_rez",
-    "handle_event","main","load_neo","load_neo_to_screen","load_pictures","load_gex_picture","copy_pictures",
-    "do_key_command","do_ctrl_key","ask_date","parse_number","show_text_page","show_history","NewPort",
-    "open_dialog","FSRead","FSWrite","FSOpen","SetFPos","open_and_read","play_sound","morse_char",
+    "draw_metafile","mirror_metafile_horizontally","metafile_bounds","unpack_picture","atan2_deg","toggle_shifter_rez",
+    "handle_event","main","load_neo","load_neo_to_screen","load_ship_and_island_pictures","load_gex_picture","generate_mirrored_ship_views",
+    "handle_game_key","handle_ctrl_key","ask_date","parse_number","show_text_page","show_history","NewPort",
+    "open_dialog","FSRead","FSWrite","FSOpen","SetFPos","open_and_read_allocated_file","play_sound","morse_char",
     "morse_dot","morse_dash","DrawChar","DrawString","NumToString","TickCount","isin","icos",
     "ENTRY_POINT","swap16","save_palette","restore_palette","open_vwork"));
   static final Set<Integer> GAME_OPS = new HashSet<>(Arrays.asList(PcodeOp.INT_ADD, PcodeOp.INT_SUB,
@@ -197,6 +197,10 @@ public class GatoDecimal extends GhidraScript {
                                     && COORD.contains(out.getHigh().getName())))
             consts.add(op.getInput(0).isConstant() ? op.getInput(0) : op.getInput(1));
           else continue;
+        } else if (op.getOpcode() == PcodeOp.COPY && op.getInput(0).isConstant()
+                   && isCoord(op.getOutput(), 0)) {
+          // x = 18, top = 11, and other scalar coordinate locals
+          consts.add(op.getInput(0));
         } else if (op.getOpcode() == PcodeOp.STORE && op.getInput(2).isConstant()) {
           // pt->h = 0x..., r->left = 0x...
           PcodeOp p = op.getInput(1).getDef();

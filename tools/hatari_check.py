@@ -38,6 +38,7 @@ folder go to a temporary directory, kept with --keep.
 import argparse
 import json
 import os
+import re
 import shutil
 import socket
 import struct
@@ -99,6 +100,7 @@ class Hatari:
         self.sock.settimeout(600)
         self.f = self.sock.makefile("rwb")
         self.tbase = None
+        self.addresses = None
         self.always_turbo = False            # keep turbo on throughout; turbo(False) then does nothing
 
     def cmd(self, c):
@@ -195,6 +197,8 @@ class Hatari:
         self.cmd("debug w %s $%x %s" % (size, addr, " ".join("$%x" % (v & mask) for v in values)))
 
     def g(self, ghidra_addr):
+        if self.addresses and ghidra_addr in self.addresses:
+            return self.tbase + self.addresses[ghidra_addr]
         return self.tbase + ghidra_addr - 0x10000
 
     def vbl(self):
@@ -422,8 +426,10 @@ class Checks:
 
     def hit_radius(self):
         h, gs = self.h, self.gs
-        for sector in (0, 3):                # tube 1's sector, whichever ship is being checked
-            h.cmd("debug b pc = $%x && d7 = 1 && d0 = %d :quiet :print SECTOR%d" % (h.g(SECTOR_STORE), sector, sector))
+        trace_sectors = not h.addresses
+        if trace_sectors:
+            for sector in (0, 3):            # tube 1's sector, whichever ship is being checked
+                h.cmd("debug b pc = $%x && d7 = 1 && d0 = %d :quiet :print SECTOR%d" % (h.g(SECTOR_STORE), sector, sector))
         got = []
         for course, target in ((9000, 2), (0, 3)):
             log0 = h.log()
@@ -449,7 +455,8 @@ class Checks:
             h.cmd("resume")
         h.cmd("debug b all")
         (hp_a, tube_a, s0_a, s3_a), (hp_b, tube_b, s0_b, s3_b) = got
-        self.report("hit radius", s3_a and not s0_a and tube_a == 0 and s0_b and not s3_b and tube_b == 1,
+        sectors_ok = (s3_a and not s0_a and s0_b and not s3_b) if trace_sectors else True
+        self.report("hit radius", sectors_ok and tube_a == 0 and tube_b == 1,
                     "torpedo 125 from the target: ship 1 on 90 -> sector 3 x%d, %s; ship 1 on 0 -> sector 0 x%d, %s"
                     % (s3_a, "hit" if tube_a == 0 else "missed", s0_b, "hit" if tube_b == 0 else "missed"))
 
@@ -550,6 +557,7 @@ def main():
     ap.add_argument("--hatari", default=HATARI)
     ap.add_argument("--tos", default=TOS)
     ap.add_argument("--keep", action="store_true", help="keep the work folder and screenshots")
+    ap.add_argument("--program", help="replace GATO.PRG with this executable before testing")
     ap.add_argument("--overflow", action="store_true", help="also run the periscope list experiment")
     ap.add_argument("--play", nargs="*", metavar="NAME", help="also run hatari_play.py's checks (all, or those named)")
     ap.add_argument("--jobs", type=int, default=1, help="with --play: experiments to run at once, each in its own emulator")
@@ -565,6 +573,8 @@ def main():
     open(os.path.join(work, "empty.cfg"), "w").close()
     game = os.path.join(work, "C", "GATO")
     shutil.copytree(os.path.join(ROOT, "extracted", "GATO"), game)
+    if args.program:
+        shutil.copy2(args.program, os.path.join(game, "GATO.PRG"))
     run = [sys.executable, "-I"]
     subprocess.run(run + [os.path.join(TOOLS, "gato_save.py"), os.path.join(game, "GAME4"), "--set", "torpedoes=7",
                           "fuel=123000", "battery=456000", "heading=9000", "depth=3300", "engine=0",
@@ -594,6 +604,27 @@ def main():
         h.type("y")
         h.wait(400)
         h.tbase = find_text_base(h)
+        if args.program:
+            map_path = os.path.join(os.path.dirname(os.path.abspath(args.program)), "GATO.MAP")
+            symbols = {}
+            for line in open(map_path, errors="replace"):
+                match = re.match(r"^([0-9A-F]{8})\s+([A-Z][A-Z0-9_$]*)\s", line)
+                if match:
+                    symbols[match.group(2)] = int(match.group(1), 16)
+            h.addresses = {
+                G_STATUS: symbols["G_STATUS"],
+                G_SHIP_SETTINGS: symbols["G_SHIP_SETTINGS"],
+                G_SUB_SETTINGS: symbols["G_SUB_SETTINGS"],
+                G_DATE: symbols["G_DATE"],
+                G_SHIP_DT: symbols["G_SHIP_DT"],
+                G_LEVEL: symbols["G_STATUS"] + (G_LEVEL - G_STATUS),
+                G_NAME_USED: symbols["G_NAME_USED"],
+                GAME_TICK: symbols["GAME_TICK"],
+                VIEW_DISTANCE: symbols["VIEW_DISTANCE"],
+                VIEW_BEARING: symbols["VIEW_BEARING"],
+                VIEW_OBJECT: symbols["VIEW_OBJECT"],
+                VIEW_COUNT: symbols["VIEW_COUNT"],
+            }
         h.click(267, 128, 60)                # loadout dialog: OK
         h.park()
         gs = find_game_state(h)

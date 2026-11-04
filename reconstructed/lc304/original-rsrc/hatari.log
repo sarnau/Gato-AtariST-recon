@@ -1,0 +1,49 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/original-rsrc/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> b pc=$21044
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $21044
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/original-rsrc/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $21044
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/original-rsrc/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/original-rsrc/C/GATO/GATO.PRG' failed!
+
+CPU=$21044, VBL=1158, FrameCycles=87328, HBL=171, LineCycles=460, DSP=N/A
+00021044 4fef 000c                lea.l ($000c,a7) == $00073482,a7
+  D0 00000001   D1 0002B6D8   D2 00000003   D3 00000005 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002B6D8   A1 0007348E   A2 00012518   A3 00012496 
+  A4 00012517   A5 00033F28   A6 00073492   A7 00073476 
+USP  00073476 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 4fef (LEA) 000c (ILLEGAL) Chip latch 00000000
+00021044 4fef 000c                lea.l ($000c,a7) == $00073482,a7
+Next PC: 00021048
+000742E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000742F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00074300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00074310: 00 07 43 32 00 02 78 36 00 00 00 01 00 03 05 06  ..C2..x6........
+00074320: 00 03 05 b6 00 03 05 9e 00 03 05 86 00 00 00 00  ................
+0002b5dc 41f9 0002 b6d8           lea.l $0002b6d8,a0
+0002b5e2 316f 000a 0032           move.w ($000a,a7) == $00073480 [348e],($0032,a0) == $0002b70a [0001]
+0002b5e8 316f 0006 0030           move.w ($0006,a7) == $0007347c [0001],($0030,a0) == $0002b708 [0000]
+0002b5ee 317c 0002 001a           move.w #$0002,($001a,a0) == $0002b6f2 [0002]
+0002b5f4 317c 0001 001c           move.w #$0001,($001c,a0) == $0002b6f4 [0001]
+0002b5fa 4268 001e                clr.w ($001e,a0) == $0002b6f6 [0000]
+0002b5fe 317c 0001 0020           move.w #$0001,($0020,a0) == $0002b6f8 [0000]
+0002b604 317c 0070 0018           move.w #$0070,($0018,a0) == $0002b6f0 [0070]
+0002b60a 4eb9 0002 b6b6           jsr $0002b6b6
+0002b610 41f9 0002 b6d8           lea.l $0002b6d8,a0
+0002b616 226f 000c                movea.l ($000c,a7) == $00073482 [00000000],a1
+0002b61a 22a8 0630                move.l ($0630,a0) == $0002bd08 [000754d6],(a1) == $0007348e [000754d6]
+0002b61e 4268 0020                clr.w ($0020,a0) == $0002b6f8 [0000]
+Returning to emulation...

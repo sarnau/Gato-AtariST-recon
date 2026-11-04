@@ -1,0 +1,18 @@
+{
+  "address": "0x10502",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Draw the 9-entry menu table at 0x1AE10 (0x158 bytes per menu); '-' items are separators. Ghidra\n   can't show these as menus[m].items[n] (the compiler pre-adds the field offset, so the base lands\n   mid-struct): 0x2ae24 + m*0x158 + n*8 = menus[m].items[n].text; 0x2aec4 + m*0x158 + n*4 =\n   menus[m].disabled[n] */\n\nvoid DrawMenuBar(void)\n\n{\n  int len;\n  int x;\n  GrafPort *port;\n  int j;\n  int len2;\n  int i;\n  bool found_end;\n  \n  x = 15;\n  found_end = false;\n  GetPort(&port);\n  SetPort(screen_port);\n  for (i = 0; i < 9; i = i + 1) {\n    len = strlen(menus[i].title);\n    if ((len == 0) && (!found_end)) {\n      menu_count = i;\n      found_end = true;\n    }\n  }\n  for (i = 0; i < menu_count; i = i + 1) {\n    for (j = 0; j < 20; j = j + 1) {\n      if (**(char **)(j * 8 + i * 0x158 + 0x2ae24) == '-') {\n        *(undefined4 *)(j * 4 + i * 0x158 + 0x2aec4) = 1;\n      }\n    }\n  }\n  for (i = 0; i < menu_count; i = i + 1) {\n    if (i == 0) {\n      MoveTo(15,9);\n      len2 = strlen(menus[i].title);\n      SetRect(&menus[i].titleRect,15,0,len2 * 10 + 15,10);\n      x = len2 * 10 + 15;\n    }\n    else {\n      MoveTo(x,9);\n      len2 = strlen(menus[i].title);\n      SetRect(&menus[i].titleRect,x,0,x + len2 * 10,10);\n      x = len2 * 10 + x;\n    }\n    DrawString(menus[i].title);\n  }\n  SetPort(port);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "DrawMenuBar",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

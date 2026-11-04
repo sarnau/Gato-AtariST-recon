@@ -1,0 +1,132 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/original-dialog/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> b pc=$2102c
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $2102c
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/original-dialog/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $2102c
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/original-dialog/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/original-dialog/C/GATO/GATO.PRG' failed!
+
+CPU=$2102c, VBL=1158, FrameCycles=70912, HBL=139, LineCycles=300, DSP=N/A
+0002102c 4e56 fff4                link.w a6,#$fff4
+  D0 00000029   D1 0002B6C4   D2 00000003   D3 00000005 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002F2BE   A1 0002C306   A2 00012518   A3 00012496 
+  A4 00012517   A5 00033F28   A6 00074310   A7 00073496 
+USP  00073496 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 4e56 (LINK) fff4 (ILLEGAL) Chip latch 00000000
+0002102c 4e56 fff4                link.w a6,#$fff4
+Next PC: 00021030
+(PC)
+0002102c 4e56 fff4                link.w a6,#$fff4
+00021030 48e7 0800                movem.l d4,-(a7) == $00073492
+00021034 486e fffc                pea.l (-$0004,a6) == $0007430c
+00021038 7001                     moveq #$01,d0
+0002103a 2f00                     move.l d0,-(a7) == $00073492 [000158fe]
+0002103c 42a7                     clr.l -(a7) == $00073492 [000158fe]
+0002103e 4eb9 0002 b5dc           jsr $0002b5dc
+00021044 4fef 000c                lea.l ($000c,a7) == $000734a2,a7
+00021048 302e fffa                move.w (-$0006,a6) == $0007430a [0000],d0
+0002104c 48c0                     ext.l d0
+0002104e 322e fff8                move.w (-$0008,a6) == $00074308 [0000],d1
+00021052 48c1                     ext.l d1
+00021054 342e fff4                move.w (-$000c,a6) == $00074304 [0000],d2
+00021058 48c2                     ext.l d2
+0002105a 362e fff6                move.w (-$000a,a6) == $00074306 [0000],d3
+0002105e 48c3                     ext.l d3
+00021060 7800                     moveq #$00,d4
+00021062 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+00021064 7801                     moveq #$01,d4
+00021066 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+00021068 2f03                     move.l d3,-(a7) == $00073492 [000158fe]
+0002106a 2f02                     move.l d2,-(a7) == $00073492 [000158fe]
+0002106c 2f01                     move.l d1,-(a7) == $00073492 [000158fe]
+0002106e 2f00                     move.l d0,-(a7) == $00073492 [000158fe]
+00021070 42a7                     clr.l -(a7) == $00073492 [000158fe]
+00021072 7802                     moveq #$02,d4
+00021074 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+00021076 2f2e fffc                move.l (-$0004,a6) == $0007430c [00000000],-(a7) == $00073492 [000158fe]
+0002107a 4eb9 0002 adb4           jsr $0002adb4
+00021080 4fef 0024                lea.l ($0024,a7) == $000734ba,a7
+00021084 486e fffc                pea.l (-$0004,a6) == $0007430c
+00021088 700a                     moveq #$0a,d0
+0002108a 2f00                     move.l d0,-(a7) == $00073492 [000158fe]
+0002108c 42a7                     clr.l -(a7) == $00073492 [000158fe]
+0002108e 4eb9 0002 b5dc           jsr $0002b5dc
+00021094 4fef 000c                lea.l ($000c,a7) == $000734a2,a7
+00021098 302e fffa                move.w (-$0006,a6) == $0007430a [0000],d0
+0002109c 48c0                     ext.l d0
+0002109e 322e fff8                move.w (-$0008,a6) == $00074308 [0000],d1
+000210a2 48c1                     ext.l d1
+000210a4 342e fff4                move.w (-$000c,a6) == $00074304 [0000],d2
+000210a8 48c2                     ext.l d2
+000210aa 362e fff6                move.w (-$000a,a6) == $00074306 [0000],d3
+000210ae 48c3                     ext.l d3
+000210b0 7800                     moveq #$00,d4
+000210b2 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+000210b4 7801                     moveq #$01,d4
+000210b6 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+000210b8 2f03                     move.l d3,-(a7) == $00073492 [000158fe]
+000210ba 2f02                     move.l d2,-(a7) == $00073492 [000158fe]
+000210bc 2f01                     move.l d1,-(a7) == $00073492 [000158fe]
+000210be 2f00                     move.l d0,-(a7) == $00073492 [000158fe]
+000210c0 42a7                     clr.l -(a7) == $00073492 [000158fe]
+000210c2 7824                     moveq #$24,d4
+000210c4 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+000210c6 2f2e fffc                move.l (-$0004,a6) == $0007430c [00000000],-(a7) == $00073492 [000158fe]
+000210ca 4eb9 0002 adb4           jsr $0002adb4
+000210d0 4fef 0024                lea.l ($0024,a7) == $000734ba,a7
+000210d4 302e fffa                move.w (-$0006,a6) == $0007430a [0000],d0
+000210d8 48c0                     ext.l d0
+000210da 322e fff8                move.w (-$0008,a6) == $00074308 [0000],d1
+000210de 48c1                     ext.l d1
+000210e0 342e fff4                move.w (-$000c,a6) == $00074304 [0000],d2
+000210e4 48c2                     ext.l d2
+000210e6 362e fff6                move.w (-$000a,a6) == $00074306 [0000],d3
+000210ea 48c3                     ext.l d3
+000210ec 7800                     moveq #$00,d4
+000210ee 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+000210f0 7801                     moveq #$01,d4
+000210f2 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+000210f4 2f03                     move.l d3,-(a7) == $00073492 [000158fe]
+000210f6 2f02                     move.l d2,-(a7) == $00073492 [000158fe]
+000210f8 2f01                     move.l d1,-(a7) == $00073492 [000158fe]
+000210fa 2f00                     move.l d0,-(a7) == $00073492 [000158fe]
+000210fc 42a7                     clr.l -(a7) == $00073492 [000158fe]
+000210fe 781f                     moveq #$1f,d4
+00021100 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+00021102 2f2e fffc                move.l (-$0004,a6) == $0007430c [00000000],-(a7) == $00073492 [000158fe]
+00021106 4eb9 0002 adb4           jsr $0002adb4
+0002110c 4fef 0024                lea.l ($0024,a7) == $000734ba,a7
+00021110 302e fffa                move.w (-$0006,a6) == $0007430a [0000],d0
+00021114 48c0                     ext.l d0
+00021116 322e fff8                move.w (-$0008,a6) == $00074308 [0000],d1
+0002111a 48c1                     ext.l d1
+0002111c 342e fff4                move.w (-$000c,a6) == $00074304 [0000],d2
+00021120 48c2                     ext.l d2
+00021122 362e fff6                move.w (-$000a,a6) == $00074306 [0000],d3
+00021126 48c3                     ext.l d3
+00021128 7800                     moveq #$00,d4
+0002112a 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+0002112c 7801                     moveq #$01,d4
+0002112e 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+00021130 2f03                     move.l d3,-(a7) == $00073492 [000158fe]
+00021132 2f02                     move.l d2,-(a7) == $00073492 [000158fe]
+00021134 2f01                     move.l d1,-(a7) == $00073492 [000158fe]
+00021136 2f00                     move.l d0,-(a7) == $00073492 [000158fe]
+00021138 42a7                     clr.l -(a7) == $00073492 [000158fe]
+0002113a 781a                     moveq #$1a,d4
+0002113c 2f04                     move.l d4,-(a7) == $00073492 [000158fe]
+0002113e 2f2e fffc                move.l (-$0004,a6) == $0007430c [00000000],-(a7) == $00073492 [000158fe]
+Returning to emulation...

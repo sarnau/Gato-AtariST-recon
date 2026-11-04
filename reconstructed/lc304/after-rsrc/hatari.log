@@ -1,0 +1,50 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/after-rsrc/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> b pc=$1e1c2
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $1e1c2
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/after-rsrc/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $1e1c2
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/after-rsrc/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/after-rsrc/C/GATO/GATO.PRG' failed!
+
+CPU=$1e1c2, VBL=1015, FrameCycles=8764, HBL=17, LineCycles=128, DSP=N/A
+0001e1c2 4fef 000c                lea.l ($000c,a7) == $000f612c,a7
+  D0 00000001   D1 0002A25E   D2 0000027F   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A25E   A1 000F6130   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F613C   A7 000F6120 
+USP  000F6120 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 4fef (LEA) 000c (ILLEGAL) Chip latch 00000000
+0001e1c2 4fef 000c                lea.l ($000c,a7) == $000f612c,a7
+Next PC: 0001e1c6
+000F60A0: 00 02 83 a6 00 00 08 ec 00 00 00 00 00 01 25 18  ..............%.
+000F60B0: 00 01 25 17 00 03 2a b2 00 3e 00 40 00 00 00 00  ..%...*..>.@....
+000F60C0: 00 01 25 17 00 0f 60 d0 00 19 00 07 01 e8 00 29  ..%...`........)
+000F60D0: 00 00 00 00 00 0f 61 24 00 02 62 5e 00 02 d9 06  ......a$..b^....
+000F60E0: 00 02 a2 5e 00 00 02 7f 00 0c 8d c0 00 00 00 00  ...^............
+000F60F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 0f 61 18  ..............a.
+000F6100: 00 02 da 0d 00 01 25 17 00 01 25 18 00 01 25 17  ......%...%...%.
+000F6110: 00 03 2a b2 00 0f 61 3c 00 02 9b 06 00 01 e1 c2  ..*...a<........
+000F6120: 00 00 00 00 00 00 00 01 00 0f 61 30 00 00 00 00  ..........a0....
+000F6130: 00 fc 00 30 00 00 00 0e 00 0f 6f c2 00 0f 6f c2  ...0......o...o.
+000F6140: 00 01 29 50 02 b2 00 07 00 07 90 56 00 40 9e 8c  ..)P.......V.@..
+000F6150: 00 07 92 6a 00 00 cb 84 00 00 cb 80 00 d0 60 01  ...j..........`.
+0002A850: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0002A860: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0002A870: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0002A880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc  ................
+0002A890: 00 30 00 07 00 0d 00 01 00 00 00 28 00 00 00 0f  .0.........(....
+0002A8A0: 00 0b 00 78 00 58 00 00 00 00 00 00 00 00 00 00  ...x.X..........
+Returning to emulation...
+WARN : Bus Error writing at address $fc006a, PC=$fe36fe addr_e3=fe36fe op_e3=30ae

@@ -1,0 +1,33 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/staged-start/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/staged-start/C/AUTO'
+> m $4f2-$4f6
+> m $fc0028-$fc002c
+> m $5622-$5626
+> m $1249e-$124a2
+> m $ff8201-$ff8202
+> m $ff8203-$ff8204
+> savebin screen.bin $f8000 32000
+  Wrote 0x7d00 bytes.
+Screen dump to 'prompt.png' succeeded
+> m $4f2-$4f6
+> m $fc0028-$fc002c
+> m $5622-$5626
+> m $1249e-$124a2
+> m $ff8201-$ff8202
+> m $ff8203-$ff8204
+> savebin screen.bin $f8000 32000
+  Wrote 0x7d00 bytes.
+Screen dump to 'after-date.png' succeeded
+> m $4f2-$4f6
+> m $fc0028-$fc002c
+> m $5622-$5626
+> m $1249e-$124a2
+> m $ff8201-$ff8202
+> m $ff8203-$ff8204
+> savebin screen.bin $f8000 32000
+  Wrote 0x7d00 bytes.
+Screen dump to 'after-y.png' succeeded

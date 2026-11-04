@@ -1,0 +1,18 @@
+{
+  "address": "0x14396",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Mine fuses (count down by g_ship_dt) and the Mine mission count: each mine that goes live in the\n   target quadrant adds one; at the required number, 'Mines laid successfully' */\n\nvoid mines_update(Sub *sub,MissionHeader *mission)\n\n{\n  int mine;\n  \n  for (mine = 1; mine <= g_condition.mine_slots_used; mine = mine + 1) {\n    if (sub->laid_mines[mine].timer < 1) {\n      if (((mission->category == MISSION_MINE) && (sub->laid_mines[mine].timer != -32000)) &&\n         (g_progress.task_done == TASK_IN_PROGRESS)) {\n        sub->laid_mines[mine].timer = -32000;\n        if (((sub->laid_mines[mine].x10 / 5000 + 1 + (3 - sub->laid_mines[mine].y10 / 5000) * 5 ==\n              (int)(short)(char)mission->target_quadrant) &&\n            (g_progress.mission_count = g_progress.mission_count + 1,\n            g_progress.mission_count == (short)(char)mission->required)) &&\n           (((short)(char)mission->hours < 15 ||\n            (g_progress.mission_clock < (short)(char)mission->hours * 3600)))) {\n          g_progress.task_done = TASK_DONE;\n          alert(\"Mines laid successfully\");\n          alert(\"Return to allied area.\");\n        }\n      }\n      if (((char)g_status.level < 3) && (g_map_mode != MAIN_SCREEN)) {\n        vswr_mode((int)vdi_handle,MD_XOR);\n        SetPort(port_map);\n        draw_dot(sub->laid_mines[mine].x10 / 72 + 22,sub->laid_mines[mine].y10 / 159);\n      }\n    }\n    else if (sub->laid_mines[mine].timer != -32000) {\n      sub->laid_mines[mine].timer = sub->laid_mines[mine].timer - g_ship_dt;\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "mines_update",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

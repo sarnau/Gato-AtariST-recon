@@ -1,0 +1,18 @@
+{
+  "address": "0x1a366",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Torpedo:mine 24:0 23:2 22:4 21:6 20:8 19:10 into state 0x1D2 / 0xF2. Sets the mine store\n   outright, ignoring mines already loaded in tubes; Cancel keeps the old mix */\n\nvoid loadout_dialog(GameState *gs)\n\n{\n  int exit_obj;\n  short choice;\n  int selected;\n  int obj;\n  OBJECT *o;\n  OBJECT *tree;\n  short w;\n  short h;\n  short y;\n  short x;\n  \n  rsrc_gaddr(R_TREE,0xc,&tree);\n  form_center(tree,&x,&y,&w,&h);\n  form_dial(FMD_START,0,0,0,0,(int)x,(int)y,(int)w,(int)h);\n  objc_draw(tree,0,10,(int)x,(int)y,(int)w,(int)h);\n  exit_obj = form_do(tree,0);\n  choice = (short)exit_obj;\n  objc_change(tree,(int)choice,0,(int)x,(int)y,(int)w,(int)h,0,0);\n  form_dial(FMD_FINISH,0,0,0,0,(int)x,(int)y,(int)w,(int)h);\n  if ((choice != 9) && (choice == 5)) {\n    obj = (int)tree->ob_head;\n    exit_obj = obj;\n    for (; o = tree + exit_obj, obj <= tree->ob_tail; obj = obj + 1) {\n      if ((o->ob_state & 1) != 0) {\n        selected = obj;\n      }\n      exit_obj = (int)o->ob_next;\n    }\n    if (0 < selected) {\n      switch(selected) {\n      case 1:\n        (gs->sub).tube_panel.torpedoes = 23;\n        (gs->sub).mines = 2;\n        break;\n      case 2:\n        (gs->sub).tube_panel.torpedoes = 22;\n        (gs->sub).mines = 4;\n        break;\n      case 3:\n        (gs->sub).tube_panel.torpedoes = 20;\n        (gs->sub).mines = 8;\n        break;\n      case 4:\n        (gs->sub).tube_panel.torpedoes = 19;\n        (gs->sub).mines = 10;\n        break;\n      case 5:\n        break;\n      case 6:\n        (gs->sub).tube_panel.torpedoes = 21;\n        (gs->sub).mines = 6;\n        break;\n      case 7:\n        (gs->sub).tube_panel.torpedoes = 24;\n        (gs->sub).mines = 0;\n      }\n    }\n  }\n  update_pending = UPDATE_REQUESTED;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "loadout_dialog",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

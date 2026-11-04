@@ -1,0 +1,18 @@
+{
+  "address": "0x1a5b8",
+  "decompiled": "\n/* Terrain at a point on the map, from the colour of the map picture P.1 there: colour 3\n   TERRAIN_SHOAL (the shallows round an island: the sub runs aground, ships steer away, rescues\n   happen here), 0 TERRAIN_LAND (the sub is lost), 1/2 TERRAIN_WATER */\n\nTerrain island_at(int x,int y)\n\n{\n  Terrain terrain;\n  short index;\n  short pel;\n  \n  xbios(Setscreen,(int)pic_map_screen.fd_addr,-1,-1);\n  v_get_pixel((int)vdi_handle,x + 248,y + 70,&pel,&index);\n  xbios(Setscreen,(int)phys_screen,-1,-1);\n  if (index == 3) {\n    terrain = TERRAIN_SHOAL;\n  }\n  if (index == 2) {\n    terrain = TERRAIN_WATER;\n  }\n  if (index == 1) {\n    terrain = TERRAIN_WATER;\n  }\n  if (index == 0) {\n    terrain = TERRAIN_LAND;\n  }\n  return terrain;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "island_at",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

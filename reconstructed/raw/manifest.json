@@ -1,0 +1,2781 @@
+[
+  {
+    "address": "0x00010000",
+    "name": "ENTRY_POINT",
+    "prototype": "void ENTRY_POINT(BASEPAGE * bp)",
+    "raw_file": "reconstructed/raw/00010000_ENTRY_POINT.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000101c2",
+    "name": "_XCEXIT",
+    "prototype": "void _XCEXIT(int code)",
+    "raw_file": "reconstructed/raw/000101c2__XCEXIT.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000101c8",
+    "name": "open_vwork",
+    "prototype": "void open_vwork(void)",
+    "raw_file": "reconstructed/raw/000101c8_open_vwork.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010224",
+    "name": "init_toolbox",
+    "prototype": "void init_toolbox(void)",
+    "raw_file": "reconstructed/raw/00010224_init_toolbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010502",
+    "name": "DrawMenuBar",
+    "prototype": "void DrawMenuBar(void)",
+    "raw_file": "reconstructed/raw/00010502_DrawMenuBar.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010758",
+    "name": "MenuSelect",
+    "prototype": "int MenuSelect(Point * where)",
+    "raw_file": "reconstructed/raw/00010758_MenuSelect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001077e",
+    "name": "HiliteMenu",
+    "prototype": "void HiliteMenu(MenuId menu)",
+    "raw_file": "reconstructed/raw/0001077e_HiliteMenu.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010858",
+    "name": "EnableItem",
+    "prototype": "void EnableItem(MenuId menu, int item)",
+    "raw_file": "reconstructed/raw/00010858_EnableItem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010888",
+    "name": "DisableItem",
+    "prototype": "void DisableItem(MenuId menu, int item)",
+    "raw_file": "reconstructed/raw/00010888_DisableItem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000108ba",
+    "name": "CheckItem",
+    "prototype": "void CheckItem(MenuId menu, int item, int checked)",
+    "raw_file": "reconstructed/raw/000108ba_CheckItem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010954",
+    "name": "set_port_clip",
+    "prototype": "void set_port_clip(void)",
+    "raw_file": "reconstructed/raw/00010954_set_port_clip.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001099a",
+    "name": "SetPort",
+    "prototype": "void SetPort(GrafPort * port)",
+    "raw_file": "reconstructed/raw/0001099a_SetPort.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000109b0",
+    "name": "GetPort",
+    "prototype": "void GetPort(GrafPort * * port)",
+    "raw_file": "reconstructed/raw/000109b0_GetPort.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000109c6",
+    "name": "GlobalToLocal",
+    "prototype": "void GlobalToLocal(Point * pt)",
+    "raw_file": "reconstructed/raw/000109c6_GlobalToLocal.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000109f4",
+    "name": "InitCursor",
+    "prototype": "void InitCursor(void)",
+    "raw_file": "reconstructed/raw/000109f4_InitCursor.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010a0a",
+    "name": "HideCursor",
+    "prototype": "void HideCursor(void)",
+    "raw_file": "reconstructed/raw/00010a0a_HideCursor.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010a22",
+    "name": "ShowCursor",
+    "prototype": "void ShowCursor(void)",
+    "raw_file": "reconstructed/raw/00010a22_ShowCursor.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010a3a",
+    "name": "SetRect",
+    "prototype": "void SetRect(Rect * r, int left, int top, int right, int bottom)",
+    "raw_file": "reconstructed/raw/00010a3a_SetRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010a64",
+    "name": "InsetRect",
+    "prototype": "void InsetRect(Rect * r, int dh, int dv)",
+    "raw_file": "reconstructed/raw/00010a64_InsetRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010aa4",
+    "name": "OffsetRect",
+    "prototype": "void OffsetRect(Rect * r, int dh, int dv)",
+    "raw_file": "reconstructed/raw/00010aa4_OffsetRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010ae4",
+    "name": "PtInRect",
+    "prototype": "int PtInRect(Point * pt, Rect * r)",
+    "raw_file": "reconstructed/raw/00010ae4_PtInRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010b2e",
+    "name": "EraseRect",
+    "prototype": "void EraseRect(Rect * r)",
+    "raw_file": "reconstructed/raw/00010b2e_EraseRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010bc2",
+    "name": "InvertRect",
+    "prototype": "void InvertRect(Rect * r)",
+    "raw_file": "reconstructed/raw/00010bc2_InvertRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010c42",
+    "name": "FillRect",
+    "prototype": "void FillRect(Rect * r, uchar * pat)",
+    "raw_file": "reconstructed/raw/00010c42_FillRect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010cbc",
+    "name": "set_write_mode",
+    "prototype": "void set_write_mode(VDI_WRMODE mode)",
+    "raw_file": "reconstructed/raw/00010cbc_set_write_mode.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010cda",
+    "name": "set_line_width",
+    "prototype": "void set_line_width(int width)",
+    "raw_file": "reconstructed/raw/00010cda_set_line_width.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010cf8",
+    "name": "LineTo",
+    "prototype": "void LineTo(int h, int v)",
+    "raw_file": "reconstructed/raw/00010cf8_LineTo.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010d84",
+    "name": "MoveTo",
+    "prototype": "void MoveTo(int h, int v)",
+    "raw_file": "reconstructed/raw/00010d84_MoveTo.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010da6",
+    "name": "Line",
+    "prototype": "void Line(int dh, int dv)",
+    "raw_file": "reconstructed/raw/00010da6_Line.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010dd6",
+    "name": "TickCount",
+    "prototype": "int TickCount(void)",
+    "raw_file": "reconstructed/raw/00010dd6_TickCount.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010e12",
+    "name": "set_fill_color",
+    "prototype": "void set_fill_color(GameColor color)",
+    "raw_file": "reconstructed/raw/00010e12_set_fill_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010e30",
+    "name": "set_line_color",
+    "prototype": "void set_line_color(GameColor color)",
+    "raw_file": "reconstructed/raw/00010e30_set_line_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010e4e",
+    "name": "DrawPicture",
+    "prototype": "void DrawPicture(Picture * pic, Rect * r)",
+    "raw_file": "reconstructed/raw/00010e4e_DrawPicture.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00010e6c",
+    "name": "draw_metafile",
+    "prototype": "int draw_metafile(short * data, Rect * r, Picture * pic)",
+    "raw_file": "reconstructed/raw/00010e6c_draw_metafile.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000118a4",
+    "name": "load_gex_picture",
+    "prototype": "void load_gex_picture(Picture * pic, char * name)",
+    "raw_file": "reconstructed/raw/000118a4_load_gex_picture.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000119fe",
+    "name": "DrawString",
+    "prototype": "void DrawString(char * s)",
+    "raw_file": "reconstructed/raw/000119fe_DrawString.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00011a50",
+    "name": "DrawChar",
+    "prototype": "void DrawChar(int c)",
+    "raw_file": "reconstructed/raw/00011a50_DrawChar.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00011b16",
+    "name": "GetPen",
+    "prototype": "void GetPen(Point * pt)",
+    "raw_file": "reconstructed/raw/00011b16_GetPen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00011b36",
+    "name": "swap16",
+    "prototype": "short swap16(short w)",
+    "raw_file": "reconstructed/raw/00011b36_swap16.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00011b68",
+    "name": "swap_bytes",
+    "prototype": "void swap_bytes(char * p, int n)",
+    "raw_file": "reconstructed/raw/00011b68_swap_bytes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00011b9c",
+    "name": "normalise_metafile",
+    "prototype": "int normalise_metafile(short * data)",
+    "raw_file": "reconstructed/raw/00011b9c_normalise_metafile.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00011e50",
+    "name": "metafile_bounds",
+    "prototype": "int metafile_bounds(short * data, int * left, int * top, int * right, int * bottom)",
+    "raw_file": "reconstructed/raw/00011e50_metafile_bounds.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000121e0",
+    "name": "load_resource_file",
+    "prototype": "int load_resource_file(char * name)",
+    "raw_file": "reconstructed/raw/000121e0_load_resource_file.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000121f4",
+    "name": "NewPort",
+    "prototype": "GrafPort * NewPort(int id, Rect * bounds)",
+    "raw_file": "reconstructed/raw/000121f4_NewPort.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012286",
+    "name": "FindWindow",
+    "prototype": "WindowPart FindWindow(Point * where, GrafPort * * window)",
+    "raw_file": "reconstructed/raw/00012286_FindWindow.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000122b6",
+    "name": "draw_string_at_pen",
+    "prototype": "void draw_string_at_pen(char * s)",
+    "raw_file": "reconstructed/raw/000122b6_draw_string_at_pen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000122ca",
+    "name": "SetPt",
+    "prototype": "void SetPt(Point * pt, int h, int v)",
+    "raw_file": "reconstructed/raw/000122ca_SetPt.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000122e4",
+    "name": "FSOpen",
+    "prototype": "void FSOpen(char * name, int perm, int * fd)",
+    "raw_file": "reconstructed/raw/000122e4_FSOpen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012304",
+    "name": "FSRead",
+    "prototype": "void FSRead(int fd, uint n, void * buf)",
+    "raw_file": "reconstructed/raw/00012304_FSRead.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012322",
+    "name": "FSWrite",
+    "prototype": "void FSWrite(int fd, uint n, void * buf)",
+    "raw_file": "reconstructed/raw/00012322_FSWrite.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012340",
+    "name": "FSClose",
+    "prototype": "void FSClose(int fd)",
+    "raw_file": "reconstructed/raw/00012340_FSClose.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012354",
+    "name": "SetFPos",
+    "prototype": "void SetFPos(int fd, PosMode mode, long pos)",
+    "raw_file": "reconstructed/raw/00012354_SetFPos.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000123a6",
+    "name": "GetNextEvent",
+    "prototype": "int GetNextEvent(int mask, EventRecord * ev)",
+    "raw_file": "reconstructed/raw/000123a6_GetNextEvent.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000124fe",
+    "name": "track_menu_bar",
+    "prototype": "void track_menu_bar(EventRecord * ev)",
+    "raw_file": "reconstructed/raw/000124fe_track_menu_bar.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000126c4",
+    "name": "pull_down_menu",
+    "prototype": "void pull_down_menu(MenuId menu, EventRecord * ev)",
+    "raw_file": "reconstructed/raw/000126c4_pull_down_menu.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012bee",
+    "name": "toggle_shifter_rez",
+    "prototype": "void toggle_shifter_rez(void)",
+    "raw_file": "reconstructed/raw/00012bee_toggle_shifter_rez.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012c52",
+    "name": "load_neo_to_screen",
+    "prototype": "void load_neo_to_screen(MFDB * mfdb, char * name, short * palette)",
+    "raw_file": "reconstructed/raw/00012c52_load_neo_to_screen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012d04",
+    "name": "load_neo",
+    "prototype": "void load_neo(MFDB * mfdb, char * name, short * palette)",
+    "raw_file": "reconstructed/raw/00012d04_load_neo.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012dbc",
+    "name": "CopyBits",
+    "prototype": "void CopyBits(MFDB * src, Rect * dstRect, Rect * srcRect)",
+    "raw_file": "reconstructed/raw/00012dbc_CopyBits.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012e54",
+    "name": "copy_mfdb_rects",
+    "prototype": "void copy_mfdb_rects(MFDB * dst, MFDB * src, Rect * srcRect, Rect * dstRect)",
+    "raw_file": "reconstructed/raw/00012e54_copy_mfdb_rects.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012ec0",
+    "name": "copy_mfdb",
+    "prototype": "void copy_mfdb(MFDB * dst, MFDB * src, Rect * r)",
+    "raw_file": "reconstructed/raw/00012ec0_copy_mfdb.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012f30",
+    "name": "save_palette",
+    "prototype": "void save_palette(void)",
+    "raw_file": "reconstructed/raw/00012f30_save_palette.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012f78",
+    "name": "restore_palette",
+    "prototype": "void restore_palette(void)",
+    "raw_file": "reconstructed/raw/00012f78_restore_palette.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00012fb8",
+    "name": "open_dialog",
+    "prototype": "void * open_dialog(DialogTree tree)",
+    "raw_file": "reconstructed/raw/00012fb8_open_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001309a",
+    "name": "do_dialog",
+    "prototype": "void do_dialog(void * unused, int * exit_object)",
+    "raw_file": "reconstructed/raw/0001309a_do_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001310e",
+    "name": "close_dialog",
+    "prototype": "void close_dialog(void)",
+    "raw_file": "reconstructed/raw/0001310e_close_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013166",
+    "name": "main",
+    "prototype": "void main(int argc, char * * argv)",
+    "raw_file": "reconstructed/raw/00013166_main.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000133fc",
+    "name": "game_tick",
+    "prototype": "void game_tick(GameState * gs)",
+    "raw_file": "reconstructed/raw/000133fc_game_tick.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013542",
+    "name": "sub_update",
+    "prototype": "void sub_update(GameState * gs)",
+    "raw_file": "reconstructed/raw/00013542_sub_update.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013766",
+    "name": "sub_speed",
+    "prototype": "void sub_speed(Sub * sub)",
+    "raw_file": "reconstructed/raw/00013766_sub_speed.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013904",
+    "name": "sub_move_position",
+    "prototype": "void sub_move_position(GameState * gs)",
+    "raw_file": "reconstructed/raw/00013904_sub_move_position.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013b72",
+    "name": "sub_turn",
+    "prototype": "void sub_turn(Sub * sub)",
+    "raw_file": "reconstructed/raw/00013b72_sub_turn.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013be2",
+    "name": "sub_oxygen",
+    "prototype": "void sub_oxygen(Sub * sub)",
+    "raw_file": "reconstructed/raw/00013be2_sub_oxygen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013c68",
+    "name": "draw_oxygen_gauge",
+    "prototype": "void draw_oxygen_gauge(OxygenGauge * g)",
+    "raw_file": "reconstructed/raw/00013c68_draw_oxygen_gauge.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013cea",
+    "name": "draw_oxygen_bar",
+    "prototype": "void draw_oxygen_bar(OxygenGauge * g)",
+    "raw_file": "reconstructed/raw/00013cea_draw_oxygen_bar.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013dc6",
+    "name": "sub_power",
+    "prototype": "void sub_power(Sub * sub)",
+    "raw_file": "reconstructed/raw/00013dc6_sub_power.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00013f80",
+    "name": "sub_depth",
+    "prototype": "void sub_depth(Sub * sub, GameState * gs)",
+    "raw_file": "reconstructed/raw/00013f80_sub_depth.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014264",
+    "name": "torpedo_update",
+    "prototype": "void torpedo_update(TubePanel * tp)",
+    "raw_file": "reconstructed/raw/00014264_torpedo_update.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014396",
+    "name": "mines_update",
+    "prototype": "void mines_update(Sub * sub, MissionHeader * mission)",
+    "raw_file": "reconstructed/raw/00014396_mines_update.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000145b0",
+    "name": "new_port_set",
+    "prototype": "GrafPort * new_port_set(Rect * bounds, int id, int kind)",
+    "raw_file": "reconstructed/raw/000145b0_new_port_set.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000145fa",
+    "name": "draw_round_gauge",
+    "prototype": "void draw_round_gauge(Dial * d)",
+    "raw_file": "reconstructed/raw/000145fa_draw_round_gauge.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001465a",
+    "name": "launch_torpedo",
+    "prototype": "void launch_torpedo(Sub * sub, int tube)",
+    "raw_file": "reconstructed/raw/0001465a_launch_torpedo.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014774",
+    "name": "draw_torpedo_count",
+    "prototype": "void draw_torpedo_count(TubePanel * tp)",
+    "raw_file": "reconstructed/raw/00014774_draw_torpedo_count.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000147ea",
+    "name": "draw_view_direction",
+    "prototype": "void draw_view_direction(Periscope * p)",
+    "raw_file": "reconstructed/raw/000147ea_draw_view_direction.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000148ec",
+    "name": "draw_tube_panel",
+    "prototype": "void draw_tube_panel(TubePanel * tp)",
+    "raw_file": "reconstructed/raw/000148ec_draw_tube_panel.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014ba0",
+    "name": "draw_periscope_lamp",
+    "prototype": "void draw_periscope_lamp(Periscope * p)",
+    "raw_file": "reconstructed/raw/00014ba0_draw_periscope_lamp.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014c40",
+    "name": "flash_button",
+    "prototype": "void flash_button(Flash * f)",
+    "raw_file": "reconstructed/raw/00014c40_flash_button.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014cea",
+    "name": "draw_power_buttons",
+    "prototype": "void draw_power_buttons(PowerPanel * pp)",
+    "raw_file": "reconstructed/raw/00014cea_draw_power_buttons.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014d62",
+    "name": "draw_needle",
+    "prototype": "void draw_needle(int x, int y, int length, int degrees)",
+    "raw_file": "reconstructed/raw/00014d62_draw_needle.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014e00",
+    "name": "isin",
+    "prototype": "short isin(int degrees)",
+    "raw_file": "reconstructed/raw/00014e00_isin.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00014eb4",
+    "name": "radar_update",
+    "prototype": "void radar_update(GameState * gs)",
+    "raw_file": "reconstructed/raw/00014eb4_radar_update.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001504a",
+    "name": "radar_draw_scope",
+    "prototype": "void radar_draw_scope(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001504a_radar_draw_scope.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00015128",
+    "name": "radar_sweep",
+    "prototype": "void radar_sweep(ShipSlot * ship, Sub * sub)",
+    "raw_file": "reconstructed/raw/00015128_radar_sweep.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001530a",
+    "name": "handle_event",
+    "prototype": "void handle_event(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001530a_handle_event.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001548a",
+    "name": "ship_detect_sub",
+    "prototype": "void ship_detect_sub(ShipSlot * ship, Sub * sub, GameState * gs)",
+    "raw_file": "reconstructed/raw/0001548a_ship_detect_sub.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001590e",
+    "name": "draw_dot",
+    "prototype": "void draw_dot(int h, int v)",
+    "raw_file": "reconstructed/raw/0001590e_draw_dot.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00015946",
+    "name": "damage_system",
+    "prototype": "void damage_system(Sub * sub, int n)",
+    "raw_file": "reconstructed/raw/00015946_damage_system.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00015b0e",
+    "name": "draw_damage_panel",
+    "prototype": "void draw_damage_panel(Sub * sub, DamageSystem sys)",
+    "raw_file": "reconstructed/raw/00015b0e_draw_damage_panel.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00015f10",
+    "name": "ship_init",
+    "prototype": "void ship_init(ShipSlot * ship)",
+    "raw_file": "reconstructed/raw/00015f10_ship_init.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001603e",
+    "name": "ship_move",
+    "prototype": "void ship_move(ShipSlot * ship, GameState * gs)",
+    "raw_file": "reconstructed/raw/0001603e_ship_move.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016a4c",
+    "name": "course_to",
+    "prototype": "short course_to(int x1, int y1, int x2, int y2)",
+    "raw_file": "reconstructed/raw/00016a4c_course_to.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016a90",
+    "name": "isqrt",
+    "prototype": "int isqrt(int n)",
+    "raw_file": "reconstructed/raw/00016a90_isqrt.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016b06",
+    "name": "distance",
+    "prototype": "int distance(int x1, int y1, int x2, int y2)",
+    "raw_file": "reconstructed/raw/00016b06_distance.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016b52",
+    "name": "atan_sector",
+    "prototype": "int atan_sector(int ratio)",
+    "raw_file": "reconstructed/raw/00016b52_atan_sector.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016b9a",
+    "name": "atan2_deg",
+    "prototype": "int atan2_deg(int dx, int dy)",
+    "raw_file": "reconstructed/raw/00016b9a_atan2_deg.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016ccc",
+    "name": "copy_rect",
+    "prototype": "void copy_rect(Rect * dst, Rect * src)",
+    "raw_file": "reconstructed/raw/00016ccc_copy_rect.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00016cf0",
+    "name": "ship_contacts",
+    "prototype": "void ship_contacts(ShipSlot * ship, GameState * gs)",
+    "raw_file": "reconstructed/raw/00016cf0_ship_contacts.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000171fa",
+    "name": "remove_mine",
+    "prototype": "void remove_mine(Sub * sub, int n)",
+    "raw_file": "reconstructed/raw/000171fa_remove_mine.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017290",
+    "name": "draw_crosshair",
+    "prototype": "void draw_crosshair(void)",
+    "raw_file": "reconstructed/raw/00017290_draw_crosshair.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017432",
+    "name": "draw_dial_digits",
+    "prototype": "void draw_dial_digits(Dial * d)",
+    "raw_file": "reconstructed/raw/00017432_draw_dial_digits.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001748c",
+    "name": "draw_level_readout",
+    "prototype": "void draw_level_readout(LevelGauge * g)",
+    "raw_file": "reconstructed/raw/0001748c_draw_level_readout.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017532",
+    "name": "reverse_string",
+    "prototype": "void reverse_string(char * s)",
+    "raw_file": "reconstructed/raw/00017532_reverse_string.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017576",
+    "name": "DrawNumber",
+    "prototype": "void DrawNumber(int n, char * buf)",
+    "raw_file": "reconstructed/raw/00017576_DrawNumber.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000175e6",
+    "name": "draw_view_background",
+    "prototype": "void draw_view_background(GameState * gs)",
+    "raw_file": "reconstructed/raw/000175e6_draw_view_background.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017a08",
+    "name": "draw_control_panel",
+    "prototype": "void draw_control_panel(Sub * sub)",
+    "raw_file": "reconstructed/raw/00017a08_draw_control_panel.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017b34",
+    "name": "draw_helm_buttons",
+    "prototype": "void draw_helm_buttons(Helm * helm)",
+    "raw_file": "reconstructed/raw/00017b34_draw_helm_buttons.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017da8",
+    "name": "draw_slider_knob",
+    "prototype": "void draw_slider_knob(Throttle * t)",
+    "raw_file": "reconstructed/raw/00017da8_draw_slider_knob.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017e28",
+    "name": "draw_sea",
+    "prototype": "void draw_sea(void)",
+    "raw_file": "reconstructed/raw/00017e28_draw_sea.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017eae",
+    "name": "lay_mine",
+    "prototype": "void lay_mine(TubeSlot * tube, Sub * sub, int x10, int y10, int tube_no)",
+    "raw_file": "reconstructed/raw/00017eae_lay_mine.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00017fe8",
+    "name": "draw_tube_button",
+    "prototype": "void draw_tube_button(TubePanel * tp, int tube)",
+    "raw_file": "reconstructed/raw/00017fe8_draw_tube_button.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000180c8",
+    "name": "draw_mines_left",
+    "prototype": "void draw_mines_left(Sub * sub)",
+    "raw_file": "reconstructed/raw/000180c8_draw_mines_left.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018134",
+    "name": "update_mines_left",
+    "prototype": "void update_mines_left(Sub * sub)",
+    "raw_file": "reconstructed/raw/00018134_update_mines_left.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018154",
+    "name": "draw_sky",
+    "prototype": "void draw_sky(void)",
+    "raw_file": "reconstructed/raw/00018154_draw_sky.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001829a",
+    "name": "alert",
+    "prototype": "void alert(char * text)",
+    "raw_file": "reconstructed/raw/0001829a_alert.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000182e6",
+    "name": "init_sin_table",
+    "prototype": "void init_sin_table(void)",
+    "raw_file": "reconstructed/raw/000182e6_init_sin_table.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000185be",
+    "name": "mission_tick",
+    "prototype": "void mission_tick(GameState * gs)",
+    "raw_file": "reconstructed/raw/000185be_mission_tick.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000189d2",
+    "name": "update_gauges",
+    "prototype": "void update_gauges(Sub * sub)",
+    "raw_file": "reconstructed/raw/000189d2_update_gauges.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018a80",
+    "name": "draw_dial_value",
+    "prototype": "void draw_dial_value(Dial * d)",
+    "raw_file": "reconstructed/raw/00018a80_draw_dial_value.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018ae6",
+    "name": "draw_dial_needle",
+    "prototype": "void draw_dial_needle(Dial * d)",
+    "raw_file": "reconstructed/raw/00018ae6_draw_dial_needle.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018bb8",
+    "name": "update_level_readout",
+    "prototype": "void update_level_readout(LevelGauge * g)",
+    "raw_file": "reconstructed/raw/00018bb8_update_level_readout.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018c22",
+    "name": "about_dialog",
+    "prototype": "void about_dialog(void)",
+    "raw_file": "reconstructed/raw/00018c22_about_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018c5c",
+    "name": "level_dialog",
+    "prototype": "int level_dialog(void)",
+    "raw_file": "reconstructed/raw/00018c5c_level_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00018eee",
+    "name": "target_book",
+    "prototype": "void target_book(void)",
+    "raw_file": "reconstructed/raw/00018eee_target_book.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00019346",
+    "name": "show_history",
+    "prototype": "void show_history(void)",
+    "raw_file": "reconstructed/raw/00019346_show_history.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001945e",
+    "name": "mission_time_alert",
+    "prototype": "void mission_time_alert(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001945e_mission_time_alert.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000195c2",
+    "name": "show_text_page",
+    "prototype": "int show_text_page(char * text)",
+    "raw_file": "reconstructed/raw/000195c2_show_text_page.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001972c",
+    "name": "ask_date",
+    "prototype": "void ask_date(void)",
+    "raw_file": "reconstructed/raw/0001972c_ask_date.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00019af4",
+    "name": "parse_number",
+    "prototype": "int parse_number(char * s)",
+    "raw_file": "reconstructed/raw/00019af4_parse_number.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00019b54",
+    "name": "sub_settings_dialog",
+    "prototype": "void sub_settings_dialog(void)",
+    "raw_file": "reconstructed/raw/00019b54_sub_settings_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00019f52",
+    "name": "ship_settings_dialog",
+    "prototype": "void ship_settings_dialog(void)",
+    "raw_file": "reconstructed/raw/00019f52_ship_settings_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001a366",
+    "name": "loadout_dialog",
+    "prototype": "void loadout_dialog(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001a366_loadout_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001a5b8",
+    "name": "island_at",
+    "prototype": "Terrain island_at(int x, int y)",
+    "raw_file": "reconstructed/raw/0001a5b8_island_at.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001a662",
+    "name": "draw_patrol_chart",
+    "prototype": "void draw_patrol_chart(void)",
+    "raw_file": "reconstructed/raw/0001a662_draw_patrol_chart.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001b01e",
+    "name": "draw_quadrant_chart",
+    "prototype": "void draw_quadrant_chart(int quadrant)",
+    "raw_file": "reconstructed/raw/0001b01e_draw_quadrant_chart.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001b7e4",
+    "name": "redraw_all",
+    "prototype": "void redraw_all(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001b7e4_redraw_all.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001b8bc",
+    "name": "redraw_port",
+    "prototype": "void redraw_port(GrafPort * port, GameState * gs)",
+    "raw_file": "reconstructed/raw/0001b8bc_redraw_port.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001bc72",
+    "name": "save_load_dialog",
+    "prototype": "char save_load_dialog(GameState * gs, int slot)",
+    "raw_file": "reconstructed/raw/0001bc72_save_load_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001bcf4",
+    "name": "quit_dialog",
+    "prototype": "void quit_dialog(void)",
+    "raw_file": "reconstructed/raw/0001bcf4_quit_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001bd76",
+    "name": "load_game_dialog",
+    "prototype": "char load_game_dialog(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001bd76_load_game_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001bde6",
+    "name": "save_game",
+    "prototype": "void save_game(GameState * gs, int slot)",
+    "raw_file": "reconstructed/raw/0001bde6_save_game.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001beec",
+    "name": "load_game",
+    "prototype": "void load_game(GameState * gs, int slot)",
+    "raw_file": "reconstructed/raw/0001beec_load_game.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001c2ae",
+    "name": "show_sub_lost",
+    "prototype": "void show_sub_lost(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001c2ae_show_sub_lost.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001c468",
+    "name": "ship_hit",
+    "prototype": "void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * gs, HitResult kind)",
+    "raw_file": "reconstructed/raw/0001c468_ship_hit.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001d004",
+    "name": "init_island_chart_rects",
+    "prototype": "void init_island_chart_rects(void)",
+    "raw_file": "reconstructed/raw/0001d004_init_island_chart_rects.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001d21c",
+    "name": "init_tables",
+    "prototype": "void init_tables(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001d21c_init_tables.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001db98",
+    "name": "init_tender",
+    "prototype": "void init_tender(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001db98_init_tender.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001dc4e",
+    "name": "init_menus",
+    "prototype": "void init_menus(void)",
+    "raw_file": "reconstructed/raw/0001dc4e_init_menus.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001e1ca",
+    "name": "load_pictures",
+    "prototype": "void load_pictures(void)",
+    "raw_file": "reconstructed/raw/0001e1ca_load_pictures.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001e64a",
+    "name": "copy_pictures",
+    "prototype": "void copy_pictures(void)",
+    "raw_file": "reconstructed/raw/0001e64a_copy_pictures.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001e858",
+    "name": "copy_picture",
+    "prototype": "void copy_picture(Picture * dst, Picture * src)",
+    "raw_file": "reconstructed/raw/0001e858_copy_picture.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001e8d6",
+    "name": "open_and_read",
+    "prototype": "void open_and_read(int * fd, char * name, void * * buf, uint n)",
+    "raw_file": "reconstructed/raw/0001e8d6_open_and_read.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001e91e",
+    "name": "unpack_picture",
+    "prototype": "void unpack_picture(char * * cursor, Picture * pic)",
+    "raw_file": "reconstructed/raw/0001e91e_unpack_picture.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001ea76",
+    "name": "close_and_free",
+    "prototype": "void close_and_free(int fd, void * buf)",
+    "raw_file": "reconstructed/raw/0001ea76_close_and_free.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001ea96",
+    "name": "init_dialog_states",
+    "prototype": "void init_dialog_states(void)",
+    "raw_file": "reconstructed/raw/0001ea96_init_dialog_states.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001ef6a",
+    "name": "stub_a",
+    "prototype": "int stub_a(void)",
+    "raw_file": "reconstructed/raw/0001ef6a_stub_a.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001ef6c",
+    "name": "stub_b",
+    "prototype": "void stub_b(void)",
+    "raw_file": "reconstructed/raw/0001ef6c_stub_b.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001ef6e",
+    "name": "swap_stub",
+    "prototype": "void swap_stub(void)",
+    "raw_file": "reconstructed/raw/0001ef6e_swap_stub.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001ef70",
+    "name": "do_content_click",
+    "prototype": "void do_content_click(GrafPort * window, GameState * gs, EventRecord * ev)",
+    "raw_file": "reconstructed/raw/0001ef70_do_content_click.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001f1dc",
+    "name": "click_control_panel",
+    "prototype": "void click_control_panel(GameState * gs, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f1dc_click_control_panel.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001f2b0",
+    "name": "fire_tubes",
+    "prototype": "void fire_tubes(Sub * sub, Point * mouse)",
+    "raw_file": "reconstructed/raw/0001f2b0_fire_tubes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001f4cc",
+    "name": "click_panel_hotspot",
+    "prototype": "void click_panel_hotspot(GameState * gs, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f4cc_click_panel_hotspot.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001f670",
+    "name": "click_power_buttons",
+    "prototype": "void click_power_buttons(Sub * sub, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f670_click_power_buttons.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001f772",
+    "name": "click_tube_panel",
+    "prototype": "void click_tube_panel(Sub * sub, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f772_click_tube_panel.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001f936",
+    "name": "click_rudder_planes",
+    "prototype": "void click_rudder_planes(Sub * sub, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f936_click_rudder_planes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001fa58",
+    "name": "click_slider",
+    "prototype": "void click_slider(Throttle * t, Point * pt)",
+    "raw_file": "reconstructed/raw/0001fa58_click_slider.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001fb28",
+    "name": "do_ctrl_key",
+    "prototype": "void do_ctrl_key(GameState * gs, long key)",
+    "raw_file": "reconstructed/raw/0001fb28_do_ctrl_key.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0001fcda",
+    "name": "do_key_command",
+    "prototype": "void do_key_command(GameState * gs, char key)",
+    "raw_file": "reconstructed/raw/0001fcda_do_key_command.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000205e8",
+    "name": "plot_sub_on_chart",
+    "prototype": "void plot_sub_on_chart(int x, int y)",
+    "raw_file": "reconstructed/raw/000205e8_plot_sub_on_chart.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00020774",
+    "name": "captains_log",
+    "prototype": "void captains_log(void)",
+    "raw_file": "reconstructed/raw/00020774_captains_log.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00020c20",
+    "name": "draw_log_frame",
+    "prototype": "void draw_log_frame(void)",
+    "raw_file": "reconstructed/raw/00020c20_draw_log_frame.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00020d0e",
+    "name": "growlers_flag",
+    "prototype": "void growlers_flag(void)",
+    "raw_file": "reconstructed/raw/00020d0e_growlers_flag.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00020f1c",
+    "name": "do_menu_command",
+    "prototype": "void do_menu_command(int menu_hit, GameState * gs)",
+    "raw_file": "reconstructed/raw/00020f1c_do_menu_command.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000213ea",
+    "name": "tender_resupply",
+    "prototype": "void tender_resupply(GameState * gs)",
+    "raw_file": "reconstructed/raw/000213ea_tender_resupply.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00021610",
+    "name": "xo_report",
+    "prototype": "void xo_report(GameState * gs)",
+    "raw_file": "reconstructed/raw/00021610_xo_report.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00021aac",
+    "name": "sonar_report",
+    "prototype": "void sonar_report(GameState * gs)",
+    "raw_file": "reconstructed/raw/00021aac_sonar_report.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00021f4c",
+    "name": "extra_missions_dialog",
+    "prototype": "void extra_missions_dialog(GameState * gs)",
+    "raw_file": "reconstructed/raw/00021f4c_extra_missions_dialog.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00021fce",
+    "name": "start_mission",
+    "prototype": "void start_mission(GameState * gs, int mission)",
+    "raw_file": "reconstructed/raw/00021fce_start_mission.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022188",
+    "name": "radio_message",
+    "prototype": "int radio_message(char * text, char wrap, char morse)",
+    "raw_file": "reconstructed/raw/00022188_radio_message.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022244",
+    "name": "radio_message_page",
+    "prototype": "void radio_message_page(char * text, char wrap, char morse)",
+    "raw_file": "reconstructed/raw/00022244_radio_message_page.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000223be",
+    "name": "radio_message_box",
+    "prototype": "void radio_message_box(char * text, char morse)",
+    "raw_file": "reconstructed/raw/000223be_radio_message_box.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000224ae",
+    "name": "morse_char",
+    "prototype": "void morse_char(char c)",
+    "raw_file": "reconstructed/raw/000224ae_morse_char.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000225be",
+    "name": "get_bits",
+    "prototype": "uint get_bits(int value, int high_bit, uint count)",
+    "raw_file": "reconstructed/raw/000225be_get_bits.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000225e6",
+    "name": "read_mission_header",
+    "prototype": "void read_mission_header(MissionHeader * hdr, int mission)",
+    "raw_file": "reconstructed/raw/000225e6_read_mission_header.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022650",
+    "name": "load_mission",
+    "prototype": "void load_mission(MissionHeader * hdr, ShipSlot * ships, int mission)",
+    "raw_file": "reconstructed/raw/00022650_load_mission.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000226d4",
+    "name": "assign_ship_name",
+    "prototype": "void assign_ship_name(ShipSlot * ship)",
+    "raw_file": "reconstructed/raw/000226d4_assign_ship_name.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002277c",
+    "name": "release_names",
+    "prototype": "void release_names(void)",
+    "raw_file": "reconstructed/raw/0002277c_release_names.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000227b4",
+    "name": "class_of_shiplist_index",
+    "prototype": "ShipClass class_of_shiplist_index(ShipName index)",
+    "raw_file": "reconstructed/raw/000227b4_class_of_shiplist_index.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002282a",
+    "name": "read_ship_slot",
+    "prototype": "void read_ship_slot(ShipSlot * ship, int mission, int slot)",
+    "raw_file": "reconstructed/raw/0002282a_read_ship_slot.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000228b6",
+    "name": "radio_for_help",
+    "prototype": "void radio_for_help(GameState * gs)",
+    "raw_file": "reconstructed/raw/000228b6_radio_for_help.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000228f2",
+    "name": "mission_complete",
+    "prototype": "void mission_complete(GameState * gs)",
+    "raw_file": "reconstructed/raw/000228f2_mission_complete.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022990",
+    "name": "morse_dot",
+    "prototype": "void morse_dot(void)",
+    "raw_file": "reconstructed/raw/00022990_morse_dot.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022a0c",
+    "name": "morse_dash",
+    "prototype": "void morse_dash(void)",
+    "raw_file": "reconstructed/raw/00022a0c_morse_dash.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022a86",
+    "name": "play_sound",
+    "prototype": "void play_sound(char * ym_registers)",
+    "raw_file": "reconstructed/raw/00022a86_play_sound.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022ad0",
+    "name": "periscope_scan",
+    "prototype": "void periscope_scan(GameState * gs)",
+    "raw_file": "reconstructed/raw/00022ad0_periscope_scan.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00022d68",
+    "name": "periscope_islands",
+    "prototype": "void periscope_islands(GameState * gs)",
+    "raw_file": "reconstructed/raw/00022d68_periscope_islands.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002300e",
+    "name": "sort_by_distance",
+    "prototype": "void sort_by_distance(void)",
+    "raw_file": "reconstructed/raw/0002300e_sort_by_distance.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002310a",
+    "name": "draw_periscope_view",
+    "prototype": "void draw_periscope_view(GameState * gs)",
+    "raw_file": "reconstructed/raw/0002310a_draw_periscope_view.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002361a",
+    "name": "draw_view_mask_1",
+    "prototype": "void draw_view_mask_1(void)",
+    "raw_file": "reconstructed/raw/0002361a_draw_view_mask_1.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00023c7c",
+    "name": "draw_view_mask_2",
+    "prototype": "void draw_view_mask_2(void)",
+    "raw_file": "reconstructed/raw/00023c7c_draw_view_mask_2.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000242f8",
+    "name": "draw_view_mask_3",
+    "prototype": "void draw_view_mask_3(void)",
+    "raw_file": "reconstructed/raw/000242f8_draw_view_mask_3.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002499c",
+    "name": "draw_view_mask_4",
+    "prototype": "void draw_view_mask_4(void)",
+    "raw_file": "reconstructed/raw/0002499c_draw_view_mask_4.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000250d6",
+    "name": "_main",
+    "prototype": "void _main(char * line)",
+    "raw_file": "reconstructed/raw/000250d6__main.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000252b2",
+    "name": "puts",
+    "prototype": "int puts(char * s)",
+    "raw_file": "reconstructed/raw/000252b2_puts.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025344",
+    "name": "fputs",
+    "prototype": "int fputs(char * s, FILE * fp)",
+    "raw_file": "reconstructed/raw/00025344_fputs.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002539e",
+    "name": "setbuf",
+    "prototype": "int setbuf(FILE * fp, char * buf)",
+    "raw_file": "reconstructed/raw/0002539e_setbuf.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000253ee",
+    "name": "exit",
+    "prototype": "void exit(int code)",
+    "raw_file": "reconstructed/raw/000253ee_exit.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025456",
+    "name": "fopen",
+    "prototype": "FILE * fopen(char * name, char * mode)",
+    "raw_file": "reconstructed/raw/00025456_fopen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000254a8",
+    "name": "freopen",
+    "prototype": "FILE * freopen(char * name, char * mode, FILE * fp)",
+    "raw_file": "reconstructed/raw/000254a8_freopen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000256b4",
+    "name": "fclose",
+    "prototype": "int fclose(FILE * fp)",
+    "raw_file": "reconstructed/raw/000256b4_fclose.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025722",
+    "name": "setnbf",
+    "prototype": "int setnbf(FILE * fp)",
+    "raw_file": "reconstructed/raw/00025722_setnbf.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002578e",
+    "name": "malloc",
+    "prototype": "void * malloc(uint size)",
+    "raw_file": "reconstructed/raw/0002578e_malloc.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000257d4",
+    "name": "calloc",
+    "prototype": "void * calloc(uint count, uint size)",
+    "raw_file": "reconstructed/raw/000257d4_calloc.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002581a",
+    "name": "free",
+    "prototype": "void free(void * p)",
+    "raw_file": "reconstructed/raw/0002581a_free.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025842",
+    "name": "_filbf",
+    "prototype": "int _filbf(FILE * fp)",
+    "raw_file": "reconstructed/raw/00025842__filbf.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025964",
+    "name": "_flsbf",
+    "prototype": "int _flsbf(int c, FILE * fp)",
+    "raw_file": "reconstructed/raw/00025964__flsbf.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025bc2",
+    "name": "_getbuf",
+    "prototype": "int _getbuf(FILE * fp)",
+    "raw_file": "reconstructed/raw/00025bc2__getbuf.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025c32",
+    "name": "rstmem",
+    "prototype": "int rstmem(void)",
+    "raw_file": "reconstructed/raw/00025c32_rstmem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025c6a",
+    "name": "allmem",
+    "prototype": "int allmem(void)",
+    "raw_file": "reconstructed/raw/00025c6a_allmem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025c72",
+    "name": "bldmem",
+    "prototype": "int bldmem(int blocks)",
+    "raw_file": "reconstructed/raw/00025c72_bldmem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025cfa",
+    "name": "sizmem",
+    "prototype": "long sizmem(void)",
+    "raw_file": "reconstructed/raw/00025cfa_sizmem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025d0a",
+    "name": "getml",
+    "prototype": "void * getml(long size)",
+    "raw_file": "reconstructed/raw/00025d0a_getml.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025d20",
+    "name": "_getml",
+    "prototype": "void * _getml(long size)",
+    "raw_file": "reconstructed/raw/00025d20__getml.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025e12",
+    "name": "rlsml",
+    "prototype": "int rlsml(void * p, long size)",
+    "raw_file": "reconstructed/raw/00025e12_rlsml.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025e2c",
+    "name": "_rlsml",
+    "prototype": "int _rlsml(void * p, long size)",
+    "raw_file": "reconstructed/raw/00025e2c__rlsml.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025f82",
+    "name": "chkufb",
+    "prototype": "UFB * chkufb(int fd)",
+    "raw_file": "reconstructed/raw/00025f82_chkufb.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00025fd8",
+    "name": "open",
+    "prototype": "int open(char * name, OpenFlags mode, ...)",
+    "raw_file": "reconstructed/raw/00025fd8_open.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026234",
+    "name": "creat",
+    "prototype": "int creat(char * name, int mode)",
+    "raw_file": "reconstructed/raw/00026234_creat.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026266",
+    "name": "read",
+    "prototype": "int read(int fd, char * buf, uint n)",
+    "raw_file": "reconstructed/raw/00026266_read.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026394",
+    "name": "write",
+    "prototype": "int write(int fd, char * buf, uint n)",
+    "raw_file": "reconstructed/raw/00026394_write.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026558",
+    "name": "lseek",
+    "prototype": "long lseek(int fd, long offset, SeekWhence whence)",
+    "raw_file": "reconstructed/raw/00026558_lseek.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002662c",
+    "name": "close",
+    "prototype": "int close(int fd)",
+    "raw_file": "reconstructed/raw/0002662c_close.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026678",
+    "name": "unlink",
+    "prototype": "int unlink(char * name)",
+    "raw_file": "reconstructed/raw/00026678_unlink.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002669c",
+    "name": "remove",
+    "prototype": "int remove(char * name)",
+    "raw_file": "reconstructed/raw/0002669c_remove.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000266ae",
+    "name": "_exit",
+    "prototype": "void _exit(int code)",
+    "raw_file": "reconstructed/raw/000266ae__exit.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000266c6",
+    "name": "lsbrk",
+    "prototype": "void * lsbrk(long size)",
+    "raw_file": "reconstructed/raw/000266c6_lsbrk.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000266f8",
+    "name": "sbrk",
+    "prototype": "void * sbrk(uint size)",
+    "raw_file": "reconstructed/raw/000266f8_sbrk.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002671c",
+    "name": "rbrk",
+    "prototype": "int rbrk(void)",
+    "raw_file": "reconstructed/raw/0002671c_rbrk.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002675e",
+    "name": "dopen",
+    "prototype": "DFILE * dopen(char * name, int mode)",
+    "raw_file": "reconstructed/raw/0002675e_dopen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026918",
+    "name": "dcreat",
+    "prototype": "DFILE * dcreat(char * name)",
+    "raw_file": "reconstructed/raw/00026918_dcreat.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002697e",
+    "name": "dclose",
+    "prototype": "int dclose(DFILE * fh)",
+    "raw_file": "reconstructed/raw/0002697e_dclose.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000269e0",
+    "name": "ddelete",
+    "prototype": "int ddelete(char * name)",
+    "raw_file": "reconstructed/raw/000269e0_ddelete.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026a1e",
+    "name": "dread",
+    "prototype": "int dread(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026a1e_dread.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026a5e",
+    "name": "dwrite",
+    "prototype": "int dwrite(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026a5e_dwrite.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026aa2",
+    "name": "dseek",
+    "prototype": "long dseek(DFILE * fh, long offset, int mode)",
+    "raw_file": "reconstructed/raw/00026aa2_dseek.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026b06",
+    "name": "_file_io",
+    "prototype": "long _file_io(DFILE * fh, char * buf, int n, int write)",
+    "raw_file": "reconstructed/raw/00026b06__file_io.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026b6e",
+    "name": "_aux_read",
+    "prototype": "int _aux_read(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026b6e__aux_read.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026b8c",
+    "name": "_aux_write",
+    "prototype": "int _aux_write(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026b8c__aux_write.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026bcc",
+    "name": "_lst_write",
+    "prototype": "int _lst_write(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026bcc__lst_write.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026c0c",
+    "name": "_conread",
+    "prototype": "int _conread(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026c0c__conread.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026cda",
+    "name": "_conwrite",
+    "prototype": "int _conwrite(DFILE * fh, char * buf, int n)",
+    "raw_file": "reconstructed/raw/00026cda__conwrite.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026d44",
+    "name": "_nil_io",
+    "prototype": "int _nil_io(DFILE * fh, char * buf, int n, int write)",
+    "raw_file": "reconstructed/raw/00026d44__nil_io.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026d5a",
+    "name": "_dalloc",
+    "prototype": "DFILE * _dalloc(void)",
+    "raw_file": "reconstructed/raw/00026d5a__dalloc.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026d96",
+    "name": "_dfree",
+    "prototype": "void _dfree(DFILE * fh)",
+    "raw_file": "reconstructed/raw/00026d96__dfree.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026da4",
+    "name": "toupper",
+    "prototype": "int toupper(int c)",
+    "raw_file": "reconstructed/raw/00026da4_toupper.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026dcc",
+    "name": "_chreqi",
+    "prototype": "int _chreqi(int a, int b)",
+    "raw_file": "reconstructed/raw/00026dcc__chreqi.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026e02",
+    "name": "_devmatch",
+    "prototype": "int _devmatch(char * names, char * name)",
+    "raw_file": "reconstructed/raw/00026e02__devmatch.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026efa",
+    "name": "strcat",
+    "prototype": "char * strcat(char * dst, char * src)",
+    "raw_file": "reconstructed/raw/00026efa_strcat.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026f34",
+    "name": "strncat",
+    "prototype": "char * strncat(char * dst, char * src, int n)",
+    "raw_file": "reconstructed/raw/00026f34_strncat.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026f82",
+    "name": "gemdosw",
+    "prototype": "long gemdosw(GEMDOS_FN fn, int nwords, ...)",
+    "raw_file": "reconstructed/raw/00026f82_gemdosw.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00026fca",
+    "name": "gemdos",
+    "prototype": "long gemdos(GEMDOS_FN fn, ...)",
+    "raw_file": "reconstructed/raw/00026fca_gemdos.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027018",
+    "name": "bios",
+    "prototype": "long bios(BIOS_FN fn, ...)",
+    "raw_file": "reconstructed/raw/00027018_bios.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027066",
+    "name": "xbios",
+    "prototype": "long xbios(XBIOS_FN fn, ...)",
+    "raw_file": "reconstructed/raw/00027066_xbios.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000270b6",
+    "name": "movmem",
+    "prototype": "void movmem(char * src, char * dst, int n)",
+    "raw_file": "reconstructed/raw/000270b6_movmem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000270de",
+    "name": "setmem",
+    "prototype": "void setmem(char * p, int n, int c)",
+    "raw_file": "reconstructed/raw/000270de_setmem.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000270f6",
+    "name": "ldiv",
+    "prototype": "int ldiv(int a, int b)",
+    "raw_file": "reconstructed/raw/000270f6_ldiv.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002713a",
+    "name": "lmul",
+    "prototype": "int lmul(int a, int b)",
+    "raw_file": "reconstructed/raw/0002713a_lmul.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002717e",
+    "name": "ulmul",
+    "prototype": "uint ulmul(int a, int b)",
+    "raw_file": "reconstructed/raw/0002717e_ulmul.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000271ae",
+    "name": "strcpy",
+    "prototype": "char * strcpy(char * dst, char * src)",
+    "raw_file": "reconstructed/raw/000271ae_strcpy.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000271d8",
+    "name": "strncpy",
+    "prototype": "char * strncpy(char * dst, char * src, int n)",
+    "raw_file": "reconstructed/raw/000271d8_strncpy.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027216",
+    "name": "strcmp",
+    "prototype": "int strcmp(char * a, char * b)",
+    "raw_file": "reconstructed/raw/00027216_strcmp.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002725a",
+    "name": "strlen",
+    "prototype": "int strlen(char * s)",
+    "raw_file": "reconstructed/raw/0002725a_strlen.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002727e",
+    "name": "v_opnvwk",
+    "prototype": "void v_opnvwk(short * work_in, short * handle, short * work_out)",
+    "raw_file": "reconstructed/raw/0002727e_v_opnvwk.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000272ea",
+    "name": "v_clsvwk",
+    "prototype": "void v_clsvwk(int handle)",
+    "raw_file": "reconstructed/raw/000272ea_v_clsvwk.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002730e",
+    "name": "v_clrwk",
+    "prototype": "void v_clrwk(int handle)",
+    "raw_file": "reconstructed/raw/0002730e_v_clrwk.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027332",
+    "name": "vst_load_fonts",
+    "prototype": "int vst_load_fonts(int handle, int select)",
+    "raw_file": "reconstructed/raw/00027332_vst_load_fonts.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027362",
+    "name": "vst_unload_fonts",
+    "prototype": "void vst_unload_fonts(int handle, int select)",
+    "raw_file": "reconstructed/raw/00027362_vst_unload_fonts.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002738e",
+    "name": "vs_clip",
+    "prototype": "void vs_clip(int handle, int clip_flag, short * pxyarray)",
+    "raw_file": "reconstructed/raw/0002738e_vs_clip.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000273d2",
+    "name": "v_pline",
+    "prototype": "void v_pline(int handle, int count, short * pxyarray)",
+    "raw_file": "reconstructed/raw/000273d2_v_pline.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002740c",
+    "name": "v_pmarker",
+    "prototype": "void v_pmarker(int handle, int count, short * pxyarray)",
+    "raw_file": "reconstructed/raw/0002740c_v_pmarker.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027446",
+    "name": "v_gtext",
+    "prototype": "void v_gtext(int handle, int x, int y, char * string)",
+    "raw_file": "reconstructed/raw/00027446_v_gtext.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002749a",
+    "name": "v_fillarea",
+    "prototype": "void v_fillarea(int handle, int count, short * pxyarray)",
+    "raw_file": "reconstructed/raw/0002749a_v_fillarea.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000274d4",
+    "name": "v_cellarray",
+    "prototype": "void v_cellarray(int handle, short * pxyarray, int row_length, int el_used, int num_rows, int wrt_mode, short * colarray)",
+    "raw_file": "reconstructed/raw/000274d4_v_cellarray.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002753a",
+    "name": "v_contourfill",
+    "prototype": "void v_contourfill(int handle, int x, int y, int index)",
+    "raw_file": "reconstructed/raw/0002753a_v_contourfill.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027574",
+    "name": "vr_recfl",
+    "prototype": "void vr_recfl(int handle, short * pxyarray)",
+    "raw_file": "reconstructed/raw/00027574_vr_recfl.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000275ae",
+    "name": "v_bar",
+    "prototype": "void v_bar(int handle, short * pxyarray)",
+    "raw_file": "reconstructed/raw/000275ae_v_bar.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000275ee",
+    "name": "v_arc",
+    "prototype": "void v_arc(int handle, int x, int y, int radius, int begang, int endang)",
+    "raw_file": "reconstructed/raw/000275ee_v_arc.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002764e",
+    "name": "v_pieslice",
+    "prototype": "void v_pieslice(int handle, int x, int y, int radius, int begang, int endang)",
+    "raw_file": "reconstructed/raw/0002764e_v_pieslice.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000276ae",
+    "name": "v_circle",
+    "prototype": "void v_circle(int handle, int x, int y, int radius)",
+    "raw_file": "reconstructed/raw/000276ae_v_circle.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000276f8",
+    "name": "v_ellarc",
+    "prototype": "void v_ellarc(int handle, int x, int y, int xradius, int yradius, int begang, int endang)",
+    "raw_file": "reconstructed/raw/000276f8_v_ellarc.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002774a",
+    "name": "v_ellpie",
+    "prototype": "void v_ellpie(int handle, int x, int y, int xradius, int yradius, int begang, int endang)",
+    "raw_file": "reconstructed/raw/0002774a_v_ellpie.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002779c",
+    "name": "v_ellipse",
+    "prototype": "void v_ellipse(int handle, int x, int y, int xradius, int yradius)",
+    "raw_file": "reconstructed/raw/0002779c_v_ellipse.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000277e0",
+    "name": "v_rbox",
+    "prototype": "void v_rbox(int handle, short * pxyarray)",
+    "raw_file": "reconstructed/raw/000277e0_v_rbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027820",
+    "name": "v_rfbox",
+    "prototype": "void v_rfbox(int handle, short * pxyarray)",
+    "raw_file": "reconstructed/raw/00027820_v_rfbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027860",
+    "name": "v_justified",
+    "prototype": "void v_justified(int handle, int x, int y, char * string, int length, int word_space, int char_space)",
+    "raw_file": "reconstructed/raw/00027860_v_justified.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000278d2",
+    "name": "vswr_mode",
+    "prototype": "int vswr_mode(int handle, VDI_WRMODE mode)",
+    "raw_file": "reconstructed/raw/000278d2_vswr_mode.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027902",
+    "name": "vs_color",
+    "prototype": "void vs_color(int handle, int index, short * rgb_in)",
+    "raw_file": "reconstructed/raw/00027902_vs_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027948",
+    "name": "vsl_type",
+    "prototype": "int vsl_type(int handle, VDI_LINE_STYLE style)",
+    "raw_file": "reconstructed/raw/00027948_vsl_type.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027978",
+    "name": "vsl_udsty",
+    "prototype": "void vsl_udsty(int handle, int pattern)",
+    "raw_file": "reconstructed/raw/00027978_vsl_udsty.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000279a4",
+    "name": "vsl_width",
+    "prototype": "int vsl_width(int handle, int width)",
+    "raw_file": "reconstructed/raw/000279a4_vsl_width.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000279d8",
+    "name": "vsl_color",
+    "prototype": "int vsl_color(int handle, GameColor color_index)",
+    "raw_file": "reconstructed/raw/000279d8_vsl_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027a08",
+    "name": "vsl_ends",
+    "prototype": "void vsl_ends(int handle, int beg_style, int end_style)",
+    "raw_file": "reconstructed/raw/00027a08_vsl_ends.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027a3a",
+    "name": "vsm_type",
+    "prototype": "int vsm_type(int handle, int symbol)",
+    "raw_file": "reconstructed/raw/00027a3a_vsm_type.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027a6a",
+    "name": "vsm_height",
+    "prototype": "int vsm_height(int handle, int height)",
+    "raw_file": "reconstructed/raw/00027a6a_vsm_height.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027a9a",
+    "name": "vsm_color",
+    "prototype": "int vsm_color(int handle, GameColor color_index)",
+    "raw_file": "reconstructed/raw/00027a9a_vsm_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027aca",
+    "name": "vst_height",
+    "prototype": "void vst_height(int handle, int height, short * char_width, short * char_height, short * cell_width, short * cell_height)",
+    "raw_file": "reconstructed/raw/00027aca_vst_height.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027b20",
+    "name": "vst_point",
+    "prototype": "int vst_point(int handle, int point, short * char_width, short * char_height, short * cell_width, short * cell_height)",
+    "raw_file": "reconstructed/raw/00027b20_vst_point.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027b76",
+    "name": "vst_rotation",
+    "prototype": "int vst_rotation(int handle, int angle)",
+    "raw_file": "reconstructed/raw/00027b76_vst_rotation.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027ba6",
+    "name": "vst_font",
+    "prototype": "int vst_font(int handle, int font)",
+    "raw_file": "reconstructed/raw/00027ba6_vst_font.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027bd6",
+    "name": "vst_color",
+    "prototype": "int vst_color(int handle, GameColor color_index)",
+    "raw_file": "reconstructed/raw/00027bd6_vst_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027c06",
+    "name": "vst_effects",
+    "prototype": "int vst_effects(int handle, int effect)",
+    "raw_file": "reconstructed/raw/00027c06_vst_effects.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027c36",
+    "name": "vst_alignment",
+    "prototype": "void vst_alignment(int handle, int hor_in, int vert_in, short * hor_out, short * vert_out)",
+    "raw_file": "reconstructed/raw/00027c36_vst_alignment.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027c7e",
+    "name": "vsf_interior",
+    "prototype": "int vsf_interior(int handle, VDI_INTERIOR style)",
+    "raw_file": "reconstructed/raw/00027c7e_vsf_interior.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027cae",
+    "name": "vsf_style",
+    "prototype": "int vsf_style(int handle, VDI_FILL_STYLE style_index)",
+    "raw_file": "reconstructed/raw/00027cae_vsf_style.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027cde",
+    "name": "vsf_color",
+    "prototype": "int vsf_color(int handle, GameColor color_index)",
+    "raw_file": "reconstructed/raw/00027cde_vsf_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027d0e",
+    "name": "vsf_perimeter",
+    "prototype": "int vsf_perimeter(int handle, int per_vis)",
+    "raw_file": "reconstructed/raw/00027d0e_vsf_perimeter.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027d3e",
+    "name": "vsf_udpat",
+    "prototype": "void vsf_udpat(int handle, short * pfill_pat, int planes)",
+    "raw_file": "reconstructed/raw/00027d3e_vsf_udpat.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027d7e",
+    "name": "vro_cpyfm",
+    "prototype": "void vro_cpyfm(int handle, VDI_LOGIC_OP wr_mode, short * pxyarray, MFDB * psrcMFDB, MFDB * pdesMFDB)",
+    "raw_file": "reconstructed/raw/00027d7e_vro_cpyfm.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027dcc",
+    "name": "vrt_cpyfm",
+    "prototype": "void vrt_cpyfm(int handle, int wr_mode, short * pxyarray, MFDB * psrcMFDB, MFDB * pdesMFDB, short * color_index)",
+    "raw_file": "reconstructed/raw/00027dcc_vrt_cpyfm.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027e34",
+    "name": "vr_trnfm",
+    "prototype": "void vr_trnfm(int handle, MFDB * psrcMFDB, MFDB * pdesMFDB)",
+    "raw_file": "reconstructed/raw/00027e34_vr_trnfm.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027e64",
+    "name": "v_get_pixel",
+    "prototype": "void v_get_pixel(int handle, int x, int y, short * pel, short * index)",
+    "raw_file": "reconstructed/raw/00027e64_v_get_pixel.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027eae",
+    "name": "vsc_form",
+    "prototype": "void vsc_form(int handle, short * pcur_form)",
+    "raw_file": "reconstructed/raw/00027eae_vsc_form.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027ee8",
+    "name": "vex_timv",
+    "prototype": "void vex_timv(int handle, void * tim_addr, void * * otim_addr, short * tim_conv)",
+    "raw_file": "reconstructed/raw/00027ee8_vex_timv.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027f28",
+    "name": "v_show_c",
+    "prototype": "void v_show_c(int handle, int reset)",
+    "raw_file": "reconstructed/raw/00027f28_v_show_c.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027f54",
+    "name": "v_hide_c",
+    "prototype": "void v_hide_c(int handle)",
+    "raw_file": "reconstructed/raw/00027f54_v_hide_c.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027f78",
+    "name": "vq_mouse",
+    "prototype": "void vq_mouse(int handle, short * pstatus, short * x, short * y)",
+    "raw_file": "reconstructed/raw/00027f78_vq_mouse.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027fba",
+    "name": "vex_butv",
+    "prototype": "void vex_butv(int handle, void * pusrcode, void * * psavcode)",
+    "raw_file": "reconstructed/raw/00027fba_vex_butv.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00027ff2",
+    "name": "vex_motv",
+    "prototype": "void vex_motv(int handle, void * pusrcode, void * * psavcode)",
+    "raw_file": "reconstructed/raw/00027ff2_vex_motv.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002802a",
+    "name": "vex_curv",
+    "prototype": "void vex_curv(int handle, void * pusrcode, void * * psavcode)",
+    "raw_file": "reconstructed/raw/0002802a_vex_curv.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028062",
+    "name": "vq_key_s",
+    "prototype": "void vq_key_s(int handle, short * pstatus)",
+    "raw_file": "reconstructed/raw/00028062_vq_key_s.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028096",
+    "name": "vq_extnd",
+    "prototype": "void vq_extnd(int handle, int owflag, short * work_out)",
+    "raw_file": "reconstructed/raw/00028096_vq_extnd.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000280f0",
+    "name": "vq_color",
+    "prototype": "int vq_color(int handle, int color_index, int set_flag, short * rgb)",
+    "raw_file": "reconstructed/raw/000280f0_vq_color.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028136",
+    "name": "vql_attributes",
+    "prototype": "void vql_attributes(int handle, short * attrib)",
+    "raw_file": "reconstructed/raw/00028136_vql_attributes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028188",
+    "name": "vqm_attributes",
+    "prototype": "void vqm_attributes(int handle, short * attrib)",
+    "raw_file": "reconstructed/raw/00028188_vqm_attributes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000281da",
+    "name": "vqf_attributes",
+    "prototype": "void vqf_attributes(int handle, short * attrib)",
+    "raw_file": "reconstructed/raw/000281da_vqf_attributes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028212",
+    "name": "vqt_attributes",
+    "prototype": "void vqt_attributes(int handle, short * attrib)",
+    "raw_file": "reconstructed/raw/00028212_vqt_attributes.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028264",
+    "name": "vqt_extent",
+    "prototype": "void vqt_extent(int handle, char * string, short * extent)",
+    "raw_file": "reconstructed/raw/00028264_vqt_extent.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000282b6",
+    "name": "vqt_width",
+    "prototype": "int vqt_width(int handle, int character, short * cell_width, short * left_delta, short * right_delta)",
+    "raw_file": "reconstructed/raw/000282b6_vqt_width.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028304",
+    "name": "vqt_name",
+    "prototype": "int vqt_name(int handle, int element_num, char * name)",
+    "raw_file": "reconstructed/raw/00028304_vqt_name.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028354",
+    "name": "vq_cellarray",
+    "prototype": "void vq_cellarray(int handle, short * pxyarray, int row_len, int num_rows, short * el_used, short * rows_used, short * status, short * colarray)",
+    "raw_file": "reconstructed/raw/00028354_vq_cellarray.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000283c0",
+    "name": "vqin_mode",
+    "prototype": "void vqin_mode(int handle, int dev_type, short * input_mode)",
+    "raw_file": "reconstructed/raw/000283c0_vqin_mode.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000283fa",
+    "name": "vqt_fontinfo",
+    "prototype": "void vqt_fontinfo(int handle, short * minADE, short * maxADE, short * distances, short * maxwidth, short * effects)",
+    "raw_file": "reconstructed/raw/000283fa_vqt_fontinfo.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002846a",
+    "name": "appl_init",
+    "prototype": "int appl_init(void)",
+    "raw_file": "reconstructed/raw/0002846a_appl_init.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028498",
+    "name": "appl_read",
+    "prototype": "int appl_read(int ap_rid, int ap_rlength, void * ap_rpbuff)",
+    "raw_file": "reconstructed/raw/00028498_appl_read.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000284dc",
+    "name": "appl_write",
+    "prototype": "int appl_write(int ap_wid, int ap_wlength, void * ap_wpbuff)",
+    "raw_file": "reconstructed/raw/000284dc_appl_write.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028520",
+    "name": "appl_find",
+    "prototype": "int appl_find(char * ap_fpname)",
+    "raw_file": "reconstructed/raw/00028520_appl_find.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028554",
+    "name": "appl_tplay",
+    "prototype": "int appl_tplay(void * ap_tpmem, int ap_tpnum, int ap_tpscale)",
+    "raw_file": "reconstructed/raw/00028554_appl_tplay.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028598",
+    "name": "appl_trecord",
+    "prototype": "int appl_trecord(void * ap_trmem, int ap_trcount)",
+    "raw_file": "reconstructed/raw/00028598_appl_trecord.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000285d6",
+    "name": "appl_exit",
+    "prototype": "int appl_exit(void)",
+    "raw_file": "reconstructed/raw/000285d6_appl_exit.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028606",
+    "name": "objc_add",
+    "prototype": "int objc_add(OBJECT * tree, int parent, int child)",
+    "raw_file": "reconstructed/raw/00028606_objc_add.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002864a",
+    "name": "objc_delete",
+    "prototype": "int objc_delete(OBJECT * tree, int delob)",
+    "raw_file": "reconstructed/raw/0002864a_objc_delete.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028688",
+    "name": "objc_draw",
+    "prototype": "int objc_draw(OBJECT * tree, int startob, int depth, int xclip, int yclip, int wclip, int hclip)",
+    "raw_file": "reconstructed/raw/00028688_objc_draw.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000286e4",
+    "name": "objc_find",
+    "prototype": "int objc_find(OBJECT * tree, int startob, int depth, int mx, int my)",
+    "raw_file": "reconstructed/raw/000286e4_objc_find.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028734",
+    "name": "objc_offset",
+    "prototype": "int objc_offset(OBJECT * tree, int obj, short * x, short * y)",
+    "raw_file": "reconstructed/raw/00028734_objc_offset.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028782",
+    "name": "objc_order",
+    "prototype": "int objc_order(OBJECT * tree, int obj, int newpos)",
+    "raw_file": "reconstructed/raw/00028782_objc_order.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000287c6",
+    "name": "objc_edit",
+    "prototype": "int objc_edit(OBJECT * tree, int obj, int inchar, short * idx, int kind)",
+    "raw_file": "reconstructed/raw/000287c6_objc_edit.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002881e",
+    "name": "objc_change",
+    "prototype": "int objc_change(OBJECT * tree, int obj, int resvd, int x, int y, int w, int h, int newstate, int redraw)",
+    "raw_file": "reconstructed/raw/0002881e_objc_change.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028886",
+    "name": "form_do",
+    "prototype": "int form_do(OBJECT * tree, int startob)",
+    "raw_file": "reconstructed/raw/00028886_form_do.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000288c4",
+    "name": "form_dial",
+    "prototype": "int form_dial(FMD_MODE flag, int xlittle, int ylittle, int wlittle, int hlittle, int xbig, int ybig, int wbig, int hbig)",
+    "raw_file": "reconstructed/raw/000288c4_form_dial.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002892c",
+    "name": "form_alert",
+    "prototype": "int form_alert(int defbutton, char * string)",
+    "raw_file": "reconstructed/raw/0002892c_form_alert.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x0002896a",
+    "name": "form_error",
+    "prototype": "int form_error(int errnum)",
+    "raw_file": "reconstructed/raw/0002896a_form_error.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000289a0",
+    "name": "form_center",
+    "prototype": "int form_center(OBJECT * tree, short * x, short * y, short * w, short * h)",
+    "raw_file": "reconstructed/raw/000289a0_form_center.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000289f6",
+    "name": "graf_rubberbox",
+    "prototype": "int graf_rubberbox(int x, int y, int minw, int minh, short * lastw, short * lasth)",
+    "raw_file": "reconstructed/raw/000289f6_graf_rubberbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028a4e",
+    "name": "graf_dragbox",
+    "prototype": "int graf_dragbox(int w, int h, int sx, int sy, int bx, int by, int bw, int bh, short * endx, short * endy)",
+    "raw_file": "reconstructed/raw/00028a4e_graf_dragbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028abe",
+    "name": "graf_movebox",
+    "prototype": "int graf_movebox(int w, int h, int sx, int sy, int dx, int dy)",
+    "raw_file": "reconstructed/raw/00028abe_graf_movebox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028b12",
+    "name": "graf_growbox",
+    "prototype": "int graf_growbox(int sx, int sy, int sw, int sh, int fx, int fy, int fw, int fh)",
+    "raw_file": "reconstructed/raw/00028b12_graf_growbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028b72",
+    "name": "graf_shrinkbox",
+    "prototype": "int graf_shrinkbox(int fx, int fy, int fw, int fh, int sx, int sy, int sw, int sh)",
+    "raw_file": "reconstructed/raw/00028b72_graf_shrinkbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028bd2",
+    "name": "graf_watchbox",
+    "prototype": "int graf_watchbox(OBJECT * tree, int obj, int instate, int outstate)",
+    "raw_file": "reconstructed/raw/00028bd2_graf_watchbox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028c1c",
+    "name": "graf_slidebox",
+    "prototype": "int graf_slidebox(OBJECT * tree, int parent, int obj, int isvert)",
+    "raw_file": "reconstructed/raw/00028c1c_graf_slidebox.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028c66",
+    "name": "graf_handle",
+    "prototype": "int graf_handle(short * wchar, short * hchar, short * wbox, short * hbox)",
+    "raw_file": "reconstructed/raw/00028c66_graf_handle.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028cb4",
+    "name": "graf_mouse",
+    "prototype": "int graf_mouse(GRAF_MOUSE_FORM form, MFORM * mform)",
+    "raw_file": "reconstructed/raw/00028cb4_graf_mouse.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028cf2",
+    "name": "graf_mkstate",
+    "prototype": "int graf_mkstate(short * mx, short * my, short * mstate, short * kstate)",
+    "raw_file": "reconstructed/raw/00028cf2_graf_mkstate.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028d42",
+    "name": "wind_create",
+    "prototype": "int wind_create(int kind, int x, int y, int w, int h)",
+    "raw_file": "reconstructed/raw/00028d42_wind_create.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028d90",
+    "name": "wind_open",
+    "prototype": "int wind_open(int handle, int x, int y, int w, int h)",
+    "raw_file": "reconstructed/raw/00028d90_wind_open.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028dde",
+    "name": "wind_close",
+    "prototype": "int wind_close(int handle)",
+    "raw_file": "reconstructed/raw/00028dde_wind_close.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028e14",
+    "name": "wind_delete",
+    "prototype": "int wind_delete(int handle)",
+    "raw_file": "reconstructed/raw/00028e14_wind_delete.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028e4a",
+    "name": "wind_get",
+    "prototype": "int wind_get(int handle, int field, short * w1, short * w2, short * w3, short * w4)",
+    "raw_file": "reconstructed/raw/00028e4a_wind_get.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028ea6",
+    "name": "wind_set",
+    "prototype": "int wind_set(int handle, int field, int w1, int w2, int w3, int w4)",
+    "raw_file": "reconstructed/raw/00028ea6_wind_set.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028efa",
+    "name": "wind_find",
+    "prototype": "int wind_find(int mx, int my)",
+    "raw_file": "reconstructed/raw/00028efa_wind_find.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028f36",
+    "name": "wind_update",
+    "prototype": "int wind_update(WIND_UPDATE_MODE flag)",
+    "raw_file": "reconstructed/raw/00028f36_wind_update.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028f6c",
+    "name": "wind_calc",
+    "prototype": "int wind_calc(int type, int kind, int x, int y, int w, int h, short * ox, short * oy, short * ow, short * oh)",
+    "raw_file": "reconstructed/raw/00028f6c_wind_calc.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00028fe2",
+    "name": "rsrc_load",
+    "prototype": "int rsrc_load(char * name)",
+    "raw_file": "reconstructed/raw/00028fe2_rsrc_load.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00029018",
+    "name": "rsrc_free",
+    "prototype": "int rsrc_free(void)",
+    "raw_file": "reconstructed/raw/00029018_rsrc_free.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00029046",
+    "name": "rsrc_gaddr",
+    "prototype": "int rsrc_gaddr(RSRC_TYPE type, int index, void * addr)",
+    "raw_file": "reconstructed/raw/00029046_rsrc_gaddr.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00029094",
+    "name": "rsrc_saddr",
+    "prototype": "int rsrc_saddr(RSRC_TYPE type, int index, void * addr)",
+    "raw_file": "reconstructed/raw/00029094_rsrc_saddr.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x000290d8",
+    "name": "rsrc_obfix",
+    "prototype": "int rsrc_obfix(OBJECT * tree, int obj)",
+    "raw_file": "reconstructed/raw/000290d8_rsrc_obfix.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00029116",
+    "name": "vdi",
+    "prototype": "short vdi(VDIPB * pb)",
+    "raw_file": "reconstructed/raw/00029116_vdi.json",
+    "decompiled": true
+  },
+  {
+    "address": "0x00029120",
+    "name": "aes",
+    "prototype": "short aes(AESPB * pb)",
+    "raw_file": "reconstructed/raw/00029120_aes.json",
+    "decompiled": true
+  }
+]

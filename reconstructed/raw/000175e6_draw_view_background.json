@@ -1,0 +1,18 @@
+{
+  "address": "0x175e6",
+  "decompiled": "\nvoid draw_view_background(GameState *gs)\n\n{\n  Rect r;\n  Sub *sub;\n  \n  if (g_map_mode == MAIN_SCREEN) {\n    xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n    sub = &gs->sub;\n    SetPort(port_view);\n    if (g_periscope_mode == VIEW_BRIDGE) {\n      draw_sky();\n      draw_sea();\n    }\n    else if (((sub->periscope).up == PERISCOPE_DOWN) || (g_status.damaged_systems[0] != 0)) {\n      SetRect(&r,0,0,639,64);\n      vswr_mode((int)vdi_handle,MD_REPLACE);\n      vsf_interior((int)vdi_handle,FIS_PATTERN);\n      vsf_style((int)vdi_handle,PAT_SHADE_4);\n      set_fill_color(COLOR_BLUE);\n      FillRect(&r,qd->gray);\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_1();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_2();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_3();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_4();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n    }\n    else {\n      draw_sky();\n      draw_sea();\n      draw_crosshair();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_1();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_2();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_3();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n      radar_update(gs);\n      SetPort(port_view);\n      xbios(Setscreen,(int)back_screen.fd_addr,-1,-1);\n      draw_view_mask_4();\n      xbios(Setscreen,(int)phys_screen,-1,-1);\n    }\n    xbios(Setscreen,(int)phys_screen,-1,-1);\n    copy_mfdb(&screen_mfdb,&back_screen,port_rects + 3);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_view_background",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

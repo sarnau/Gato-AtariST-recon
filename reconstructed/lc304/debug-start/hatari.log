@@ -1,0 +1,12 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/debug-start/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> b pc=$c5e0
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $c5e0
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/debug-start/C/AUTO'
+> r
+> history 24
+No history items to show.

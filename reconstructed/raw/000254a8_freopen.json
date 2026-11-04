@@ -1,0 +1,18 @@
+{
+  "address": "0x254a8",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n\nFILE * freopen(char *name,char *mode,FILE *fp)\n\n{\n  IoFlags flag;\n  OpenFlags OVar1;\n  bool no_update;\n  char *mp;\n  OpenFlags tmode;\n  int fd;\n  char mc;\n  \n  if (fp->_flag != _IO_NONE) {\n    fclose(fp);\n  }\n  tmode = _fmode;\n  mp = mode;\n  if (mode[1] == 'b') {\n    tmode = O_RAW;\n  }\n  else {\n    if (mode[1] != 'a') goto check_update;\n    tmode = O_RDONLY;\n  }\n  mp = mode + 1;\ncheck_update:\n  no_update = mp[1] != '+';\n  mc = *mode;\n  if (mc == 'w') {\n    if (no_update) {\n      OVar1 = O_WRONLY;\n    }\n    else {\n      OVar1 = O_RDWR;\n    }\n    fd = open(name,OVar1 | tmode | (O_TRUNC|O_CREAT),0x1a4);\n    if (fd == -1) {\n      return (FILE *)0x0;\n    }\n    if (no_update) {\n      flag = _IOWRT;\n    }\n    else {\n      flag = _IORW;\n    }\n  }\n  else if (mc == 'r') {\n    if (no_update) {\n      OVar1 = O_RDONLY;\n    }\n    else {\n      OVar1 = O_RDWR;\n    }\n    fd = open(name,OVar1 | tmode);\n    if (fd == -1) {\n      return (FILE *)0x0;\n    }\n    if (no_update) {\n      flag = _IOREAD;\n    }\n    else {\n      flag = _IORW;\n    }\n  }\n  else {\n    if (mc != 'a') {\n      return (FILE *)0x0;\n    }\n    if (no_update) {\n      OVar1 = O_WRONLY;\n    }\n    else {\n      OVar1 = O_RDWR;\n    }\n    fd = open(name,OVar1 | tmode | O_APPEND | O_CREAT,0x1a4);\n    if (fd == -1) {\n      return (FILE *)0x0;\n    }\n    lseek(fd,0,SEEK_END);\n    if (no_update) {\n      flag = _IOWRT;\n    }\n    else {\n      flag = _IORW;\n    }\n  }\n  if (_ufbs[fd].ufbtyp == D_DISK) {\n    fp->_base = (char *)0x0;\n  }\n  else {\n    flag = flag | _IONBF;\n    fp->_base = &fp->_cbuff;\n  }\n  fp->_file = (sbyte)fd;\n  fp->_ptr = fp->_base;\n  fp->_wcnt = 0;\n  fp->_rcnt = 0;\n  fp->_flag = flag;\n  return fp;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "freopen",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

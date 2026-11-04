@@ -1,0 +1,25 @@
+### --passes 400
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+passes dumped: original 403, rebuilt 404
+bytes that changed during the run (original): {'GameState': 103, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2}
+sub x,y (91500, 113941) -> (96554, 121264); heading 42 -> 29102; battery 996260 -> 674660; ship 1 x,y (151265, 107953) -> (178906, 112326)
+IDENTICAL: all 403 passes match byte for byte
+clock at the first passes (original, rebuilt): [(65578, 65578), (65620, 65620), (65662, 65662), (65704, 65704), (65746, 65746)]
+### --passes 400 --near 15000 --max-alerts 3 --set g_status+0x22:b=5 --set g_status+0x4:l=18000
+original: answered 4 stalls
+rebuilt: answered 4 stalls
+passes dumped: original 48, rebuilt 48
+bytes that changed during the run (original): {'GameState': 112, 'g_status': 11, 'g_condition': 1, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2}
+sub x,y (166265, 107946) -> (166674, 105244); heading 43 -> 2091; battery 996235 -> 974585; ship 1 x,y (151265, 107953) -> (165555, 105532)
+IDENTICAL: all 48 passes match byte for byte
+clock at the first passes (original, rebuilt): [(65577, 65577), (65618, 65618), (65659, 65659), (65701, 65701), (65742, 65742)]
+### --passes 400 --near 15000 --max-alerts 6 --set g_status+0x22:b=5 --set g_status+0x4:l=18000 --set GameState+0x3A4:l=9000
+original: answered 7 stalls
+rebuilt: answered 7 stalls
+passes dumped: original 279, rebuilt 279
+bytes that changed during the run (original): {'GameState': 108, 'g_status': 10, 'g_condition': 1, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2}
+sub x,y (166265, 107947) -> (181624, 108445); heading 42 -> 18438; battery 996260 -> 773860; ship 1 x,y (151265, 107953) -> (181645, 108172)
+IDENTICAL: all 279 passes match byte for byte
+clock at the first passes (original, rebuilt): [(65568, 65568), (65600, 65600), (65632, 65632), (65664, 65664), (65696, 65696)]
+### --passes 400 --max-alerts 10 --set g_status+0x21:b=10 --set g_status+0x22:b=9 --set GameState+0x3A4:l=32000

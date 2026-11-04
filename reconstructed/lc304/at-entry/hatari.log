@@ -1,0 +1,93 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/at-entry/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> history on 512
+Re-allocating & zeroing history due to type/limit change.
+History tracking enabled for CPU & DSP (max. 512 instructions).
+> b pc=$12596
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $12596
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/at-entry/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $12596
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/at-entry/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/at-entry/C/GATO/GATO.PRG' failed!
+
+CPU=$12596, VBL=601, FrameCycles=65516, HBL=128, LineCycles=492, DSP=N/A
+00012596 226f 0004                movea.l ($0004,a7) == $000f7ffc [00012496],a1
+WARN : Address Error writing at address $12515, PC=$c5e0 addr_e3=c5e0 op_e3=3930
+> r
+> r
+> d $12596-$12620
+> history 64
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f8 3206                     move.w d6,d1
+00fd28fa d8c0                     adda.w d0,a4
+00fd28fc c354                     and.w d1,(a4) == $000fdc96 [0000]
+00fd28fe 51cf ffd6                dbf.w d7,#$ffd6 == $00fd28d6 (F)
+00fd28d6 2849                     movea.l a1,a4
+00fd28d8 3a02                     move.w d2,d5
+00fd28da 3610                     move.w (a0) == $00feac14 [0000],d3
+00fd28dc d0ca                     adda.w a2,a0
+00fd28de 4a5b                     tst.w (a3)+ == $00002af8 [0000]
+00fd28e0 6626                     bne.b #$26 == $00fd2908 (F)
+00fd28e2 3204                     move.w d4,d1
+00fd28e4 c359                     and.w d1,(a1)+ == $000fdc84 [0000]
+00fd28e6 5345                     subq.w #$01,d5
+00fd28e8 6514                     bcs.b #$14 == $00fd28fe (F)
+00fd28ea 5345                     subq.w #$01,d5
+00fd28ec 650a                     bcs.b #$0a == $00fd28f8 (F)
+00fd28ee 4241                     clr.w d1
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]
+00fd28f4 51cd fffa                dbf.w d5,#$fffa == $00fd28f0 (F)
+00fd28f0 d8c0                     adda.w d0,a4
+00fd28f2 3881                     move.w d1,(a4) == $000fdc96 [0000]

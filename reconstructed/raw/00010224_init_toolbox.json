@@ -1,0 +1,18 @@
+{
+  "address": "0x10224",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* appl_init, graf_handle, open VDI workstation, allocate QuickDraw globals (0x1ADE0) and the screen\n   port (0x1ADE4) */\n\nvoid init_toolbox(void)\n\n{\n  int rez;\n  int menu_off;\n  void *mem;\n  char *mem2;\n  Rect r;\n  int j;\n  int i;\n  int size;\n  int item;\n  int menu;\n  GrafPort *port;\n  \n  appl_init();\n  rez = graf_handle(&gl_wchar,&gl_hchar,&gl_wbox,&gl_hbox);\n  phys_handle = (short)rez;\n  wind_get(0,4,&desk_x,&desk_y,&desk_w,&desk_h);\n  open_vwork();\n  cursor_state = CURSOR_ARROW;\n  unused_toolbox_word = 0;\n  mouse_latch = MOUSE_RELEASED;\n  size = 0xce;\n  qd = malloc(0xce);\n  size = 0x76;\n  screen_port = malloc(0x76);\n  qd->thePort = screen_port;\n  SetRect(&r,0,0,640,200);\n  (screen_port->portRect).top = r.top;\n  (screen_port->portRect).left = r.left;\n  (screen_port->portRect).right = r.right;\n  port = screen_port;\n  (screen_port->portRect).bottom = r.bottom;\n  (port->clipRect).top = r.top;\n  (screen_port->clipRect).left = r.left;\n  (screen_port->clipRect).right = r.right;\n  (screen_port->clipRect).bottom = r.bottom;\n  rez = xbios(Getrez);\n  if (rez == 2) {\n    screen_mfdb.fd_w = 640;\n    screen_mfdb.fd_h = 400;\n    screen_mfdb.fd_nplanes = 1;\n    screen_mfdb.fd_wdwidth = 40;\n  }\n  else if (rez == 1) {\n    screen_mfdb.fd_w = 640;\n    screen_mfdb.fd_h = 200;\n    screen_mfdb.fd_nplanes = 2;\n    screen_mfdb.fd_wdwidth = 40;\n  }\n  else if (rez == 0) {\n    screen_mfdb.fd_w = 320;\n    screen_mfdb.fd_h = 200;\n    screen_mfdb.fd_nplanes = 4;\n    screen_mfdb.fd_wdwidth = 20;\n  }\n  screen_mfdb.fd_addr = (void *)xbios(Logbase);\n  menu_save_mfdb.fd_w = 640;\n  menu_save_mfdb.fd_h = 200;\n  menu_save_mfdb.fd_nplanes = 2;\n  menu_save_mfdb.fd_wdwidth = 40;\n  menu_save_mfdb.fd_addr = malloc(32000);\n  for (i = 0; i < 9; i = i + 1) {\n    for (j = 0; j < 20; j = j + 1) {\n      menu_off = i * 0x158;\n      rez = j * 8;\n      mem = malloc(50);\n      menu = i;\n      item = j;\n      *(void **)(rez + menu_off + 0x2ae24) = mem;\n      mem2 = malloc(2);\n      menus[menu].items[item].shortcut = mem2;\n      strcpy(menus[i].items[j].shortcut,\"\");\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "init_toolbox",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

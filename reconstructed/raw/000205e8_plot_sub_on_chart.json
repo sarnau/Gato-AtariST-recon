@@ -1,0 +1,18 @@
+{
+  "address": "0x205e8",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n\nvoid plot_sub_on_chart(int x,int y)\n\n{\n  short py;\n  short px;\n  short i;\n  \n  if (g_map_mode == MAIN_SCREEN) {\n    SetPort(port_minichart);\n    px = (short)((x % 50000) / 368);\n    py = (short)((y % 50000) / 794);\n  }\n  else {\n    SetPort(port_map);\n    px = (short)(x / 727) + 22;\n    py = (short)(y / 1590);\n  }\n  vswr_mode((int)vdi_handle,MD_XOR);\n  vsl_type((int)vdi_handle,SOLID);\n  vsl_color((int)vdi_handle,COLOR_WHITE);\n  px = (qd->thePort->portRect).left + px;\n  py = (qd->thePort->portRect).top + py;\n  for (i = 1; i < 6; i = i + 2) {\n    v_ellipse((int)vdi_handle,(int)px,(int)py,(int)i << 1,(int)i);\n  }\n  for (i = 5; 0 < i; i = i + -2) {\n    v_ellipse((int)vdi_handle,(int)px,(int)py,(int)i << 1,(int)i);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "plot_sub_on_chart",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

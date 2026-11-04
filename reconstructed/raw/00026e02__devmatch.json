@@ -1,0 +1,18 @@
+{
+  "address": "0x26e02",
+  "decompiled": "\nint _devmatch(char *names,char *name)\n\n{\n  int eq;\n  int i;\n  int len;\n  int devno;\n  int j;\n  char c;\n  bool match;\n  \n  match = true;\n  j = -1;\n  devno = 0;\n  for (len = 0; name[len] != '\\0'; len = len + 1) {\n  }\n  i = 0;\n  do {\n    if (names[i] == '\\0') {\n      if ((match) && (j == len + -1)) {\n        return devno;\n      }\n      return -1;\n    }\n    c = names[i];\n    if (match) {\n      if (((c == '=') || (c == ',')) && (j == len + -1)) {\n        return devno;\n      }\n      j = j + 1;\n      eq = _chreqi((int)(short)c,(int)(short)name[j]);\n      if (eq == 0) {\n        match = false;\n      }\n    }\n    if ((c == ',') || (c == '=')) {\n      match = true;\n      j = -1;\n    }\n    if (c == ',') {\n      devno = devno + 1;\n    }\n    i = i + 1;\n  } while( true );\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "_devmatch",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

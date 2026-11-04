@@ -1,0 +1,18 @@
+{
+  "address": "0x121f4",
+  "decompiled": "\n/* Allocate a 0x76-byte port with the given rect as port and clip rect, register it in 0x1BA2C */\n\nGrafPort * NewPort(int id,Rect *bounds)\n\n{\n  GrafPort *mem;\n  \n  mem = malloc(0x76);\n  port_list[port_count] = mem;\n  port_count = port_count + 1;\n  (mem->portRect).top = bounds->top;\n  (mem->portRect).left = bounds->left;\n  (mem->portRect).right = bounds->right;\n  (mem->portRect).bottom = bounds->bottom;\n  (mem->clipRect).top = bounds->top;\n  (mem->clipRect).left = bounds->left;\n  (mem->clipRect).right = bounds->right;\n  (mem->clipRect).bottom = bounds->bottom;\n  return mem;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "NewPort",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

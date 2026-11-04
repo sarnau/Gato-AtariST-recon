@@ -1,0 +1,18 @@
+{
+  "address": "0x1945e",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Mission time: total limit, elapsed, left */\n\nvoid mission_time_alert(GameState *gs)\n\n{\n  char alert_str [500];\n  char time_left_str [99];\n  char elapsed_time_str [99];\n  char total_time_str [99];\n  \n  DrawNumber((int)(short)(char)(gs->sub).mission.hours,total_time_str);\n  DrawNumber(g_progress.mission_clock / 3600,elapsed_time_str);\n  DrawNumber((int)(short)(char)(gs->sub).mission.hours - g_progress.mission_clock / 3600,\n             time_left_str);\n  strcpy(alert_str,\"[0][Mission Time|\");\n  strcat(alert_str,\"Total Limit  \");\n  strcat(alert_str,total_time_str);\n  strcat(alert_str,\" min\");\n  strcat(alert_str,\"|\");\n  strcat(alert_str,\"Time elapsed \");\n  strcat(alert_str,elapsed_time_str);\n  strcat(alert_str,\" min\");\n  strcat(alert_str,\"|\");\n  strcat(alert_str,\"Time Left    \");\n  strcat(alert_str,time_left_str);\n  strcat(alert_str,\" min\");\n  strcat(alert_str,\"][OK]\");\n  form_alert(1,alert_str);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "mission_time_alert",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

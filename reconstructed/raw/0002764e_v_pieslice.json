@@ -1,0 +1,18 @@
+{
+  "address": "0x2764e",
+  "decompiled": "\nvoid v_pieslice(int handle,int x,int y,int radius,int begang,int endang)\n\n{\n  intin[1] = endang._2_2_;\n  intin[0] = begang._2_2_;\n  ptsin[6] = radius._2_2_;\n  ptsin[1] = y._2_2_;\n  ptsin[0] = x._2_2_;\n  contrl[6] = handle._2_2_;\n  contrl[1] = 4;\n  contrl[3] = 2;\n  contrl[5] = 3;\n  ptsin[2] = 0;\n  ptsin[3] = 0;\n  ptsin[4] = 0;\n  ptsin[5] = 0;\n  ptsin[7] = 0;\n  contrl[0] = 0xb;\n  vdi(&_VDIpb);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "v_pieslice",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

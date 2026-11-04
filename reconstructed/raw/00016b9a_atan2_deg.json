@@ -1,0 +1,18 @@
+{
+  "address": "0x16b9a",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Angle of (dx, dy) in degrees, from a tangent table */\n\nint atan2_deg(int dx,int dy)\n\n{\n  int iVar1;\n  int _dy;\n  int _dx;\n  short angle;\n  \n  if (dx < 1) {\n    _dx = -dx;\n  }\n  else {\n    _dx = dx;\n  }\n  if (dy < 1) {\n    _dy = -dy;\n  }\n  else {\n    _dy = dy;\n  }\n  if (_dx < _dy) {\n    if (_dx < 400001) {\n      iVar1 = atan_sector((_dx << 10) / _dy);\n      angle = (short)iVar1;\n    }\n    else {\n      iVar1 = atan_sector(_dx / _dy << 10);\n      angle = (short)iVar1;\n    }\n    angle = 360 - angle;\n    iVar1 = CONCAT22((short)((uint)iVar1 >> 0x10),angle);\n  }\n  else if (_dy < 400001) {\n    iVar1 = atan_sector((_dy << 10) / _dx);\n    angle = (short)iVar1;\n  }\n  else {\n    iVar1 = atan_sector(_dy / _dx << 10);\n    angle = (short)iVar1;\n  }\n  if ((dy < 0) && (-1 < dx)) {\n    angle = 1080 - angle;\n  }\n  if ((-1 < dy) && (dx < 0)) {\n    angle = 360 - angle;\n  }\n  if ((-1 < dy) && (-1 < dx)) {\n    angle = angle + 360;\n  }\n  if ((dy < 0) && (dx < 0)) {\n    angle = angle + 1080;\n  }\n  return CONCAT22((short)((uint)iVar1 >> 0x10),angle);\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "atan2_deg",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

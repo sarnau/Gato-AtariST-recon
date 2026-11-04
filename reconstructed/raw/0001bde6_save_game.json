@@ -1,0 +1,18 @@
+{
+  "address": "0x1bde6",
+  "decompiled": "\n/* GAMEn: state 3658, 0x1BAA8 52, 0x1BA80 40, 0x1CCC3 11, 0x1BB04 17, 0x1CD30 178, 0x1BADC 26. A\n   missing GAMEn is created (dopen falls back to Fcreate) */\n\nvoid save_game(GameState *gs,int slot)\n\n{\n  int i;\n  int fd;\n  \n  save_name[4] = (char)slot + 48;\n  FSOpen(save_name,0,&fd);\n  FSWrite(fd,0xe4a,gs);\n  FSWrite(fd,0x34,&g_status);\n  FSWrite(fd,0x28,&g_condition);\n  FSWrite(fd,0xb,&g_sub_settings);\n  FSWrite(fd,0x11,&g_ship_settings);\n  FSWrite(fd,0xb2,g_name_used);\n  FSWrite(fd,0x1a,&g_progress);\n  FSClose(fd);\n  for (i = 0; i < 400000; i = i + 1) {\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "save_game",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

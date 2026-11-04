@@ -1,0 +1,64 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/break-loader/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> history on 256
+Re-allocating & zeroing history due to type/limit change.
+History tracking enabled for CPU & DSP (max. 256 instructions).
+> b pc=$c5e0
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $c5e0
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/break-loader/C/AUTO'
+WARN : Address Error writing at address $12515, PC=$c5e0 addr_e3=c5e0 op_e3=3930
+> r
+> history 48
+00fe3b40 2050                     movea.l (a0) == $0000aa96 [200046c2],a0
+00fe3b42 4ed0                     jmp (a0) == $0000aa96
+00fe3a54 3006                     move.w d6,d0
+00fe3a56 e548                     lsl.w #$02,d0
+00fe3a58 3d40 fffc                move.w d0,(-$0004,a6) == $00007ac8 [0001]
+00fe3a5c 91c8                     suba.l a0,a0
+00fe3a5e 306e fffc                movea.w (-$0004,a6) == $00007ac8 [0001],a0
+00fe3a62 2279 0000 6ff2           movea.l $00006ff2 [00006e6c],a1
+00fe3a68 d3fc 0000 000a           adda.l #$0000000a,a1
+00fe3a6e 2251                     movea.l (a1) == $0000ee2e [0000dd96],a1
+00fe3a70 2030 9800                move.l ($00,a0,a1.l) == $000198c4 [00000000],d0
+00fe3a74 6000 00e4                bra.w #$00e4 == $00fe3b5a (T)
+00fe3b5a f03f                     illegal 
+0000aa60 341f                     move.w (a7)+ == $00007acc [0000],d2
+0000aa62 205f                     movea.l (a7)+ == $00007acc [00007b52],a0
+0000aa64 3218                     move.w (a0)+ == $0000aa96 [2000],d1
+0000aa66 0801 0000                btst.l #$0000,d1
+0000aa6a 6614                     bne.b #$14 == $0000aa80 (T)
+0000aa80 0241 0ffe                and.w #$0ffe,d1
+0000aa84 6712                     beq.b #$12 == $0000aa98 (F)
+0000aa86 e549                     lsl.w #$02,d1
+0000aa88 007c 0700                or.w #$0700,sr
+0000aa8c 41fa 0008                lea.l ($0008,pc) == $0000aa96,a0
+0000aa90 3081                     move.w d1,(a0) == $0000aa96 [2000]
+0000aa92 588f                     addaq.l #$04,a7
+0000aa94 4cdf 2000                movem.l (a7)+ == $00007acc,a5
+0000aa98 46c2                     move.w d2,sr
+0000aa9a 4e5e                     unlk.l a6
+0000aa9c 4e75                     rts  == $00007b52
+00fe3d90 588f                     addaq.l #$04,a7
+00fe3d92 2a80                     move.l d0,(a5) == $00012488 [00000000]
+00fe3d94 0c95 ffff ffff           cmp.l #$ffffffff,(a5) == $00012488 [00000000]
+00fe3d9a 6604                     bne.b #$04 == $00fe3da0 (T)
+00fe3da0 7001                     moveq #$01,d0
+00fe3da2 f801                     illegal 
+0000aa60 341f                     move.w (a7)+ == $00007acc [0000],d2
+0000aa62 205f                     movea.l (a7)+ == $00007acc [00007b52],a0
+0000aa64 3218                     move.w (a0)+ == $0000aa96 [2000],d1
+0000aa66 0801 0000                btst.l #$0000,d1
+0000aa6a 6614                     bne.b #$14 == $0000aa80 (T)
+0000aa80 0241 0ffe                and.w #$0ffe,d1
+0000aa84 6712                     beq.b #$12 == $0000aa98 (F)
+0000aa86 e549                     lsl.w #$02,d1
+0000aa88 007c 0700                or.w #$0700,sr
+0000aa8c 41fa 0008                lea.l ($0008,pc) == $0000aa96,a0
+0000aa90 3081                     move.w d1,(a0) == $0000aa96 [2000]
+0000aa92 588f                     addaq.l #$04,a7
+0000aa94 4cdf 2000                movem.l (a7)+ == $00007acc,a5
+> m $12500-$12530

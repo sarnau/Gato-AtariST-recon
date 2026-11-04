@@ -1,0 +1,18 @@
+{
+  "address": "0x226d4",
+  "decompiled": "\n/* First unused SHIPLIST name in the class's range, wrapping to the start of the list. name is a\n   ShipName, so its '+ FR_ASAHI_MARU' is just + 1 and 'DD_UMIKAZE|FR_ASAHI_MARU' is 89, the number\n   of names */\n\nvoid assign_ship_name(ShipSlot *ship)\n\n{\n  ShipClass SVar1;\n  ShipName name;\n  \n  switch(ship->ship_class) {\n  case PT_BOAT:\n    name = PT_T14_538;\n    break;\n  case DESTROYER:\n    name = DD_AKIGUMO;\n    break;\n  case FREIGHTER:\n    name = FR_AIYO_MARU;\n    break;\n  case TROOP_CARRIER:\n    name = TC_AYATOSAN;\n    break;\n  case TANKER:\n    name = TK_GENYO_MARU;\n  }\n  while (g_name_used[name] != 0) {\n    name = name + FR_ASAHI_MARU;\n    if (name == (DD_UMIKAZE|FR_ASAHI_MARU)) {\n      name = FR_AIYO_MARU;\n    }\n  }\n  g_name_used[name] = -1;\n  SVar1 = class_of_shiplist_index(name);\n  ship->ship_class = SVar1;\n  ship->name_index = name;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "assign_ship_name",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

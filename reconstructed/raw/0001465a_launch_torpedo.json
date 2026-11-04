@@ -1,0 +1,18 @@
+{
+  "address": "0x1465a",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Fire tube n: copy sub position and heading (+180 for tubes 7-10), run_time = torpedo speed\n   setting * 1350, one less torpedo */\n\nvoid launch_torpedo(Sub *sub,int tube)\n\n{\n  TubeSlot *slot;\n  int *torpedoes_p;\n  \n  play_sound((char *)snd_torpedo_launch);\n  slot = (sub->tube_panel).tubes + (short)(char)tube;\n  slot->active = TUBE_FIRED;\n  vswr_mode((int)vdi_handle,MD_REPLACE);\n  vsf_interior((int)vdi_handle,FIS_SOLID);\n  set_fill_color(COLOR_BLUE);\n  FillRect(tube_rects + (short)(char)tube,qd->black);\n  slot->x = sub->x;\n  slot->y = sub->y;\n  slot->x10 = sub->x10;\n  slot->y10 = sub->y10;\n  if ((char)tube < 7) {\n    slot->heading = (sub->heading).value;\n  }\n  else {\n    slot->heading = ((sub->heading).value + 18000) % 36000;\n  }\n  slot->run_time = (short)(char)g_sub_settings.torpedo_speed * 1350;\n  torpedoes_p = &(sub->tube_panel).torpedoes;\n  *torpedoes_p = *torpedoes_p + -1;\n  draw_torpedo_count(&sub->tube_panel);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "launch_torpedo",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

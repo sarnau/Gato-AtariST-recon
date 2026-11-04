@@ -1,0 +1,18 @@
+{
+  "address": "0x21fce",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Load mission n, name its ships, reset clock and flags, loadout dialog */\n\nvoid start_mission(GameState *gs,int mission)\n\n{\n  int j;\n  int sunk_count;\n  int i;\n  \n  sunk_count = 0;\n  HideCursor();\n  for (i = 0; i < 89; i = i + 1) {\n    if (0 < g_name_used[i]) {\n      sunk_count = sunk_count + 1;\n    }\n  }\n  if (sunk_count < 80) {\n    release_names();\n    load_mission(&(gs->sub).mission,(gs->sub).ships + 1,mission);\n    i = 1;\n    while( true ) {\n      if ((short)(char)(gs->sub).mission.ship_count < i) break;\n      assign_ship_name((gs->sub).ships + i);\n      ship_init((gs->sub).ships + i);\n      i = i + 1;\n    }\n    for (j = 0; j < 400000; j = j + 1) {\n    }\n    radio_message_page((gs->sub).mission.orders,(char)g_status.level < 8,1);\n    g_progress.mission_clock = 0;\n    g_progress.mission_count = 0;\n    g_progress.task_done = TASK_IN_PROGRESS;\n    if ((gs->sub).mission.category == MISSION_MINE) {\n      ShowCursor();\n      loadout_dialog(gs);\n      draw_torpedo_count(&(gs->sub).tube_panel);\n      draw_mines_left(&gs->sub);\n    }\n    if ((char)(gs->sub).mission.hours < 15) {\n      DisableItem(menu_reports,4);\n    }\n    else {\n      EnableItem(menu_reports,4);\n    }\n    EnableItem(menu_mission,2);\n  }\n  else {\n    alert(\"You sunk the entire enemy fleet\");\n  }\n  ShowCursor();\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "start_mission",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

@@ -1,0 +1,18 @@
+{
+  "address": "0x17eae",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n\nvoid lay_mine(TubeSlot *tube,Sub *sub,int x10,int y10,int tube_no)\n\n{\n  short slot;\n  byte next_slot;\n  \n  tube->run_time = 3000;\n  tube->active = TUBE_FIRED;\n  next_slot = sub->next_mine_slot + 1;\n  sub->next_mine_slot = next_slot;\n  if (next_slot == 11) {\n    sub->next_mine_slot = 1;\n  }\n  if (g_condition.mine_slots_used < (short)(char)sub->next_mine_slot) {\n    g_condition.mine_slots_used = (int)(short)(char)sub->next_mine_slot;\n  }\n  slot = (short)(char)sub->next_mine_slot;\n  sub->laid_mines[slot].timer = 7200;\n  sub->laid_mines[slot].x10 = (int)x10._2_2_;\n  sub->laid_mines[slot].y10 = (int)y10._2_2_;\n  SetPort(port_panel);\n  vswr_mode((int)vdi_handle,MD_REPLACE);\n  vsf_interior((int)vdi_handle,FIS_SOLID);\n  set_fill_color(COLOR_BLUE);\n  FillRect(tube_rects + tube_no,qd->black);\n  if (g_map_mode != MAIN_SCREEN) {\n    SetPort(port_mine_control);\n    InvertRect(mine_rects + tube_no);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "lay_mine",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

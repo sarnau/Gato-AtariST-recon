@@ -1,0 +1,18 @@
+{
+  "address": "0x1f670",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Electric / off / diesel; diesels only above Diesel Depth and with fuel */\n\nvoid click_power_buttons(Sub *sub,Point *pt)\n\n{\n  int button_row;\n  \n  button_row = (pt->v + -31) / 9;\n  if (button_row == 1) {\n    (sub->power).mode = PROP_OFF;\n    (sub->power_flash).kind = FLASH_OFF;\n    flash_button(&sub->power_flash);\n  }\n  else if (button_row == 0) {\n    if ((0 < (sub->battery).value) && (g_status.damaged_systems[10] == 0)) {\n      (sub->power).mode = PROP_ELECTRIC;\n      (sub->power_flash).kind = FLASH_OFF;\n      flash_button(&sub->power_flash);\n    }\n  }\n  else if (button_row == 2) {\n    if (((((sub->depth).value < (short)(char)g_sub_settings.diesel_depth * 1000 + 100) &&\n         (0 < (sub->fuel).value)) && (g_status.damaged_systems[0xb] == 0)) &&\n       (((sub->power).mode = PROP_DIESEL, (sub->battery).value < 1000000 &&\n        (g_status.damaged_systems[10] == 0)))) {\n      (sub->power_flash).kind = FLASH_ON;\n      flash_button(&sub->power_flash);\n    }\n  }\n  draw_power_buttons(&sub->power);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "click_power_buttons",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

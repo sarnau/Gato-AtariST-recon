@@ -1,0 +1,18 @@
+{
+  "address": "0x124fe",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Removing unreachable block (ram,0x0001262e) */\n/* Mouse in the menu bar: highlight titles and pull down menus */\n\nvoid track_menu_bar(EventRecord *ev)\n\n{\n  int hit;\n  GrafPort *port;\n  Point pt;\n  int local_14;\n  MenuId i;\n  short kstate;\n  short mstate;\n  short my;\n  short mx;\n  \n  GetPort(&port);\n  SetPort(screen_port);\n  vsf_color((int)vdi_handle,COLOR_WHITE);\n  vsf_style((int)vdi_handle,PAT_SHADE_1);\n  vsl_color((int)vdi_handle,COLOR_WHITE);\n  vsm_color((int)vdi_handle,COLOR_WHITE);\n  vsf_interior((int)vdi_handle,FIS_SOLID);\n  graf_mkstate(&mx,&my,&mstate,&kstate);\n  while (my < 11) {\n    graf_mkstate(&mx,&my,&mstate,&kstate);\n    for (i = MENU_DESK; i < menu_count; i = i + MENU_FILE) {\n      pt.h = mx;\n      pt.v = my;\n      hit = PtInRect(&pt,&menus[i].titleRect);\n      if (((char)hit != '\\0') && (i != MENU_NONE)) {\n        InvertRect(&menus[i].titleRect);\n        pull_down_menu(i,ev);\n        local_14 = 0;\n        graf_mkstate(&mx,&my,&mstate,&kstate);\n      }\n    }\n  }\n  SetPort(port);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "track_menu_bar",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

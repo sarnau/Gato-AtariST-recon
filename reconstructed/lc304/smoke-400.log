@@ -1,0 +1,14 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/smoke/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> m $4f2-$4f6
+> m $968-$96c
+> m $5622-$5626
+> m $5fba-$5fbe
+> m $ff8201-$ff8202
+> m $ff8203-$ff8204
+> savebin screen.bin $f8000 32000
+  Wrote 0x7d00 bytes.
+Screen dump to 'lc304-smoke.png' succeeded

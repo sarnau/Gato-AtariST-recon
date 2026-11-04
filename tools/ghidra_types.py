@@ -68,6 +68,7 @@ STRUCTS = [
                                            (10, "Point", "where"), (14, "s16", "modifiers")]),
     ("/GATO/Toolbox", "GrafPort", 0x76, [(0x12, "Rect", "portRect"), (0x1E, "Rect", "clipRect"),
                                           (0x36, "Point", "pnLoc")]),
+    ("/GATO/Toolbox", "Dialog", 0x76, []),
     ("/GATO/Toolbox", "QDGlobals", 0xCE, [(0xA2, "u8[8]", "dkGray"), (0xAA, "u8[8]", "ltGray"), (0xB2, "u8[8]", "gray"),
                                            (0xBA, "u8[8]", "black"), (0xC2, "u8[8]", "white"),
                                            (0xCA, "GrafPort*", "thePort")]),
@@ -79,7 +80,7 @@ STRUCTS = [
                                        (0x104, "s32[20]", "checked"), (0x154, "s32", "item_count")]),
     # GATO, see FORMATS.md
     ("/GATO", "ShipListEntry", 38, [(0, "u32", "tonnage"), (6, "char[12]", "name"), (36, "u8", "type")]),
-    ("/GATO", "MissionHeader", 264, [(0, "char[256]", "orders"), (256, "u8", "required"), (257, "u8", "accomplished"),
+    ("/GATO", "MissionHeader", 264, [(0, "char[256]", "orders"), (256, "u8", "required"), (257, "bool", "accomplished"),
                                       (258, "MissionCategory", "category"), (260, "u8", "target_quadrant"),
                                       (261, "u8", "hours"), (262, "u8", "ship_count")]),
     ("/GATO", "ShipSlot", 242, [(0, "u8", "next_waypoint"), (31, "s8", "hit_points"), (32, "u8", "waypoint_count"), (33, "u8", "loop_waypoint"),
@@ -134,9 +135,9 @@ STRUCTS = [
                        (0x21, "s8", "time_scale", "1, or 10 with Rapid Sub"),
                        (0x22, "GameLevel", "level", "Settings > Level, 0 (easiest) to 9"),
                        (0x23, "TenderVisit", "tender_visit", "TENDER_RESUPPLIED after a resupply until the sub is 1000 or more from the tender again, so each visit resupplies once"),
-                       (0x24, "u8", "aground", "Sub has run onto an island shoal"),
+                       (0x24, "bool", "aground", "Sub has run onto an island shoal"),
                        (0x25, "SubStatus", "sub_afloat", "SUB_LOST ends the game (hull damage over 50, collision, island, oxygen, mine); mission_tick then offers to load a game or quit"),
-                       (0x26, "u8[14]", "damaged_systems", "14 flags; 9 fuel leak, 10 battery, 12 rudder, 13 dive planes")]),
+                       (0x26, "DamageState[14]", "damaged_systems", "Subsystem states indexed by the SYS_* constants, from SYS_PERISCOPE (0) through SYS_DIVE_PLANES (13)")]),
     ("/GATO", "SubCondition", 40, [(0x0, "s32", "hull_damage", "Hull damage; above 50 the sub is lost"),
                        (0x4, "s32", "pressure_strain", "Grows below depth 30000 until Hull Strength * 180"),
                        (0x8, "s32", "mine_slots_used", "Highest mine slot (1-10) laid so far"),
@@ -165,7 +166,7 @@ ENUMS = [
     ("/GATO", "ShipClass", 1, {"PT_BOAT": 0, "DESTROYER": 1, "FREIGHTER": 2, "TROOP_CARRIER": 3, "TANKER": 4,
                                "SUB_TENDER": 5}),
     ("/GATO", "MissionCategory", 1, {"MISSION_DESTROY": 1, "MISSION_RESCUE": 2, "MISSION_MINE": 3}),
-    # do_ctrl_key's switch value: offset of the matching ctrl_key_table entry + 8
+    # handle_ctrl_key's switch value: offset of the matching ctrl_key_table entry + 8
     ("/GATO", "CtrlKeyCase", 4, {"CTRL_D": 0x08, "CTRL_V": 0x10, "CTRL_M": 0x18, "CTRL_S": 0x20, "CTRL_L": 0x28,
                                  "CTRL_T": 0x30, "CTRL_E": 0x38, "CTRL_R": 0x40, "CTRL_Q": 0x48, "CTRL_N": 0x50}),
     ("/GATO/Toolbox", "PosMode", 4, {"fsAtMark": 0, "fsFromStart": 1, "fsFromLEOF": 2, "fsFromMark": 3}),   # Mac File Manager positioning modes, SetFPos
@@ -219,6 +220,7 @@ ENUMS = [
                                   "SYS_DEPTH_GAUGE": 4, "SYS_HEADING_GAUGE": 5, "SYS_AFT_TORPEDO": 6,
                                   "SYS_FORWARD_TORPEDO": 7, "SYS_RADIO": 8, "SYS_FUEL_TANK": 9,
                                   "SYS_BATTERY": 10, "SYS_ENGINE_ROOM": 11, "SYS_RUDDER": 12, "SYS_DIVE_PLANES": 13}),
+    ("/GATO", "DamageState", 1, {"SYSTEM_INTACT": 0, "SYSTEM_DAMAGED": 1}),
     ("/Atari", "GEMDOS_FN", 4, {"Pterm0": 0, "Cconin": 1, "Cconout": 2, "Cauxin": 3, "Cauxout": 4, "Cprnout": 5,
                                 "Crawio": 6, "Crawcin": 7, "Cnecin": 8, "Cconws": 9, "Cconrs": 10, "Cconis": 11,
                                 "Dsetdrv": 14, "Cconos": 16, "Cprnos": 17, "Cauxis": 18, "Cauxos": 19, "Dgetdrv": 25,
@@ -248,6 +250,9 @@ ENUMS = [
                                 "R_TEPVALID": 10, "R_IBPMASK": 11, "R_IBPDATA": 12, "R_IBPTEXT": 13,
                                 "R_BIPDATA": 14, "R_FRSTR": 15, "R_FRIMG": 16}),
     ("/Atari", "VDI_WRMODE", 4, {"MD_REPLACE": 1, "MD_TRANS": 2, "MD_XOR": 3, "MD_ERASE": 4}),
+    ("/Atari", "VDI_TEXT_EFFECT", 4, {"TXT_NORMAL": 0, "TXT_THICKENED": 1, "TXT_LIGHT": 2,
+                                        "TXT_SKEWED": 4, "TXT_UNDERLINED": 8,
+                                        "TXT_OUTLINED": 16, "TXT_SHADOWED": 32}),
     # vsf_style's index for FIS_PATTERN (GEM's standard patterns): 1-8 shades of increasing density, then 9-24
     ("/Atari", "VDI_FILL_STYLE", 4, {"PAT_SHADE_1": 1, "PAT_SHADE_2": 2, "PAT_SHADE_3": 3, "PAT_SHADE_4": 4,
                                      "PAT_SHADE_5": 5, "PAT_SHADE_6": 6, "PAT_SHADE_7": 7, "PAT_SHADE_8": 8,
@@ -287,7 +292,7 @@ def ship_name_enum():
 ENUMS.append(("/GATO", "ShipName", 4, ship_name_enum()))
 
 
-def view_object_enum():
+def view_picture_enum():
     """What the periscope list shows: pictures[value + 18]. Ships are class * 12 + aspect (30-degree steps),
     islands 72 + island number (island i lies in quadrant ISLAND_QUADRANTS[i])."""
     classes = ["PT", "DESTROYER", "FREIGHTER", "TROOP_CARRIER", "TANKER", "SUB_TENDER"]
@@ -295,10 +300,27 @@ def view_object_enum():
     members = {"VIEW_NONE": -1}
     members.update({"VIEW_%s_%03d" % (c, a * 30): k * 12 + a for k, c in enumerate(classes) for a in range(12)})
     members.update({"VIEW_ISLAND_Q%d" % q: 72 + i for i, q in enumerate(island_quadrants)})
+    members["VIEW_PICTURE_COUNT"] = 84
     return members
 
 
-ENUMS.append(("/GATO", "ViewObject", 4, view_object_enum()))
+ENUMS.append(("/GATO", "ViewPicture", 4, view_picture_enum()))
+
+ENUMS.append(("/GATO", "ChartPicture", 4, {
+    "CHART_ISLAND_Q2": 0,
+    "CHART_ISLAND_Q4": 1,
+    "CHART_ISLAND_Q5": 3,
+    "CHART_ISLAND_Q6": 5,
+    "CHART_ISLAND_Q9": 6,
+    "CHART_ISLAND_Q10": 8,
+    "CHART_ISLAND_Q11": 9,
+    "CHART_ISLAND_Q13": 10,
+    "CHART_ISLAND_Q14": 13,
+    "CHART_ISLAND_Q16": 14,
+    "CHART_ISLAND_Q18": 15,
+    "CHART_ISLAND_Q19": 17,
+    "CHART_PICTURE_COUNT": 18,
+}))
 
 # ---------------------------------------------------------------- functions
 # address: (name, prototype). The prototype's name is ignored by Ghidra.
@@ -341,7 +363,7 @@ VDI = {
     0x27B76: ("vst_rotation", "int vst_rotation(int handle, int angle)"),
     0x27BA6: ("vst_font", "int vst_font(int handle, int font)"),
     0x27BD6: ("vst_color", "int vst_color(int handle, GameColor color_index)"),
-    0x27C06: ("vst_effects", "int vst_effects(int handle, int effect)"),
+    0x27C06: ("vst_effects", "int vst_effects(int handle, VDI_TEXT_EFFECT effects)"),
     0x27C36: ("vst_alignment", "void vst_alignment(int handle, int hor_in, int vert_in, short *hor_out, short *vert_out)"),
     0x27C7E: ("vsf_interior", "int vsf_interior(int handle, VDI_INTERIOR style)"),
     0x27CAE: ("vsf_style", "int vsf_style(int handle, VDI_FILL_STYLE style_index)"),
@@ -494,16 +516,16 @@ LATTICE = {
 GAME = {
     0x10DD6: (None, "int random(void)"),
     0x1465A: (None, "void launch_torpedo(Sub *sub, int tube)"),
-    0x15946: (None, "void damage_system(Sub *sub, int n)"),
+    0x15946: (None, "void damage_subsystem(Sub *sub, int n)"),
     0x15B0E: (None, "void draw_damage_panel(Sub *sub, DamageSystem sys)"),
     0x1548A: (None, "void ship_detect_sub(ShipSlot *ship, Sub *sub, GameState *gs)"),
     0x1603E: (None, "void ship_move(ShipSlot *ship, GameState *gs)"),
     0x16A4C: (None, "short course_to(int x1, int y1, int x2, int y2)"),
     0x16B06: (None, "int distance(int x1, int y1, int x2, int y2)"),
-    0x16CF0: (None, "void ship_contacts(ShipSlot *ship, GameState *gs)"),
+    0x16CF0: (None, "void resolve_ship_contacts(ShipSlot *ship, GameState *gs)"),
     0x17EAE: (None, "void lay_mine(TubeSlot *tube, Sub *sub, int x10, int y10, int tube_no)"),
     0x1A366: (None, "void loadout_dialog(GameState *gs)"),
-    0x1F2B0: (None, "void fire_tubes(Sub *sub, Point *mouse)"),
+    0x1F2B0: (None, "void handle_torpedo_panel_click(Sub *sub, Point *mouse)"),
     0x213EA: (None, "void tender_resupply(GameState *gs)"),
     0x22A86: (None, "void play_sound(char *ym_registers)"),
     0x10A3A: (None, "void SetRect(Rect *r, int left, int top, int right, int bottom)"),
@@ -524,14 +546,14 @@ GAME = {
     0x10CF8: (None, "void LineTo(int h, int v)"),
     0x10DA6: (None, "void Line(int dh, int dv)"),
     0x119FE: (None, "void DrawString(char *s)"),
-    0x11A50: (None, "void DrawChar(int c)"),
+    0x11A50: (None, "void DrawChar(char c)"),
     0x11B16: (None, "void GetPen(Point *pt)"),
     0x17576: (None, "void DrawNumber(int n, char *buf)"),
     0x12DBC: (None, "void CopyBits(MFDB *src, Rect *dstRect, Rect *srcRect)"),
     0x12EC0: (None, "void copy_mfdb(MFDB *dst, MFDB *src, Rect *r)"),
-    0x123A6: (None, "int GetNextEvent(int mask, EventRecord *ev)"),
+    0x123A6: (None, "bool GetNextEvent(int mask, EventRecord *ev)"),
     0x12286: (None, "WindowPart FindWindow(Point *where, GrafPort **window)"),
-    0x145B0: (None, "GrafPort * new_port_set(Rect *bounds, int id, int kind)"),
+    0x145B0: (None, "GrafPort * create_and_set_port(Rect *bounds, int id, int kind)"),
     0x14E00: (None, "short isin(int degrees)"),
     0x1829A: (None, "void alert(char *text)"),
     0x10E4E: (None, "void DrawPicture(void *picture, Rect *r)"),
@@ -541,7 +563,7 @@ GAME = {
     0x133FC: (None, "void game_tick(GameState *gs)"),
     0x13542: (None, "void sub_update(GameState *gs)"),
     0x1530A: (None, "void handle_event(GameState *gs)"),
-    0x20F1C: (None, "void do_menu_command(int menu_hit, GameState *gs)"),
+    0x20F1C: (None, "void handle_menu_command(int menu_hit, GameState *gs)"),
     0x1B7E4: (None, "void redraw_all(GameState *gs)"),
     0x1B8BC: (None, "void redraw_port(GrafPort *port, GameState *gs)"),
     0x13766: (None, "void sub_speed(Sub *sub)"),
@@ -556,7 +578,7 @@ GAME = {
     0x16B9A: (None, "int atan2_deg(int dx, int dy)"),
     0x16A90: (None, "int isqrt(int n)"),
     0x10000: (None, "void ENTRY_POINT(BASEPAGE *bp)"),
-    0x147EA: (None, "void draw_view_direction(Periscope *p)"),
+    0x147EA: (None, "void draw_periscope_direction_indicator(Periscope *p)"),
     0x14BA0: (None, "void draw_periscope_lamp(Periscope *p)"),
     0x18C5C: (None, "int level_dialog(void)"),
     0x119F6: (None, "void f(void)"),
@@ -585,8 +607,8 @@ GAME = {
     0x1E64A: (None, "void f(void)"),
     0x1EA96: (None, "void f(void)"),
     0x1EF6A: (None, "int f(void)"),
-    0x1EF6C: (None, "void f(void)"),
-    0x1EF6E: (None, "void f(void)"),
+    0x1EF6C: (None, "void resupply_step_hook_stub(int param_1)"),
+    0x1EF6E: (None, "void swap_periscope_target_stub(int *param_1, int *param_2)"),
     0x20774: (None, "void f(void)"),
     0x20C20: (None, "void f(void)"),
     0x20D0E: (None, "void f(void)"),
@@ -610,12 +632,12 @@ GAME = {
     0x10A22: (None, "void ShowCursor(void)"),
     0x10CBC: (None, "void set_write_mode(VDI_WRMODE mode)"),
     0x10CDA: (None, "void set_line_width(int width)"),
-    0x10E6C: (None, "int draw_metafile(short *data, Rect *r, Picture *pic)"),
+    0x10E6C: (None, "void draw_metafile(short *data, Rect *r, Picture *pic)"),
     0x10E4E: (None, "void DrawPicture(Picture *pic, Rect *r)"),
     0x118A4: (None, "void load_gex_picture(Picture *pic, char *name)"),
     0x11B36: (None, "short swap16(short w)"),
-    0x11B68: (None, "void swap_bytes(char *p, int n)"),
-    0x11B9C: (None, "int normalise_metafile(short *data)"),
+    0x11B68: (None, "void swap_word_bytes(char *p, int n)"),
+    0x11B9C: (None, "int mirror_metafile_horizontally(short *data)"),
     0x11E50: (None, "int metafile_bounds(short *data, int *left, int *top, int *right, int *bottom)"),
     0x121E0: (None, "int load_resource_file(char *name)"),
     0x121F4: (None, "GrafPort * NewPort(int id, Rect *bounds)"),
@@ -630,17 +652,17 @@ GAME = {
     0x12C52: (None, "void load_neo_to_screen(MFDB *mfdb, char *name, short *palette)"),
     0x12D04: (None, "void load_neo(MFDB *mfdb, char *name, short *palette)"),
     0x12E54: (None, "void copy_mfdb_rects(MFDB *dst, MFDB *src, Rect *srcRect, Rect *dstRect)"),
-    0x12FB8: (None, "void * open_dialog(DialogTree tree)"),
-    0x1309A: (None, "void do_dialog(void *unused, int *exit_object)"),
-    0x1310E: (None, "void close_dialog(void)"),
+    0x12FB8: (None, "Dialog * open_dialog(DialogTree tree)"),
+    0x1309A: (None, "void do_dialog(Dialog *dialog, int *exit_object)"),
+    0x1310E: (None, "void close_dialog(Dialog *dialog)"),
     0x16B52: (None, "int atan_sector(int ratio)"),
     0x17532: (None, "void reverse_string(char *s)"),
     0x1590E: (None, "void draw_dot(int h, int v)"),
     0x14D62: (None, "void draw_needle(int x, int y, int length, int degrees)"),
     0x19AF4: (None, "int parse_number(char *s)"),
-    0x1E8D6: (None, "void open_and_read(int *fd, char *name, void **buf, unsigned int n)"),
-    0x1EA76: (None, "void close_and_free(int fd, void *buf)"),
-    0x1E858: (None, "void copy_picture(Picture *dst, Picture *src)"),
+    0x1E8D6: (None, "void open_and_read_allocated_file(int *fd, char *name, void **buf, unsigned int n)"),
+    0x1EA76: (None, "void close_file_and_free_buffer(int fd, void *buf)"),
+    0x1E858: (None, "void copy_and_mirror_picture(Picture *dst, Picture *src)"),
     0x1E91E: (None, "void unpack_picture(char **cursor, Picture *pic)"),
     # panel, gauges and views
     0x13C68: (None, "void draw_oxygen_gauge(OxygenGauge *g)"),
@@ -654,10 +676,10 @@ GAME = {
     0x1748C: (None, "void draw_level_readout(LevelGauge *g)"),
     0x17A08: (None, "void draw_control_panel(Sub *sub)"),
     0x17B34: (None, "void draw_helm_buttons(Helm *helm)"),
-    0x17DA8: (None, "void draw_slider_knob(Throttle *t)"),
+    0x17DA8: (None, "void draw_throttle_knob(Throttle *t)"),
     0x17FE8: (None, "void draw_tube_button(TubePanel *tp, int tube)"),
     0x180C8: (None, "void draw_mines_left(Sub *sub)"),
-    0x18134: (None, "void update_mines_left(Sub *sub)"),
+    0x18134: (None, "void redraw_mines_left(Sub *sub)"),
     0x189D2: (None, "void update_gauges(Sub *sub)"),
     0x18A80: (None, "void draw_dial_value(Dial *d)"),
     0x18AE6: (None, "void draw_dial_needle(Dial *d)"),
@@ -667,56 +689,56 @@ GAME = {
     0x205E8: (None, "void plot_sub_on_chart(int x, int y)"),
     0x1A5B8: (None, "Terrain island_at(int x, int y)"),
     0x1F670: (None, "void click_power_buttons(Sub *sub, Point *pt)"),
-    0x1F772: (None, "void click_tube_panel(Sub *sub, Point *pt)"),
-    0x1FA58: (None, "void click_slider(Throttle *t, Point *pt)"),
+    0x1F772: (None, "void toggle_tube_load_from_click(Sub *sub, Point *pt)"),
+    0x1FA58: (None, "void set_throttle_from_click(Throttle *t, Point *pt)"),
     0x1F936: (None, "void click_rudder_planes(Sub *sub, Point *pt)"),
-    0x1F4CC: (None, "void click_panel_hotspot(GameState *gs, Point *pt)"),
+    0x1F4CC: (None, "void handle_periscope_control_click(GameState *gs, Point *pt)"),
     0x1F1DC: (None, "void click_control_panel(GameState *gs, Point *pt)"),
-    0x1EF70: (None, "void do_content_click(GrafPort *window, GameState *gs, EventRecord *ev)"),
-    0x1FB28: (None, "void do_ctrl_key(GameState *gs, long key)"),
-    0x1FCDA: (None, "void do_key_command(GameState *gs, char key)"),
+    0x1EF70: (None, "void handle_content_click(GrafPort *window, GameState *gs, EventRecord *ev)"),
+    0x1FB28: (None, "void handle_ctrl_key(GameState *gs, long key)"),
+    0x1FCDA: (None, "void handle_game_key(GameState *gs, char key)"),
     # simulation
     0x14264: (None, "void torpedo_update(TubePanel *tp)"),
     0x14396: (None, "void mines_update(Sub *sub, MissionHeader *mission)"),
     0x14EB4: (None, "void radar_update(GameState *gs)"),
     0x1504A: (None, "void radar_draw_scope(GameState *gs)"),
-    0x15128: (None, "void radar_sweep(ShipSlot *ship, Sub *sub)"),
+    0x15128: (None, "void update_ship_radar_echo(ShipSlot *ship, Sub *sub)"),
     0x15F10: (None, "void ship_init(ShipSlot *ship)"),
     0x171FA: (None, "void remove_mine(Sub *sub, int n)"),
     0x185BE: (None, "void mission_tick(GameState *gs)"),
     0x1C468: (None, "void ship_hit(ShipSlot *ship, MissionHeader *mission, GameState *gs, HitResult kind)"),
-    0x22AD0: (None, "void periscope_scan(GameState *gs)"),
-    0x22D68: (None, "void periscope_islands(GameState *gs)"),
+    0x22AD0: (None, "void collect_visible_ships(GameState *gs)"),
+    0x22D68: (None, "void collect_visible_islands(GameState *gs)"),
     0x2310A: (None, "void draw_periscope_view(GameState *gs)"),
     0x175E6: (None, "void draw_view_background(GameState *gs)"),
     # missions, files, dialogs
     0x1945E: (None, "void mission_time_alert(GameState *gs)"),
     0x195C2: (None, "int show_text_page(char *text)"),
-    0x1BC72: (None, "char save_load_dialog(GameState *gs, int slot)"),
-    0x1BD76: (None, "char load_game_dialog(GameState *gs)"),
+    0x1BC72: (None, "bool save_load_dialog(GameState *gs, int slot)"),
+    0x1BD76: (None, "bool confirm_new_game(GameState *gs)"),
     0x1BDE6: (None, "void save_game(GameState *gs, int slot)"),
     0x1BEEC: (None, "void load_game(GameState *gs, int slot)"),
-    0x1D21C: (None, "void init_tables(GameState *gs)"),
+    0x1D21C: (None, "void init_game_ui_state(GameState *gs)"),
     0x1DB98: (None, "void init_tender(GameState *gs)"),
     0x21610: (None, "void xo_report(GameState *gs)"),
     0x21AAC: (None, "void sonar_report(GameState *gs)"),
     0x21F4C: (None, "void extra_missions_dialog(GameState *gs)"),
-    0x22188: (None, "int radio_message(char *text, char wrap, char morse)"),
-    0x22244: (None, "void radio_message_page(char *text, char wrap, char morse)"),
-    0x223BE: (None, "void radio_message_box(char *text, char morse)"),
+    0x22188: (None, "bool radio_message(char *text, bool wrap, bool morse)"),
+    0x22244: (None, "void radio_message_page(char *text, bool wrap, bool morse)"),
+    0x223BE: (None, "void radio_message_box(char *text, bool morse)"),
     0x224AE: (None, "void morse_char(char c)"),
-    0x225BE: (None, "unsigned int get_bits(int value, int high_bit, unsigned int count)"),
+    0x225BE: (None, "unsigned int extract_bit_field(int value, int high_bit, unsigned int count)"),
     0x225E6: (None, "void read_mission_header(MissionHeader *hdr, int mission)"),
     0x22650: (None, "void load_mission(MissionHeader *hdr, ShipSlot *ships, int mission)"),
     0x226D4: (None, "void assign_ship_name(ShipSlot *ship)"),
-    0x227B4: (None, "ShipClass class_of_shiplist_index(ShipName index)"),
+    0x227B4: (None, "ShipClass ship_class_from_name_index(ShipName index)"),
     0x2282A: (None, "void read_ship_slot(ShipSlot *ship, int mission, int slot)"),
 }
 
 # (address, name, type, comment)
 # (function, register, address where the value is set, name, type)
 SPLITS = [
-    (0x223BE, "D0", 0x22424, "stub_ret", "int"),      # radio_message_box: stub_a() result ...
+    (0x223BE, "D0", 0x22424, "stub_ret", "int"),      # radio_message_box: level_passthrough_stub() result ...
     (0x223BE, "D0", 0x2246C, "key_status", "int"),    # ... then the Cconis poll
     (0x13166, "D0", 0x13182, "old_mixer", "int"),    # main: Giaccess result ...
     (0x13166, "D0", 0x131EA, "rez", "int"),          # ... then Getrez, called twice
@@ -729,7 +751,7 @@ HASH_SPLITS = [
     (0x1C468, 0x1C958, "rows_per_step", "int"), # ... how many rows the plume edge takes per step inward ...
     (0x1C468, 0x1CCE8, "line_y", "int"),       # ... and, much later, the y of the explosion lines
     (0x1C468, 0x1CD64, "top_y", "int"),        # ... and where they end
-    (0x22D68, 0x22DEA, "inside", "int"),       # periscope_islands: PtInRect result ...
+    (0x22D68, 0x22DEA, "inside", "int"),       # collect_visible_islands: PtInRect result ...
     (0x22D68, 0x22E3A, "island_x", "int"),     # ... the island's centre x ...
     (0x22D68, 0x22E78, "island_y", "int"),     # ... and centre y ...
     (0x22D68, 0x22F2A, "slot", "int"),         # ... and the view_count slot it goes into
@@ -759,18 +781,18 @@ HASH_SPLITS = [
 
 # names for jump targets, so the decompiler's gotos read as what they do
 CODE_LABELS = [
-    # do_key_command: upper- and lower-case keys share one body, which Ghidra can only reach with a goto
+    # handle_game_key: upper- and lower-case keys share one body, which Ghidra can only reach with a goto
     (0x203D6, "key_b_electric"), (0x204FE, "key_c_bridge"), (0x2043A, "key_d_diesel"),
     (0x2030E, "key_e_throttle_1"), (0x20554, "key_g_plot_sub"), (0x204BE, "key_m_map"),
     (0x20408, "key_o_power_off"), (0x2046C, "key_p_periscope"), (0x202AA, "key_q_reverse"),
     (0x20340, "key_r_throttle_2"), (0x20568, "key_s_plot_tender"), (0x20372, "key_t_throttle_3"),
     (0x202DC, "key_w_stop"), (0x203A4, "key_y_throttle_4"),
-    # ship_contacts: the hit-radius sector table
+    # resolve_ship_contacts: the hit-radius sector table
     (0x16F70, "radius_50"), (0x16F80, "radius_150"), (0x16F8A, "radius_200"),
     (0x16F9A, "check_hit"), (0x170D4, "next_tube"),
-    (0x213DC, "menu_done"),            # do_menu_command: unhighlight the menu title and return
+    (0x213DC, "menu_done"),            # handle_menu_command: unhighlight the menu title and return
     (0x26908, "fail"),                 # dopen
-    (0x1FC52, "run_menu_item"),        # do_ctrl_key
+    (0x1FC52, "run_menu_item"),        # handle_ctrl_key
     (0x254FA, "check_update"),         # freopen
     (0x13222, "medium_rez_ok"),        # main
     (0x22434, "wrap_set"),             # radio_message_box
@@ -891,12 +913,12 @@ GLOBALS = [
     (0x2DED6, "view_distance", "s32[10]", None),
     # Rects: every global passed where a Rect * is expected (SetRect, PtInRect, CopyBits, ...)
     (0x29F70, "screen_rect", "Rect", "Whole screen, 0,0 to 639,199"),
-    (0x2CCD0, "island_rects", "Rect[12]", "Zones on the patrol-area chart (chart pixels: map x / 727 + 22, map y / 1590), about 90 x 50 pixels round each island in island_quadrants order: while the sub is inside one, periscope_islands can show that island's skyline. periscope_islands tests the sub's position with x / 721 instead of 727 (see BUGS.md)"),
+    (0x2CCD0, "island_rects", "Rect[12]", "Zones on the patrol-area chart (chart pixels: map x / 727 + 22, map y / 1590), about 90 x 50 pixels round each island in island_quadrants order: while the sub is inside one, collect_visible_islands can show that island's skyline. collect_visible_islands tests the sub's position with x / 721 instead of 727 (see BUGS.md)"),
     (0x2CF40, "tube_rects", "Rect[11]", "Tube buttons 1-10 on the control panel; index 0 unused"),
     (0x2CF98, "stern_doors_rect", "Rect", "Button that opens/closes the stern torpedo doors"),
     (0x2CFA0, "bow_doors_rect", "Rect", "Button that opens/closes the bow torpedo doors"),
     (0x2D16E, "chart_pictures", "Picture[18]", "Islands seen from above, for the quadrant chart (SHIPS.GEP 54-65 in 12 of the 18 slots)"),
-    (0x2D3AE, "view_pictures", "Picture[84]", "Periscope pictures, indexed by ViewObject: 12 aspects per ship class (SHIPS.GEP 0-41 plus mirrored copies), then 12 island skylines (SHIPS.GEP 42-53)"),
+    (0x2D3AE, "view_pictures", "Picture[84]", "Periscope pictures, indexed by ViewPicture: 12 aspects per ship class (SHIPS.GEP 0-41 plus mirrored copies), then 12 island skylines (SHIPS.GEP 42-53)"),
     (0x2DE2E, "pic_cracked_gauge", "Picture", "C1.GEX: cracked glass drawn over a damaged depth, speed or heading dial"),
     (0x2DE4E, "pic_cracked_view", "Picture", "C2.GEX: crack drawn across the periscope view when the sub is lost"),
     (0x2CE34, "panel_zones", "Rect[5]", "Control-panel click zones: 0 tubes, 1 throttle, 2 helm, 3 periscope, 4 power (click_control_panel)"),
@@ -929,7 +951,7 @@ GLOBALS = [
     (0x2D126, "helm_centre_pos", "Rect", "Where the centre button is drawn"),
     (0x2DE6E, "mine_rects", "Rect[11]", "Mine buttons 1-10 on the mine-control screen; index 0 unused"),
     (0x2DEC6, "mines_left_rect", "Rect", "MINES LEFT counter on the mine-control screen"),
-    (0x2DF26, "view_object", "ViewObject[10]", "Periscope list: what each entry shows (drawn as pictures[value + 18])"),
+    (0x2DF26, "view_object", "ViewPicture[10]", "Periscope list: what each entry shows (drawn as view_pictures[value])"),
     (0x2DF4E, "view_count", "s32", None),
     (0x2CCC3, "g_sub_settings", "SubSettings", None),
     (0x2CD30, "g_name_used", "s16[89]", None),
@@ -1028,6 +1050,7 @@ public class GatoTypes extends GhidraScript {
       case "u32": return UnsignedIntegerDataType.dataType;
       case "int": return IntegerDataType.dataType;
       case "long": return IntegerDataType.dataType;
+      case "bool": return BooleanDataType.dataType;
       case "void": return VoidDataType.dataType;
     }
     DataType d = types.get(n);
@@ -1093,7 +1116,7 @@ public class GatoTypes extends GhidraScript {
         Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS, true, SourceType.USER_DEFINED);
   }
 
-  // do_ctrl_key's key table: n entries of (dword key, bra.w handler); jmp (table+4,PC,D1) lands on the bra.w.
+  // handle_ctrl_key's key table: n entries of (dword key, bra.w handler); jmp (table+4,PC,D1) lands on the bra.w.
   // Ghidra leaves it as undefined bytes, so give it data, code and a jump-table override.
   void ctrl_key_table(long jmpAddr, long tableAddr, String[] keys) throws Exception {
     lattice_switch(jmpAddr, tableAddr, keys, "ctrl_key_table");
@@ -1426,6 +1449,12 @@ def body_rest():
     out.append('retype_local(0x12354L, "whence", "SeekWhence");')
     out.append('rename_local(0x17B34L, "DVar", "planes");')
     out.append('rename_local(0x17B34L, "RVar", "rudder");')
+    out.append('rename_local(0x22244L, "bVar", "aborted");')
+    out.append('rename_local(0x22244L, "iVar", "key_status");')
+    out.append('retype_local(0x22244L, "send_morse", "bool");')
+    out.append('rename_local(0x223BEL, "morse_00", "send_morse");')
+    out.append('retype_local(0x223BEL, "send_morse", "bool");')
+    out.append('retype_local(0x223BEL, "wrap", "bool");')
     out.append('println("globals done");')
     for disp, calls in OS_CALLS.items():
         addr, enum = DISPATCHERS[disp]

@@ -1,0 +1,28 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/difftest/torp/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/difftest/torp/C/AUTO'
+> m $4f2-$4f6
+> m $fc0028-$fc002c
+> m $5622-$5626
+> m $1249e-$124a2
+> savebin ram.bin $10000 $e8000
+  Wrote 0xe8000 bytes.
+INFO : SPEED: 1146.7 VBL/s (11926/10.4s), diff=0.0%
+> savebin GameState.bin $734c6 3658
+  Wrote 0xe4a bytes.
+> savebin g_status.bin $2e03e 52
+  Wrote 0x34 bytes.
+> savebin g_condition.bin $2e016 40
+  Wrote 0x28 bytes.
+> savebin g_sub_settings.bin $2f259 11
+  Wrote 0xb bytes.
+> savebin g_ship_settings.bin $2e09a 17
+  Wrote 0x11 bytes.
+> savebin g_name_used.bin $2f2c6 178
+  Wrote 0xb2 bytes.
+> savebin g_progress.bin $2e072 26
+  Wrote 0x1a bytes.
+> m $73982-$73a82

@@ -650,7 +650,7 @@ def exp_attack(args):
             log = g.log_since(mark)
             assert g.st(ST_AFLOAT, ">B") == 3, "sub lost"
             misses = [int(re.findall(r"D0 ([0-9A-Fa-f]{8})", chunk)[-1], 16) for chunk in log.split("CHARGE")[:-1]]
-            say("level %d, %s: sub at %d, last known depth %d -> %s; charges with miss %s; damage_system called"
+            say("level %d, %s: sub at %d, last known depth %d -> %s; charges with miss %s; damage_subsystem called"
                 " %d times, damaged %s" % (level, label, depth, last_depth, sorted(set(s[0] for s in seen)), misses,
                                  log.count("DAMAGE"), g.damaged()))
             return sorted(set(s[0] for s in seen)), misses, log.count("DAMAGE")

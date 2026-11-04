@@ -1,0 +1,18 @@
+{
+  "address": "0x28b12",
+  "decompiled": "\nint graf_growbox(int sx,int sy,int sw,int sh,int fx,int fy,int fw,int fh)\n\n{\n  intin[7] = fh._2_2_;\n  intin[6] = fw._2_2_;\n  intin[5] = fy._2_2_;\n  intin[4] = fx._2_2_;\n  intin[3] = sh._2_2_;\n  intin[2] = sw._2_2_;\n  intin[1] = sy._2_2_;\n  intin[0] = sx._2_2_;\n  contrl[1] = 8;\n  contrl[2] = 1;\n  contrl[3] = 0;\n  contrl[0] = 0x49;\n  aes(&_AESpb);\n  return (int)intout[0];\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "graf_growbox",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

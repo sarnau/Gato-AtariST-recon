@@ -1,0 +1,18 @@
+{
+  "address": "0x1f1dc",
+  "decompiled": "\n/* Click on the control panel: speed, rudder, dive, tubes */\n\nvoid click_control_panel(GameState *gs,Point *pt)\n\n{\n  int inside;\n  int i;\n  int zone;\n  \n  GlobalToLocal(pt);\n  zone = -1;\n  for (i = 0; i < 5; i = i + 1) {\n    inside = PtInRect(pt,panel_zones + i);\n    if ((char)inside != '\\0') {\n      zone = i;\n    }\n  }\n  switch(zone) {\n  case 0:\n    fire_tubes(&gs->sub,pt);\n    break;\n  case 1:\n    click_slider(&(gs->sub).throttle,pt);\n    break;\n  case 2:\n    click_rudder_planes(&gs->sub,pt);\n    break;\n  case 3:\n    click_panel_hotspot(gs,pt);\n    break;\n  case 4:\n    click_power_buttons(&gs->sub,pt);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "click_control_panel",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

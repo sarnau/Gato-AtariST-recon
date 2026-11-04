@@ -17,7 +17,7 @@ The game itself is not reproduced here. These files describe how it works and co
 | How to play well, from the rules in the code | [STRATEGY.md](STRATEGY.md) |
 | How to play the ST version, as a player's manual | [MANUAL.md](MANUAL.md) |
 | Where the PC manual is wrong for the ST version | [PC_MANUAL.md](PC_MANUAL.md) |
-| Every type, function and global as C declarations | [gato.h](gato.h) |
+| Every type, function and global as C declarations | [reconstructed/src/gato.h](reconstructed/src/gato.h) |
 | A shareable summary | [docs/gato-teardown.html](docs/gato-teardown.html) |
 | The pictures, labelled | [decoded/gallery.html](decoded/gallery.html) (local only: it contains the game's art) |
 | A manual | [manual/Gato_Manual_MS-DOS.pdf](manual/Gato_Manual_MS-DOS.pdf), for the PC version. No ST manual is freely available |
@@ -98,7 +98,7 @@ python3 tools/build_page.py
 python3 tools/terrain_overlay.py
 ```
 
-`gato_dump.py` writes `ships.csv`, `missions.csv` and `shapes/`; `build_gallery.py` needs `shapes/` and `images/`; `build_page.py` needs `missions.csv` and `maps/`; `terrain_overlay.py` also reads `screenshots/map-screen.png`, which comes from Hatari, not the disk. The Ghidra project and `gato.h` come from the scripts below.
+`gato_dump.py` writes `ships.csv`, `missions.csv` and `shapes/`; `build_gallery.py` needs `shapes/` and `images/`; `build_page.py` needs `missions.csv` and `maps/`; `terrain_overlay.py` also reads `screenshots/map-screen.png`, which comes from Hatari, not the disk. The Ghidra project and `reconstructed/src/gato.h` come from the scripts below.
 
 ### Ghidra
 
@@ -108,7 +108,7 @@ These talk to a running Ghidra with the GhidraMCP plugin (HTTP on port 8089, inl
 2. `tools/ghidra_types.py`: structs and enums (GEM, Lattice C, game), names for the library code (AES/VDI bindings, Lattice C runtime), every prototype, the official GEMDOS/XBIOS call names, the call fixups that turn the arithmetic helpers into `*` `/` `%`, and the calling convention of the AES/VDI trap stubs.
 3. `tools/ghidra_autolocals.py`: pattern-based names for the remaining locals (writes `tools/ghidra_locals.json`).
 4. `tools/ghidra_decimal.py`: show screen coordinates, sizes, menu item numbers and the game's quantities (depths, distances, timers, scores, resource levels) in decimal in the decompiler.
-5. `tools/ghidra_header.py`: export `gato.h`.
+5. `tools/ghidra_header.py`: export `reconstructed/src/gato.h`.
 
 Ghidra loads the program's TEXT segment at 0x10000. The documents use offsets into TEXT, so add 0x10000 to find an address in Ghidra.
 

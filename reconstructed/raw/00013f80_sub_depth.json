@@ -1,0 +1,18 @@
+{
+  "address": "0x13f80",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Dive/surface and the pressure-strain damage below 300 ft */\n\nvoid sub_depth(Sub *sub,GameState *gs)\n\n{\n  int v;\n  int *depth_p;\n  \n  if ((g_status.aground != 0) && ((sub->helm).dive_planes == PLANES_DOWN)) {\n    (sub->helm).dive_planes = PLANES_CENTRE;\n    draw_helm_buttons(&sub->helm);\n  }\n  v = (int)(short)(sub->helm).dive_planes;\n  depth_p = &(sub->depth).value;\n  *depth_p = v * g_dt * ((short)(char)g_sub_settings.dive_rate + 1) + *depth_p;\n  if (v != 0) {\n    if (v == -1) {\n      if ((sub->depth).value < 0) {\n        (sub->depth).value = 0;\n        (sub->helm).dive_planes = PLANES_CENTRE;\n        draw_helm_buttons(&sub->helm);\n      }\n      g_status.horizon_y = 50 - (((sub->depth).value + -4500) * 50) / 500;\n      if (50 < g_status.horizon_y) {\n        g_status.horizon_y = 50;\n      }\n      if ((sub->depth).value < 4500) {\n        g_status.horizon_y = 50;\n      }\n      v = (sub->depth).value;\n      if (((4500 < v) && (v < 5000)) && (g_map_mode == MAIN_SCREEN)) {\n        draw_view_background(gs);\n      }\n      if ((g_status.rapid_sub != RAPID_SUB_OFF) && (g_map_mode == MAIN_SCREEN)) {\n        draw_view_background(gs);\n      }\n    }\n    else if (v == 1) {\n      if (((1500 < (sub->depth).value) && (g_map_mode == MAIN_SCREEN)) &&\n         (g_periscope_mode == VIEW_BRIDGE)) {\n        g_periscope_mode = VIEW_PERISCOPE;\n        draw_view_background(gs);\n      }\n      if (((short)(char)g_sub_settings.diesel_depth * 1000 < (sub->depth).value) &&\n         ((sub->power).mode == PROP_DIESEL)) {\n        (sub->power).mode = PROP_OFF;\n        draw_power_buttons(&sub->power);\n        (sub->power_flash).kind = FLASH_OFF;\n        flash_button(&sub->power_flash);\n      }\n      g_status.horizon_y = 50 - (((sub->depth).value + -4500) * 50) / 500;\n      if (50 < g_status.horizon_y) {\n        g_status.horizon_y = 50;\n      }\n      if (5000 < (sub->depth).value) {\n        g_status.horizon_y = 0;\n      }\n      v = (sub->depth).value;\n      if (((4500 < v) && (v < 5000)) && (g_map_mode == MAIN_SCREEN)) {\n        draw_view_background(gs);\n      }\n      if ((g_status.rapid_sub != RAPID_SUB_OFF) && (g_map_mode == MAIN_SCREEN)) {\n        draw_view_background(gs);\n      }\n    }\n  }\n  if ((sub->depth).value < 30001) {\n    g_condition.pressure_strain = 0;\n  }\n  else if (g_condition.pressure_strain < (short)(char)g_sub_settings.hull_strength * 180) {\n    g_condition.pressure_strain = g_dt + g_condition.pressure_strain;\n  }\n  else {\n    play_sound((char *)snd_pressure);\n    v = xbios(Random);\n    damage_system(sub,v % 14);\n    g_condition.pressure_strain = 0;\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "sub_depth",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

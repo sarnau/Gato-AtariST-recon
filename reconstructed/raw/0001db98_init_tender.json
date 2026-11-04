@@ -1,0 +1,18 @@
+{
+  "address": "0x1db98",
+  "decompiled": "\n/* Ship slot 0: the subtender's route */\n\nvoid init_tender(GameState *gs)\n\n{\n  (gs->sub).ships[0].next_waypoint = 2;\n  (gs->sub).ships[0].waypoint_count = 7;\n  (gs->sub).ships[0].loop_waypoint = 1;\n  (gs->sub).ships[0].ship_class = SUB_TENDER;\n  (gs->sub).ships[0].echo_timer = 0;\n  (gs->sub).ships[0].hit_points = 45;\n  (gs->sub).ships[0].course = 9000;\n  (gs->sub).ships[0].waypoint_x[1] = 4362;\n  (gs->sub).ships[0].waypoint_y[1] = 147870;\n  (gs->sub).ships[0].waypoint_x[2] = 63976;\n  (gs->sub).ships[0].waypoint_y[2] = 198750;\n  (gs->sub).ships[0].waypoint_x[3] = 90875;\n  (gs->sub).ships[0].waypoint_y[3] = 201930;\n  (gs->sub).ships[0].waypoint_x[4] = 95237;\n  (gs->sub).ships[0].waypoint_y[4] = 152640;\n  (gs->sub).ships[0].waypoint_x[5] = 23264;\n  (gs->sub).ships[0].waypoint_y[5] = 103350;\n  (gs->sub).ships[0].waypoint_x[6] = 1454;\n  (gs->sub).ships[0].waypoint_y[6] = 104940;\n  (gs->sub).ships[0].waypoint_x[7] = 1454;\n  (gs->sub).ships[0].waypoint_y[7] = 138330;\n  (gs->sub).ships[0].x = 15994;\n  (gs->sub).ships[0].y = 147870;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "init_tender",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

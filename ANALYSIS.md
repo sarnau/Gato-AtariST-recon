@@ -111,7 +111,6 @@ Extracted to `lattice304/` (disks a, b, c). It runs under Hatari via [`tools/lcr
 
 All 402 functions in `GATO.PRG` are named in the Ghidra project (no `FUN_` names are left). [`tools/ghidra_labels.py`](tools/ghidra_labels.py) holds the names and comments of the game's own routines and globals; [`tools/ghidra_types.py`](tools/ghidra_types.py) names the Lattice runtime and the AES/VDI bindings and applies all types and prototypes.
 
-**Ghidra project state.** [`gato.h`](gato.h) exports it: 40 structs, 58 enums, 402 prototypes and 177 named globals. The save file's status blocks are structs (`GameStatus g_status`, `SubCondition g_condition`, `ShipSettings g_ship_settings`, `MissionProgress g_progress`, besides `SubSettings g_sub_settings`), so the code reads `g_status.detection` or `g_progress.mission_clock`. The enums cover the OS (`GEMDOS_FN`, `BIOS_FN`, `XBIOS_FN`, AES modes, VDI write modes, fill, line and interior styles), Lattice (`OpenFlags`, `SeekWhence`), the toolbox layer (`EventWhat`, `WindowPart`, `PosMode`, `CursorState`, `MouseLatch`, `UpdateRequest`) and the game's own state values (`ShipClass`, `ShipName`, `MenuId`, `MenuLock`, `RadarPower`, `PeriscopeState`, `PeriscopeDirection`, `TubeDoors`, `TubeLoad`, `TubeActive`, `DivePlanes`, `Rudder`, `HitResult`, `ShipArmament`, `TenderVisit`, `Terrain`, `DamageSystem` and others). `ldiv`, `lmul` and `ulmul` are call fixups (`lattice_ldiv`, `lattice_lmul`), `vdi`/`aes` use the custom `__gemtrap` convention, every `gemdos`/`gemdosw`/`xbios` call site carries a signature override, and three computed jumps Ghidra can't follow are given as jump-table overrides: `do_ctrl_key`'s `ctrl_key_table` (0x1FB4A), `draw_metafile`'s `metafile_op_table` (0x1127A, 29 VDI opcodes) and `gemdosw`'s jump into its run of argument pushes (0x26F9A).
 
 **A Mac Toolbox look-alike.** Gato started on the PC and the Mac, and the ST version keeps the Mac program's structure on top of a small layer that imitates the Mac Toolbox with GEM calls:
 - **QuickDraw:** `Rect {top, left, bottom, right}`, `Point {v, h}`, ports with an origin, a clip rect and a pen, and `SetPort`, `MoveTo`, `LineTo`, `EraseRect`, `InvertRect`, `FillRect`, `CopyBits` (`vro_cpyfm`), `DrawString`, `DrawPicture`. The globals block `qd` is 0xCE bytes, laid out like the Mac's `QDGlobals`, with the five patterns before `thePort`.
@@ -130,9 +129,9 @@ All 402 functions in `GATO.PRG` are named in the Ghidra project (no `FUN_` names
 | `port_view` | periscope or bridge view |
 | `port_panel` | control panel |
 | `port_map`, `port_mine_control` | the map screen (key M) |
-| `port_view_alt`, `port_lower_right` | created by `new_port_set` but never used |
+| `port_view_alt`, `port_lower_right` | created by `create_and_set_port` but never used |
 
-The panel graphics come from `1.1` and `P.1`, held as MFDBs and copied with `CopyBits`. Button positions and picture areas are global `Rect`s, set up once by `init_tables` and `init_island_chart_rects`: `tube_rects[1..10]`, `mine_rects[1..10]`, the door buttons, `island_rects[12]` and about 40 single Rects. The vector pictures are a table of 32-byte `Picture` records: size, left, top, width, height, a `frame` Rect and a data pointer. These are 102 from SHIPS.GEP (with mirrored copies: `chart_pictures[18]` and `view_pictures[84]`), then `pic_cracked_gauge` and `pic_cracked_view`. A second 32 KB screen is used for page flipping (`Setscreen`).
+The panel graphics come from `1.1` and `P.1`, held as MFDBs and copied with `CopyBits`. Button positions and picture areas are global `Rect`s, set up once by `init_game_ui_state` and `init_ship_avoidance_island_rects`: `tube_rects[1..10]`, `mine_rects[1..10]`, the door buttons, `island_rects[12]` and about 40 single Rects. The vector pictures are a table of 32-byte `Picture` records: size, left, top, width, height, a `frame` Rect and a data pointer. These are 102 from SHIPS.GEP (with mirrored copies: `chart_pictures[18]` and `view_pictures[84]`), then `pic_cracked_gauge` and `pic_cracked_view`. A second 32 KB screen is used for page flipping (`Setscreen`).
 
 **Main loop.** `main` → `game_tick`. For each ship slot, `game_tick` calls:
 1. `handle_event`
@@ -140,14 +139,14 @@ The panel graphics come from `1.1` and `P.1`, held as MFDBs and copied with `Cop
 3. `ship_move` (only if the ship still has hit points)
 4. `ship_detect_sub` (likewise)
 
-Then it runs the periscope (`periscope_scan`, `periscope_islands`, `sort_by_distance`, `draw_periscope_view`). Time steps come from `TickCount` (the VBL counter): `g_dt` is the ticks since the last update, at most 20, times 10 with Special › Rapid Sub.
+Then it runs the periscope (`collect_visible_ships`, `collect_visible_islands`, `sort_periscope_targets_by_distance`, `draw_periscope_view`). Time steps come from `TickCount` (the VBL counter): `g_dt` is the ticks since the last update, at most 20, times 10 with Special › Rapid Sub.
 
 **Found along the way:**
 - **Easter egg:** pressing Ctrl + Alt + right Shift + N shows an alert reading "Nancy - I Love You".
-- **The periscope list is never sorted:** `sort_by_distance` swaps entries through `swap_stub`, which is a bare `rts`. Far ships may be drawn over near ones.
+- **The periscope list is never sorted:** `sort_periscope_targets_by_distance` swaps entries through `swap_periscope_target_stub`, which is a bare `rts`. Far ships may be drawn over near ones.
 - **Radio for help:** Special › Radio for help sends the sub tender, after a MAYDAY message, to a point 1,800 map units north-west of the sub (`radio_for_help`).
 - **Morse code:** radio messages are also sent as Morse code through the sound chip (`morse_char`, `morse_dot`, `morse_dash`). The DOS manual says that above level 7 the text isn't printed and you only hear the Morse.
-- **Torpedo aim bug:** the hit radius is meant to depend on the target's angle on the bow, but `ship_contacts` reads the course of the ship whose slot number equals the tube number (`ships[i]` with `i` the tube loop counter). Tubes 9 and 10 read past the ship table.
+- **Torpedo aim bug:** the hit radius is meant to depend on the target's angle on the bow, but `resolve_ship_contacts` reads the course of the ship whose slot number equals the tube number (`ships[i]` with `i` the tube loop counter). Tubes 9 and 10 read past the ship table.
 - **Unused code:** five empty functions are never called, and three more are bare `rts` stubs that the code does call.
 
 ## Runtime library layout
@@ -220,6 +219,6 @@ The Internet Archive also has the **Atari 8-bit (XE) manual** ([gato-atari](http
 - [`tools/ghidra_autolocals.py`](tools/ghidra_autolocals.py): names generic decompiler locals by pattern (loop counters, `&x` arguments, results of known calls) into `tools/ghidra_locals.json` and applies them.
 - [`tools/ghidra_decimal.py`](tools/ghidra_decimal.py): equates so screen coordinates, menu item numbers and game quantities show in decimal in the decompiler. Run it after `ghidra_types.py` and `ghidra_autolocals.py`.
 - [`tools/build_page.py`](tools/build_page.py): the shareable findings page, `docs/gato-teardown.html`.
-- [`tools/ghidra_header.py`](tools/ghidra_header.py): writes [`gato.h`](gato.h), every struct, enum, function prototype and named global from the Ghidra project as one C header (it compiles as plain C).
+- [`tools/ghidra_header.py`](tools/ghidra_header.py): writes [`reconstructed/src/gato.h`](reconstructed/src/gato.h), every struct, enum, function prototype and named global from the Ghidra project as one C header (it compiles as plain C).
 
 The game's rules, including combat, are in [MECHANICS.md](MECHANICS.md); the file formats are in [FORMATS.md](FORMATS.md); every menu item and key is in [CONTROLS.md](CONTROLS.md).

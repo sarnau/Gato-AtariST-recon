@@ -17,7 +17,7 @@ Status labels:
 - **unused**: the game never reads it, so its meaning can't be recovered.
 - **unknown**: not decoded.
 
-Field names in `code` are those of the Ghidra project ([`tools/ghidra_types.py`](tools/ghidra_types.py), exported to [`gato.h`](gato.h)). The data files are read through small Mac-style wrappers: `FSOpen` is `open(name, O_RAW|O_RDWR)`, `FSRead`/`FSWrite` are `read`/`write`, and `SetFPos(fd, fsFromStart, n)` is `lseek(fd, n, SEEK_SET)`.
+Field names in `code` are those of the Ghidra project ([`tools/ghidra_types.py`](tools/ghidra_types.py), exported to [`reconstructed/src/gato.h`](reconstructed/src/gato.h)). The data files are read through small Mac-style wrappers: `FSOpen` is `open(name, O_RAW|O_RDWR)`, `FSRead`/`FSWrite` are `read`/`write`, and `SetFPos(fd, fsFromStart, n)` is `lseek(fd, n, SEEK_SET)`.
 
 ---
 
@@ -41,7 +41,7 @@ The constant bytes at +34 and +37, like the stale pointers, are left over from w
 
 The 12-byte name field is too short for the longer names. In memory the overflow spills into the next field, and the game only ever shows the first 12 characters.
 
-**How the game reads it.** Only the Captain's Log (`captains_log`, 0x10774) opens the file, as `ShipList`. For every name that has a sinking date in the name-used table (see GAMEn) it seeks to index × 38, reads one 38-byte record and prints the name (+6) with a class suffix (` - PT`, ` - DS`, ` - FR`, ` - TC`, ` - TK`) worked out from the index, the tonnage (+0), which it adds to "Total tonnage sunk", and the date. No other byte of the record is read.
+**How the game reads it.** Only the Captain's Log (`show_captains_log`, 0x10774) opens the file, as `ShipList`. For every name that has a sinking date in the name-used table (see GAMEn) it seeks to index × 38, reads one 38-byte record and prints the name (+6) with a class suffix (` - PT`, ` - DS`, ` - FR`, ` - TC`, ` - TK`) worked out from the index, the tonnage (+0), which it adds to "Total tonnage sunk", and the date. No other byte of the record is read.
 
 Type codes, in file order:
 
@@ -53,7 +53,7 @@ Type codes, in file order:
 | 2 | 45–64 (`T14 #538` …) | **PT Boat** |
 | 3 | 65–88 (`Akigumo` …) | **Destroyer** |
 
-The game itself doesn't read this byte. It names ships by **index range**: `class_of_shiplist_index` (0x127B4) maps 0–24 to `FREIGHTER`, 25–34 to `TANKER`, 35–44 to `TROOP_CARRIER`, 45–64 to `PT_BOAT` and 65–88 to `DESTROYER`. The type bytes agree with those ranges. In Ghidra the index is the enum `ShipName` (`FR_AIYO_MARU` = 0 … `DD_UMIKAZE` = 88).
+The game itself doesn't read this byte. It names ships by **index range**: `ship_class_from_name_index` (0x127B4) maps 0–24 to `FREIGHTER`, 25–34 to `TANKER`, 35–44 to `TROOP_CARRIER`, 45–64 to `PT_BOAT` and 65–88 to `DESTROYER`. The type bytes agree with those ranges. In Ghidra the index is the enum `ShipName` (`FR_AIYO_MARU` = 0 … `DD_UMIKAZE` = 88).
 
 When a mission starts, `assign_ship_name` (0x126D4) starts at the first name of the ship's class (`FR_AIYO_MARU`, `TK_GENYO_MARU`, `TC_AYATOSAN`, `PT_T14_538` or `DD_AKIGUMO`) and takes the first name whose entry in the 89-word "name used" table (saved in GAMEn, below) is 0, marking it −1. If the class's names are all used it runs on into the next class's names, wrapping from 88 to 0, and then resets the ship's class from the index it landed on, so such a ship changes class. Every mission therefore starts with the same names: `T14 #538`, `Akigumo`, `Genyo Maru`, and so on.
 
@@ -87,7 +87,7 @@ Offsets come from `ship_init` (0x5F10), `ship_move` (0x603E), `assign_ship_name`
 |---:|---:|---|---|
 | +0 | u8 | **Next waypoint index** (`next_waypoint`). Set to 2 at mission start, because the ship starts at waypoint 1 | confirmed (code) |
 | +1 | 30 bytes | Not used (no field in the Ghidra structure; carried over from `M` unchanged) | |
-| +31 | s8 | **Hit points** (`hit_points`), set at start: PT 37, Destroyer 45, Freighter 43, Troop Carrier 41, Tanker 39, sub tender 45 (mostly 182 in the file). Each torpedo hit subtracts (9 − level) × (7 − hull hardness) + (51 − distance, at most 50); at 0 or less the ship sinks. A live mine sinks it outright (`ship_contacts`, 0x6CF0) | confirmed (code) |
+| +31 | s8 | **Hit points** (`hit_points`), set at start: PT 37, Destroyer 45, Freighter 43, Troop Carrier 41, Tanker 39, sub tender 45 (mostly 182 in the file). Each torpedo hit subtracts (9 − level) × (7 − hull hardness) + (51 − distance, at most 50); at 0 or less the ship sinks. A live mine sinks it outright (`resolve_ship_contacts`, 0x6CF0) | confirmed (code) |
 | +32 | u8 | **Waypoint count** (`waypoint_count`), 2–20 in the shipped missions | confirmed (code + data) |
 | +33 | u8 | **Loop waypoint** (`loop_waypoint`): after the last waypoint the ship goes back to this one (1–14 in the file) | confirmed (code) |
 | +34 | s32 × 21 | **X waypoints** (`waypoint_x`). The route is entries 1…count. Entry 0 isn't used by mission ships (0x10000 in most slots, *junk* in a few); in slot 0, Special › Radio for help (`radio_for_help`, 0x128B6) puts a point 1,800 units up and left of the sub there and sends the tender to it at double speed | confirmed (code + data) |
@@ -116,7 +116,7 @@ Output: `decoded/missions.csv` (header fields, ship classes, orders) and `extrac
 
 ## SHIPS.GEP, C1.GEX, C2.GEX: vector graphics
 
-These are headerless **GEM VDI metafile** record streams, stored **little-endian** (probably carried over from a PC version); the loaders byte-swap them after reading (`swap_bytes`). Each record is:
+These are headerless **GEM VDI metafile** record streams, stored **little-endian** (probably carried over from a PC version); the loaders byte-swap each 16-bit word after reading (`swap_word_bytes`). Each record is:
 
 | Word | Field |
 |---|---|
@@ -144,12 +144,12 @@ Coordinates are in a virtual space of about 0–12,800 by 0–3,600, with y poin
 | `C1.GEX` | 1 | Cracked glass over a damaged dial (`pic_cracked_gauge`), 85 records |
 | `C2.GEX` | 1 | Crack across the periscope view when the sub is lost (`pic_cracked_view`), 180 records |
 
-`load_pictures` (0xE1CA) reads `ships.gep` in one go (up to 56,050 bytes); `load_gex_picture` (0x18A4) reads `c1.gex` and `c2.gex` (up to 10,000 bytes each).
+`load_ship_and_island_pictures` (0xE1CA) reads `ships.gep` in one go (up to 56,050 bytes); `load_gex_picture` (0x18A4) reads `c1.gex` and `c2.gex` (up to 10,000 bytes each).
 
 Output: one SVG per picture in `decoded/shapes/`, numbered like the pictures here: `SHIPS_GEP_00.svg` … `SHIPS_GEP_65.svg`, `C1_GEX_00.svg`, `C2_GEX_00.svg`.
 
-**How the game uses SHIPS.GEP** *(load_pictures, copy_pictures)*. The pictures go into two tables:
-- `view_pictures[84]`: what the periscope draws, indexed by a `ViewObject`.
+**How the game uses SHIPS.GEP** *(load_ship_and_island_pictures, generate_mirrored_ship_views)*. The pictures go into two tables:
+- `view_pictures[84]`: what the periscope draws, indexed by a `ViewPicture`.
 - `chart_pictures[18]`: the islands seen from above, for the quadrant chart.
 
 The details:
@@ -158,7 +158,7 @@ The details:
   - The game builds aspects 1–5 by mirroring aspects 11–7.
   - The destroyer is the exception: its pictures #7–13 are aspects 0, 3, 6, 7, 8, 10 and 11, and the rest are mirrored.
 - **Islands:** the 12 islands lie in quadrants 2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18 and 19, in that order (`island_rects` and `island_quadrants` use the same order). Pictures 42–53 are their skylines, which go to `view_pictures[72..83]`; the periscope lists an island as 72 + its number. Pictures 54–65 are the views from above, in 12 of the 18 `chart_pictures` slots.
-- **The periscope list** (`view_object[10]`) holds these `ViewObject` values, named `VIEW_PT_000` … `VIEW_SUB_TENDER_330` and `VIEW_ISLAND_Q2` … `VIEW_ISLAND_Q19`. It has only 10 entries; nothing in the code stops it overflowing if more than 10 ships and islands are in view at once.
+- **The periscope list** (`view_object[10]`) holds these `ViewPicture` values, named `VIEW_PT_000` … `VIEW_SUB_TENDER_330` and `VIEW_ISLAND_Q2` … `VIEW_ISLAND_Q19`. It has only 10 entries; nothing in the code stops it overflowing if more than 10 ships and islands are in view at once.
 
 `decoded/gallery.html` labels every picture this way.
 
@@ -226,7 +226,7 @@ Most routines are not passed the start of this structure but a pointer to its of
 | 0x412 | s8 | **Dive planes** (`helm.dive_planes`, `DivePlanes`, +0x320): `PLANES_UP` −1, `PLANES_CENTRE` 0, `PLANES_DOWN` 1 | confirmed (code) |
 | 0x413 | s8 | **Rudder** (`helm.rudder`, `Rudder`, +0x321): `RUDDER_LEFT` −1, `RUDDER_CENTRE` 0, `RUDDER_RIGHT` 1 (1 in two saves) | confirmed (code + saves) |
 | 0x41C | s32 | Radar sweep angle in degrees (`radar_angle`): advanced by the frames elapsed each tick, mod 360 *(radar_update)* | confirmed (code) |
-| 0x420 | s32 | Angle the sweep line was last drawn at (`radar_drawn_angle`); `radar_sweep` echoes a ship whose bearing lies between the two | confirmed (code) |
+| 0x420 | s32 | Angle the sweep line was last drawn at (`radar_drawn_angle`); `update_ship_radar_echo` echoes a ship whose bearing lies between the two | confirmed (code) |
 | 0x424 | u8 | **Radar on** (`radar_on`, `RadarPower`): `RADAR_ON` 1 shallower than 4,600 (46 ft), `RADAR_OFF` 0 deeper | confirmed (code) |
 | 0x426 | s32 | **Battery charge** (`battery.value`): 1,000,000 when full; "Battery dead" at 0 or less. Drained on electric drive according to the Battery setting and the throttle; recharged by the diesels | confirmed (code) |
 | 0x42E | s32 | Battery low-warning level (`battery.low_level`), 50,000 | confirmed |
@@ -283,7 +283,7 @@ Dialog rows run PT Boat, Destroyer, Freighter, Troop, Tanker from the top, the s
 | 0x1BB05 | 0xEB2 | **Cruise Speed** for all ships (`g_ship_settings.cruise_speed`): 8, 10 or 24. Ships move at this speed (plus the level) while the sub is undetected, and every ship (the tender always) unless it is hunting or fleeing (`ship_move`, 0x603E); the sonar report (0x11AAC) shows it. `ship_move` adds 3 on entry and takes it off on exit | 8 |
 | 0x1BB06–0x1BB0A | 0xEB3 | **Battle Speed** per class (`g_ship_settings.battle_speed`): Slow 8, Medium 15, Fast 30. Only the sonar report reads it, as the speed of the nearest contact once the sub is detected; the ships themselves then move at their slot speed (+238). **Bug:** the Tanker row writes the PT Boat byte (0x1BB06), so choosing a tanker battle speed changes the PT boats instead, and the tanker byte 0x1BB0A stays 0 | 15, 15, 15, 15, 0 |
 | 0x1BB0B–0x1BB0F | 0xEB8 | **Aggressive** per class (`g_ship_settings.aggressive`): 0xFF on, 0 off. Only an aggressive ship hunts a detected sub (heads for the last known position and drops charges); the others steer away from the sub when within 5,000 (`ship_move`, 0x603E) | on for PT boats and destroyers |
-| 0x1BB10–0x1BB14 | 0xEBD | **Hull hardness** per class (`g_ship_settings.hull_hardness`), not in the dialog: damage per hit scales with (7 − value) (`ship_contacts`, 0x6CF0) | 2, 2, 2, 2, 0 |
+| 0x1BB10–0x1BB14 | 0xEBD | **Hull hardness** per class (`g_ship_settings.hull_hardness`), not in the dialog: damage per hit scales with (7 − value) (`resolve_ship_contacts`, 0x6CF0) | 2, 2, 2, 2, 0 |
 
 ### Game status (`GameStatus g_status`; file 0xE4A, memory 0x1BAA8–0x1BADB)
 
@@ -305,7 +305,7 @@ Dialog rows run PT Boat, Destroyer, Freighter, Troop, Tanker from the top, the s
 | 0x1BACB | 0xE6D | u8 | **Tender visit** (`g_status.tender_visit`, `TenderVisit`): `TENDER_RESUPPLIED` 1 after a resupply at the sub tender (within 1,000, shallower than 2,001, on a similar course); `TENDER_AWAY` 0 once the sub is 1,000 or more away, so it resupplies once per visit | confirmed (code) |
 | 0x1BACC | 0xE6E | u8 | **Aground** (`g_status.aground`): 1 while the sub is over a shoal or land; speed is quartered and the planes can't be set to dive | confirmed (code) |
 | 0x1BACD | 0xE6F | u8 | **Sub status** (`g_status.sub_afloat`, `SubStatus`): `SUB_AFLOAT` 3, `SUB_LOST` 0. Set to lost by a collision, hull damage above 50, one of its own mines, running onto land or running out of oxygen; the main loop then offers a new game | confirmed (code) |
-| 0x1BACE–0x1BADB | 0xE70 | 14 × u8 | **Damaged systems** (`g_status.damaged_systems`, indexed by `DamageSystem`), one flag each, set by `damage_system` (0x5946); see the table below | confirmed (code) |
+| 0x1BACE–0x1BADB | 0xE70 | 14 × u8 | **Damaged systems** (`g_status.damaged_systems`, indexed by `DamageSystem`), one flag each, set by `damage_subsystem` (0x5946); see the table below | confirmed (code) |
 
 #### Damaged systems
 

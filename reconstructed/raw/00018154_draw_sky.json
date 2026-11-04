@@ -1,0 +1,18 @@
+{
+  "address": "0x18154",
+  "decompiled": "\n/* Fill the upper part of the view, differently by day and by night */\n\nvoid draw_sky(void)\n\n{\n  Rect r;\n  \n  SetRect(&r,0,0,639,g_status.horizon_y + -1);\n  if (g_status.daytime == NIGHT_TIME) {\n    vswr_mode((int)vdi_handle,MD_REPLACE);\n    vsf_interior((int)vdi_handle,FIS_SOLID);\n    set_fill_color(COLOR_BLACK);\n    FillRect(&r,qd->black);\n  }\n  else {\n    vswr_mode((int)vdi_handle,MD_REPLACE);\n    vsf_interior((int)vdi_handle,FIS_SOLID);\n    vsf_color((int)vdi_handle,COLOR_WHITE);\n    FillRect(&r,qd->gray);\n    vswr_mode((int)vdi_handle,MD_TRANS);\n    vsf_interior((int)vdi_handle,FIS_PATTERN);\n    vsf_style((int)vdi_handle,PAT_SHADE_4);\n    set_fill_color(COLOR_BLUE);\n    FillRect(&r,qd->gray);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_sky",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

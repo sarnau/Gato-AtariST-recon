@@ -1,0 +1,18 @@
+{
+  "address": "0x2675e",
+  "decompiled": "\nDFILE * dopen(char *name,int mode)\n\n{\n  int fname_hi;\n  DFILE *fh;\n  int dev;\n  uint access;\n  \n  fh = _dalloc();\n  if (fh == (DFILE *)0x0) {\n    return (DFILE *)0x0;\n  }\n  access = mode & 3;\n  dev = _devmatch(_devnames,name);\n  if (*name == '\\0') {\n    dev = 4;\n  }\n  switch(dev) {\n  case 0:\n    if (access != 0) {\nfail:\n      _dfree(fh);\n      return (DFILE *)0x0;\n    }\n    fh->handler = _aux_read;\n    break;\n  case 1:\n    if (access != 1) goto fail;\n    fh->handler = _aux_write;\n    break;\n  case 2:\n    if (access != 1) goto fail;\n    fh->handler = _lst_write;\n    break;\n  case 3:\n    fh->handler = _nil_io;\n    break;\n  case 4:\n    if (access == 1) {\n      fh->handler = _conwrite;\n    }\n    else {\n      fh->handler = _conread;\n    }\n    break;\n  default:\n    fname_hi = (int)name >> 0x10;\n    if (access == 1) {\n      _OSERR = gemdosw(Fcreate,3,fname_hi,(int)name,0);\n    }\n    else {\n      _OSERR = gemdosw(Fopen,3,fname_hi,(int)name,2);\n      if ((_OSERR < 0) && (access == 2)) {\n        _OSERR = gemdosw(Fcreate,3,fname_hi,(int)name,0);\n      }\n    }\n    if (_OSERR < 0) goto fail;\n    fh->fh = _OSERR;\n    fh->handler = _file_io;\n  }\n  _OSERR = 0;\n  return fh;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "dopen",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

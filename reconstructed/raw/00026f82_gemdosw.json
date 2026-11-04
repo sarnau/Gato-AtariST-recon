@@ -1,0 +1,18 @@
+{
+  "address": "0x26f82",
+  "decompiled": "\nlong gemdosw(GEMDOS_FN fn,int nwords,...)\n\n{\n  ushort uVar1;\n  undefined2 *puVar2;\n  undefined2 *puVar3;\n  undefined2 *puVar4;\n  undefined2 *puVar5;\n  undefined2 *puVar6;\n  undefined2 *puVar7;\n  undefined1 *puVar8;\n  undefined2 in_stack_0000000e;\n  undefined2 in_stack_00000012;\n  undefined2 in_stack_00000016;\n  undefined2 in_stack_0000001a;\n  undefined2 in_stack_0000001e;\n  undefined2 in_stack_00000022;\n  undefined2 auStack_48 [7];\n  undefined1 auStack_3a [2];\n  undefined1 auStack_38 [4];\n  \n  puVar8 = auStack_38;\n  _OSERR = 0;\n  uVar1 = (7 - nwords._2_2_) * 4;\n                    /* WARNING: Switch is manually overridden */\n  switch(uVar1) {\n  case 0:\n    puVar8 = auStack_3a;\n  case 4:\n    puVar2 = (undefined2 *)(puVar8 + -2);\n    puVar8 = puVar8 + -2;\n    *puVar2 = in_stack_00000022;\n  case 8:\n    puVar3 = (undefined2 *)(puVar8 + -2);\n    puVar8 = puVar8 + -2;\n    *puVar3 = in_stack_0000001e;\n  case 0xc:\n    puVar4 = (undefined2 *)(puVar8 + -2);\n    puVar8 = puVar8 + -2;\n    *puVar4 = in_stack_0000001a;\n  case 0x10:\n    puVar5 = (undefined2 *)(puVar8 + -2);\n    puVar8 = puVar8 + -2;\n    *puVar5 = in_stack_00000016;\n  case 0x14:\n    puVar6 = (undefined2 *)(puVar8 + -2);\n    puVar8 = puVar8 + -2;\n    *puVar6 = in_stack_00000012;\n  case 0x18:\n    puVar7 = (undefined2 *)(puVar8 + -2);\n    puVar8 = puVar8 + -2;\n    *puVar7 = in_stack_0000000e;\n  case 0x1c:\n    *(undefined2 *)(puVar8 + -2) = fn._2_2_;\n    __m68k_trap(1);\n    return (uint)uVar1;\n  }\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "gemdosw",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

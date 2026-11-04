@@ -1,0 +1,18 @@
+{
+  "address": "0x17b34",
+  "decompiled": "\n/* Dive-plane and rudder buttons, lit for the current setting */\n\nvoid draw_helm_buttons(Helm *helm)\n\n{\n  DivePlanes planes;\n  Rudder rudder;\n  \n  SetPort(port_panel);\n  planes = helm->dive_planes;\n  if (planes == PLANES_CENTRE) {\n    CopyBits(&pic_main_screen,&helm_down_pos,&helm_down_unlit);\n    CopyBits(&pic_main_screen,&helm_up_pos,&helm_up_unlit);\n  }\n  else if (planes == PLANES_DOWN) {\n    CopyBits(&pic_map_screen,&helm_down_pos,&helm_down_lit);\n    CopyBits(&pic_main_screen,&helm_up_pos,&helm_up_unlit);\n  }\n  else if (planes == PLANES_UP) {\n    CopyBits(&pic_map_screen,&helm_up_pos,&helm_up_lit);\n    CopyBits(&pic_main_screen,&helm_down_pos,&helm_down_unlit);\n  }\n  rudder = helm->rudder;\n  if (rudder == RUDDER_CENTRE) {\n    CopyBits(&pic_main_screen,&helm_right_pos,&helm_right_unlit);\n    CopyBits(&pic_main_screen,&helm_left_pos,&helm_left_unlit);\n  }\n  else if (rudder == RUDDER_RIGHT) {\n    CopyBits(&pic_map_screen,&helm_right_pos,&helm_right_lit);\n    CopyBits(&pic_main_screen,&helm_left_pos,&helm_left_unlit);\n  }\n  else if (rudder == RUDDER_LEFT) {\n    CopyBits(&pic_map_screen,&helm_left_pos,&helm_left_lit);\n    CopyBits(&pic_main_screen,&helm_right_pos,&helm_right_unlit);\n  }\n  if ((helm->dive_planes == PLANES_CENTRE) && (helm->rudder == RUDDER_CENTRE)) {\n    CopyBits(&pic_main_screen,&helm_right_pos,&helm_right_unlit);\n    CopyBits(&pic_main_screen,&helm_left_pos,&helm_left_unlit);\n    CopyBits(&pic_main_screen,&helm_up_pos,&helm_up_unlit);\n    CopyBits(&pic_main_screen,&helm_down_pos,&helm_down_unlit);\n    CopyBits(&pic_map_screen,&helm_centre_pos,&helm_centre_lit);\n  }\n  else {\n    CopyBits(&pic_main_screen,&helm_centre_pos,&helm_centre_unlit);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_helm_buttons",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

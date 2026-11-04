@@ -6,7 +6,7 @@ Every defect found in `GATO.PRG` 1.01 and its data files, each checked against t
 
 ### Torpedo hit radius reads the wrong ship
 
-*ship_contacts, 0x6CF0*
+*resolve_ship_contacts, 0x6CF0*
 
 The hit radius is meant to depend on the target's angle on the bow: 50 bow-on or stern-on, rising to 200 for a beam shot. The sector is computed as
 
@@ -17,21 +17,21 @@ with `i` the **torpedo tube** loop counter, not the ship being checked. So:
 - The radius depends on the course of whichever ship happens to sit in the slot numbered like the tube, and on where the periscope is looking. It has nothing to do with the target.
 - Tubes 9 and 10 index `ships[9]` and `ships[10]`, past the end of the 9-slot ship table, and read whatever follows it in the game state.
 
-The formula itself is the one `periscope_scan` uses to choose a ship's silhouette, which is probably where it was copied from.
+The formula itself is the one `collect_visible_ships` uses to choose a ship's silhouette, which is probably where it was copied from.
 
 **Seen in Hatari:** a torpedo from tube 1 was put 125 (map units ÷ 10) east of a target, with ship 1 far away. With ship 1 on course 90° the sector came out as 3 (radius 200) for every ship checked, and the torpedo hit and sank the target. With the same geometry and ship 1 on course 0°, the sector was 0 (radius 50) and the torpedo ran past. The target's own course was 0° both times.
 
 ### The periscope view is never sorted
 
-*sort_by_distance, 0x1300E; swap_stub, 0xEF6E*
+*sort_periscope_targets_by_distance, 0x1300E; swap_periscope_target_stub, 0xEF6E*
 
-The ships in the periscope view are meant to be sorted by distance (`view_distance`) so they are drawn in depth order. The Shell sort's loops and comparisons are complete, but each swap is three calls to `swap_stub`, and `swap_stub` is a bare `rts`. Nothing is ever swapped, so the ships are drawn in slot order and a far ship can cover a near one.
+The ships in the periscope view are meant to be sorted by distance (`view_distance`) so they are drawn in depth order. The Shell sort's loops and comparisons are complete, but each swap is three calls to `swap_periscope_target_stub`, and `swap_periscope_target_stub` is a bare `rts`. Nothing is ever swapped, so the ships are drawn in slot order and a far ship can cover a near one.
 
 **Seen in Hatari:** with a ship 600 (map units ÷ 10) ahead in slot 1 and one 2,000 ahead in slot 2, `view_distance` read 593, 1,977; with the two slots swapped it read 1,974, 579. Either way the list stays in slot order, so it is not sorted in either direction.
 
 ### The periscope list can overrun
 
-*periscope_scan, 0x12AD0; periscope_islands, 0x12D68*
+*collect_visible_ships, 0x12AD0; collect_visible_islands, 0x12D68*
 
 The objects in the periscope view go into three 10-entry arrays, `view_distance`, `view_bearing` and `view_object`, followed directly by `view_count`. Neither routine checks the count. The view accepts bearings from 89° left to 45° right of where the periscope looks. A mission can have 8 ships plus the sub tender, and up to four islands' visibility zones overlap (around patrol-chart point (290, 95)). So 11 or more objects can be in view at once.
 
@@ -90,7 +90,7 @@ The handler zeroes all five `g_ship_settings.aggressive` flags before it tests w
 
 ### Resupply heading check mixes degrees and hundredths
 
-*ship_contacts, 0x6D3A*
+*resolve_ship_contacts, 0x6D3A*
 
 To resupply, the sub is meant to run within about 50° of the tender's course. Both headings are in hundredths of a degree, but the code works in degrees:
 
@@ -105,23 +105,23 @@ The difference is up to ±35,999 and the signed remainder is often negative, whi
 
 ### Three different map scales
 
-*periscope_islands, 0x12D68; mines_update, 0x4396*
+*collect_visible_islands, 0x12D68; mines_update, 0x4396*
 
 Most of the program puts a chart pixel at 727 map units in x, which maps the 250,000-unit map onto 344 pixels of the patrol-area chart (`P.1`). Terrain (`island_at`), the sub's and the ships' dots and `plot_sub_on_chart` all divide by 727. Three places use a different number:
 
-- **`periscope_islands` tests the sub's position with `x / 721`.** It then checks that pixel against `island_rects`, the zones from which each island's skyline can be seen. The sub therefore counts as further east than it is: by 1,250 map units at x = 150,000 and 2,080 at the eastern edge. In effect the eastern islands' visibility zones sit up to 3% of their width too far west. 721 matches no other constant in the program, so it is most likely a typo for 727.
-- **`periscope_islands` converts the island's centre back to map units with × 720** (`(island_x − 22) * 72` in units ÷ 10). That places each island up to 2,156 map units west of where the chart shows it (the island in quadrant 5), and so turns its skyline's bearing by up to about 2° at the 60,000-unit viewing limit, more when close.
+- **`collect_visible_islands` tests the sub's position with `x / 721`.** It then checks that pixel against `island_rects`, the zones from which each island's skyline can be seen. The sub therefore counts as further east than it is: by 1,250 map units at x = 150,000 and 2,080 at the eastern edge. In effect the eastern islands' visibility zones sit up to 3% of their width too far west. 721 matches no other constant in the program, so it is most likely a typo for 727.
+- **`collect_visible_islands` converts the island's centre back to map units with × 720** (`(island_x − 22) * 72` in units ÷ 10). That places each island up to 2,156 map units west of where the chart shows it (the island in quadrant 5), and so turns its skyline's bearing by up to about 2° at the 60,000-unit viewing limit, more when close.
 - **`mines_update` draws mine dots at `x10 / 72`**, i.e. x ÷ 720. A mine is drawn east of where it lies, by 2 pixels at x = 150,000 and 3.3 at the eastern edge, while the sub's dot uses 727, so a mine laid in the east appears a few pixels off the sub's track. **Seen in Hatari:** a mine laid at x = 91,500 (`x10` 9,150) was drawn at screen x 397, while the sub's track through the same point is at x 395.
 
 None of these changes what a torpedo or mine hits: hits are worked out in map units. They only move what you see.
 
-**Seen in Hatari** for `periscope_islands`: for each of nine islands, the sub was put on the island zone's west edge as `x / 721` counts it, 2 or 3 chart pixels west of that edge as the chart (÷ 727) shows it. Every island was in the periscope list there, and none was one pixel further west. The distance stored for the island always matched the × 720 position (e.g. 3,220), never the × 727 one (3,385).
+**Seen in Hatari** for `collect_visible_islands`: for each of nine islands, the sub was put on the island zone's west edge as `x / 721` counts it, 2 or 3 chart pixels west of that edge as the chart (÷ 727) shows it. Every island was in the periscope list there, and none was one pixel further west. The distance stored for the island always matched the × 720 position (e.g. 3,220), never the × 727 one (3,385).
 
 ### The bottom row of the throttle gives double reverse
 
-*click_slider, 0xFA58; PtInRect, 0x0AE4*
+*set_throttle_from_click, 0xFA58; PtInRect, 0x0AE4*
 
-The throttle slider's click zone runs from y 7 to 53, and the game's `PtInRect` counts the bottom edge as inside (the Macintosh original does not). `click_slider` turns the click into a setting with `4 − (y − 11) ÷ 7`, which gives 4 down to −1 for the slider's six positions but **−2 for a click on the zone's bottom row**. Nothing clamps it: `sub_speed` multiplies by the setting, so the sub backs up at twice the reverse speed, and the knob is drawn one step below the slider's last position. The keys only click the six real positions.
+The throttle slider's click zone runs from y 7 to 53, and the game's `PtInRect` counts the bottom edge as inside (the Macintosh original does not). `set_throttle_from_click` turns the click into a setting with `4 − (y − 11) ÷ 7`, which gives 4 down to −1 for the slider's six positions but **−2 for a click on the zone's bottom row**. Nothing clamps it: `sub_speed` multiplies by the setting, so the sub backs up at twice the reverse speed, and the knob is drawn one step below the slider's last position. The keys only click the six real positions.
 
 **Seen in Hatari:** a click on screen row 193 (port row 53) sets `throttle.setting` to −2, one row higher gives −1. At −2 the speed needle settles at −495 and the readout shows −4; at −1 it settles at −247 and shows −2. The knob is drawn below the slot.
 
@@ -156,7 +156,7 @@ The two clocks therefore drift apart: relative to the sub, every enemy ship is a
 
 ### Ships on a shoal steer by another map's islands
 
-*ship_move, 0x603E; init_island_chart_rects, 0xD004*
+*ship_move, 0x603E; init_ship_avoidance_island_rects, 0xD004*
 
 A ship that finds itself on a shoal heads straight away from the island in its quadrant. The island's position comes from `island_chart_rects`, a table on a square-pixel scale (920 map units a pixel) that no ST chart uses. Its points are not where the ST's islands are: converted to map units they miss the islands' centres by 1,400 to 16,400 map units:
 
@@ -197,13 +197,13 @@ The speed moves towards the throttle's target by the elapsed time × Acceleratio
 
 *assign_ship_name, 0x126D4*
 
-Each ship class takes names from its own range of `SHIPLIST`. When the range is used up, the search carries on into the next class's range, wrapping from 88 to 0, and the ship then takes the **class of the name it got** (`class_of_shiplist_index`). Late in a campaign a mission's PT boat can turn up as a destroyer, or a freighter as a tanker.
+Each ship class takes names from its own range of `SHIPLIST`. When the range is used up, the search carries on into the next class's range, wrapping from 88 to 0, and the ship then takes the **class of the name it got** (`ship_class_from_name_index`). Late in a campaign a mission's PT boat can turn up as a destroyer, or a freighter as a tanker.
 
 **Seen in Hatari:** with names 0–64 (freighters to PT boats) marked as sunk, mission 13's four PT boats and four destroyers all came up as destroyers, with names 65–72.
 
 ### The Captain's Log prints dates from January to September wrongly
 
-*captains_log, 0x10774*
+*show_captains_log, 0x10774*
 
 The start-up date is stored as the number MMDD (`g_date`): 06/03 becomes 603. The log prints a sinking date by turning the number into text and taking characters 0–1 as the month and 2–3 as the day, which assumes four digits. For months 1–9 there are only three, so 603 prints as **"60-3 -1943"** instead of 06-03-1943. Only dates from October to December come out right.
 
@@ -228,9 +228,9 @@ The start-up date is stored as the number MMDD (`g_date`): 06/03 becomes 603. Th
 
 ### View Current's level-8 test always passes
 
-*do_menu_command, 0x10F1C (code at 0x11326); stub_a, 0xEF6A*
+*handle_menu_command, 0x10F1C (code at 0x11326); level_passthrough_stub, 0xEF6A*
 
-Mission › View Current shows the orders as text unless the level is 8 or higher, in which case it calls `stub_a` and shows the text only if that returns non-zero. `stub_a` is a bare `rts`, so the "result" is whatever is left in D0, which is still the level (8 or 9). The text is therefore always shown. Only Mission › New Mission really plays the orders as Morse without text from level 8 *(start_mission)*.
+Mission › View Current shows the orders as text unless the level is 8 or higher, in which case it calls `level_passthrough_stub` and shows the text only if that returns non-zero. `level_passthrough_stub` is a bare `rts`, so the "result" is whatever is left in D0, which is still the level (8 or 9). The text is therefore always shown. Only Mission › New Mission really plays the orders as Morse without text from level 8 *(start_mission)*.
 
 **Seen in Hatari** at level 8: New Mission left the radio page blank, and View Current then showed "TO: GROWLER", "FROM: COMSUBPAC" and the orders.
 
@@ -246,7 +246,7 @@ The game never gets there: it opens its files with `O_RAW|O_RDWR` and no create 
 
 *SetFPos, 0x2354*
 
-The game's Macintosh-style `SetFPos` maps `fsAtMark` (stay where you are) to `SEEK_SET`, so it would seek to `pos` from the start of the file instead of staying put. `fsFromStart`, `fsFromLEOF` and `fsFromMark` map correctly. Every caller (`load_mission`, `read_mission_header`, `read_ship_slot`, `captains_log`) passes `fsFromStart`, so the wrong case is never used.
+The game's Macintosh-style `SetFPos` maps `fsAtMark` (stay where you are) to `SEEK_SET`, so it would seek to `pos` from the start of the file instead of staying put. `fsFromStart`, `fsFromLEOF` and `fsFromMark` map correctly. Every caller (`load_mission`, `read_mission_header`, `read_ship_slot`, `show_captains_log`) passes `fsFromStart`, so the wrong case is never used.
 
 ### The keyboard click is never restored
 
@@ -264,7 +264,7 @@ Some routines pause by counting to 6,000, 12,000, 16,000 or 400,000 in an empty 
 
 ### The Captain's Log counts from an uninitialised variable
 
-*captains_log, 0x10774*
+*show_captains_log, 0x10774*
 
 The function zeroes its other counters on entry but not `sunk_count` (stack slot −0x14), then adds one for every sunk ship. The count only decides whether "[press a key to continue]" is offered after ten lines (`shown < sunk_count + 1`), so with stack leftovers the prompt can appear after the last page, or not at all, letting more than ten lines run down the screen.
 
@@ -284,10 +284,10 @@ The function zeroes its other counters on entry but not `sunk_count` (stack slot
 
 ### Things created and never used
 
-- `port_view_alt` and `port_lower_right` are set up by `new_port_set` *(0x45B0)* and never referenced again.
+- `port_view_alt` and `port_lower_right` are set up by `create_and_set_port` *(0x45B0)* and never referenced again.
 - `cursor_state` is set to `CURSOR_ARROW` by `init_toolbox` and `InitCursor` and never read.
 - `ShipSlot.armed` (`ShipArmament`) is set by `ship_init` and never read; whether a ship attacks depends only on the Aggressive setting.
-- Five empty functions are never called, and three bare `rts` stubs are called but do nothing: `stub_a` and `swap_stub` (see above) and `stub_b`.
+- Five empty functions are never called, and three bare `rts` stubs are called but do nothing: `level_passthrough_stub` and `swap_periscope_target_stub` (see above) and `resupply_step_hook_stub`.
 - Two bytes of `g_sub_settings` are never used, and `torpedo_speed` has no dialog, so it is always 2.
 
 ## Data

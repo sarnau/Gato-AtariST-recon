@@ -1,0 +1,730 @@
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   1
+LAYOUT
+
+Command line and control file information
+=========================================
+
+Command line
+============
+
+LAYOUT -with C:\CLAYOUT -nodebug -prog C:\LAYOUT.PRG
+
+
+Control file
+============
+
+INPUT C:\LIBS\STARTUP.BIN
+INPUT *
+LIBRARY C:\LIBS\CLIB.BIN
+LIBRARY C:\LIBS\GEMLIB.BIN
+
+
+Object module information
+=========================
+
+INPUT C:\LIBS\STARTUP.BIN
+
+          
+
+INPUT LAYOUT.BIN
+
+          LAYOUT
+
+LIBRARY C:\LIBS\CLIB.BIN
+
+          _MAIN.O
+
+          FPUTS.O
+
+          FPUTC.O
+
+          _FMODE.O
+
+          PRINTF.O
+
+          EXIT.O
+
+          _FLSBF.O
+
+          _GETBF.O
+
+          ENVUNPK.O
+
+          ENVDATA.O
+
+          GETMEM.O
+
+          RLSMEM.O
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   2
+LAYOUT
+
+Object module information
+=========================
+
+          WRITE.O
+
+          READ.O
+
+          CHKUFB.O
+
+          _IOB.O
+
+          _EXIT.O
+
+          SBRK
+
+          RBRK
+
+          DCLOSE.O
+
+          DREAD.O
+
+          DWRITE.O
+
+          DSEEK.O
+
+          _PFMT.O
+
+          _ECS.O
+
+          STCL_H.O
+
+          STCL_O.O
+
+          STCUL_D.O
+
+          STRUPR.O
+
+          STCD_I.O
+
+          _MNEED.O
+
+          CXD33.O
+
+          CXM33.O
+
+          STRCPY.O
+
+          BUFSIZ.O
+
+          _POOL.O
+
+          STRLEN.O
+
+          CTYPE.O
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   3
+LAYOUT
+
+Object module information - continued
+=====================================
+
+          _UFBS.O
+
+          _STACK.O
+
+          MEMCPY.O
+
+          MEMSET.O
+
+          ISDIGIT.O
+
+          TOUPPER.O
+
+          GEMDOS.O
+
+          ERRNO.O
+
+          _32K.O
+
+LIBRARY C:\LIBS\GEMLIB.BIN
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   4
+LAYOUT
+
+Load map
+========
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+
+SECTION   00000000  00002116                                                TEXT
+
+          00000000  000001B4  
+                    00000000    CXINIT
+                    000001AE    XCEXIT
+
+          000001B4  0000025C  LAYOUT
+                    000001B4    MAIN
+
+          0000025C  00000594  _MAIN.O
+                    00000260    _MAIN
+                    00000508    ARGC
+                    0000050C    ARGV
+
+          00000594  000005CA  FPUTS.O
+                    00000594    FPUTS
+
+          000005CA  00000638  FPUTC.O
+                    000005CA    FPUTC
+
+          00000638  00000638  _FMODE.O
+
+          00000638  000006B6  PRINTF.O
+                    0000068C    PRINTF
+
+          000006B6  00000772  EXIT.O
+                    000006BA    EXIT
+
+          00000772  00000AE2  _FLSBF.O
+                    00000776    _FLSBF
+
+          00000AE2  00000B4A  _GETBF.O
+                    00000AE2    _GETBF
+
+          00000B4A  00000C26  ENVUNPK.O
+                    00000B4A    ENVUNPK
+
+          00000C26  00000C26  ENVDATA.O
+
+          00000C26  00000D1A  GETMEM.O
+                    00000C2A    GETMEM
+                    00000C3A    GETML
+
+          00000D1A  00000E4A  RLSMEM.O
+                    00000D1E    RLSMEM
+                    00000D38    RLSML
+
+          00000E4A  00000FB2  WRITE.O
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   5
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+                    00000E4E    WRITE
+
+          00000FB2  00001166  READ.O
+                    00000FB6    READ
+                    00001098    LSEEK
+
+          00001166  000011D2  CHKUFB.O
+                    0000116A    CHKUFB
+
+          000011D2  00001436  _IOB.O
+                    000011D6    _IOB
+
+          00001436  0000144E  _EXIT.O
+                    00001436    _EXIT
+
+          0000144E  000014B2  SBRK
+                    00001452    LSBRK
+                    00001484    SBRK
+
+          000014B2  000014FE  RBRK
+                    000014B6    RBRK
+
+          000014FE  0000154E  DCLOSE.O
+                    00001502    DCLOSE
+
+          0000154E  0000164A  DREAD.O
+                    00001552    DREAD
+
+          0000164A  0000169E  DWRITE.O
+                    0000164E    DWRITE
+
+          0000169E  000016F6  DSEEK.O
+                    000016A2    DSEEK
+
+          000016F6  00001C42  _PFMT.O
+                    000016FA    _PFMT
+                    00001B96    _PF
+
+          00001C42  00001C52  _ECS.O
+                    00001C46    _ECS
+
+          00001C52  00001CB4  STCL_H.O
+                    00001C52    STCL_H
+
+          00001CB4  00001D14  STCL_O.O
+                    00001CB4    STCL_O
+
+          00001D14  00001D76  STCUL_D.O
+                    00001D14    STCUL_D
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   6
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+
+          00001D76  00001DAA  STRUPR.O
+                    00001D76    STRUPR
+
+          00001DAA  00001E44  STCD_I.O
+                    00001DAA    STCD_I
+
+          00001E44  00001E54  _MNEED.O
+                    00001E48    _MNEED
+
+          00001E54  00001F18  CXD33.O
+                    00001E54    CXD33
+                    00001E86    CXD22
+
+          00001F18  00001F38  CXM33.O
+                    00001F18    CXM22
+                    00001F18    CXM33
+
+          00001F38  00001F4C  STRCPY.O
+                    00001F38    STRCPY
+
+          00001F4C  00001F4C  BUFSIZ.O
+
+          00001F4C  00001F68  _POOL.O
+                    00001F50    _POOL
+                    00001F58    _MELT
+
+          00001F68  00001F7C  STRLEN.O
+                    00001F68    STRLEN
+                    00001F68    STCLEN
+
+          00001F7C  00001F7C  CTYPE.O
+
+          00001F7C  0000202C  _UFBS.O
+                    00001F80    _NUFBS
+                    00001F84    _UFBS
+
+          0000202C  0000203C  _STACK.O
+                    00002030    _STACK
+
+          0000203C  00002068  MEMCPY.O
+                    0000203C    MEMCPY
+
+          00002068  00002084  MEMSET.O
+                    00002068    MEMSET
+
+          00002084  000020A6  ISDIGIT.O
+                    00002084    ISDIGIT
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   7
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+          000020A6  000020BE  TOUPPER.O
+                    000020A6    TOUPPER
+
+          000020BE  00002116  GEMDOS.O
+                    000020BE    GEMDOS
+
+          00002116  00002116  ERRNO.O
+
+          00002116  00002116  _32K.O
+
+SECTION   00002116  0000241E                                                DATA
+
+          00002116  0000217E  
+                    00002116    _INAME
+                    00002136    _ONAME
+                    00002156    _BASE
+                    0000215A    _TOP
+                    0000215E    _MBASE
+                    00002162    _MNEXT
+                    00002166    _MSIZE
+                    0000216A    _PBASE
+                    0000216E    ENVIRON
+                    00002172    _OSERR
+                    00002176    _FPERR
+                    0000217A    _ONEXIT
+
+          0000217E  0000224E  LAYOUT
+
+          0000224E  0000224E  _MAIN.O
+
+          0000224E  0000224E  FPUTS.O
+
+          0000224E  0000224E  FPUTC.O
+
+          0000224E  00002252  _FMODE.O
+                    0000224E    _FMODE
+
+          00002252  00002252  PRINTF.O
+
+          00002252  00002252  EXIT.O
+
+          00002252  00002252  _FLSBF.O
+
+          00002252  00002252  _GETBF.O
+
+          00002252  00002252  ENVUNPK.O
+
+          00002252  00002252  ENVDATA.O
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   8
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+          00002252  00002252  GETMEM.O
+
+          00002252  00002252  RLSMEM.O
+
+          00002252  00002252  WRITE.O
+
+          00002252  00002252  READ.O
+
+          00002252  00002252  CHKUFB.O
+
+          00002252  00002252  _IOB.O
+
+          00002252  00002252  _EXIT.O
+
+          00002252  00002252  SBRK
+
+          00002252  00002252  RBRK
+
+          00002252  00002252  DCLOSE.O
+
+          00002252  00002252  DREAD.O
+
+          00002252  00002252  DWRITE.O
+
+          00002252  00002252  DSEEK.O
+
+          00002252  00002252  _PFMT.O
+
+          00002252  00002252  _ECS.O
+
+          00002252  00002264  STCL_H.O
+
+          00002264  00002264  STCL_O.O
+
+          00002264  00002264  STCUL_D.O
+
+          00002264  00002264  STRUPR.O
+
+          00002264  00002264  STCD_I.O
+
+          00002264  00002264  _MNEED.O
+
+          00002264  00002264  CXD33.O
+
+          00002264  00002264  CXM33.O
+
+          00002264  00002264  STRCPY.O
+
+          00002264  00002268  BUFSIZ.O
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page   9
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+                    00002264    _BUFSIZ
+
+          00002268  00002268  _POOL.O
+
+          00002268  00002268  STRLEN.O
+
+          00002268  0000236A  CTYPE.O
+                    00002268    _CTYPE
+
+          0000236A  0000236A  _UFBS.O
+
+          0000236A  0000236A  _STACK.O
+
+          0000236A  0000236A  MEMCPY.O
+
+          0000236A  0000236A  MEMSET.O
+
+          0000236A  0000236A  ISDIGIT.O
+
+          0000236A  0000236A  TOUPPER.O
+
+          0000236A  0000241A  GEMDOS.O
+
+          0000241A  0000241E  ERRNO.O
+                    0000241A    ERRNO
+
+          0000241E  0000241E  _32K.O
+
+SECTION   0000241E  0000243E                                               UDATA
+
+          0000241E  0000241E  
+
+          0000241E  0000241E  LAYOUT
+
+          0000241E  0000241E  _MAIN.O
+
+          0000241E  0000241E  FPUTS.O
+
+          0000241E  0000241E  FPUTC.O
+
+          0000241E  0000241E  _FMODE.O
+
+          0000241E  00002422  PRINTF.O
+
+          00002422  00002422  EXIT.O
+
+          00002422  00002422  _FLSBF.O
+
+          00002422  00002422  _GETBF.O
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page  10
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+
+          00002422  00002422  ENVUNPK.O
+
+          00002422  0000243A  ENVDATA.O
+                    00002422    _VBASE
+                    00002426    _VSIZE
+                    0000242A    _VENV
+                    0000242E    _VARG
+                    00002432    _VENVP
+                    00002436    _VENVL
+
+          0000243A  0000243A  GETMEM.O
+
+          0000243A  0000243A  RLSMEM.O
+
+          0000243A  0000243A  WRITE.O
+
+          0000243A  0000243A  READ.O
+
+          0000243A  0000243A  CHKUFB.O
+
+          0000243A  0000243A  _IOB.O
+
+          0000243A  0000243A  _EXIT.O
+
+          0000243A  0000243A  SBRK
+
+          0000243A  0000243A  RBRK
+
+          0000243A  0000243A  DCLOSE.O
+
+          0000243A  0000243A  DREAD.O
+
+          0000243A  0000243A  DWRITE.O
+
+          0000243A  0000243A  DSEEK.O
+
+          0000243A  0000243A  _PFMT.O
+
+          0000243A  0000243A  _ECS.O
+
+          0000243A  0000243A  STCL_H.O
+
+          0000243A  0000243A  STCL_O.O
+
+          0000243A  0000243A  STCUL_D.O
+
+          0000243A  0000243A  STRUPR.O
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page  11
+LAYOUT
+
+Load map - continued
+====================
+
+Type      Start     End       Module/entry                          Section name
+================================================================================
+
+          0000243A  0000243A  STCD_I.O
+
+          0000243A  0000243A  _MNEED.O
+
+          0000243A  0000243A  CXD33.O
+
+          0000243A  0000243A  CXM33.O
+
+          0000243A  0000243A  STRCPY.O
+
+          0000243A  0000243A  BUFSIZ.O
+
+          0000243A  0000243A  _POOL.O
+
+          0000243A  0000243A  STRLEN.O
+
+          0000243A  0000243A  CTYPE.O
+
+          0000243A  0000243A  _UFBS.O
+
+          0000243A  0000243A  _STACK.O
+
+          0000243A  0000243A  MEMCPY.O
+
+          0000243A  0000243A  MEMSET.O
+
+          0000243A  0000243A  ISDIGIT.O
+
+          0000243A  0000243A  TOUPPER.O
+
+          0000243A  0000243E  GEMDOS.O
+
+          0000243E  0000243E  ERRNO.O
+
+          0000243E  0000243E  _32K.O
+
+SECTION   0000243E  0000243E                                               DEBUG
+
+          0000243E  0000243E  LAYOUT
+
+
+Absolute symbols (sorted by value) :
+====================================
+
+                    00008000    _32K
+
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page  12
+LAYOUT
+
+Symbol table
+============
+
+Address   Symbol              Section             Module
+========================================================
+
+00000508  ARGC                TEXT                _MAIN.O 
+0000050C  ARGV                TEXT                _MAIN.O 
+0000116A  CHKUFB              TEXT                CHKUFB.O 
+00001E86  CXD22               TEXT                CXD33.O 
+00001E54  CXD33               TEXT                CXD33.O 
+00000000  CXINIT              TEXT                
+00001F18  CXM22               TEXT                CXM33.O 
+00001F18  CXM33               TEXT                CXM33.O 
+00001502  DCLOSE              TEXT                DCLOSE.O 
+00001552  DREAD               TEXT                DREAD.O 
+000016A2  DSEEK               TEXT                DSEEK.O 
+0000164E  DWRITE              TEXT                DWRITE.O 
+0000216E  ENVIRON             DATA                
+00000B4A  ENVUNPK             TEXT                ENVUNPK.O 
+0000241A  ERRNO               DATA                ERRNO.O 
+000006BA  EXIT                TEXT                EXIT.O 
+000005CA  FPUTC               TEXT                FPUTC.O 
+00000594  FPUTS               TEXT                FPUTS.O 
+000020BE  GEMDOS              TEXT                GEMDOS.O 
+00000C2A  GETMEM              TEXT                GETMEM.O 
+00000C3A  GETML               TEXT                GETMEM.O 
+00002084  ISDIGIT             TEXT                ISDIGIT.O 
+00001452  LSBRK               TEXT                SBRK 
+00001098  LSEEK               TEXT                READ.O 
+000001B4  MAIN                TEXT                LAYOUT 
+0000203C  MEMCPY              TEXT                MEMCPY.O 
+00002068  MEMSET              TEXT                MEMSET.O 
+0000068C  PRINTF              TEXT                PRINTF.O 
+000014B6  RBRK                TEXT                RBRK 
+00000FB6  READ                TEXT                READ.O 
+00000D1E  RLSMEM              TEXT                RLSMEM.O 
+00000D38  RLSML               TEXT                RLSMEM.O 
+00001484  SBRK                TEXT                SBRK 
+00001DAA  STCD_I              TEXT                STCD_I.O 
+00001F68  STCLEN              TEXT                STRLEN.O 
+00001C52  STCL_H              TEXT                STCL_H.O 
+00001CB4  STCL_O              TEXT                STCL_O.O 
+00001D14  STCUL_D             TEXT                STCUL_D.O 
+00001F38  STRCPY              TEXT                STRCPY.O 
+00001F68  STRLEN              TEXT                STRLEN.O 
+00001D76  STRUPR              TEXT                STRUPR.O 
+000020A6  TOUPPER             TEXT                TOUPPER.O 
+00000E4E  WRITE               TEXT                WRITE.O 
+000001AE  XCEXIT              TEXT                
+00008000  _32K                absolute            _32K.O 
+00002156  _BASE               DATA                
+00002264  _BUFSIZ             DATA                BUFSIZ.O 
+00002268  _CTYPE              DATA                CTYPE.O 
+00001C46  _ECS                TEXT                _ECS.O 
+
+
+GST 68000 Linker                              00:00 Thursday  06/04/89  Page  13
+LAYOUT
+
+Symbol table - continued
+========================
+
+Address   Symbol              Section             Module
+========================================================
+
+00001436  _EXIT               TEXT                _EXIT.O 
+00000776  _FLSBF              TEXT                _FLSBF.O 
+0000224E  _FMODE              DATA                _FMODE.O 
+00002176  _FPERR              DATA                
+00000AE2  _GETBF              TEXT                _GETBF.O 
+00002116  _INAME              DATA                
+000011D6  _IOB                TEXT                _IOB.O 
+00000260  _MAIN               TEXT                _MAIN.O 
+0000215E  _MBASE              DATA                
+00001F58  _MELT               TEXT                _POOL.O 
+00001E48  _MNEED              TEXT                _MNEED.O 
+00002162  _MNEXT              DATA                
+00002166  _MSIZE              DATA                
+00001F80  _NUFBS              TEXT                _UFBS.O 
+00002136  _ONAME              DATA                
+0000217A  _ONEXIT             DATA                
+00002172  _OSERR              DATA                
+0000216A  _PBASE              DATA                
+00001B96  _PF                 TEXT                _PFMT.O 
+000016FA  _PFMT               TEXT                _PFMT.O 
+00001F50  _POOL               TEXT                _POOL.O 
+00002030  _STACK              TEXT                _STACK.O 
+0000215A  _TOP                DATA                
+00001F84  _UFBS               TEXT                _UFBS.O 
+0000242E  _VARG               UDATA               ENVDATA.O 
+00002422  _VBASE              UDATA               ENVDATA.O 
+0000242A  _VENV               UDATA               ENVDATA.O 
+00002436  _VENVL              UDATA               ENVDATA.O 
+00002432  _VENVP              UDATA               ENVDATA.O 
+00002426  _VSIZE              UDATA               ENVDATA.O 
+
+****** TOTAL ERRORS    0 
+**** TOTAL WARNINGS    0 
+

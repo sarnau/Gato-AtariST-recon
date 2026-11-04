@@ -1,0 +1,18 @@
+{
+  "address": "0x27860",
+  "decompiled": "\nvoid v_justified(int handle,int x,int y,char *string,int length,int word_space,int char_space)\n\n{\n  char cVar1;\n  short sVar2;\n  char *pcVar3;\n  ushort *puVar4;\n  \n  intin[1] = char_space._2_2_;\n  intin[0] = word_space._2_2_;\n  ptsin[2] = length._2_2_;\n  ptsin[1] = y._2_2_;\n  ptsin[0] = x._2_2_;\n  contrl[6] = handle._2_2_;\n  contrl[1] = 2;\n  sVar2 = -1;\n  pcVar3 = string;\n  do {\n    sVar2 = sVar2 + 1;\n    cVar1 = *pcVar3;\n    pcVar3 = pcVar3 + 1;\n  } while (cVar1 != '\\0');\n  puVar4 = (ushort *)(intin + 2);\n  contrl[3] = sVar2;\n  do {\n    *puVar4 = (ushort)(byte)*string;\n    sVar2 = sVar2 + -1;\n    string = string + 1;\n    puVar4 = puVar4 + 1;\n  } while (sVar2 != -1);\n  contrl[3] = contrl[3] + 2;\n  contrl[5] = 10;\n  contrl[0] = 0xb;\n  vdi(&_VDIpb);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "v_justified",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

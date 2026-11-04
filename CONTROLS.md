@@ -1,6 +1,6 @@
 # Gato controls (Atari ST)
 
-Every menu item and keyboard command in `GATO.PRG`, read from the menu setup (`init_menus`), the menu dispatcher (`do_menu_command`), the keyboard handler (`do_key_command`) and the Ctrl-key table (`do_ctrl_key`). See [MECHANICS.md](MECHANICS.md) for what the controls do to the game, and [manual/Gato_Manual_MS-DOS.pdf](manual/Gato_Manual_MS-DOS.pdf) for the PC version's manual, whose keys differ (key by key in [PC_MANUAL.md](PC_MANUAL.md#controls-and-keys)). For a player's introduction, see [MANUAL.md](MANUAL.md).
+Every menu item and keyboard command in `GATO.PRG`, read from the menu setup (`init_menus`), the menu dispatcher (`handle_menu_command`), the keyboard handler (`handle_game_key`) and the Ctrl-key table (`handle_ctrl_key`). See [MECHANICS.md](MECHANICS.md) for what the controls do to the game, and [manual/Gato_Manual_MS-DOS.pdf](manual/Gato_Manual_MS-DOS.pdf) for the PC version's manual, whose keys differ (key by key in [PC_MANUAL.md](PC_MANUAL.md#controls-and-keys)). For a player's introduction, see [MANUAL.md](MANUAL.md).
 
 Most keys work by "clicking" a fixed point on the control panel, so a key does exactly what clicking that button does. That includes being ignored when the system behind it is damaged. System numbers below are the damage-table indices (`DamageSystem` in `gato.h`).
 
@@ -79,7 +79,7 @@ Rudder keys do nothing while the rudder (system 12) is damaged, and dive-plane k
 | `<` | Look astern |
 | Shift+`J` | Look to port |
 
-Shift+`K` clicks (600,15), inside the periscope button (587,3)–(608,29), which `click_panel_hotspot` handles by toggling `Periscope.up`. These are separate from the lower-case steering keys: the game checks the exact character.
+Shift+`K` clicks (600,15), inside the periscope button (587,3)–(608,29), which `handle_periscope_control_click` handles by toggling `Periscope.up`. These are separate from the lower-case steering keys: the game checks the exact character.
 
 ### Torpedoes and mines
 
@@ -113,10 +113,10 @@ All other keys are ignored.
 
 Clicking the control panel works the same as the keys above. The panel buttons are the throttle slider, the electric/off/diesel buttons, the rudder and dive-plane cross, the periscope button and direction compass, the tube buttons and the door buttons.
 
-The other windows (`do_content_click`):
+The other windows (`handle_content_click`):
 
 - Instruments: the Radar report.
 - Damage window: the Exec report.
 - Small chart: the map and mine-control screen.
 - View: switch between periscope and bridge (to the bridge only shallower than 15 ft).
-- On the map screen, the map returns to the main screen. The mine-control panel shows the ten tubes: clicking a tube switches it between torpedo and mine, taking a mine from the store or putting it back, and only while the tube isn't busy (`click_tube_panel`).
+- On the map screen, the map returns to the main screen. The mine-control panel shows the ten tubes: clicking a tube switches it between torpedo and mine, taking a mine from the store or putting it back, and only while the tube isn't busy (`toggle_tube_load_from_click`).

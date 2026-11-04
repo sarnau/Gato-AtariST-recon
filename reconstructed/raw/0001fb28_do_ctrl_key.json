@@ -1,0 +1,18 @@
+{
+  "address": "0x1fb28",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Ctrl+key shortcuts: searches ctrl_key_table from the end for the key and selects that menu item\n   (if it isn't greyed out). case_off is the entry offset + 8, typed as CtrlKeyCase; in 'case_off -\n   CTRL_D' the CTRL_D is just the 8-byte entry size */\n\nvoid do_ctrl_key(GameState *gs,long key)\n\n{\n  CtrlKeyCase case_off;\n  int unused;\n  CtrlKeyCase next_case;\n  \n  menu_hit_menu = MENU_NONE;\n  next_case = CTRL_N;\n  do {\n    case_off = next_case;\n    if ((int)(case_off - CTRL_D) < 0) goto run_menu_item;\n    next_case = case_off - CTRL_D;\n  } while (key != *(int *)(case_off + 0x1fb46));\n                    /* WARNING: Switch is manually overridden */\n  switch(case_off) {\n  case CTRL_D:\n    menu_hit_menu = MENU_SPECIAL;\n    menu_hit_item = 1;\n    break;\n  case CTRL_V:\n    menu_hit_menu = MENU_MISSION;\n    menu_hit_item = 2;\n    break;\n  case CTRL_M:\n    menu_hit_menu = MENU_MISSION;\n    menu_hit_item = 1;\n    break;\n  case CTRL_S:\n    menu_hit_menu = MENU_SETTINGS;\n    menu_hit_item = 2;\n    break;\n  case CTRL_L:\n    menu_hit_menu = MENU_SETTINGS;\n    menu_hit_item = 1;\n    break;\n  case CTRL_T:\n    menu_hit_menu = MENU_REPORTS;\n    menu_hit_item = 4;\n    break;\n  case CTRL_E:\n    menu_hit_menu = MENU_REPORTS;\n    menu_hit_item = 2;\n    break;\n  case CTRL_R:\n    menu_hit_menu = MENU_REPORTS;\n    menu_hit_item = 1;\n    break;\n  case CTRL_Q:\n    menu_hit_menu = MENU_FILE;\n    menu_hit_item = 9;\n    break;\n  case CTRL_N:\n    menu_hit_menu = MENU_FILE;\n    menu_hit_item = 1;\n  }\nrun_menu_item:\n  if (menu_hit_menu != MENU_NONE) {\n    if (*(int *)(menu_hit_item * 4 + menu_hit_menu * 0x158 + 0x2aec0) == 0) {\n      xbios(Giaccess,(int)psg_mixer,0x87);\n      do_menu_command(unused,gs);\n      if (menu_hit_menu != MENU_MISSION) {\n        HiliteMenu(MENU_DESK);\n      }\n    }\n    else {\n      menu_hit_menu = MENU_NONE;\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "do_ctrl_key",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

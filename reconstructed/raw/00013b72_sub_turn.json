@@ -1,0 +1,18 @@
+{
+  "address": "0x13b72",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Heading += (Turn Rate x 10 + 5) x rudder x speed x dt */\n\nvoid sub_turn(Sub *sub)\n\n{\n  int new_heading;\n  \n  new_heading = (sub->heading).value +\n                (((short)(char)g_sub_settings.turn_rate * 10 + 5) * (int)(short)(sub->helm).rudder *\n                 (sub->speed).value * g_dt) / 10000;\n  (sub->heading).value = new_heading;\n  (sub->heading).value = (new_heading + 36000) % 36000;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "sub_turn",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

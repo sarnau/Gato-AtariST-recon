@@ -1,0 +1,157 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/main-dis/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> b pc=$1274a
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $1274a
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/main-dis/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $1274a
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/main-dis/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/main-dis/C/GATO/GATO.PRG' failed!
+
+CPU=$1274a, VBL=601, FrameCycles=78272, HBL=154, LineCycles=40, DSP=N/A
+0001274a 4e56 f182                link.w a6,#$f182
+(PC)
+0001274a 4e56 f182                link.w a6,#$f182
+0001274e 4eb9 0002 4660           jsr $00024660
+00012754 3039 0002 b744           move.w $0002b744 [0000],d0
+0001275a 48c0                     ext.l d0
+0001275c 7207                     moveq #$07,d1
+0001275e 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+00012760 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+00012762 721c                     moveq #$1c,d1
+00012764 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+00012766 4eb9 0002 917c           jsr $0002917c
+0001276c 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+00012770 33c0 0002 b742           move.w d0,$0002b742 [0000]
+00012776 42a7                     clr.l -(a7) == $000f6fc2 [0002d6f0]
+00012778 7220                     moveq #$20,d1
+0001277a 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+0001277c 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fe4 [00000000]
+00012780 4eb9 0002 9124           jsr $00029124
+00012786 508f                     addaq.l #$08,a7
+00012788 4239 0001 2a1a           clr.b $00012a1a [d1]
+0001278e 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+00012790 7220                     moveq #$20,d1
+00012792 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+00012794 2d40 fff8                move.l d0,(-$0008,a6) == $000f6fe0 [00000000]
+00012798 4eb9 0002 9124           jsr $00029124
+0001279e 508f                     addaq.l #$08,a7
+000127a0 4879 0002 a8bc           pea.l $0002a8bc
+000127a6 4eb9 0002 6762           jsr $00026762
+000127ac 588f                     addaq.l #$04,a7
+000127ae 7002                     moveq #$02,d0
+000127b0 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+000127b2 4eb9 0002 917c           jsr $0002917c
+000127b8 588f                     addaq.l #$04,a7
+000127ba 23c0 0002 d62a           move.l d0,$0002d62a [00000000]
+000127c0 4eb9 0002 4e5a           jsr $00024e5a
+000127c6 7004                     moveq #$04,d0
+000127c8 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+000127ca 4eb9 0002 917c           jsr $0002917c
+000127d0 588f                     addaq.l #$04,a7
+000127d2 2d40 fff4                move.l d0,(-$000c,a6) == $000f6fdc [80000000]
+000127d6 4a80                     tst.l d0
+000127d8 6714                     beq.b #$14 == $000127ee (F)
+000127da 7004                     moveq #$04,d0
+000127dc 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+000127de 4eb9 0002 917c           jsr $0002917c
+000127e4 588f                     addaq.l #$04,a7
+000127e6 2d40 fff0                move.l d0,(-$0010,a6) == $000f6fd8 [00000000]
+000127ea 5580                     subq.l #$02,d0
+000127ec 661c                     bne.b #$1c == $0001280a (T)
+000127ee 4879 0002 a8c8           pea.l $0002a8c8
+000127f4 7001                     moveq #$01,d0
+000127f6 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+000127f8 4eb9 0002 9644           jsr $00029644
+000127fe 508f                     addaq.l #$08,a7
+00012800 42a7                     clr.l -(a7) == $000f6fc2 [0002d6f0]
+00012802 4eb9 0002 7a06           jsr $00027a06
+00012808 588f                     addaq.l #$04,a7
+0001280a 4eb9 0002 73f2           jsr $000273f2
+00012810 4eb9 0002 4e70           jsr $00024e70
+00012816 6100 9dc2                bsr.w #$9dc2 == $0000c5da
+0001281a 42ae ffec                clr.l (-$0014,a6) == $000f6fd4 [d6e80000]
+0001281e 202e ffec                move.l (-$0014,a6) == $000f6fd4 [d6e80000],d0
+00012822 0c80 0000 0010           cmp.l #$00000010,d0
+00012828 6c18                     bge.b #$18 == $00012842 (T)
+0001282a 42a7                     clr.l -(a7) == $000f6fc2 [0002d6f0]
+0001282c 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+0001282e 7207                     moveq #$07,d1
+00012830 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+00012832 4eb9 0002 917c           jsr $0002917c
+00012838 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+0001283c 52ae ffec                addq.l #$01,(-$0014,a6) == $000f6fd4 [d6e80000]
+00012840 60dc                     bra.b #$dc == $0001281e (T)
+00012842 4eb9 0002 70be           jsr $000270be
+00012848 486e ffcc                pea.l (-$0034,a6) == $000f6fb4
+0001284c 4879 0002 a8ea           pea.l $0002a8ea
+00012852 4879 0002 c5bc           pea.l $0002c5bc
+00012858 4eb9 0002 711a           jsr $0002711a
+0001285e 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+00012862 42ae ffec                clr.l (-$0014,a6) == $000f6fd4 [d6e80000]
+00012866 202e ffec                move.l (-$0014,a6) == $000f6fd4 [d6e80000],d0
+0001286a 0c80 0000 0010           cmp.l #$00000010,d0
+00012870 6c22                     bge.b #$22 == $00012894 (T)
+00012872 e380                     asl.l #$01,d0
+00012874 3236 08cc                move.w (-$34,a6,d0.l) == $000f6fb6 [0001],d1
+00012878 48c1                     ext.l d1
+0001287a 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+0001287c 2f2e ffec                move.l (-$0014,a6) == $000f6fd4 [d6e80000],-(a7) == $000f6fc2 [0002d6f0]
+00012880 7007                     moveq #$07,d0
+00012882 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+00012884 4eb9 0002 917c           jsr $0002917c
+0001288a 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+0001288e 52ae ffec                addq.l #$01,(-$0014,a6) == $000f6fd4 [d6e80000]
+00012892 60d2                     bra.b #$d2 == $00012866 (T)
+00012894 486e ffcc                pea.l (-$0034,a6) == $000f6fb4
+00012898 4879 0002 a8ee           pea.l $0002a8ee
+0001289e 4879 0002 c5a8           pea.l $0002c5a8
+000128a4 4eb9 0002 71ce           jsr $000271ce
+000128aa 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+000128ae 486e ffcc                pea.l (-$0034,a6) == $000f6fb4
+000128b2 4879 0002 a8f2           pea.l $0002a8f2
+000128b8 4879 0002 c5d0           pea.l $0002c5d0
+000128be 4eb9 0002 71ce           jsr $000271ce
+000128c4 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+000128c8 6100 a95a                bsr.w #$a95a == $0000d224
+000128cc 42a7                     clr.l -(a7) == $000f6fc2 [0002d6f0]
+000128ce 486e f182                pea.l (-$0e7e,a6) == $000f616a
+000128d2 6100 8c92                bsr.w #$8c92 == $0000b566
+000128d6 508f                     addaq.l #$08,a7
+000128d8 6100 aeb4                bsr.w #$aeb4 == $0000d78e
+000128dc 2f39 0002 b74c           move.l $0002b74c [00000000],-(a7) == $000f6fc2 [0002d6f0]
+000128e2 4eb9 0002 4df6           jsr $00024df6
+000128e8 588f                     addaq.l #$04,a7
+000128ea 4879 0002 b2aa           pea.l $0002b2aa
+000128f0 4eb9 0002 4f9a           jsr $00024f9a
+000128f6 588f                     addaq.l #$04,a7
+000128f8 4eb9 0002 70be           jsr $000270be
+000128fe 42ae ffec                clr.l (-$0014,a6) == $000f6fd4 [d6e80000]
+00012902 202e ffec                move.l (-$0014,a6) == $000f6fd4 [d6e80000],d0
+00012906 0c80 0000 0004           cmp.l #$00000004,d0
+0001290c 6c22                     bge.b #$22 == $00012930 (T)
+0001290e e380                     asl.l #$01,d0
+00012910 3236 08cc                move.w (-$34,a6,d0.l) == $000f6fb6 [0001],d1
+00012914 48c1                     ext.l d1
+00012916 2f01                     move.l d1,-(a7) == $000f6fc2 [0002d6f0]
+00012918 2f2e ffec                move.l (-$0014,a6) == $000f6fd4 [d6e80000],-(a7) == $000f6fc2 [0002d6f0]
+0001291c 7007                     moveq #$07,d0
+0001291e 2f00                     move.l d0,-(a7) == $000f6fc2 [0002d6f0]
+00012920 4eb9 0002 917c           jsr $0002917c
+00012926 4fef 000c                lea.l ($000c,a7) == $000f6fd2,a7
+0001292a 52ae ffec                addq.l #$01,(-$0014,a6) == $000f6fd4 [d6e80000]
+0001292e 60d2                     bra.b #$d2 == $00012902 (T)
+00012930 4eb9 0002 4e84           jsr $00024e84
+00012936 486e f182                pea.l (-$0e7e,a6) == $000f616a
+0001293a 6100 9eb6                bsr.w #$9eb6 == $0000c7f2
+0001293e 588f                     addaq.l #$04,a7
+Returning to emulation...

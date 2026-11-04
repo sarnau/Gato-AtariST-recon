@@ -1,0 +1,18 @@
+{
+  "address": "0x10888",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* menu, item: set the item's disabled flag (drawn greyed, like separators). Item numbers here are\n   1-based, and Ghidra can't show menus[m].x[item-1] (the base lands mid-struct): 0x2ae1c + m*0x158\n   + item*8 = menus[m].items[item-1].text; 0x2aec0 + m*0x158 + item*4 = menus[m].disabled[item-1];\n   0x2af10 + m*0x158 + item*4 = menus[m].checked[item-1] */\n\nvoid DisableItem(MenuId menu,int item)\n\n{\n  *(undefined4 *)(item * 4 + menu * 0x158 + 0x2aec0) = 1;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "DisableItem",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

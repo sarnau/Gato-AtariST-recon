@@ -6,7 +6,7 @@ Both programs run under Hatari with the same deterministic inputs:
 * TickCount() is patched in RAM into a counter that advances by --step per call,
   so game time depends only on how often the code asks for it, not on how fast
   the code runs.
-* At the first sub_update after setup a one-shot breakpoint loads the same
+* At game_tick's second instruction a one-shot breakpoint loads the same
   seven saved-game blocks into both programs, resets the clock, g_last_tick and
   mission_tick's local last_tick, and sets the XBIOS Random seed ($0EB0, TOS 1.04).
 * At every game_tick entry a tracing breakpoint dumps the saved-game blocks and the
@@ -140,6 +140,12 @@ def run(label: str, start: Path, args) -> list[dict]:
         for name, _ in BLOCKS:
             shutil.copy2(start / ("%s.bin" % name), work / ("%s.bin" % name))
         apply_edits(work, args)
+        if args.action:
+            status = bytearray((work / "g_status.bin").read_bytes())
+            if args.time_scale is None:
+                args.time_scale = status[0x21]
+            status[0x21] = 0                  # frozen: g_dt and g_ship_dt are 0 while the action runs
+            (work / "g_status.bin").write_bytes(bytes(status))
         # mission_tick calls game_tick, so at game_tick's first instruction A6 is mission_tick's frame.
         entry = tbase + b["game_tick"]
         (work / "regs.txt").write_text("r\n")
@@ -167,6 +173,8 @@ def run(label: str, start: Path, args) -> list[dict]:
             "w l $%x $%x" % (clock, CLOCK0),
             "w l $%x $%x" % (a6 + b["last_tick"], CLOCK0),
             "w l $%x $%x" % (global_addr(label, tbase, "g_last_tick"), CLOCK0),
+            "w l $%x $%x" % (global_addr(label, tbase, "radar_last_tick"), CLOCK0),
+            "w l $%x 0" % global_addr(label, tbase, "g_ship_dt"),   # mission_tick set it before the load
             "w l $%x $%x" % (SEED_ADDR, SEED),
             "m $%x-$%x" % (tick, tick + 18),
         ]
@@ -175,25 +183,70 @@ def run(label: str, start: Path, args) -> list[dict]:
         dumps += [(n, global_addr(label, tbase, n), 4) for n in TIMING] + [("clock", clock, 4)]
         (work / "dump.txt").write_text("r\n" + "".join("m $%x-$%x\n" % (a, a + s) for _, a, s in dumps))
         mark = len(h.log())
-        # a second breakpoint at the same address would never fire, so start from sub_update
-        h.cmd("debug b pc = $%x :trace :quiet :once :file start.txt" % (tbase + b["sub_update"]))
+        # At the instruction after game_tick's link: a fixed point before any ship slot runs (a second
+        # breakpoint on game_tick itself would never fire, and the next sub_update could be any slot's).
+        h.cmd("debug b pc = $%x :trace :quiet :once :file start.txt" % (tbase + b["game_tick"] + 4))
         h.wait(2)                         # let the start breakpoint fire before dumping
+        if args.action:
+            for _ in range(50):
+                if re.search(r"(?mi)^%08x: 5[0-9a-f] b9" % tick, h.log()[mark:]):
+                    break
+                h.wait(20)
+            ctx = dict(h=h, work=work, label=label, tbase=tbase, gs=gs, start=start, args=args)
+            artifacts = ACTIONS[args.action](ctx)
+            base = (h.mem(0xFF8201, 1)[0] << 16) | (h.mem(0xFF8203, 1)[0] << 8)
+            clock1 = CLOCK0 + 0x100000
+            frozen = frozen_values(work)
+            # first a snapshot and the screen at this fixed point of the pass, then the resync itself
+            resync = ["m $%x-$%x" % (a, a + sz) for _, a, sz in dumps]
+            resync += ["savebin at-resync.scr $%x 32000" % base]
+            resync += [
+                "w l $%x $%x" % (clock, clock1),
+                "w l $%x $%x" % (a6 + b["last_tick"], clock1),
+                "w l $%x $%x" % (global_addr(label, tbase, "g_last_tick"), clock1),
+                "w l $%x $%x" % (global_addr(label, tbase, "radar_last_tick"), clock1),
+                "w l $%x 0" % global_addr(label, tbase, "g_ship_dt"),
+                "w l $%x $%x" % (SEED_ADDR, SEED),
+                "w b $%x $%x" % (global_addr(label, tbase, "g_status") + 0x21, args.time_scale),
+                "w l $%x $%x" % (global_addr(label, tbase, "g_status") + 4, frozen["detection"] & 0xFFFFFFFF),
+                "w l $%x $%x" % (global_addr(label, tbase, "g_progress"), frozen["mission_clock"] & 0xFFFFFFFF),
+                "w l $%x $%x $%x" % (gs + 0x41C, frozen["radar_angle"] & 0xFFFFFFFF,
+                                     frozen["radar_drawn"] & 0xFFFFFFFF),
+                "m $%x-$%x" % (tick, tick + 18),
+            ]
+            (work / "resync.txt").write_text("\n".join(resync) + "\n")
+            mark = len(h.log())
+            h.cmd("debug b pc = $%x :trace :quiet :once :file resync.txt" % (tbase + b["game_tick"] + 4))
+            h.wait(2)
+            for _ in range(50):
+                segment = h.log()[mark:]
+                marker = re.search(r"(?mi)^%08x: 5[0-9a-f] b9" % tick, segment)
+                if marker:
+                    break
+                h.wait(20)
+            snapshot = parse_memory(segment[:marker.start()] if marker else "", dumps)
+            ACTION_RESULTS[label] = dict(snapshot=snapshot, artifacts=artifacts + [work / "at-resync.scr"])
         h.cmd("debug b pc = $%x :trace :quiet :file dump.txt" % (tbase + b["game_tick"]))
         h.turbo(True)
-        seen, stalled, alerts = 0, 0, 0
+        seen, stalled, alerts, retried = 0, 0, 0, False
         for _ in range(400):
             h.wait(250)
             count = h.log()[mark:].count("\n  D0 ")
             if count > args.passes + 2:
                 break
+            if count != seen:
+                retried = False
             stalled = stalled + 1 if count == seen else 0
             seen = count
             if stalled >= 2:                  # an alert or report waits for the player: answer it
                 h.turbo(False)
                 h.shot("stall%d" % alerts)
-                h.type("\n")
-                h.wait(30)
-                h.type(" ")
+                if retried:                   # Return did not close it: the loadout dialog's OK
+                    h.click(267, 128, 30)
+                else:                         # Return only: any other key would reach the game on a
+                    h.type("\n")            # pass that differs between the two programs
+                    h.wait(30)
+                retried = not retried
                 h.park()
                 h.turbo(True)
                 alerts += 1
@@ -210,7 +263,7 @@ def run(label: str, start: Path, args) -> list[dict]:
 
 def apply_edits(work: Path, args) -> None:
     """--set BLOCK+OFFSET:SIZE=VALUE (SIZE b, w or l) and --near N on the copied start blocks."""
-    edits = list(args.set)
+    edits = scenario_edits(work, args) + list(args.set)
     if args.near is not None:
         gs = (work / "GameState.bin").read_bytes()
         ship = 0x5C8 + 242 * args.ship
@@ -229,10 +282,22 @@ def apply_edits(work: Path, args) -> None:
         path.write_bytes(bytes(data))
 
 
+def parse_memory(text: str, dumps) -> dict:
+    mem = {}
+    for line in text.splitlines():
+        m = re.match(r"^([0-9A-Fa-f]{8}): ((?:[0-9a-f]{2} ){1,16})", line)
+        if m:
+            a = int(m.group(1), 16)
+            for i, byte in enumerate(m.group(2).split()):
+                mem[a + i] = int(byte, 16)
+    return {name: bytes(mem.get(addr + i, 0) for i in range(size)) for name, addr, size in dumps}
+
+
 def parse(log: str, tick: int, dumps, label: str) -> list[dict]:
     """Split the log at game_tick hits (each dump starts with a register dump) and rebuild the blocks.
     Dumps before the start breakpoint (recognised by its read-back of the patched TickCount) are dropped."""
-    m = re.search(r"(?mi)^%08x: 5[0-9a-f] b9" % tick, log)
+    marks = list(re.finditer(r"(?mi)^%08x: 5[0-9a-f] b9" % tick, log))
+    m = marks[-1] if marks else None          # the last start: the resync, after an action
     if not m:
         raise RuntimeError("%s: the start breakpoint never fired" % label)
     chunks = log[m.end():].split("\n  D0 ")[1:]
@@ -300,6 +365,213 @@ def compare(a: list[dict], b: list[dict], limit: int) -> None:
     print("clock at the first passes (original, rebuilt):", timing)
 
 
+# ---- Actions: UI steps run with time frozen, then a resync starts the lock-step comparison ----
+
+ACTION_RESULTS: dict = {}
+# Fields that keep changing while time is frozen (they count raw frames or radar ticks); left out of
+# the snapshot taken straight after an action, and reset to their start values by the resync.
+FREE_RUNNING = {"GameState": [(0x41C, 8)], "g_status": [(4, 4)], "g_progress": [(0, 4)],
+                "g_ship_dt": [(0, 4)], "g_dt": [(0, 4)], "g_last_tick": [(0, 4)], "g_dt_ticks": [(0, 4)],
+                "clock": [(0, 4)]}
+CLOCK_DIAL = (8, 14, 116, 74)                 # x0, y0, x1, y1 in ST pixels: the dial showing real time
+
+
+def frozen_values(work: Path) -> dict:
+    gs, st, pr = ((work / ("%s.bin" % n)).read_bytes() for n in ("GameState", "g_status", "g_progress"))
+    return dict(detection=s32(st[4:8]), mission_clock=s32(pr[0:4]),
+                radar_angle=s32(gs[0x41C:0x420]), radar_drawn=s32(gs[0x420:0x424]))
+
+
+def grab(ctx, name: str) -> Path:
+    """Raw screen memory (ST medium: 640x200, 2 planes, 160 bytes a line)."""
+    h, work = ctx["h"], ctx["work"]
+    base = (h.mem(0xFF8201, 1)[0] << 16) | (h.mem(0xFF8203, 1)[0] << 8)
+    h.cmd("debug savebin %s.scr $%x 32000" % (name, base))
+    h.shot(name)
+    h.wait(5)
+    return work / ("%s.scr" % name)
+
+
+def close_box(h, presses=1):
+    for _ in range(presses):
+        h.type("\n")
+        h.wait(60)
+    h.park()
+    h.wait(60)
+
+
+def act_save(ctx):
+    h, game = ctx["h"], ctx["work"] / "C" / "GATO"
+    h.menu(90, 31)                            # File > Game 1
+    h.click(400, 112, 300)                    # Save
+    h.park()
+    out = ctx["work"] / "saved-GAME1"
+    shutil.copy2(game / "GAME1", out)
+    return [out]
+
+
+def act_load(ctx):
+    """Load a Game 2 built from the start blocks with the sub moved, other supplies and damage."""
+    h, work = ctx["h"], ctx["work"]
+    blocks = {n: bytearray((ctx["start"] / ("%s.bin" % n)).read_bytes()) for n, _ in BLOCKS}
+    struct.pack_into(">ii", blocks["GameState"], 0x476, 140000, 60000)
+    struct.pack_into(">hh", blocks["GameState"], 0x482, 14000, 6000)
+    struct.pack_into(">i", blocks["GameState"], 0x446, 234567)          # fuel
+    struct.pack_into(">i", blocks["GameState"], 0x1D2, 13)              # torpedoes
+    struct.pack_into(">i", blocks["GameState"], 0x3F0, 9000)            # heading
+    blocks["g_status"][0x26 + 2] = 1                                     # radar damaged
+    blocks["g_status"][0x22] = 3                                         # level
+    blocks["g_status"][0x21] = 0                                         # stay frozen until the resync
+    (work / "C" / "GATO" / "GAME2").write_bytes(b"".join(bytes(blocks[n]) for n, _ in BLOCKS))
+    h.menu(90, 39)                            # File > Game 2
+    h.click(232, 112, 600)                    # Load
+    h.park()
+    h.wait(120)
+    return []
+
+
+REPORTS = [("radar", 200, 15), ("exec", 200, 23), ("targetbook", 200, 31), ("timeleft", 200, 39),
+           ("log", 200, 55), ("flag", 200, 63), ("view", 370, 23)]
+# Special > History is left out: in the rebuild malloc(0xECA) returns NULL there and show_text_page
+# reads address 0 (bus error). Lattice C 3.04's allocator re-uses less freed memory at start-up, so
+# only 3,740 bytes of the 275,000-byte _MNEED pool are left, against the original's 32,040.
+
+
+def act_reports(ctx):
+    h, out = ctx["h"], []
+    for name, x, y in REPORTS:
+        h.menu(x, y)
+        h.wait(240)
+        out.append(grab(ctx, "report-%s" % name))
+        close_box(h, 3 if name == "targetbook" else 1)
+    return out
+
+
+def act_radio(ctx):
+    h = ctx["h"]
+    h.menu(448, 31)                           # Special > Radio for help
+    h.fast(3000)                              # the MAYDAY in Morse
+    out = [grab(ctx, "radio")]
+    for _ in range(3):
+        h.type(" ")
+        h.wait(120)
+    h.park()
+    return out
+
+
+def act_mines(ctx):
+    """Map screen: tubes 1-3 to mines; doors open; fire tubes 1-3 (time frozen, so all at one spot)."""
+    h = ctx["h"]
+    h.type("m")
+    h.wait(200)
+    for k in (1, 2, 3):
+        h.click(49 + 37 * (k - 1), 100, 120)
+    out = [grab(ctx, "mine-control")]
+    h.type("p")
+    h.wait(200)
+    h.type("\x1b")
+    h.wait(120)
+    for k in "123":
+        h.type(k)
+        h.wait(120)
+    h.park()
+    return out
+
+
+ACTIONS = {"save": act_save, "load": act_load, "reports": act_reports, "radio": act_radio, "mines": act_mines}
+
+
+def place(edits: list, x: int, y: int, heading: int, depth: int) -> None:
+    edits += ["GameState+0x476:l=%d" % x, "GameState+0x47A:l=%d" % y, "GameState+0x482:w=%d" % (x // 10),
+              "GameState+0x484:w=%d" % (y // 10), "GameState+0x3F0:l=%d" % heading,
+              "GameState+0x3A4:l=%d" % depth]
+
+
+def scenario_edits(work: Path, args) -> list:
+    """Placements read from the start state: next to an island's shoal, at the home quadrant, at the tender."""
+    gs = (work / "GameState.bin").read_bytes()
+    edits: list = []
+    if args.scenario == "rescue":                 # head west onto a shoal of the target quadrant
+        sys.path.insert(0, str(ROOT / "tools"))
+        from hatari_play import Terrain, find_spot   # noqa: E402
+        x, y, heading = find_spot(Terrain(), gs[0x4BC + 0x104], "shoal")
+        place(edits, x, y, heading, 0)
+        edits += ["GameState+0x4A6:b=2", "GameState+0x410:b=2", "GameState+0x413:b=0"]   # diesels, throttle 2
+    elif args.scenario == "complete":             # rescue done; cross into quadrant 7 heading west
+        place(edits, 102500, 125000, 27000, 0)
+        edits += ["g_progress+0x18:b=1", "GameState+0x4A6:b=2", "GameState+0x410:b=4", "GameState+0x413:b=0"]
+    elif args.scenario == "resupply":             # 900 east of the tender, 90 deg off its course, low on all
+        tx, ty = struct.unpack(">ii", gs[0x5C8 + 202:0x5C8 + 210])
+        course = s32(gs[0x5C8 + 218:0x5C8 + 222])
+        place(edits, tx + 9000, ty, (course + 9000) % 36000, 0)
+        edits += ["GameState+0x446:l=100000", "GameState+0x426:l=300000", "GameState+0x1D2:l=5",
+                  "g_status+0x28:b=1", "g_status+0x2F:b=1", "g_condition+0:l=13",
+                  "GameState+0x410:b=0", "GameState+0x413:b=0"]
+    elif args.scenario == "minefield":            # 40 ft, engine off, 30,000 ahead of ship 1 on its course
+        import math
+        ship = 0x5C8 + 242 * args.ship
+        sx, sy = struct.unpack(">ii", gs[ship + 202:ship + 210])
+        course = s32(gs[ship + 218:ship + 222]) / 100.0
+        x = int(sx + 30000 * math.sin(math.radians(course)))
+        y = int(sy + 30000 * math.cos(math.radians(course)))
+        place(edits, x, y, 0, 4000)
+        edits += ["GameState+0x4A6:b=1", "GameState+0x410:b=0", "GameState+0x413:b=0"]
+    return edits
+
+
+def screen_diff(a: bytes, b: bytes) -> tuple[int, tuple | None]:
+    """Differing pixels outside the clock dial, and their bounding box in ST pixels."""
+    n, box = 0, None
+    x0c, y0c, x1c, y1c = CLOCK_DIAL
+    for off in range(0, min(len(a), len(b)), 4):
+        if a[off:off + 4] == b[off:off + 4]:
+            continue
+        y, word = off // 160, (off % 160) // 4
+        for bit in range(16):
+            x = word * 16 + bit
+            pa = ((a[off] << 8 | a[off + 1]) >> (15 - bit) & 1) | (((a[off + 2] << 8 | a[off + 3]) >> (15 - bit) & 1) << 1)
+            pb = ((b[off] << 8 | b[off + 1]) >> (15 - bit) & 1) | (((b[off + 2] << 8 | b[off + 3]) >> (15 - bit) & 1) << 1)
+            if pa != pb and not (x0c <= x <= x1c and y0c <= y <= y1c):
+                n += 1
+                box = (min(box[0], x), min(box[1], y), max(box[2], x), max(box[3], y)) if box else (x, y, x, y)
+    return n, box
+
+
+def compare_action(action: str) -> bool:
+    a, b = ACTION_RESULTS.get("original"), ACTION_RESULTS.get("rebuilt")
+    if not (a and b):
+        print("action %s: missing results" % action)
+        return False
+    same = True
+    for name in a["snapshot"]:
+        x, y = bytearray(a["snapshot"][name]), bytearray(b["snapshot"][name])
+        for off, size in FREE_RUNNING.get(name, []):
+            x[off:off + size] = y[off:off + size] = bytes(size)
+        offs = [k for k in range(len(x)) if x[k] != y[k]]
+        if offs:
+            same = False
+            print("  after %s: %s differs at %s" % (action, name, ", ".join("+0x%03x" % k for k in offs[:16])))
+    for pa, pb in zip(a["artifacts"], b["artifacts"]):
+        da, db = pa.read_bytes(), pb.read_bytes()
+        if pa.suffix == ".scr":
+            n, box = screen_diff(da, db)
+            print("  screen %-22s %s" % (pa.stem, "identical" if not n else "%d pixels differ in %s" % (n, box)))
+            same &= n == 0
+        else:                             # a saved game: mask the counters that run while frozen
+            da, db = bytearray(da), bytearray(db)
+            offset = 0
+            for name, size in BLOCKS:
+                for off, n in FREE_RUNNING.get(name, []):
+                    da[offset + off:offset + off + n] = db[offset + off:offset + off + n] = bytes(n)
+                offset += size
+            offs = [k for k in range(min(len(da), len(db))) if da[k] != db[k]]
+            print("  file %-24s %s" % (pa.name, "identical (%d bytes, free-running counters masked)" % len(da)
+                                        if da == db else "DIFFERS at %s" % ["0x%x" % k for k in offs[:16]]))
+            same &= da == db
+    print("action %s: %s" % (action, "IDENTICAL snapshot, files and screens" if same else "DIFFERENCES"))
+    return same
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--passes", type=int, default=200)
@@ -311,6 +583,9 @@ def main() -> None:
     p.add_argument("--set", action="append", default=[], metavar="BLOCK+OFF:SIZE=VALUE",
                    help="edit the start state, e.g. g_status+0x22:b=9 (level 9)")
     p.add_argument("--near", type=int, help="put the sub this far east of a ship (map units)")
+    p.add_argument("--action", choices=sorted(ACTIONS), help="UI steps run with time frozen, then lock-step")
+    p.add_argument("--scenario", choices=["rescue", "complete", "resupply", "minefield"])
+    p.add_argument("--time-scale", type=int, help="after an action: 1, or 10 for Rapid Sub (default: start's)")
     p.add_argument("--max-alerts", type=int, default=20)
     p.add_argument("--ship", type=int, default=1, help="ship slot for --near")
     args = p.parse_args()
@@ -320,6 +595,8 @@ def main() -> None:
         start = make_start_state(args)
     a = run("original", start, args)
     b = run("rebuilt", start, args)
+    if args.action:
+        compare_action(args.action)
     compare(a, b, args.limit)
 
 

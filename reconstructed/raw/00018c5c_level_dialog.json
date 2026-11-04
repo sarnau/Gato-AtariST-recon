@@ -1,0 +1,18 @@
+{
+  "address": "0x18c5c",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Select Level, 0-9 into 0x1BACA */\n\nint level_dialog(void)\n\n{\n  int exit_obj;\n  short w;\n  short h;\n  short y;\n  short x;\n  int obj;\n  OBJECT *ob;\n  int selected;\n  OBJECT *tree;\n  \n  rsrc_gaddr(R_TREE,1,&tree);\n  form_center(tree,&x,&y,&w,&h);\n  form_dial(FMD_START,0,0,0,0,(int)x,(int)y,(int)w,(int)h);\n  objc_draw(tree,0,10,(int)x,(int)y,(int)w,(int)h);\n  exit_obj = form_do(tree,0);\n  level_choice = (short)exit_obj;\n  objc_change(tree,(int)level_choice,0,(int)x,(int)y,(int)w,(int)h,0,0);\n  form_dial(FMD_FINISH,0,0,0,0,(int)x,(int)y,(int)w,(int)h);\n  if (level_choice == 9) {\n    update_pending = UPDATE_REQUESTED;\n    return 0;\n  }\n  if (level_choice != 8) {\n    update_pending = UPDATE_REQUESTED;\n    return 1;\n  }\n  obj = (int)tree->ob_head;\n  exit_obj = obj;\n  for (; ob = tree + exit_obj, obj <= tree->ob_tail; obj = obj + 1) {\n    if ((ob->ob_state & 1) != 0) {\n      selected = obj;\n    }\n    exit_obj = (int)ob->ob_next;\n  }\n  if (1 < selected) {\n    switch(selected) {\n    case 2:\n      g_status.level = LEVEL_0;\n      break;\n    case 3:\n      g_status.level = LEVEL_5;\n      break;\n    case 4:\n      g_status.level = LEVEL_6;\n      break;\n    case 5:\n      g_status.level = LEVEL_7;\n      break;\n    case 6:\n      g_status.level = LEVEL_8;\n      break;\n    case 7:\n      g_status.level = LEVEL_9;\n      break;\n    case 8:\n      break;\n    case 9:\n      break;\n    case 10:\n      g_status.level = LEVEL_1;\n      break;\n    case 0xb:\n      g_status.level = LEVEL_2;\n      break;\n    case 0xc:\n      g_status.level = LEVEL_3;\n      break;\n    case 0xd:\n      g_status.level = LEVEL_4;\n    }\n  }\n  update_pending = UPDATE_REQUESTED;\n  return 1;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "level_dialog",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

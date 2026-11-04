@@ -52,7 +52,7 @@
   "local_8": "i"
  },
  "0x121f4": {
-  "pGVar1": "mem"
+  "pGVar1": "port"
  },
  "0x122e4": {
   "iVar1": "fd2"
@@ -160,7 +160,7 @@
   "sVar3": "sine"
  },
  "0x1530a": {
-  "iVar1": "got"
+  "bVar2": "got_event"
  },
  "0x1548a": {
   "iVar2": "tmp",

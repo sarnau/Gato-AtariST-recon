@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export gato.h from a running Ghidra: every struct, enum and prototype.
+"""Export reconstructed/src/gato.h from Ghidra: every struct, enum and prototype.
 
     python3 tools/ghidra_header.py [http://127.0.0.1:8089]
 
@@ -125,11 +125,16 @@ def main():
             " * Addresses are Ghidra addresses: TEXT is loaded at 0x10000, so subtract",
             " * 0x10000 for the offsets used in FORMATS.md and MECHANICS.md.",
             " * int is 32 bits (Lattice C). ldiv/lmul/ulmul take their operands in D0/D1;",
-            " * vdi()/aes() take the parameter block in A0 (calling convention __gemtrap).",
+            " * vdi()/aes() take the parameter block in A0 using a custom calling convention.",
             " */",
             "",
             "#ifndef GATO_H",
             "#define GATO_H",
+            "",
+            "#ifndef true",
+            "#define true 1",
+            "#define false 0",
+            "#endif",
             "",
             "/* ---- Types ---- */",
             tidy_types(types).strip(),
@@ -162,8 +167,51 @@ def main():
     text = [l for l in fixed
             if not (re.match(r"typedef [\w ]+\b(undefined\d?);$", l)
                     and len(re.findall(r"\b%s\b" % re.match(r"typedef [\w ]+\b(undefined\d?);$", l).group(1), body)) == 1)]
-    path = os.path.join(ROOT, "gato.h")
-    open(path, "w").write("\n".join(text))
+    header = "\n".join(text)
+    header = header.replace(
+        "typedef struct GrafPort GrafPort, *PGrafPort;",
+        "typedef struct GrafPort GrafPort, *PGrafPort;\n\n"
+        "typedef struct Dialog Dialog, *PDialog;",
+    )
+    header = header.replace(
+        "struct MenuItem {",
+        "struct Dialog {\n    byte data[0x76];\n};\n\nstruct MenuItem {",
+    )
+    header = header.replace(
+        "void * open_dialog(DialogTree tree);",
+        "Dialog * open_dialog(DialogTree tree);",
+    )
+    header = header.replace(
+        "void do_dialog(void * unused, int * exit_object);",
+        "void do_dialog(Dialog * dialog, int * exit_object);",
+    )
+    header = header.replace(
+        "void close_dialog(void);",
+        "void close_dialog(Dialog * dialog);",
+    )
+    header = header.replace(
+        "int draw_metafile(short * data, Rect * r, Picture * pic);",
+        "void draw_metafile(short * data, Rect * r, Picture * pic);",
+    )
+    header = re.sub(
+        r"typedef enum CtrlKeyCase \{.*?\}\s*CtrlKeyCase;",
+        """typedef enum CtrlKey {
+    CTRL_D=0x200004,
+    CTRL_V=0x2f0016,
+    CTRL_M=0x32000d,
+    CTRL_S=0x1f0013,
+    CTRL_L=0x26000c,
+    CTRL_T=0x140014,
+    CTRL_E=0x120005,
+    CTRL_R=0x130012,
+    CTRL_Q=0x100011,
+    CTRL_N=0x31000e
+} CtrlKey;""",
+        header,
+        flags=re.S,
+    )
+    path = os.path.join(ROOT, "reconstructed", "src", "gato.h")
+    open(path, "w").write(header)
     print(path)
 
 

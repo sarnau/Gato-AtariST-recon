@@ -1,0 +1,18 @@
+{
+  "address": "0x182e6",
+  "decompiled": "\n/* Quarter-wave sine table x 10000 at 0x1CFA8 */\n\nvoid init_sin_table(void)\n\n{\n  sin_table[0] = 0;\n  sin_table[1] = 174;\n  sin_table[2] = 348;\n  sin_table[3] = 523;\n  sin_table[4] = 697;\n  sin_table[5] = 871;\n  sin_table[6] = 1045;\n  sin_table[7] = 1218;\n  sin_table[8] = 1391;\n  sin_table[9] = 1564;\n  sin_table[10] = 1736;\n  sin_table[0xb] = 1908;\n  sin_table[0xc] = 2079;\n  sin_table[0xd] = 2249;\n  sin_table[0xe] = 2419;\n  sin_table[0xf] = 2588;\n  sin_table[0x10] = 2756;\n  sin_table[0x11] = 2923;\n  sin_table[0x12] = 3090;\n  sin_table[0x13] = 3255;\n  sin_table[0x14] = 3420;\n  sin_table[0x15] = 3583;\n  sin_table[0x16] = 3746;\n  sin_table[0x17] = 3907;\n  sin_table[0x18] = 4067;\n  sin_table[0x19] = 4226;\n  sin_table[0x1a] = 4383;\n  sin_table[0x1b] = 4539;\n  sin_table[0x1c] = 4694;\n  sin_table[0x1d] = 4848;\n  sin_table[0x1e] = 4999;\n  sin_table[0x1f] = 5150;\n  sin_table[0x20] = 5299;\n  sin_table[0x21] = 5446;\n  sin_table[0x22] = 5591;\n  sin_table[0x23] = 5735;\n  sin_table[0x24] = 5877;\n  sin_table[0x25] = 6018;\n  sin_table[0x26] = 6156;\n  sin_table[0x27] = 6293;\n  sin_table[0x28] = 6427;\n  sin_table[0x29] = 6560;\n  sin_table[0x2a] = 6691;\n  sin_table[0x2b] = 6819;\n  sin_table[0x2c] = 6946;\n  sin_table[0x2d] = 7071;\n  sin_table[0x2e] = 7193;\n  sin_table[0x2f] = 7313;\n  sin_table[0x30] = 7431;\n  sin_table[0x31] = 7547;\n  sin_table[0x32] = 7660;\n  sin_table[0x33] = 7771;\n  sin_table[0x34] = 7880;\n  sin_table[0x35] = 7986;\n  sin_table[0x36] = 8090;\n  sin_table[0x37] = 8191;\n  sin_table[0x38] = 8290;\n  sin_table[0x39] = 8386;\n  sin_table[0x3a] = 8480;\n  sin_table[0x3b] = 8571;\n  sin_table[0x3c] = 8660;\n  sin_table[0x3d] = 8746;\n  sin_table[0x3e] = 8829;\n  sin_table[0x3f] = 8910;\n  sin_table[0x40] = 8987;\n  sin_table[0x41] = 9063;\n  sin_table[0x42] = 9135;\n  sin_table[0x43] = 9205;\n  sin_table[0x44] = 9271;\n  sin_table[0x45] = 9335;\n  sin_table[0x46] = 9396;\n  sin_table[0x47] = 9455;\n  sin_table[0x48] = 9510;\n  sin_table[0x49] = 9563;\n  sin_table[0x4a] = 9612;\n  sin_table[0x4b] = 9659;\n  sin_table[0x4c] = 9702;\n  sin_table[0x4d] = 9743;\n  sin_table[0x4e] = 9781;\n  sin_table[0x4f] = 9816;\n  sin_table[0x50] = 9848;\n  sin_table[0x51] = 9876;\n  sin_table[0x52] = 9902;\n  sin_table[0x53] = 9925;\n  sin_table[0x54] = 9945;\n  sin_table[0x55] = 9961;\n  sin_table[0x56] = 9975;\n  sin_table[0x57] = 9986;\n  sin_table[0x58] = 9993;\n  sin_table[0x59] = 9998;\n  sin_table[0x5a] = 10000;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "init_sin_table",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

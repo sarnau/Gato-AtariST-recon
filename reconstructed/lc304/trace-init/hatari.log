@@ -1,0 +1,1079 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-init/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> history on 16384
+Re-allocating & zeroing history due to type/limit change.
+History tracking enabled for CPU & DSP (max. 16384 instructions).
+> b pc=$12596
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $12596
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-init/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $12596
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-init/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-init/C/GATO/GATO.PRG' failed!
+
+CPU=$12596, VBL=601, FrameCycles=65516, HBL=128, LineCycles=492, DSP=N/A
+00012596 226f 0004                movea.l ($0004,a7) == $000f7ffc [00012496],a1
+Removed CPU breakpoint 1:
+	pc = $12596
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $1274a
+Returning to emulation...
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $1274a
+
+CPU=$1274a, VBL=601, FrameCycles=78272, HBL=154, LineCycles=40, DSP=N/A
+0001274a 4e56 f182                link.w a6,#$f182
+Removed CPU breakpoint 1:
+	pc = $1274a
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $12754
+Returning to emulation...
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $12754
+
+CPU=$12754, VBL=607, FrameCycles=33280, HBL=65, LineCycles=260, DSP=N/A
+00012754 3039 0002 b744           move.w $0002b744 [0000],d0
+  D0 00000014   D1 00000158   D2 00000098   D3 000C9110 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002B219   A1 00038245   A2 00012517   A3 00012518 
+  A4 00012517   A5 0003282C   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 3039 (MOVE) 0002 (OR) Chip latch 00000000
+00012754 3039 0002 b744           move.w $0002b744 [0000],d0
+Next PC: 0001275a
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ac 588f                     addaq.l #$04,a7
+000248ae 222e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d1
+000248b2 242e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d2
+000248b6 2d40 fff4                move.l d0,(-$000c,a6) == $000f6fb6 [0001248e]
+000248ba 203c 0000 0158           move.l #$00000158,d0
+000248c0 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+000248c6 2040                     movea.l d0,a0
+000248c8 d1fc 0002 b778           adda.l #$0002b778,a0
+000248ce 2d42 ffd8                move.l d2,(-$0028,a6) == $000f6f9a [00000000]
+000248d2 e782                     asl.l #$03,d2
+000248d4 d0fc 0014                adda.w #$0014,a0
+000248d8 d1c2                     adda.l d2,a0
+000248da 20ae fff4                move.l (-$000c,a6) == $000f6fb6 [0001248e],(a0) == $0002b219 [5b335d5b]
+000248de 7002                     moveq #$02,d0
+000248e0 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+000248e2 2d41 ffd4                move.l d1,(-$002c,a6) == $000f6f96 [00000000]
+000248e6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a2 7e08                     moveq #$08,d7
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ec 588f                     addaq.l #$04,a7
+000248ee 2d40 fff0                move.l d0,(-$0010,a6) == $000f6fb2 [0002801c]
+000248f2 202e ffd4                move.l (-$002c,a6) == $000f6f96 [00000000],d0
+000248f6 223c 0000 0158           move.l #$00000158,d1
+000248fc 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024902 2040                     movea.l d0,a0
+00024904 d1fc 0002 b778           adda.l #$0002b778,a0
+0002490a 202e ffd8                move.l (-$0028,a6) == $000f6f9a [00000000],d0
+0002490e e780                     asl.l #$03,d0
+00024910 d0fc 0014                adda.w #$0014,a0
+00024914 d1c0                     adda.l d0,a0
+00024916 216e fff0 0004           move.l (-$0010,a6) == $000f6fb2 [0002801c],($0004,a0) == $0002b21d [4e6f206d]
+0002491c 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024920 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024926 2040                     movea.l d0,a0
+00024928 d1fc 0002 b778           adda.l #$0002b778,a0
+0002492e 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+00024932 e780                     asl.l #$03,d0
+00024934 d0fc 0014                adda.w #$0014,a0
+00024938 d1c0                     adda.l d0,a0
+0002493a 4879 0002 b218           pea.l $0002b218
+00024940 2f28 0004                move.l ($0004,a0) == $0002b21d [4e6f206d],-(a7) == $000f6140 [00012754]
+00024944 4eb9 0002 8ff4           jsr $00028ff4
+00028ff4 206f 0008                movea.l ($0008,a7) == $000f614c [00000000],a0
+00028ff8 226f 0004                movea.l ($0004,a7) == $000f6148 [00000000],a1
+00028ffc 12d8                     move.b (a0)+ == $0002b219 [5b],(a1)+ == $00038245 [00]
+00028ffe 66fc                     bne.b #$fc == $00028ffc (F)
+00029000 202f 0004                move.l ($0004,a7) == $000f6148 [00000000],d0
+00029004 4e75                     rts  == $00000000
+0002494a 508f                     addaq.l #$08,a7
+0002494c 52ae ffe4                addq.l #$01,(-$001c,a6) == $000f6fa6 [0002807a]
+00024950 6000 ff24                bra.w #$ff24 == $00024876 (T)
+00024876 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+0002487a 0c80 0000 0014           cmp.l #$00000014,d0
+00024880 6c00 00d2                bge.w #$00d2 == $00024954 (T)
+00024884 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024888 223c 0000 0158           move.l #$00000158,d1
+0002488e 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024894 222e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d1
+00024898 e781                     asl.l #$03,d1
+0002489a 7432                     moveq #$32,d2
+0002489c 2f02                     move.l d2,-(a7) == $000f6140 [00012754]
+0002489e 2d40 fff8                move.l d0,(-$0008,a6) == $000f6fba [0000000c]
+000248a2 2d41 fffc                move.l d1,(-$0004,a6) == $000f6fbe [00000002]
+000248a6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ac 588f                     addaq.l #$04,a7
+000248ae 222e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d1
+000248b2 242e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d2
+000248b6 2d40 fff4                move.l d0,(-$000c,a6) == $000f6fb6 [0001248e]
+000248ba 203c 0000 0158           move.l #$00000158,d0
+000248c0 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+000248c6 2040                     movea.l d0,a0
+000248c8 d1fc 0002 b778           adda.l #$0002b778,a0
+000248ce 2d42 ffd8                move.l d2,(-$0028,a6) == $000f6f9a [00000000]
+000248d2 e782                     asl.l #$03,d2
+000248d4 d0fc 0014                adda.w #$0014,a0
+000248d8 d1c2                     adda.l d2,a0
+000248da 20ae fff4                move.l (-$000c,a6) == $000f6fb6 [0001248e],(a0) == $0002b219 [5b335d5b]
+000248de 7002                     moveq #$02,d0
+000248e0 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+000248e2 2d41 ffd4                move.l d1,(-$002c,a6) == $000f6f96 [00000000]
+000248e6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a2 7e08                     moveq #$08,d7
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ec 588f                     addaq.l #$04,a7
+000248ee 2d40 fff0                move.l d0,(-$0010,a6) == $000f6fb2 [0002801c]
+000248f2 202e ffd4                move.l (-$002c,a6) == $000f6f96 [00000000],d0
+000248f6 223c 0000 0158           move.l #$00000158,d1
+000248fc 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024902 2040                     movea.l d0,a0
+00024904 d1fc 0002 b778           adda.l #$0002b778,a0
+0002490a 202e ffd8                move.l (-$0028,a6) == $000f6f9a [00000000],d0
+0002490e e780                     asl.l #$03,d0
+00024910 d0fc 0014                adda.w #$0014,a0
+00024914 d1c0                     adda.l d0,a0
+00024916 216e fff0 0004           move.l (-$0010,a6) == $000f6fb2 [0002801c],($0004,a0) == $0002b21d [4e6f206d]
+0002491c 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024920 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024926 2040                     movea.l d0,a0
+00024928 d1fc 0002 b778           adda.l #$0002b778,a0
+0002492e 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+00024932 e780                     asl.l #$03,d0
+00024934 d0fc 0014                adda.w #$0014,a0
+00024938 d1c0                     adda.l d0,a0
+0002493a 4879 0002 b218           pea.l $0002b218
+00024940 2f28 0004                move.l ($0004,a0) == $0002b21d [4e6f206d],-(a7) == $000f6140 [00012754]
+00024944 4eb9 0002 8ff4           jsr $00028ff4
+00028ff4 206f 0008                movea.l ($0008,a7) == $000f614c [00000000],a0
+00028ff8 226f 0004                movea.l ($0004,a7) == $000f6148 [00000000],a1
+00028ffc 12d8                     move.b (a0)+ == $0002b219 [5b],(a1)+ == $00038245 [00]
+00028ffe 66fc                     bne.b #$fc == $00028ffc (F)
+00029000 202f 0004                move.l ($0004,a7) == $000f6148 [00000000],d0
+00029004 4e75                     rts  == $00000000
+0002494a 508f                     addaq.l #$08,a7
+0002494c 52ae ffe4                addq.l #$01,(-$001c,a6) == $000f6fa6 [0002807a]
+00024950 6000 ff24                bra.w #$ff24 == $00024876 (T)
+00024876 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+0002487a 0c80 0000 0014           cmp.l #$00000014,d0
+00024880 6c00 00d2                bge.w #$00d2 == $00024954 (T)
+00024884 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024888 223c 0000 0158           move.l #$00000158,d1
+0002488e 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024894 222e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d1
+00024898 e781                     asl.l #$03,d1
+0002489a 7432                     moveq #$32,d2
+0002489c 2f02                     move.l d2,-(a7) == $000f6140 [00012754]
+0002489e 2d40 fff8                move.l d0,(-$0008,a6) == $000f6fba [0000000c]
+000248a2 2d41 fffc                move.l d1,(-$0004,a6) == $000f6fbe [00000002]
+000248a6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ac 588f                     addaq.l #$04,a7
+000248ae 222e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d1
+000248b2 242e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d2
+000248b6 2d40 fff4                move.l d0,(-$000c,a6) == $000f6fb6 [0001248e]
+000248ba 203c 0000 0158           move.l #$00000158,d0
+000248c0 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+000248c6 2040                     movea.l d0,a0
+000248c8 d1fc 0002 b778           adda.l #$0002b778,a0
+000248ce 2d42 ffd8                move.l d2,(-$0028,a6) == $000f6f9a [00000000]
+000248d2 e782                     asl.l #$03,d2
+000248d4 d0fc 0014                adda.w #$0014,a0
+000248d8 d1c2                     adda.l d2,a0
+000248da 20ae fff4                move.l (-$000c,a6) == $000f6fb6 [0001248e],(a0) == $0002b219 [5b335d5b]
+000248de 7002                     moveq #$02,d0
+000248e0 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+000248e2 2d41 ffd4                move.l d1,(-$002c,a6) == $000f6f96 [00000000]
+000248e6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a2 7e08                     moveq #$08,d7
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ec 588f                     addaq.l #$04,a7
+000248ee 2d40 fff0                move.l d0,(-$0010,a6) == $000f6fb2 [0002801c]
+000248f2 202e ffd4                move.l (-$002c,a6) == $000f6f96 [00000000],d0
+000248f6 223c 0000 0158           move.l #$00000158,d1
+000248fc 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024902 2040                     movea.l d0,a0
+00024904 d1fc 0002 b778           adda.l #$0002b778,a0
+0002490a 202e ffd8                move.l (-$0028,a6) == $000f6f9a [00000000],d0
+0002490e e780                     asl.l #$03,d0
+00024910 d0fc 0014                adda.w #$0014,a0
+00024914 d1c0                     adda.l d0,a0
+00024916 216e fff0 0004           move.l (-$0010,a6) == $000f6fb2 [0002801c],($0004,a0) == $0002b21d [4e6f206d]
+0002491c 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024920 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024926 2040                     movea.l d0,a0
+00024928 d1fc 0002 b778           adda.l #$0002b778,a0
+0002492e 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+00024932 e780                     asl.l #$03,d0
+00024934 d0fc 0014                adda.w #$0014,a0
+00024938 d1c0                     adda.l d0,a0
+0002493a 4879 0002 b218           pea.l $0002b218
+00024940 2f28 0004                move.l ($0004,a0) == $0002b21d [4e6f206d],-(a7) == $000f6140 [00012754]
+00024944 4eb9 0002 8ff4           jsr $00028ff4
+00028ff4 206f 0008                movea.l ($0008,a7) == $000f614c [00000000],a0
+00028ff8 226f 0004                movea.l ($0004,a7) == $000f6148 [00000000],a1
+00028ffc 12d8                     move.b (a0)+ == $0002b219 [5b],(a1)+ == $00038245 [00]
+00028ffe 66fc                     bne.b #$fc == $00028ffc (F)
+00029000 202f 0004                move.l ($0004,a7) == $000f6148 [00000000],d0
+00029004 4e75                     rts  == $00000000
+0002494a 508f                     addaq.l #$08,a7
+0002494c 52ae ffe4                addq.l #$01,(-$001c,a6) == $000f6fa6 [0002807a]
+00024950 6000 ff24                bra.w #$ff24 == $00024876 (T)
+00024876 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+0002487a 0c80 0000 0014           cmp.l #$00000014,d0
+00024880 6c00 00d2                bge.w #$00d2 == $00024954 (T)
+00024884 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024888 223c 0000 0158           move.l #$00000158,d1
+0002488e 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024894 222e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d1
+00024898 e781                     asl.l #$03,d1
+0002489a 7432                     moveq #$32,d2
+0002489c 2f02                     move.l d2,-(a7) == $000f6140 [00012754]
+0002489e 2d40 fff8                move.l d0,(-$0008,a6) == $000f6fba [0000000c]
+000248a2 2d41 fffc                move.l d1,(-$0004,a6) == $000f6fbe [00000002]
+000248a6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ac 588f                     addaq.l #$04,a7
+000248ae 222e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d1
+000248b2 242e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d2
+000248b6 2d40 fff4                move.l d0,(-$000c,a6) == $000f6fb6 [0001248e]
+000248ba 203c 0000 0158           move.l #$00000158,d0
+000248c0 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+000248c6 2040                     movea.l d0,a0
+000248c8 d1fc 0002 b778           adda.l #$0002b778,a0
+000248ce 2d42 ffd8                move.l d2,(-$0028,a6) == $000f6f9a [00000000]
+000248d2 e782                     asl.l #$03,d2
+000248d4 d0fc 0014                adda.w #$0014,a0
+000248d8 d1c2                     adda.l d2,a0
+000248da 20ae fff4                move.l (-$000c,a6) == $000f6fb6 [0001248e],(a0) == $0002b219 [5b335d5b]
+000248de 7002                     moveq #$02,d0
+000248e0 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+000248e2 2d41 ffd4                move.l d1,(-$002c,a6) == $000f6f96 [00000000]
+000248e6 4eb9 0002 7abe           jsr $00027abe
+00027abe 4e56 fff8                link.w a6,#$fff8
+00027ac2 4ab9 0002 d6c4           tst.l $0002d6c4 [00000000]
+00027ac8 671c                     beq.b #$1c == $00027ae6 (T)
+00027ae6 4aae 0008                tst.l ($0008,a6) == $000f6fca [00000001]
+00027aea 6606                     bne.b #$06 == $00027af2 (F)
+00027af2 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00027af6 5880                     addq.l #$04,d0
+00027af8 2f00                     move.l d0,-(a7) == $000f6140 [00012754]
+00027afa 2d40 0008                move.l d0,($0008,a6) == $000f6fca [00000001]
+00027afe 4eb9 0002 8070           jsr $00028070
+00028070 4e56 0000                link.w a6,#$0000
+00028074 2f2e 0008                move.l ($0008,a6) == $000f6fca [00000001],-(a7) == $000f6140 [00012754]
+00028078 6106                     bsr.b #$06 == $00028080
+00028080 4e56 fff4                link.w a6,#$fff4
+00028084 48e7 011c                movem.l d7/a3-a5,-(a7) == $000f6140
+00028088 2e2e 0008                move.l ($0008,a6) == $000f6fca [00000001],d7
+0002808c 4a87                     tst.l d7
+0002808e 6e0a                     bgt.b #$0a == $0002809a (F)
+0002809a 0c87 0000 0008           cmp.l #$00000008,d7
+000280a0 6c02                     bge.b #$02 == $000280a4 (T)
+000280a2 7e08                     moveq #$08,d7
+000280a4 2007                     move.l d7,d0
+000280a6 5680                     addq.l #$03,d0
+000280a8 e480                     asr.l #$02,d0
+000280aa e580                     asl.l #$02,d0
+000280ac 2e00                     move.l d0,d7
+000280ae 49f9 0002 9014           lea.l $00029014,a4
+000280b4 2a54                     movea.l (a4) == $00012517 [00000000],a5
+000280b6 bbfc 0000 0000           cmpa.l #$00000000,a5
+000280bc 675a                     beq.b #$5a == $00028118 (T)
+00028118 2f07                     move.l d7,-(a7) == $000f6140 [00012754]
+0002811a 4eb9 0002 8b60           jsr $00028b60
+00028b60 4e56 fff4                link.w a6,#$fff4
+00028b64 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b68 b0b9 0002 a87c           cmp.l $0002a87c [000be5b0],d0
+00028b6e 6f06                     ble.b #$06 == $00028b76 (T)
+00028b76 2079 0002 a878           movea.l $0002a878 [00038248],a0
+00028b7c 202e 0008                move.l ($0008,a6) == $000f6fca [00000001],d0
+00028b80 d1b9 0002 a878           add.l d0,$0002a878 [00038248]
+00028b86 91b9 0002 a87c           sub.l d0,$0002a87c [000be5b0]
+00028b8c 2008                     move.l a0,d0
+00028b8e 4e5e                     unlk.l a6
+00028b90 4e75                     rts  == $00000000
+00028120 588f                     addaq.l #$04,a7
+00028122 2a40                     movea.l d0,a5
+00028124 bbfc 0000 0000           cmpa.l #$00000000,a5
+0002812a 6722                     beq.b #$22 == $0002814e (T)
+0002812c 4ab9 0002 9010           tst.l $00029010 [0000ab60]
+00028132 6606                     bne.b #$06 == $0002813a (F)
+0002813a dfb9 0002 9010           add.l d7,$00029010 [0000ab60]
+00028140 200d                     move.l a5,d0
+00028142 204d                     movea.l a5,a0
+00028144 2008                     move.l a0,d0
+00028146 4cdf 3880                movem.l (a7)+ == $000f6144,d7/a3-a5
+0002814a 4e5e                     unlk.l a6
+0002814c 4e75                     rts  == $00000000
+0002807a 588f                     addaq.l #$04,a7
+0002807c 4e5e                     unlk.l a6
+0002807e 4e75                     rts  == $00000000
+00027b04 588f                     addaq.l #$04,a7
+00027b06 2d40 fffc                move.l d0,(-$0004,a6) == $000f6fbe [00000002]
+00027b0a 4a80                     tst.l d0
+00027b0c 6606                     bne.b #$06 == $00027b14 (F)
+00027b14 206e fffc                movea.l (-$0004,a6) == $000f6fbe [00000002],a0
+00027b18 20ae 0008                move.l ($0008,a6) == $000f6fca [00000001],(a0) == $0002b219 [5b335d5b]
+00027b1c 2d48 fff8                move.l a0,(-$0008,a6) == $000f6fba [0000000c]
+00027b20 5888                     addaq.l #$04,a0
+00027b22 2008                     move.l a0,d0
+00027b24 4e5e                     unlk.l a6
+00027b26 4e75                     rts  == $00000000
+000248ec 588f                     addaq.l #$04,a7
+000248ee 2d40 fff0                move.l d0,(-$0010,a6) == $000f6fb2 [0002801c]
+000248f2 202e ffd4                move.l (-$002c,a6) == $000f6f96 [00000000],d0
+000248f6 223c 0000 0158           move.l #$00000158,d1
+000248fc 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024902 2040                     movea.l d0,a0
+00024904 d1fc 0002 b778           adda.l #$0002b778,a0
+0002490a 202e ffd8                move.l (-$0028,a6) == $000f6f9a [00000000],d0
+0002490e e780                     asl.l #$03,d0
+00024910 d0fc 0014                adda.w #$0014,a0
+00024914 d1c0                     adda.l d0,a0
+00024916 216e fff0 0004           move.l (-$0010,a6) == $000f6fb2 [0002801c],($0004,a0) == $0002b21d [4e6f206d]
+0002491c 202e ffe0                move.l (-$0020,a6) == $000f6fa2 [000f6fae],d0
+00024920 4eb9 0002 8fd4           jsr $00028fd4
+00028fd4 2042                     movea.l d2,a0
+00028fd6 2243                     movea.l d3,a1
+00028fd8 2400                     move.l d0,d2
+00028fda 2601                     move.l d1,d3
+00028fdc 4842                     swap.w d2
+00028fde 4843                     swap.w d3
+00028fe0 c4c1                     mulu.w d1,d2
+00028fe2 c6c0                     mulu.w d0,d3
+00028fe4 c0c1                     mulu.w d1,d0
+00028fe6 d443                     add.w d3,d2
+00028fe8 4842                     swap.w d2
+00028fea 4242                     clr.w d2
+00028fec d082                     add.l d2,d0
+00028fee 2609                     move.l a1,d3
+00028ff0 2408                     move.l a0,d2
+00028ff2 4e75                     rts  == $00000000
+00024926 2040                     movea.l d0,a0
+00024928 d1fc 0002 b778           adda.l #$0002b778,a0
+0002492e 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+00024932 e780                     asl.l #$03,d0
+00024934 d0fc 0014                adda.w #$0014,a0
+00024938 d1c0                     adda.l d0,a0
+0002493a 4879 0002 b218           pea.l $0002b218
+00024940 2f28 0004                move.l ($0004,a0) == $0002b21d [4e6f206d],-(a7) == $000f6140 [00012754]
+00024944 4eb9 0002 8ff4           jsr $00028ff4
+00028ff4 206f 0008                movea.l ($0008,a7) == $000f614c [00000000],a0
+00028ff8 226f 0004                movea.l ($0004,a7) == $000f6148 [00000000],a1
+00028ffc 12d8                     move.b (a0)+ == $0002b219 [5b],(a1)+ == $00038245 [00]
+00028ffe 66fc                     bne.b #$fc == $00028ffc (F)
+00029000 202f 0004                move.l ($0004,a7) == $000f6148 [00000000],d0
+00029004 4e75                     rts  == $00000000
+0002494a 508f                     addaq.l #$08,a7
+0002494c 52ae ffe4                addq.l #$01,(-$001c,a6) == $000f6fa6 [0002807a]
+00024950 6000 ff24                bra.w #$ff24 == $00024876 (T)
+00024876 202e ffe4                move.l (-$001c,a6) == $000f6fa6 [0002807a],d0
+0002487a 0c80 0000 0014           cmp.l #$00000014,d0
+00024880 6c00 00d2                bge.w #$00d2 == $00024954 (T)
+00024954 52ae ffe0                addq.l #$01,(-$0020,a6) == $000f6fa2 [000f6fae]
+00024958 6000 ff0c                bra.w #$ff0c == $00024866 (T)
+00024866 0cae 0000 0009 ffe0      cmp.l #$00000009,(-$0020,a6) == $000f6fa2 [000f6fae]
+0002486e 6c00 00ec                bge.w #$00ec == $0002495c (T)
+0002495c 4e5e                     unlk.l a6
+0002495e 4e75                     rts  == $00000000
+Debugger: *CPU breakpoint*
+Returning to emulation...

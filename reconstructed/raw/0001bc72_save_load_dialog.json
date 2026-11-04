@@ -1,0 +1,18 @@
+{
+  "address": "0x1bc72",
+  "decompiled": "\nchar save_load_dialog(GameState *gs,int slot)\n\n{\n  char loaded;\n  int exit_object;\n  void *dlg_mem;\n  \n  loaded = '\\0';\n  dlg_mem = open_dialog(TREE_LOAD_SAVE);\n  do_dialog((void *)0x0,&exit_object);\n  if (exit_object == 2) {\n    save_game(gs,slot);\n  }\n  else if ((exit_object != 3) && (exit_object == 1)) {\n    load_game(gs,slot);\n    loaded = '\\x01';\n  }\n  close_dialog();\n  return loaded;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "save_load_dialog",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

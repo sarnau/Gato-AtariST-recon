@@ -1,0 +1,458 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-bus/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> history on 16384
+Re-allocating & zeroing history due to type/limit change.
+History tracking enabled for CPU & DSP (max. 16384 instructions).
+> b pc=$1274a
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $1274a
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-bus/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $1274a
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-bus/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/trace-bus/C/GATO/GATO.PRG' failed!
+
+CPU=$1274a, VBL=601, FrameCycles=78272, HBL=154, LineCycles=40, DSP=N/A
+0001274a 4e56 f182                link.w a6,#$f182
+Removed CPU breakpoint 1:
+	pc = $1274a
+CPU breakpoints: 0
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $12754
+CPU condition breakpoint 2 with 1 condition(s) added:
+	pc = $1276c
+CPU condition breakpoint 3 with 1 condition(s) added:
+	pc = $12786
+CPU condition breakpoint 4 with 1 condition(s) added:
+	pc = $1279e
+CPU condition breakpoint 5 with 1 condition(s) added:
+	pc = $127ac
+CPU condition breakpoint 6 with 1 condition(s) added:
+	pc = $127b8
+CPU condition breakpoint 7 with 1 condition(s) added:
+	pc = $127c6
+CPU condition breakpoint 8 with 1 condition(s) added:
+	pc = $127d0
+CPU condition breakpoint 9 with 1 condition(s) added:
+	pc = $12810
+CPU condition breakpoint 10 with 1 condition(s) added:
+	pc = $12816
+CPU condition breakpoint 11 with 1 condition(s) added:
+	pc = $1281c
+CPU condition breakpoint 12 with 1 condition(s) added:
+	pc = $12844
+CPU condition breakpoint 13 with 1 condition(s) added:
+	pc = $12860
+CPU condition breakpoint 14 with 1 condition(s) added:
+	pc = $12896
+CPU condition breakpoint 15 with 1 condition(s) added:
+	pc = $128ac
+CPU condition breakpoint 16 with 1 condition(s) added:
+	pc = $128c6
+CPU condition breakpoint 17 with 1 condition(s) added:
+	pc = $128d0
+CPU condition breakpoint 18 with 1 condition(s) added:
+	pc = $128dc
+CPU condition breakpoint 19 with 1 condition(s) added:
+	pc = $128de
+CPU condition breakpoint 20 with 1 condition(s) added:
+	pc = $128f0
+CPU condition breakpoint 21 with 1 condition(s) added:
+	pc = $128fe
+CPU condition breakpoint 22 with 1 condition(s) added:
+	pc = $12900
+CPU condition breakpoint 23 with 1 condition(s) added:
+	pc = $12938
+CPU condition breakpoint 24 with 1 condition(s) added:
+	pc = $12948
+CPU condition breakpoint 25 with 1 condition(s) added:
+	pc = $1294a
+CPU condition breakpoint 26 with 1 condition(s) added:
+	pc = $1295a
+CPU condition breakpoint 27 with 1 condition(s) added:
+	pc = $1295c
+Returning to emulation...
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $12754
+
+CPU=$12754, VBL=607, FrameCycles=33280, HBL=65, LineCycles=260, DSP=N/A
+00012754 3039 0002 ba94           move.w $0002ba94 [0000],d0
+  D0 00000014   D1 00000158   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002B569   A1 00038595   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 3039 (MOVE) 0002 (OR) Chip latch 00000000
+00012754 3039 0002 ba94           move.w $0002ba94 [0000],d0
+Next PC: 0001275a
+Returning to emulation...
+2. CPU breakpoint condition(s) matched 1 times.
+	pc = $1276c
+
+CPU=$1276c, VBL=607, FrameCycles=34480, HBL=67, LineCycles=444, DSP=N/A
+0001276c 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+  D0 000000C0   D1 00000007   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 00FC4024   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6138 
+USP  000F6138 ISP  0000378A 
+SR=0310 T=00 S=0 M=0 X=1 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 4fef (LEA) 000c (ILLEGAL) Chip latch 00000000
+0001276c 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+Next PC: 00012770
+Returning to emulation...
+3. CPU breakpoint condition(s) matched 1 times.
+	pc = $12786
+
+CPU=$12786, VBL=607, FrameCycles=35132, HBL=69, LineCycles=80, DSP=N/A
+00012786 508f                     addaq.l #$08,a7
+  D0 0000378A   D1 00000000   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 000F6124   A1 0002B89C   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F613C 
+USP  000F612A ISP  000F613C 
+SR=2310 T=00 S=1 M=0 X=1 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 508f (ADDA) 4239 (CLR) Chip latch 00000000
+00012786 508f                     addaq.l #$08,a7
+Next PC: 00012788
+Returning to emulation...
+4. CPU breakpoint condition(s) matched 1 times.
+	pc = $1279e
+
+CPU=$1279e, VBL=607, FrameCycles=35844, HBL=70, LineCycles=284, DSP=N/A
+0001279e 508f                     addaq.l #$08,a7
+  D0 00002310   D1 00003789   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 000F612A   A1 00003784   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F613C 
+USP  000F613C ISP  0000378A 
+SR=0310 T=00 S=0 M=0 X=1 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 508f (ADDA) 4879 (PEA) Chip latch 00000000
+0001279e 508f                     addaq.l #$08,a7
+Next PC: 000127a0
+Returning to emulation...
+5. CPU breakpoint condition(s) matched 1 times.
+	pc = $127ac
+
+CPU=$127ac, VBL=607, FrameCycles=71112, HBL=139, LineCycles=500, DSP=N/A
+000127ac 588f                     addaq.l #$04,a7
+  D0 00000000   D1 0002A25E   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A25E   A1 00003784   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6140 
+USP  000F6140 ISP  0000378A 
+SR=0314 T=00 S=0 M=0 X=1 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 588f (ADDA) 7002 (MOVE) Chip latch 00000000
+000127ac 588f                     addaq.l #$04,a7
+Next PC: 000127ae
+Returning to emulation...
+6. CPU breakpoint condition(s) matched 1 times.
+	pc = $127b8
+
+CPU=$127b8, VBL=607, FrameCycles=71976, HBL=141, LineCycles=348, DSP=N/A
+000127b8 588f                     addaq.l #$04,a7
+  D0 000F8000   D1 00020000   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 00FC0A5C   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6140 
+USP  000F6140 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 588f (ADDA) 23c0 (MOVE) Chip latch 00000000
+000127b8 588f                     addaq.l #$04,a7
+Next PC: 000127ba
+Returning to emulation...
+7. CPU breakpoint condition(s) matched 1 times.
+	pc = $127c6
+
+CPU=$127c6, VBL=607, FrameCycles=108600, HBL=213, LineCycles=396, DSP=N/A
+000127c6 7004                     moveq #$04,d0
+  D0 00000001   D1 0002A25E   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A25E   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 7004 (MOVE) 2f00 (MOVE) Chip latch 00000000
+000127c6 7004                     moveq #$04,d0
+Next PC: 000127c8
+Returning to emulation...
+8. CPU breakpoint condition(s) matched 1 times.
+	pc = $127d0
+
+CPU=$127d0, VBL=607, FrameCycles=109404, HBL=215, LineCycles=184, DSP=N/A
+000127d0 588f                     addaq.l #$04,a7
+  D0 00000001   D1 00020000   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 00FC0A72   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6140 
+USP  000F6140 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 588f (ADDA) 2d40 (MOVE) Chip latch 00000000
+000127d0 588f                     addaq.l #$04,a7
+Next PC: 000127d2
+Returning to emulation...
+9. CPU breakpoint condition(s) matched 1 times.
+	pc = $12810
+
+CPU=$12810, VBL=607, FrameCycles=129784, HBL=255, LineCycles=244, DSP=N/A
+00012810 4eb9 0002 50f6           jsr $000250f6
+  D0 00000010   D1 0000001E   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002C72A   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0002 (OR) Chip latch 00000000
+00012810 4eb9 0002 50f6           jsr $000250f6
+Next PC: 00012816
+Returning to emulation...
+10. CPU breakpoint condition(s) matched 1 times.
+	pc = $12816
+
+CPU=$12816, VBL=607, FrameCycles=133420, HBL=262, LineCycles=324, DSP=N/A
+00012816 4eb9 0001 c726           jsr $0001c726
+  D0 00000000   D1 0002A24A   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A24A   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0001 (OR) Chip latch 00000000
+00012816 4eb9 0001 c726           jsr $0001c726
+Next PC: 0001281c
+Returning to emulation...
+11. CPU breakpoint condition(s) matched 1 times.
+	pc = $1281c
+
+CPU=$1281c, VBL=608, FrameCycles=5920, HBL=11, LineCycles=332, DSP=N/A
+0001281c 42ae ffec                clr.l (-$0014,a6) == $000f6fae [000f6fca]
+  D0 00000013   D1 0002A24A   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002C9C8   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 42ae (CLR) ffec (ILLEGAL) Chip latch 00000000
+0001281c 42ae ffec                clr.l (-$0014,a6) == $000f6fae [000f6fca]
+Next PC: 00012820
+Returning to emulation...
+12. CPU breakpoint condition(s) matched 1 times.
+	pc = $12844
+
+CPU=$12844, VBL=608, FrameCycles=24480, HBL=48, LineCycles=96, DSP=N/A
+00012844 4eb9 0002 7344           jsr $00027344
+  D0 00000010   D1 0000001E   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 FFFF8240   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0002 (OR) Chip latch 00000000
+00012844 4eb9 0002 7344           jsr $00027344
+Next PC: 0001284a
+Returning to emulation...
+13. CPU breakpoint condition(s) matched 1 times.
+	pc = $12860
+
+CPU=$12860, VBL=608, FrameCycles=42760, HBL=84, LineCycles=88, DSP=N/A
+00012860 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+  D0 00000000   D1 00000000   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 000292EE   A1 0002B89C   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6138 
+USP  000F6138 ISP  0000378A 
+SR=0314 T=00 S=0 M=0 X=1 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4fef (LEA) 000c (ILLEGAL) Chip latch 00000000
+00012860 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+Next PC: 00012864
+Returning to emulation...
+14. CPU breakpoint condition(s) matched 1 times.
+	pc = $12896
+
+CPU=$12896, VBL=608, FrameCycles=61776, HBL=121, LineCycles=308, DSP=N/A
+00012896 486e ffcc                pea.l (-$0034,a6) == $000f6f8e
+  D0 00000010   D1 0000001E   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 FFFF8240   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 486e (PEA) ffcc (ILLEGAL) Chip latch 00000000
+00012896 486e ffcc                pea.l (-$0034,a6) == $000f6f8e
+Next PC: 0001289a
+Returning to emulation...
+15. CPU breakpoint condition(s) matched 1 times.
+	pc = $128ac
+
+CPU=$128ac, VBL=608, FrameCycles=77964, HBL=153, LineCycles=240, DSP=N/A
+000128ac 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+  D0 00000000   D1 00000000   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 000292EE   A1 0002B89C   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6138 
+USP  000F6138 ISP  0000378A 
+SR=0314 T=00 S=0 M=0 X=1 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4fef (LEA) 000c (ILLEGAL) Chip latch 00000000
+000128ac 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+Next PC: 000128b0
+Returning to emulation...
+16. CPU breakpoint condition(s) matched 1 times.
+	pc = $128c6
+
+CPU=$128c6, VBL=608, FrameCycles=93996, HBL=185, LineCycles=16, DSP=N/A
+000128c6 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+  D0 00000000   D1 00000000   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 000292EE   A1 0002B89C   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6138 
+USP  000F6138 ISP  0000378A 
+SR=0314 T=00 S=0 M=0 X=1 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4fef (LEA) 000c (ILLEGAL) Chip latch 00000000
+000128c6 4fef 000c                lea.l ($000c,a7) == $000f6144,a7
+Next PC: 000128ca
+Returning to emulation...
+17. CPU breakpoint condition(s) matched 1 times.
+	pc = $128d0
+
+CPU=$128d0, VBL=609, FrameCycles=28852, HBL=56, LineCycles=404, DSP=N/A
+000128d0 42a7                     clr.l -(a7) == $000f6140 [000128d0]
+  D0 00000001   D1 00000158   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002BE30   A1 000C8DC0   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 42a7 (CLR) 486e (PEA) Chip latch 00000000
+000128d0 42a7                     clr.l -(a7) == $000f6140 [000128d0]
+Next PC: 000128d2
+Returning to emulation...
+18. CPU breakpoint condition(s) matched 1 times.
+	pc = $128dc
+
+CPU=$128dc, VBL=819, FrameCycles=79596, HBL=156, LineCycles=348, DSP=N/A
+000128dc 508f                     addaq.l #$08,a7
+  D0 00000008   D1 00000158   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002C394   A1 000C8DC0   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F613C 
+USP  000F613C ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 508f (ADDA) 4eb9 (JSR) Chip latch 00000000
+000128dc 508f                     addaq.l #$08,a7
+Next PC: 000128de
+Returning to emulation...
+19. CPU breakpoint condition(s) matched 1 times.
+	pc = $128de
+
+CPU=$128de, VBL=819, FrameCycles=79604, HBL=156, LineCycles=356, DSP=N/A
+000128de 4eb9 0001 d8ec           jsr $0001d8ec
+  D0 00000008   D1 00000158   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002C394   A1 000C8DC0   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0001 (OR) Chip latch 00000000
+000128de 4eb9 0001 d8ec           jsr $0001d8ec
+Next PC: 000128e4
+Returning to emulation...
+20. CPU breakpoint condition(s) matched 1 times.
+	pc = $128f0
+
+CPU=$128f0, VBL=1010, FrameCycles=75120, HBL=147, LineCycles=444, DSP=N/A
+000128f0 588f                     addaq.l #$04,a7
+  D0 00000000   D1 0002A24A   D2 00000000   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A24A   A1 0002A48E   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6140 
+USP  000F6140 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 588f (ADDA) 4879 (PEA) Chip latch 00000000
+000128f0 588f                     addaq.l #$04,a7
+Next PC: 000128f2
+Returning to emulation...
+21. CPU breakpoint condition(s) matched 1 times.
+	pc = $128fe
+
+CPU=$128fe, VBL=1014, FrameCycles=84056, HBL=165, LineCycles=236, DSP=N/A
+000128fe 588f                     addaq.l #$04,a7
+  D0 00000000   D1 0002A24A   D2 0000027F   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A24A   A1 0002A48E   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6140 
+USP  000F6140 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 588f (ADDA) 4eb9 (JSR) Chip latch 00000000
+000128fe 588f                     addaq.l #$04,a7
+Next PC: 00012900
+Returning to emulation...
+22. CPU breakpoint condition(s) matched 1 times.
+	pc = $12900
+
+CPU=$12900, VBL=1014, FrameCycles=84064, HBL=165, LineCycles=244, DSP=N/A
+00012900 4eb9 0002 7344           jsr $00027344
+  D0 00000000   D1 0002A24A   D2 0000027F   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002A24A   A1 0002A48E   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0002 (OR) Chip latch 00000000
+00012900 4eb9 0002 7344           jsr $00027344
+Next PC: 00012906
+Returning to emulation...
+23. CPU breakpoint condition(s) matched 1 times.
+	pc = $12938
+
+CPU=$12938, VBL=1014, FrameCycles=91144, HBL=179, LineCycles=212, DSP=N/A
+00012938 4eb9 0002 510a           jsr $0002510a
+  D0 00000004   D1 00000006   D2 0000027F   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 FFFF8240   A1 0000093A   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0304 T=00 S=0 M=0 X=0 N=0 Z=1 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0002 (OR) Chip latch 00000000
+00012938 4eb9 0002 510a           jsr $0002510a
+Next PC: 0001293e
+Returning to emulation...
+24. CPU breakpoint condition(s) matched 1 times.
+	pc = $12948
+
+CPU=$12948, VBL=1014, FrameCycles=123388, HBL=242, LineCycles=452, DSP=N/A
+00012948 588f                     addaq.l #$04,a7
+  D0 00000029   D1 0002A24A   D2 0000027F   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002C83C   A1 0002DA0D   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6140 
+USP  000F6140 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 588f (ADDA) 4eb9 (JSR) Chip latch 00000000
+00012948 588f                     addaq.l #$04,a7
+Next PC: 0001294a
+Returning to emulation...
+25. CPU breakpoint condition(s) matched 1 times.
+	pc = $1294a
+
+CPU=$1294a, VBL=1014, FrameCycles=123396, HBL=242, LineCycles=460, DSP=N/A
+0001294a 4eb9 0001 e1aa           jsr $0001e1aa
+  D0 00000029   D1 0002A24A   D2 0000027F   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 0002C83C   A1 0002DA0D   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6FC2   A7 000F6144 
+USP  000F6144 ISP  0000378A 
+SR=0300 T=00 S=0 M=0 X=0 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 4eb9 (JSR) 0001 (OR) Chip latch 00000000
+0001294a 4eb9 0001 e1aa           jsr $0001e1aa
+Next PC: 00012950
+Returning to emulation...
+WARN : Bus Error writing at address $fc006a, PC=$fe36fe addr_e3=fe36fe op_e3=30ae

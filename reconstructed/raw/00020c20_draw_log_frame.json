@@ -1,0 +1,18 @@
+{
+  "address": "0x20c20",
+  "decompiled": "\nvoid draw_log_frame(void)\n\n{\n  MoveTo(12,12);\n  DrawString(\"Ship Name\");\n  MoveTo(250,12);\n  DrawString(\"Tonnage\");\n  MoveTo(437,12);\n  DrawString(\"Date Sunk\");\n  MoveTo(0,16);\n  LineTo(639,16);\n  MoveTo(225,16);\n  LineTo(225,185);\n  MoveTo(412,16);\n  LineTo(412,185);\n  MoveTo(0,185);\n  LineTo(639,185);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_log_frame",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

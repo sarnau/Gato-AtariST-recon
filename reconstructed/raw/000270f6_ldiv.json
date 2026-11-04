@@ -1,0 +1,18 @@
+{
+  "address": "0x270f6",
+  "decompiled": "\n/* WARNING: This is an inlined function */\n/* WARNING: Unknown calling convention */\n/* Lattice 32-bit signed divide: D0 / D1, quotient in D0, remainder in D1. Decompiled as / and % via\n   the lattice_ldiv call fixup */\n\nint ldiv(int a,int b)\n\n{\n  bool bVar1;\n  int iVar2;\n  uint uVar3;\n  uint uVar4;\n  short sVar5;\n  \n  if (b != 0) {\n    uVar3 = b;\n    if (b < 0) {\n      uVar3 = -b;\n    }\n    if (a != 0) {\n      iVar2 = a;\n      if (a < 0) {\n        iVar2 = -a;\n      }\n      uVar4 = 0;\n      sVar5 = 0x1f;\n      do {\n        bVar1 = iVar2 < 0;\n        iVar2 = iVar2 * 2;\n        uVar4 = uVar4 << 1 | (uint)bVar1;\n        if (uVar3 <= uVar4) {\n          uVar4 = uVar4 - uVar3;\n          iVar2 = iVar2 + 1;\n        }\n        sVar5 = sVar5 + -1;\n      } while (sVar5 != -1);\n      if ((a ^ b) < 0) {\n        return -iVar2;\n      }\n      return iVar2;\n    }\n  }\n  return 0;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "ldiv",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

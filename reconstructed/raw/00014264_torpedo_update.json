@@ -1,0 +1,18 @@
+{
+  "address": "0x14264",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Move torpedoes in flight and count down mine timers */\n\nvoid torpedo_update(TubePanel *tp)\n\n{\n  int step;\n  short sine;\n  int tube;\n  TubeSlot *slot;\n  \n  for (tube = 1; tube < 11; tube = tube + 1) {\n    if (0 < tp->tubes[tube].run_time) {\n      slot = tp->tubes + tube;\n      slot->run_time = slot->run_time - g_dt;\n      if (slot->is_mine == LOAD_TORPEDO) {\n        step = g_dt * 14;\n        sine = isin(slot->heading / 100);\n        slot->x = (sine * step) / 10000 + slot->x;\n        sine = isin(slot->heading / 100 + 90);\n        slot->y = slot->y + -(sine * step) / 10000;\n        slot->x10 = (short)(slot->x / 10);\n        slot->y10 = (short)(slot->y / 10);\n      }\n      if (slot->run_time < 1) {\n        slot->active = TUBE_IDLE;\n        slot->is_mine = LOAD_TORPEDO;\n        SetPort(port_panel);\n        draw_tube_button(tp,tube);\n      }\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "torpedo_update",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

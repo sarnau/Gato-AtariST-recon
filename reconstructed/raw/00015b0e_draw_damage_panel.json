@@ -1,0 +1,18 @@
+{
+  "address": "0x15b0e",
+  "decompiled": "\n/* Marks system n on the damage panel; 3/4/5 are the speed/depth/heading gauges */\n\nvoid draw_damage_panel(Sub *sub,DamageSystem sys)\n\n{\n  Rect dst;\n  Rect r;\n  bool instruments_damaged;\n  bool on_control_lamp;\n  \n  on_control_lamp = false;\n  instruments_damaged = false;\n  if (g_map_mode == MAIN_SCREEN) {\n    switch(sys) {\n    case SYS_PERISCOPE:\n      SetRect(&r,8,32,21,39);\n      break;\n    case SYS_CONTROL_ROOM:\n      SetRect(&r,8,25,21,32);\n      on_control_lamp = true;\n      break;\n    case SYS_RADAR:\n      SetRect(&r,150,32,163,39);\n      break;\n    case SYS_SPEED_GAUGE:\n      SetRect(&r,8,25,21,32);\n      on_control_lamp = true;\n      if (g_status.damaged_systems[3] != 0) {\n        SetPort(port_panel);\n        copy_rect(&dst,&pic_cracked_gauge.frame);\n        OffsetRect(&dst,114,15);\n        DrawPicture(&pic_cracked_gauge,&dst);\n      }\n      break;\n    case SYS_DEPTH_GAUGE:\n      SetRect(&r,8,25,21,32);\n      on_control_lamp = true;\n      if (g_status.damaged_systems[4] != 0) {\n        SetPort(port_panel);\n        copy_rect(&dst,&pic_cracked_gauge.frame);\n        OffsetRect(&dst,20,15);\n        DrawPicture(&pic_cracked_gauge,&dst);\n      }\n      break;\n    case SYS_HEADING_GAUGE:\n      SetRect(&r,8,25,21,32);\n      on_control_lamp = true;\n      if (g_status.damaged_systems[5] != 0) {\n        SetPort(port_panel);\n        copy_rect(&dst,&pic_cracked_gauge.frame);\n        OffsetRect(&dst,208,15);\n        DrawPicture(&pic_cracked_gauge,&dst);\n      }\n      break;\n    case SYS_AFT_TORPEDO:\n      SetRect(&r,150,53,163,60);\n      break;\n    case SYS_FORWARD_TORPEDO:\n      SetRect(&r,8,53,21,60);\n      break;\n    case SYS_RADIO:\n      on_control_lamp = true;\n      SetRect(&r,8,25,21,32);\n      break;\n    case SYS_FUEL_TANK:\n      SetRect(&r,8,39,21,46);\n      break;\n    case SYS_BATTERY:\n      SetRect(&r,150,41,163,46);\n      break;\n    case SYS_ENGINE_ROOM:\n      SetRect(&r,150,25,163,32);\n      break;\n    case SYS_RUDDER:\n      SetRect(&r,150,46,163,53);\n      break;\n    case SYS_DIVE_PLANES:\n      SetRect(&r,8,46,21,53);\n    }\n    if ((((g_status.damaged_systems[3] != 0) || (g_status.damaged_systems[5] != 0)) ||\n        (g_status.damaged_systems[4] != 0)) ||\n       ((g_status.damaged_systems[8] != 0 || (g_status.damaged_systems[1] != 0)))) {\n      instruments_damaged = true;\n    }\n    SetPort(port_damage);\n    if ((g_status.damaged_systems[sys] != 0) || ((instruments_damaged && (on_control_lamp)))) {\n      CopyBits(&pic_map_screen,&r,&lamp_lit);\n      (sub->damage_flash).kind = FLASH_ON;\n      flash_button(&sub->damage_flash);\n    }\n    else {\n      CopyBits(&pic_main_screen,&r,&lamp_unlit);\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_damage_panel",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

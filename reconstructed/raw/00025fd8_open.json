@@ -1,0 +1,18 @@
+{
+  "address": "0x25fd8",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n\nint open(char *name,OpenFlags mode,...)\n\n{\n  OpenFlags OVar1;\n  UfbFlags UVar3;\n  int cmp;\n  OpenFlags OVar2;\n  DFILE *dfp;\n  UFB *ufb;\n  int dev;\n  int fd;\n  \n  for (fd = 0; (fd < _nufbs && (_ufbs[fd].ufbflg != 0)); fd = fd + 1) {\n  }\n  if (fd == _nufbs) {\n    errno = EMFILE;\n    return -1;\n  }\n  ufb = _ufbs + fd;\n  OVar1 = mode ^ _iomode & O_RAW;\n  if ((OVar1 & O_RAW) == O_RDONLY) {\n    UVar3 = 0;\n  }\n  else {\n    UVar3 = UFB_NT;\n  }\n  ufb->ufbflg = UVar3 | UFB_OP;\n  OVar2 = OVar1 & (O_RDWR|O_WRONLY);\n  if (OVar2 == O_RDWR) {\n    if ((OVar1 & O_APPEND) == O_RDONLY) {\n      UVar3 = 0;\n    }\n    else {\n      UVar3 = UFB_AP;\n    }\n    ufb->ufbflg = UVar3 | (UFB_RA|UFB_WA) | ufb->ufbflg;\n  }\n  else if (OVar2 == O_WRONLY) {\n    if ((OVar1 & O_APPEND) == O_RDONLY) {\n      UVar3 = 0;\n    }\n    else {\n      UVar3 = UFB_AP;\n    }\n    ufb->ufbflg = UVar3 | UFB_WA | ufb->ufbflg;\n  }\n  else {\n    if (OVar2 != O_RDONLY) {\n      ufb->ufbflg = 0;\n      errno = EINVAL;\n      return -1;\n    }\n    ufb->ufbflg = ufb->ufbflg | UFB_RA;\n  }\n  _ufbs[fd].ufbtyp = D_DISK;\n  if (*name == '\\0') {\n    name = \"CON:\";\n  }\n  for (dev = 0; dev < 0x18; dev = dev + 1) {\n    cmp = strcmp(name,_devtab[dev].name);\n    if (cmp == 0) {\n      _ufbs[fd].ufbtyp = _devtab[dev].type;\n    }\n  }\n  if ((_ufbs[fd].ufbtyp == D_DISK) && ((OVar1 & O_TRUNC) != O_RDONLY)) {\n    ddelete(name);\n  }\n  if ((OVar1 & O_APPEND) == O_RDONLY) {\n    OVar2 = OVar1 & (O_RDWR|O_WRONLY);\n  }\n  else {\n    OVar2 = O_RDWR;\n  }\n  dfp = dopen(name,OVar2);\n  _ufbs[fd].ufbfh = dfp;\n  if (_OSERR == 0) {\n    if ((OVar1 & (O_EXCL|O_CREAT)) == (O_EXCL|O_CREAT)) {\n      dclose(_ufbs[fd].ufbfh);\n      errno = EEXIST;\n      ufb->ufbflg = 0;\n      return -1;\n    }\n  }\n  else {\n    if ((OVar1 & (O_TRUNC|O_CREAT)) != O_RDONLY) {\n      dfp = dcreat(name);\n      _ufbs[fd].ufbfh = dfp;\n    }\n    if (_OSERR != 0) {\n      errno = ENOENT;\n      ufb->ufbflg = 0;\n      return -1;\n    }\n  }\n  return fd;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "open",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

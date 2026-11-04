@@ -23,9 +23,9 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GENERIC = re.compile(r"^(?:local_\w+|[a-z][A-Z]?\w*Var\d+|[a-z]*[A-Z]?[a-z]*Stack\w*_\w+|[a-z]+Stack_\w+|[A-Z]Stack_\w+)$")
 FROM_CALL = {"TickCount": "now", "distance": "dist", "course_to": "course", "strlen": "len", "open": "fd",
-             "malloc": "mem", "form_do": "exit_obj", "isin": "sine", "FindWindow": "part", "GetNextEvent": "got",
-             "atan2_deg": "angle", "island_at": "terrain", "isqrt": "root", "load_game_dialog": "ok",
-             "save_load_dialog": "ok", "parse_number": "value", "radio_message": "aborted", "get_bits": "bits"}
+             "malloc": "mem", "form_do": "exit_obj", "isin": "sine", "FindWindow": "part", "GetNextEvent": "got_event",
+             "atan2_deg": "angle", "island_at": "terrain", "isqrt": "root", "confirm_new_game": "ok",
+             "save_load_dialog": "ok", "parse_number": "value", "radio_message": "aborted", "extract_bit_field": "bits"}
 
 
 def get(url, path):

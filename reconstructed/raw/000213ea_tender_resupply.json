@@ -1,0 +1,18 @@
+{
+  "address": "0x213ea",
+  "decompiled": "\n/* Refuel, recharge, repair all systems, choose loadout again and reload torpedoes; puts the tender\n   back on its route (waypoint 1) after Radio for help */\n\nvoid tender_resupply(GameState *gs)\n\n{\n  DamageSystem sys;\n  int delay;\n  LevelGauge *gauge;\n  int new_torpedoes;\n  int old_torpedoes;\n  int *torpedoes_p;\n  \n  SetPort(port_panel);\n  while ((gs->sub).fuel.value < 390000) {\n    gauge = &(gs->sub).fuel;\n    gauge->value = gauge->value + 10000;\n    play_sound((char *)snd_pump);\n    for (delay = 0; delay < 12000; delay = delay + 1) {\n    }\n    update_level_readout(&(gs->sub).fuel);\n    stub_b();\n  }\n  (gs->sub).fuel.value = 400000;\n  update_level_readout(&(gs->sub).fuel);\n  while ((gs->sub).battery.value < 990000) {\n    gauge = &(gs->sub).battery;\n    gauge->value = gauge->value + 10000;\n    play_sound((char *)snd_pump);\n    for (delay = 0; delay < 12000; delay = delay + 1) {\n    }\n    update_level_readout(&(gs->sub).battery);\n    stub_b();\n  }\n  (gs->sub).battery.value = 1000000;\n  update_level_readout(&(gs->sub).battery);\n  (gs->sub).power_flash.kind = FLASH_OFF;\n  flash_button(&(gs->sub).power_flash);\n  for (sys = SYS_PERISCOPE; (int)sys < 14; sys = sys + SYS_CONTROL_ROOM) {\n    g_status.damaged_systems[sys] = 0;\n    draw_damage_panel(&gs->sub,sys);\n  }\n  g_condition.hull_damage = 0;\n  old_torpedoes = (gs->sub).tube_panel.torpedoes;\n  loadout_dialog(gs);\n  new_torpedoes = (gs->sub).tube_panel.torpedoes;\n  (gs->sub).tube_panel.torpedoes = old_torpedoes;\n  (gs->sub).damage_flash.kind = FLASH_OFF;\n  if ((gs->sub).ships[0].next_waypoint == 0) {\n    (gs->sub).ships[0].next_waypoint = 1;\n  }\n  redraw_all(gs);\n  SetPort(port_panel);\n  while ((gs->sub).tube_panel.torpedoes < new_torpedoes) {\n    torpedoes_p = &(gs->sub).tube_panel.torpedoes;\n    *torpedoes_p = *torpedoes_p + 1;\n    play_sound((char *)snd_pump);\n    for (delay = 0; delay < 12000; delay = delay + 1) {\n    }\n    draw_torpedo_count(&(gs->sub).tube_panel);\n    stub_b();\n  }\n  (gs->sub).tube_panel.torpedoes = new_torpedoes;\n  draw_torpedo_count(&(gs->sub).tube_panel);\n  EnableItem(menu_special,3);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "tender_resupply",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

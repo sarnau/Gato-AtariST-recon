@@ -1,0 +1,18 @@
+{
+  "address": "0x18ae6",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n\nvoid draw_dial_needle(Dial *d)\n\n{\n  int degrees;\n  int degrees_00;\n  \n  degrees = (d->needle_value * 360) / d->max + 270;\n  degrees_00 = (d->value * 360) / d->max + 270;\n  if (degrees != degrees_00) {\n    SetPort(port_panel);\n    vswr_mode((int)vdi_handle,MD_XOR);\n    draw_needle((int)d->x,(int)d->y,d->needle_length,degrees_00);\n    draw_needle((int)d->x,(int)d->y,d->needle_length,degrees);\n    d->needle_value = d->value;\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_dial_needle",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

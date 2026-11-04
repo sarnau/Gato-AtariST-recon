@@ -1,0 +1,18 @@
+{
+  "address": "0x195c2",
+  "decompiled": "\n/* Text page with 'press a key to continue' */\n\nint show_text_page(char *text)\n\n{\n  int ret;\n  Rect r;\n  int line_count;\n  short key;\n  short abort_key;\n  Point pt;\n  \n  line_count = 0;\n  key = 0;\n  abort_key = 0;\n  while( true ) {\n    if (*text == '\\0') {\n      MoveTo(215,195);\n      DrawString(\"[press a key to continue]\");\n      return 0;\n    }\n    ret = gemdos(Cconis);\n    abort_key = (short)ret;\n    if (abort_key != 0) break;\n    GetPen(&pt);\n    if (*text == '\\n') {\n      MoveTo(3,pt.v + 10);\n      line_count = line_count + 1;\n      if (0x10 < line_count) {\n        MoveTo(140,195);\n        DrawString(\"[press a key to continue or esc to exit]\");\n        line_count = 0;\n        key = 0;\n        while (key == 0) {\n          ret = gemdos(Cconis);\n          key = (short)ret;\n        }\n        ret = gemdos(Crawcin);\n        if ((char)ret == '\\x1b') {\n          return 1;\n        }\n        SetRect(&r,0,0,639,199);\n        EraseRect(&r);\n        MoveTo(3,20);\n      }\n    }\n    else if ((short)*text != 0xd) {\n      DrawChar((int)(short)*text);\n    }\n    text = text + 1;\n  }\n  return 1;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "show_text_page",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

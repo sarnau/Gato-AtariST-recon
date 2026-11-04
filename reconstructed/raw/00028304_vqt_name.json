@@ -1,0 +1,18 @@
+{
+  "address": "0x28304",
+  "decompiled": "\nint vqt_name(int handle,int element_num,char *name)\n\n{\n  short sVar1;\n  short *psVar2;\n  \n  intin[0] = element_num._2_2_;\n  contrl[6] = handle._2_2_;\n  contrl[1] = 0;\n  contrl[3] = 1;\n  contrl[0] = 0x82;\n  vdi(&_VDIpb);\n  sVar1 = 0x1f;\n  psVar2 = intout;\n  do {\n    psVar2 = psVar2 + 1;\n    *(short *)name = *psVar2;\n    sVar1 = sVar1 + -1;\n    name = (char *)((int)name + 2);\n  } while (sVar1 != -1);\n  return (int)intout[0];\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "vqt_name",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

@@ -112,10 +112,10 @@ The PC version switches between full screens (radar, two charts, log, damage rep
 | What gives you away | Depth, distance, day or night, luck; time and speed with anything above water | Sound (throttle, engine, distance in 3-D including depth, level) and sight (depth, periscope, speed, distance, night, level), each with a random term | Same idea | [MECHANICS.md](MECHANICS.md#how-ships-spot-the-sub) |
 | Radar | Easier to detect than the periscope | Plays no part in detection. Only a raised periscope (20–45 ft) or being at 20 ft or less can be seen | Different | [MECHANICS.md](MECHANICS.md#how-ships-spot-the-sub) |
 | Best periscope depth | Ideally 40–45 ft | Anywhere from 20 to 45 ft with the periscope up gives the same visibility, 200; at 20 ft or less it is higher | Different | [MECHANICS.md](MECHANICS.md#how-ships-spot-the-sub) |
-| Firing a torpedo | Once you torpedo a ship, warships will come | A hit doesn't change detection. Only the sound and sight checks do | Different | *ship_hit, ship_contacts, ship_detect_sub* |
+| Firing a torpedo | Once you torpedo a ship, warships will come | A hit doesn't change detection. Only the sound and sight checks do | Different | *ship_hit, resolve_ship_contacts, ship_detect_sub* |
 | Run deep | Recommended | Below 45 ft you can't be seen at all; depth also counts in the sound distance (1 ft = 10 units) | Same | [STRATEGY.md](STRATEGY.md#not-being-found) |
 | Radar range | About 10% more than visual | Radar 3,500 against 3,150 for the periscope (map units ÷ 10): 11% more | Same | [SCREEN.md](SCREEN.md#instruments-port_instruments-screen-01124774), [SCREEN.md](SCREEN.md#the-view-port_view-screen-075639139) |
-| Radar shows islands | As circles | Only ships are shown | Different | *radar_sweep, 0x5128* |
+| Radar shows islands | As circles | Only ships are shown | Different | *update_ship_radar_echo, 0x5128* |
 | Who hunts you | Patrol boats and destroyers | Whichever classes are ticked Aggressive in Settings › Ships; PT boats and destroyers by default. Cancel in that dialog clears them all (a bug) | Different | [MECHANICS.md](MECHANICS.md#ship-settings) |
 | Unarmed ships | — | Within 5,000 of a detected sub they turn away at their own speed | ST only | [MECHANICS.md](MECHANICS.md#enemy-ships) |
 
@@ -130,7 +130,7 @@ The PC version switches between full screens (radar, two charts, log, damage rep
 | Range | — | About 37,800 map units, a little more than radar range | ST only | [MECHANICS.md](MECHANICS.md#torpedoes) |
 | Firing depth | — | Only shallower than 60 ft, with the doors at that end open | ST only | [CONTROLS.md](CONTROLS.md#torpedoes-and-mines) |
 | Aiming | Lead moving targets; hits get less likely the farther the torpedo runs | A torpedo hits within 50–200 (map units ÷ 10) of a ship. Because of a bug the radius doesn't depend on the target's aspect, and it doesn't shrink with the run | Different | [BUGS.md](BUGS.md#torpedo-hit-radius-reads-the-wrong-ship) |
-| One-hit sinkings | Usual at low levels; otherwise the ship is slowed | Any hit sinks any ship at level 0. At level 9 a hit sinks only from very close. A ship that survives keeps its speed | Different | [MECHANICS.md](MECHANICS.md#hits), *ship_contacts* |
+| One-hit sinkings | Usual at low levels; otherwise the ship is slowed | Any hit sinks any ship at level 0. At level 9 a hit sinks only from very close. A ship that survives keeps its speed | Different | [MECHANICS.md](MECHANICS.md#hits), *resolve_ship_contacts* |
 | Spread of shots | Fire several in quick succession at several targets | Works, from different tubes | Same | [STRATEGY.md](STRATEGY.md#attacking) |
 | Mines | — | One per tube, armed after 7,200 time units, sink any ship (and your sub above 30 ft) within ±91 | ST only | [MECHANICS.md](MECHANICS.md#mines) |
 | Enemy weapons | Patrol boats carry guns, torpedoes and depth charges in small numbers | Guns and depth charges only, with no ammunition limit. No enemy torpedoes | Different | [MECHANICS.md](MECHANICS.md#damage-to-the-sub) |
@@ -163,7 +163,7 @@ The PC version switches between full screens (radar, two charts, log, damage rep
 
 | Point | PC manual | ST | Status | Source |
 |---|---|---|---|---|
-| Rating | Your efficiency is rated by COMSUBPAC | No score or rank. The record is the Captain's Log and Growler's Flag (missions completed by type) | Different | [CONTROLS.md](CONTROLS.md#menus), *growlers_flag, mission_complete* |
+| Rating | Your efficiency is rated by COMSUBPAC | No score or rank. The record is the Captain's Log and Growler's Flag (missions completed by type) | Different | [CONTROLS.md](CONTROLS.md#menus), *show_growlers_flag, mission_complete* |
 | Captain's Log | Ships sunk and total tonnage | The same, with a date per ship (wrong for January to September, a bug) | Same | [BUGS.md](BUGS.md#the-captains-log-prints-dates-from-january-to-september-wrongly) |
 | Log across sessions | Kept when you start the game again, unless you were sunk | Kept only in a saved game. Starting the program, File › New Game and the restart after losing the sub all load `GAME0`, whose log is empty | Different | [FORMATS.md](FORMATS.md#game0game5-saved-games) |
 | Clearing the log | A parameter (7), or automatically when the known enemy ships run out | No option. When 80 of the 89 ship names are used, New Mission refuses ("You sunk the entire enemy fleet") and the log stays as it is | Different | *start_mission, 0x11FCE* |

@@ -1,0 +1,60 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/at-rsrc-load/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> b pc=$29a6a
+CPU condition breakpoint 1 with 1 condition(s) added:
+	pc = $29a6a
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/at-rsrc-load/C/AUTO'
+1. CPU breakpoint condition(s) matched 1 times.
+	pc = $29a6a
+
+----------------------------------------------------------------------
+You have entered debug mode. Type c to continue emulation, h for help.
+Reading symbols from program '/Users/sarnau/Downloads/Gato/reconstructed/lc304/at-rsrc-load/C/GATO/GATO.PRG' symbol table...
+TOS executable, DRI / GST symbol table, reloc=0, program flags: PRIVATE (0x0)
+ERROR: symbol table missing from the program!
+ERROR: reading symbols from '/Users/sarnau/Downloads/Gato/reconstructed/lc304/at-rsrc-load/C/GATO/GATO.PRG' failed!
+
+CPU=$29a6a, VBL=607, FrameCycles=35952, HBL=70, LineCycles=392, DSP=N/A
+00029a6a 41f9 0002 a25e           lea.l $0002a25e,a0
+  D0 00002310   D1 00003789   D2 00000098   D3 000C8DC0 
+  D4 00000000   D5 00000000   D6 00000000   D7 00000000 
+  A0 000F612A   A1 00003784   A2 00012517   A3 00012518 
+  A4 00012517   A5 00032AB2   A6 000F6138   A7 000F612C 
+USP  000F612C ISP  0000378A 
+SR=0310 T=00 S=0 M=0 X=1 N=0 Z=0 V=0 C=0 IM=3 STP=0
+Prefetch 41f9 (LEA) 0002 (OR) Chip latch 00000000
+00029a6a 41f9 0002 a25e           lea.l $0002a25e,a0
+Next PC: 00029a70
+000F6F80: 83 a6 00 00 00 0c 00 00 00 00 00 01 25 18 00 01  ............%...
+000F6F90: 25 17 00 03 2a b2 00 00 00 00 00 00 00 00 00 00  %...*...........
+000F6FA0: 00 00 00 0f 6f ae 00 02 83 00 00 00 00 0c 00 0f  ....o...........
+000F6FB0: 6f ca 00 02 82 a2 00 01 24 8e 00 00 37 8a 00 00  o.......$...7...
+000F6FC0: 00 c0 00 0f 6f e8 00 02 7b 0e 00 00 00 01 00 02  ....o...{.......
+000F6FD0: 7b 5c 00 02 da 38 00 00 00 00 00 00 80 00 00 00  {\...8..........
+000F6FE0: 00 00 00 00 00 00 00 00 00 03 2a b2 00 01 27 24  ..........*...'$
+000F6FF0: 00 01 25 17 00 01 24 88 00 00 00 00 00 00 52 ca  ..%...$.......R.
+0002AB20: 00 16 00 32 00 0d 00 1f 00 13 00 26 00 0c 00 14  ...2.......&....
+0002AB30: 00 14 00 12 00 05 00 13 00 12 00 10 00 11 00 31  ...............1
+0002AB40: 00 0e 67 61 74 6f 72 73 63 2e 72 73 63 00 5b 33  ..gatorsc.rsc.[3
+0002AB50: 5d 5b 47 61 74 6f 20 72 65 71 75 69 72 65 73 20  ][Gato requires 
+0002AB60: 4d 65 64 69 75 6d 20 52 65 7a 5d 5b 4f 4b 5d 00  Medium Rez][OK].
+(PC)
+00029a6a 41f9 0002 a25e           lea.l $0002a25e,a0
+00029a70 216f 0004 0230           move.l ($0004,a7) == $000f6130 [0002ab42],($0230,a0) == $000f635a [00000000]
+00029a76 4268 001a                clr.w ($001a,a0) == $000f6144 [0000]
+00029a7a 317c 0001 001c           move.w #$0001,($001c,a0) == $000f6146 [0000]
+00029a80 317c 0001 001e           move.w #$0001,($001e,a0) == $000f6148 [0000]
+00029a86 317c 006e 0018           move.w #$006e,($0018,a0) == $000f6142 [ab42]
+00029a8c 4eb9 0002 a240           jsr $0002a240
+00029a92 41f9 0002 a25e           lea.l $0002a25e,a0
+00029a98 3028 0430                move.w ($0430,a0) == $000f655a [0000],d0
+00029a9c 48c0                     ext.l d0
+00029a9e 4e75                     rts  == $000269f6
+00029aa0 0000 41f9                or.b #$f9,d0
+00029aa4 0002 a25e                or.b #$5e,d2
+00029aa8 4268 001a                clr.w ($001a,a0) == $000f6144 [0000]
+00029aac 317c 0001 001c           move.w #$0001,($001c,a0) == $000f6146 [0000]
+Returning to emulation...

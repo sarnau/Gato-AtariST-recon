@@ -1,0 +1,18 @@
+{
+  "address": "0x13904",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Advance X/Y along the heading */\n\nvoid sub_move_position(GameState *gs)\n\n{\n  short sine;\n  int dx;\n  int dy;\n  int old_x;\n  int old_y;\n  int step;\n  \n  vswr_mode((int)vdi_handle,MD_REPLACE);\n  set_line_color(COLOR_WHITE);\n  step = ((gs->sub).speed.value * 35 * g_dt) / 10000;\n  old_x = (gs->sub).x;\n  old_y = (gs->sub).y;\n  sine = isin((gs->sub).heading.value / 100);\n  dx = (sine * step) / 10000;\n  sine = isin((gs->sub).heading.value / 100 + 90);\n  dy = -(sine * step) / 10000;\n  step = (gs->sub).x + dx;\n  if (step < 1) {\n    return;\n  }\n  if (249999 < step) {\n    return;\n  }\n  if ((gs->sub).y + dy < 1) {\n    return;\n  }\n  if (199999 < (gs->sub).y + dy) {\n    return;\n  }\n  (gs->sub).x = (gs->sub).x + dx;\n  (gs->sub).y = (gs->sub).y + dy;\n  (gs->sub).x10 = (short)((gs->sub).x / 10);\n  (gs->sub).y10 = (short)((gs->sub).y / 10);\n  if (g_map_mode != MAIN_SCREEN) {\n    SetPort(port_map);\n    draw_dot((gs->sub).x / 727 + 22,(gs->sub).y / 1590);\n    return;\n  }\n  SetPort(port_minichart);\n  if ((old_x / 50000 != (gs->sub).x / 50000) || (old_y / 50000 != (gs->sub).y / 50000)) {\n    redraw_port(port_minichart,gs);\n  }\n  draw_dot(((gs->sub).x % 50000) / 368,((gs->sub).y % 50000) / 794);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "sub_move_position",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

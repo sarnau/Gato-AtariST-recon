@@ -1,0 +1,18 @@
+{
+  "address": "0x1972c",
+  "decompiled": "\n/* Please enter the month and day */\n\nvoid ask_date(void)\n\n{\n  char month_tens;\n  char month_ones;\n  char day_tens;\n  char day_ones;\n  int value;\n  Rect r;\n  char str [5];\n  \n  SetPort(screen_port);\n  do {\n    MoveTo(180,75);\n    DrawString(\"Please enter the month and day\");\n    MoveTo(270,90);\n    DrawChar(L'_');\n    DrawChar(L'_');\n    DrawChar(L'/');\n    DrawChar(L'_');\n    DrawChar(L'_');\n    do {\n      do {\n        value = gemdos(Crawcin);\n        month_tens = (char)value;\n      } while ((_ctype[(short)month_tens + 1] & _N) == _NONE);\n    } while (L'1' < (short)month_tens);\n    MoveTo(270,90);\n    DrawChar((int)(short)month_tens);\n    DrawChar(L'_');\n    DrawChar(L'/');\n    DrawChar(L'_');\n    DrawChar(L'_');\n    do {\n      do {\n        value = gemdos(Crawcin);\n        month_ones = (char)value;\n      } while ((_ctype[(short)month_ones + 1] & _N) == _NONE);\n    } while ((month_tens != '0') && ((month_tens != '1' || (L'2' < (short)month_ones))));\n    MoveTo(270,90);\n    DrawChar((int)(short)month_tens);\n    DrawChar((int)(short)month_ones);\n    DrawChar(L'/');\n    DrawChar(L'_');\n    DrawChar(L'_');\n    do {\n      do {\n        value = gemdos(Crawcin);\n        day_tens = (char)value;\n      } while ((_ctype[(short)day_tens + 1] & _N) == _NONE);\n    } while (L'3' < (short)day_tens);\n    MoveTo(270,90);\n    DrawChar((int)(short)month_tens);\n    DrawChar((int)(short)month_ones);\n    DrawChar(L'/');\n    DrawChar((int)(short)day_tens);\n    DrawChar(L'_');\n    do {\n      do {\n        value = gemdos(Crawcin);\n        day_ones = (char)value;\n      } while ((_ctype[(short)day_ones + 1] & _N) == _NONE);\n    } while ((day_tens == '3') && (L'1' < (short)day_ones));\n    MoveTo(270,90);\n    DrawChar((int)(short)month_tens);\n    DrawChar((int)(short)month_ones);\n    DrawChar(L'/');\n    DrawChar((int)(short)day_tens);\n    DrawChar((int)(short)day_ones);\n    MoveTo(240,130);\n    DrawString(\"Correct (Y/N) ?\");\n    while( true ) {\n      value = gemdos(Crawcin);\n      if ((char)value == 'n') break;\n      if ((char)value == 'y') {\n        str[4] = '\\0';\n        str[0] = month_tens;\n        str[1] = month_ones;\n        str[2] = day_tens;\n        str[3] = day_ones;\n        value = parse_number(str);\n        g_date = (short)value;\n        return;\n      }\n    }\n    SetRect(&r,0,0,640,200);\n    EraseRect(&r);\n  } while( true );\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "ask_date",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

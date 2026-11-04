@@ -1,0 +1,18 @@
+{
+  "address": "0x274d4",
+  "decompiled": "\nvoid v_cellarray(int handle,short *pxyarray,int row_length,int el_used,int num_rows,int wrt_mode,\n                short *colarray)\n\n{\n  _VDIpb.intin = colarray;\n  contrl._18_4_ = num_rows;\n  contrl._14_4_ = row_length;\n  _VDIpb.ptsin = pxyarray;\n  contrl[6] = handle._2_2_;\n  contrl[1] = 2;\n  contrl._6_4_ = (int)(short)num_rows * (int)(short)row_length;\n  contrl[0] = 10;\n  vdi(&_VDIpb);\n  _VDIpb.intin = intin;\n  _VDIpb.ptsin = ptsin;\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "v_cellarray",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

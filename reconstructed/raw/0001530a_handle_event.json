@@ -1,0 +1,18 @@
+{
+  "address": "0x1530a",
+  "decompiled": "\n/* GetNextEvent and dispatch: update, menu, content click, key (Ctrl+Alt+RShift+N shows the easter\n   egg) */\n\nvoid handle_event(GameState *gs)\n\n{\n  int got;\n  WindowPart WVar1;\n  EventRecord ev;\n  GrafPort *old_port;\n  GrafPort *grafport;\n  short part;\n  char key;\n  \n  GetPort(&old_port);\n  got = GetNextEvent(-1,&ev);\n  if ((char)got != 0) {\n    if (ev.what == updateEvt) {\n      redraw_all(gs);\n    }\n    else if (ev.what == mouseDown) {\n      WVar1 = FindWindow(&ev.where,&grafport);\n      part = (short)WVar1;\n      if (part == 3) {\n        if (g_status.suspended == GAME_RUNNING) {\n          do_content_click(grafport,gs,&ev);\n        }\n      }\n      else if (part == 1) {\n        xbios(Giaccess,(int)psg_mixer,0x87);\n        got = MenuSelect(&ev.where);\n        do_menu_command(got,gs);\n      }\n    }\n    else if (ev.what == keyDown) {\n      key = (char)ev.message;\n      if (g_status.suspended == GAME_RUNNING) {\n        if ((ev.modifiers == 0xd) && (ev.message == 0x31000e)) {\n          alert(easter_egg_text);\n        }\n        if (ev.modifiers == 4) {\n          xbios(Giaccess,(int)psg_mixer,0x87);\n          do_ctrl_key(gs,ev.message);\n        }\n        else {\n          SetPort(port_panel);\n          do_key_command(gs,key);\n        }\n      }\n    }\n  }\n  ev.what = nullEvent;\n  SetPort(old_port);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "handle_event",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

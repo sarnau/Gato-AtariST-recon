@@ -1,0 +1,18 @@
+{
+  "address": "0x17432",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* A dial's value / 100 as digits in its readout box: depth, speed or heading */\n\nvoid draw_dial_digits(Dial *d)\n\n{\n  char str [10];\n  \n  SetPort(port_instruments);\n  MoveTo((int)d->text_x,(int)d->text_y);\n  DrawNumber(d->value / 100,str);\n  DrawString(str);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_dial_digits",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

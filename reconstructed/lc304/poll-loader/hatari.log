@@ -1,0 +1,28 @@
+INFO : Hatari v2.6.1-devel (Aug 26 2026), compiled on:  Aug 26 2026, 21:03:50
+INFO : GEMDOS HDD emulation, C: <-> /Users/sarnau/Downloads/Gato/reconstructed/lc304/poll-loader/C.
+INFO : MCP server listening on 'mcp.sock'
+INFO : OS clock ticks / second: 100
+INFO : MCP client connected
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+> m $c5d0-$c610
+WARN : No GEMDOS dir '/Users/sarnau/Downloads/Gato/reconstructed/lc304/poll-loader/C/AUTO'
+> m $c5d0-$c610
+> m $c5d0-$c610
+INFO : SPEED: 2144.4 VBL/s (579/0.3s), diff=0.0%
+> r
+> d $c5c0-$c610
+> m $124d0-$125b0

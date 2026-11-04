@@ -1,0 +1,18 @@
+{
+  "address": "0x1e64a",
+  "decompiled": "\nvoid copy_pictures(void)\n\n{\n  copy_picture(view_pictures + 1,view_pictures + 0xb);\n  copy_picture(view_pictures + 2,view_pictures + 10);\n  copy_picture(view_pictures + 3,view_pictures + 9);\n  copy_picture(view_pictures + 4,view_pictures + 8);\n  copy_picture(view_pictures + 5,view_pictures + 7);\n  copy_picture(view_pictures + 0xd,view_pictures + 0x17);\n  copy_picture(view_pictures + 0xe,view_pictures + 0x16);\n  copy_picture(view_pictures + 0x10,view_pictures + 0x14);\n  copy_picture(view_pictures + 0x11,view_pictures + 0x13);\n  copy_picture(view_pictures + 0x15,view_pictures + 0xf);\n  copy_picture(view_pictures + 0x19,view_pictures + 0x23);\n  copy_picture(view_pictures + 0x1a,view_pictures + 0x22);\n  copy_picture(view_pictures + 0x1b,view_pictures + 0x21);\n  copy_picture(view_pictures + 0x1c,view_pictures + 0x20);\n  copy_picture(view_pictures + 0x1d,view_pictures + 0x1f);\n  copy_picture(view_pictures + 0x25,view_pictures + 0x2f);\n  copy_picture(view_pictures + 0x26,view_pictures + 0x2e);\n  copy_picture(view_pictures + 0x27,view_pictures + 0x2d);\n  copy_picture(view_pictures + 0x28,view_pictures + 0x2c);\n  copy_picture(view_pictures + 0x29,view_pictures + 0x2b);\n  copy_picture(view_pictures + 0x31,view_pictures + 0x3b);\n  copy_picture(view_pictures + 0x32,view_pictures + 0x3a);\n  copy_picture(view_pictures + 0x33,view_pictures + 0x39);\n  copy_picture(view_pictures + 0x34,view_pictures + 0x38);\n  copy_picture(view_pictures + 0x35,view_pictures + 0x37);\n  copy_picture(view_pictures + 0x3d,view_pictures + 0x47);\n  copy_picture(view_pictures + 0x3e,view_pictures + 0x46);\n  copy_picture(view_pictures + 0x3f,view_pictures + 0x45);\n  copy_picture(view_pictures + 0x40,view_pictures + 0x44);\n  copy_picture(view_pictures + 0x41,view_pictures + 0x43);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "copy_pictures",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

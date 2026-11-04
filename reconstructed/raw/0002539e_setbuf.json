@@ -1,0 +1,18 @@
+{
+  "address": "0x2539e",
+  "decompiled": "\nint setbuf(FILE *fp,char *buf)\n\n{\n  IoFlags flag;\n  \n  setnbf(fp);\n  if (buf == (char *)0x0) {\n    return 0;\n  }\n  flag = fp->_flag & (_IORW|_IOLBF|_IOERR|_IOEOF|_IOMYBUF|_IOWRT|_IOREAD);\n  fp->_flag = flag;\n  fp->_flag = flag | _IOMYBUF;\n  fp->_ptr = buf;\n  fp->_base = buf;\n  fp->_size = _bufsiz;\n  return 0;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "setbuf",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

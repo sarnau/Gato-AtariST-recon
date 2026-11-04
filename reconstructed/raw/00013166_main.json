@@ -1,0 +1,18 @@
+{
+  "address": "0x13166",
+  "decompiled": "\nvoid main(int argc,char **argv)\n\n{\n  int old_mixer;\n  void *tmp;\n  int rez;\n  int rez2;\n  int i;\n  short palette [16];\n  GameState gamestate;\n  \n  init_toolbox();\n  old_mixer = xbios(Giaccess,(int)level_choice,7);\n  psg_mixer = (short)old_mixer;\n  tmp = (void *)gemdos(Super,(void *)0x0);\n  conterm = 0;\n  gemdos(Super,tmp);\n  load_resource_file(\"gatorsc.rsc\");\n  phys_screen = (void *)xbios(Physbase);\n  InitCursor();\n  rez = xbios(Getrez);\n  if (rez != 0) {\n    rez2 = xbios(Getrez);\n    if (rez2 != 2) goto medium_rez_ok;\n  }\n  form_alert(1,\"[3][Gato requires Medium Rez][OK]\");\n  exit(0);\nmedium_rez_ok:\n  save_palette();\n  HideCursor();\n  init_island_chart_rects();\n  for (i = 0; i < 16; i = i + 1) {\n    xbios(Setcolor,i,0);\n  }\n  toggle_shifter_rez();\n  load_neo_to_screen(&pic_title,\"t.0\",palette);\n  for (i = 0; i < 16; i = i + 1) {\n    xbios(Setcolor,i,(int)palette[i]);\n  }\n  load_neo(&pic_main_screen,\"1.1\",palette);\n  load_neo(&pic_map_screen,\"p.1\",palette);\n  init_menus();\n  load_game(&gamestate,0);\n  load_pictures();\n  SetPort(screen_port);\n  EraseRect(&screen_rect);\n  toggle_shifter_rez();\n  for (i = 0; i < 4; i = i + 1) {\n    xbios(Setcolor,i,(int)palette[i]);\n  }\n  ShowCursor();\n  init_tables(&gamestate);\n  init_dialog_states();\n  init_tender(&gamestate);\n  init_sin_table();\n  copy_pictures();\n  back_screen.fd_w = 640;\n  back_screen.fd_h = 200;\n  back_screen.fd_nplanes = 2;\n  back_screen.fd_wdwidth = 40;\n  tmp = malloc(0x7f00);\n  back_screen.fd_addr = (void *)((int)tmp + 0x200U & 0xfffffe00);\n  ask_date();\n  redraw_all(&gamestate);\n  DrawMenuBar();\n  loadout_dialog(&gamestate);\n  mission_tick(&gamestate);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "main",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

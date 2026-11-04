@@ -1,0 +1,18 @@
+{
+  "address": "0x13be2",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Use oxygen below depth 2100 (21 ft), setting x dt; refill above it by (setting + 6) x dt. The\n   crew dies only when a step goes below 0, so oxygen that lands on exactly 0 lasts for ever (seen\n   in Hatari) */\n\nvoid sub_oxygen(Sub *sub)\n\n{\n  int oxygen_left;\n  \n  if ((2100 < (sub->depth).value) && (0 < (sub->oxygen).value)) {\n    oxygen_left = (sub->oxygen).value - (short)(char)g_sub_settings.oxygen * g_dt;\n    (sub->oxygen).value = oxygen_left;\n    if (oxygen_left < 0) {\n      g_status.sub_afloat = SUB_LOST;\n      alert(\"You expired due to the lack of oxygen\");\n    }\n  }\n  if (((sub->depth).value < 2101) && ((sub->oxygen).value < 100001)) {\n    (sub->oxygen).value = ((short)(char)g_sub_settings.oxygen + 6) * g_dt + (sub->oxygen).value;\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "sub_oxygen",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

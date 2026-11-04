@@ -1,0 +1,18 @@
+{
+  "address": "0x224ae",
+  "decompiled": "\n/* Send one character as dots and dashes (table at 0x1A06C) */\n\nvoid morse_char(char c)\n\n{\n  uint bits;\n  uint bits2;\n  int j;\n  char i;\n  \n  if ((_ctype[(short)c + 1] & _L) != _NONE) {\n    c = c + -0x20;\n  }\n  if ((_ctype[(short)c + 1] & (_N|_L|_U)) != _NONE) {\n    bits = get_bits((int)(short)(char)morse_table[(short)(char)(c + -0x30)],7,3);\n    for (i = '\\0'; (int)(short)i < (int)bits; i = i + 1) {\n      bits2 = get_bits((int)(short)(char)morse_table[(short)(char)(c + -0x30)],4 - (short)i,1);\n      if (bits2 == 0) {\n        morse_dot();\n      }\n      else {\n        morse_dash();\n      }\n      for (j = 0; j < 6000; j = j + 1) {\n      }\n    }\n    for (j = 0; j < 10000; j = j + 1) {\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "morse_char",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

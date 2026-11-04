@@ -1,0 +1,18 @@
+{
+  "address": "0x270b6",
+  "decompiled": "\nvoid movmem(char *src,char *dst,int n)\n\n{\n  char *s;\n  char *d;\n  \n  if (0 < n) {\n    if (src <= dst) {\n      s = src + n;\n      d = dst + n;\n      do {\n        s = s + -1;\n        d = d + -1;\n        *d = *s;\n        n = n + -1;\n      } while (n != 0);\n      return;\n    }\n    do {\n      *dst = *src;\n      n = n + -1;\n      src = src + 1;\n      dst = dst + 1;\n    } while (n != 0);\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "movmem",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

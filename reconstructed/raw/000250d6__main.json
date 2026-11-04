@@ -1,0 +1,18 @@
+{
+  "address": "0x250d6",
+  "decompiled": "\nvoid _main(char *line)\n\n{\n  FILE *in_fp;\n  FILE *err_fp;\n  char *buf;\n  char **argp;\n  FILE *out_fp;\n  char c;\n  \n  _argv[0] = (char *)0x0;\n  _argc = 1;\n  do {\n    if (0x1f < _argc) break;\n    while ((_ctype[(short)*line + 1] & _S) != _NONE) {\n      line = line + 1;\n    }\n    if (*line == '\\0') break;\n    argp = _argv + _argc;\n    _argc = _argc + 1;\n    *argp = line;\n    while (((short)*line != 0 && ((_ctype[(short)*line + 1] & _S) == _NONE))) {\n      line = line + 1;\n    }\n    c = *line;\n    *line = '\\0';\n    line = line + 1;\n  } while (c != '\\0');\n  in_fp = freopen(_iname,\"r\",_iob);\n  if (_oname[0] == '>') {\n    out_fp = freopen(_oname + 1,\"a\",_iob + 1);\n  }\n  else {\n    out_fp = freopen(_oname,\"w\",_iob + 1);\n  }\n  err_fp = freopen(\"\",\"a\",_iob + 2);\n  if (err_fp == (FILE *)0x0) {\n    _exit(1);\n  }\n  if (in_fp == (FILE *)0x0) {\n    fputs(\"Can\\'t open stdin file\\n\",err_fp);\n    exit(1);\n  }\n  buf = getml(_bufsiz);\n  setbuf(in_fp,buf);\n  in_fp->_flag = in_fp->_flag & (_IORW|_IOLBF|_IOERR|_IOEOF|_IONBF|_IOWRT|_IOREAD);\n  if (out_fp == (FILE *)0x0) {\n    fputs(\"Can\\'t open stdout file\\n\",err_fp);\n    exit(1);\n  }\n  main(_argc,_argv);\n  exit(0);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "_main",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

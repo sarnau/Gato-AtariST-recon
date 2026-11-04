@@ -22,12 +22,12 @@ GROUPS = [("Ship views", "SHIPS.GEP pictures 0–41, seen through the periscope.
           ("Island skylines", "SHIPS.GEP pictures 42–53, seen from the sea", range(42, 54)),
           ("Islands from above", "SHIPS.GEP pictures 54–65, drawn on the quadrant chart", range(54, 66))]
 
-# Where load_pictures puts each SHIPS.GEP picture, counting chart_pictures[18] then view_pictures[84] as one table.
+# Where load_ship_and_island_pictures puts each SHIPS.GEP picture, counting chart_pictures[18] then view_pictures[84] as one table.
 # Ship views live at 18 + class * 12 + aspect; islands from above at 0..17; skylines at 90..101.
 SLOTS = ([18] + list(range(24, 31)) + [33, 36, 37, 38, 40, 41, 42] + list(range(48, 55)) + list(range(60, 67))
          + list(range(72, 79)) + list(range(84, 102)) + [0, 1, 3, 5, 6, 8, 9, 10, 13, 14, 15, 17])
 CLASSES = ["PT boat", "Destroyer", "Freighter", "Troop carrier", "Tanker", "Subtender"]
-ISLAND_QUADRANTS = [2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18, 19]   # island_quadrants[] in init_island_chart_rects
+ISLAND_QUADRANTS = [2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18, 19]   # island_quadrants[] in init_ship_avoidance_island_rects
 
 
 def picture_caption(n):
