@@ -197,6 +197,7 @@ The ST version differs in places:
 
 The Internet Archive also has the **Atari 8-bit (XE) manual** ([gato-atari](https://archive.org/details/gato-atari), not stored here). Two points from it bear on the ST version:
 - its speed orders are "All ahead flank (top speed)", "All ahead full", "All ahead 2/3", "All ahead 1/3", "All ahead slow", "All back (reverse)" and "All stop", flank first, as in the PC manual. The ST throttle's six labels A, F, 2, 1, S, R follow the same list, which is the best evidence for A meaning "All ahead flank": F was already taken by Full ([SCREEN.md](SCREEN.md), control panel).
+- its numbers differ from the ST's: top speed 20.5 knots on the diesels and 8.75 on the battery, against an ST speed readout of 19 at flank on the diesels (speed 1,980 ÷ 100) and 9 on the battery, where the electric drive halves the target speed; and crush depth at 425 ft, where the ST only starts its pressure damage at 300 ft and has no fixed crush depth. Its keys are also different: digits for the speed orders and joystick steering.
 - its patrol-area chart (page 8) is a schematic drawing, but its islands sit in the same 12 quadrants as on the ST (2, 4, 5, 6, 9, 10, 11, 13, 14, 16, 18 and 19), where the PC manual's map differs. It is too rough to show where inside a quadrant an island lies, so it can't say whether `island_chart_rects` follows another version's map.
 
 ## Curiosities

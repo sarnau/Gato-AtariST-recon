@@ -312,7 +312,7 @@ To resupply, come within about one chart mark of the tender, shallower than 20 f
 
 To resupply again you must first move away and come back. Your heading doesn't matter, except that running almost exactly parallel to the tender can stop it working; turn a few degrees if nothing happens.
 
-**Radio for help** (Special menu) sends a MAYDAY. The tender comes to you at double speed, close enough to resupply when it arrives. You can't call it once the radio is damaged or the tender has been sunk.
+**Radio for help** (Special menu) sends a MAYDAY. The tender comes to you at double speed, close enough to resupply when it arrives. You can't call it once the radio is damaged or the tender has been sunk. The game stands still while the MAYDAY is tapped out in Morse, which takes a few minutes: press any key to cut it short.
 
 **Look after the tender.** If an enemy comes close to it, the whole enemy fleet is alerted to its position; if one gets right up to it, the tender is sunk ("MAYDAY... SUBTENDER UNDER HEAVY ATTACK"). And don't torpedo it yourself.
 
