@@ -468,7 +468,7 @@ Type      Start     End       Module/entry                          Section name
                     0000CB24    CLICK_RUDDER_PLANES
                     0000CC60    SET_THROTTLE_FROM_CLICK
 
-          0000CD3C  00010012  GAME04
+          0000CD3C  000102EE  GAME04
                     0000CD3C    HANDLE_CTRL_KEY
                     0000CEEC    HANDLE_GAME_KEY
                     0000D81C    PLOT_SUB_ON_CHART
@@ -509,9 +509,9 @@ Type      Start     End       Module/entry                          Section name
                     0000FC8C    MORSE_DASH
                     0000FD02    PLAY_SOUND
                     0000FD4E    COLLECT_VISIBLE_SHIPS
-
-          00010012  00012388  GAME05
                     00010012    COLLECT_VISIBLE_ISLANDS
+
+          000102EE  00012388  GAME05
                     000102EE    SORT_PERISCOPE_TARGETS_BY_DISTA
                     000103FE    DRAW_PERISCOPE_VIEW
                     000108CC    DRAW_PERISCOPE_MASK_UPPER_LEFT
@@ -1521,7 +1521,7 @@ Address   Symbol              Section             Module
 00016408  CLOSE               TEXT                CLOSE.O 
 000151B0  CLOSE_DIALOG        TEXT                TOOLBOX 
 0000BC00  CLOSE_FILE_AND_FREE_BUFFER              TEXT                GAME03 
-00010012  COLLECT_VISIBLE_ISLANDS                 TEXT                GAME05 
+00010012  COLLECT_VISIBLE_ISLANDS                 TEXT                GAME04 
 0000FD4E  COLLECT_VISIBLE_SHIPS                   TEXT                GAME04 
 00008F62  CONFIRM_NEW_GAME    TEXT                GAME02 
 00017BCC  CONTRL              TEXT                LIB0 

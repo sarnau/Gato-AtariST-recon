@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 from cast_cleanup import redundant_cast_prefixes
+from source_groups import MODULES, TOOLBOX_STUBS, module_source, read_blocks
 
 
 HERE = Path(__file__).resolve().parent
@@ -25,9 +26,15 @@ def main() -> None:
     assert all(row["decompiled"] for row in manifest)
     assert len(list(RAW.glob("[0-9]*.json"))) == EXPECTED_DECOMPILED
 
-    sources = sorted(SRC.glob("*.c"))
-    assert len(sources) == 3, sources
-    assert {path.name for path in sources} == {"game.c", "globals.c", "toolbox.c"}
+    sources = sorted(SRC.rglob("*.c"))
+    grouped = {path for groups in MODULES.values() for path, _, _ in groups}
+    assert {str(path.relative_to(SRC)) for path in sources} == grouped | {"globals.c"}, sources
+    for groups in MODULES.values():
+        for path, _, names in groups:
+            found = [name for _, name, _ in read_blocks((SRC / path).read_text())]
+            if path == TOOLBOX_STUBS:
+                names = names + ["unused_empty_*"]
+            assert sorted(found) == sorted(names), (path, set(found) ^ set(names))
     assert (SRC / "gato.h").is_file()
     assert not (SRC / "reconstructed.h").exists()
     assert not (HERE.parent / "gato.h").exists()
@@ -53,12 +60,14 @@ def main() -> None:
     assert all(not re.search(r"(?m)^  return;\n}\s*(?=/\* Ghidra address|/\* Known|$)",
                              path.read_text())
                for path in sources)
-    assert "void close_dialog(Dialog *dialog)" in (SRC / "toolbox.c").read_text()
-    assert "void do_dialog(Dialog *dialog,int *exit_object)" in (SRC / "toolbox.c").read_text()
+    game_source = module_source("GAME")
+    toolbox_source = module_source("TOOLBOX")
+    assert "void close_dialog(Dialog *dialog)" in toolbox_source
+    assert "void do_dialog(Dialog *dialog,int *exit_object)" in toolbox_source
     assert all("close_dialog();" not in path.read_text() for path in sources)
     assert all("do_dialog(0," not in path.read_text() for path in sources)
-    assert "Dialog * open_dialog(DialogTree tree)" in (SRC / "toolbox.c").read_text()
-    assert "mem = malloc(sizeof(Dialog));" in (SRC / "toolbox.c").read_text()
+    assert "Dialog * open_dialog(DialogTree tree)" in toolbox_source
+    assert "mem = malloc(sizeof(Dialog));" in toolbox_source
     assert all("void *dlg_mem" not in path.read_text() for path in sources)
     subprocess.run(
         ["clang", "-std=gnu89", "-Wno-everything", "-I", str(SRC),
@@ -71,9 +80,7 @@ def main() -> None:
         text=True,
         check=True,
     )
-    game_source = (SRC / "game.c").read_text()
     globals_source = (SRC / "globals.c").read_text()
-    toolbox_source = (SRC / "toolbox.c").read_text()
     globals_part = header.split("/* ---- Globals ---- */", 1)[1]
     required_globals = set()
     for line in globals_part.splitlines():
@@ -324,12 +331,14 @@ def main() -> None:
         "void init_toolbox(void)", 1
     )[1].split("/* Ghidra address 0x00010502", 1)[0]
     for dead_name in (
-        "menu_off", "mem2", "int item", "int menu", "Rect r",
+        "menu_off", "mem2", "int item", "int menu",
         "GrafPort *port",
     ):
         assert dead_name not in init_toolbox_source
-    assert "SetRect(&screen_port->portRect,0,0,640,200);" in init_toolbox_source
-    assert "SetRect(&screen_port->clipRect,0,0,640,200);" in init_toolbox_source
+    # The original sets one local rectangle and copies it into both (as its code does).
+    assert "SetRect(&r,0,0,640,200);" in init_toolbox_source
+    assert "screen_port->portRect = r;" in init_toolbox_source
+    assert "screen_port->clipRect = r;" in init_toolbox_source
     assert "menus[i].items[j].text = malloc(50);" in init_toolbox_source
     assert "menus[i].items[j].shortcut = malloc(2);" in init_toolbox_source
     assert 'strcpy(menus[i].items[j].shortcut,"");' in init_toolbox_source
@@ -337,7 +346,7 @@ def main() -> None:
         redundant = redundant_cast_prefixes(source)
         assert not redundant, (source, len(redundant))
         subprocess.run(
-            ["clang", "-std=gnu89", "-Wno-everything", "-fsyntax-only", str(source)],
+            ["clang", "-std=gnu89", "-Wno-everything", "-I", str(SRC), "-fsyntax-only", str(source)],
             check=True,
         )
 

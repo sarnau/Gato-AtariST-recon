@@ -1,10 +1,4 @@
-/*
- * game.c - Gato game logic and user interface
- *
- * Reconstructed from GATO.PRG with Ghidra. Function bodies retain the
- * decompiler's control flow and the project's hand-applied names, types,
- * local names, comments, call fixups, and switch overrides. See ../README.md.
- */
+/* GAME.C - the game files of src/, in the original's address order (prepare_lc304.py) */
 
 #include <GATO.H>
 
@@ -7614,4 +7608,3 @@ void draw_periscope_mask_lower_right()
   list[3] = 140;
   v_pline(vdi_handle,2,list);
 }
-

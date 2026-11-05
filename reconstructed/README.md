@@ -7,9 +7,39 @@ represent as functions.
 
 ## Contents
 
-- `src/game.c` — the game, simulation, menus, reports, missions, sound, and drawing
-- `src/toolbox.c` — the game's Macintosh Toolbox-like portability layer
+- `src/game/` — the game, in 15 files by topic:
+
+  | File | What it holds |
+  |---|---|
+  | `main.c` | `main`, the game loop, the mission clock, event dispatch |
+  | `sub.c` | the submarine: speed, motion, depth, oxygen, power, damage, torpedoes, mines |
+  | `ships.c` | enemy ships and the tender: movement, detection, attacks, hits, resupply |
+  | `math.c` | sine table, square root, distances, courses, small helpers |
+  | `panel.c` | the control room: dials, gauges, readouts, buttons, damage panel |
+  | `radar.c` | the radar scope and its echoes |
+  | `periscope.c` | the periscope and bridge view: sky, sea, targets, islands, view mask |
+  | `screens.c` | screen redraws, the patrol chart and the quadrant chart |
+  | `input.c` | clicks on the control panel, keys, menu commands |
+  | `reports.c` | the Reports menu: target book, history, log, flag, XO, sonar |
+  | `dialogs.c` | About, level, date, submarine and ship settings, loadout, quit, sub lost |
+  | `savegame.c` | saving and loading games |
+  | `missions.c` | choosing and loading missions, ship names, time limit, completion |
+  | `radio.c` | radio messages in Morse code, the call for help, sound |
+  | `init.c` | start-up: game and interface state, menus, ship and island pictures |
+
+- `src/toolbox/` — the game's Macintosh Toolbox-like layer, in 7 files: `screen.c`
+  (workstation, resolution, palette, NEO pictures), `quickdraw.c` (ports,
+  rectangles, lines, fills, text), `pictures.c` (GEX metafiles), `menus.c`,
+  `events.c` (events, pointer, `TickCount`), `files.c` and `dialogs.c`
+- `src/globals.c` — the program's global variables
 - `src/gato.h` — canonical types, prototypes, globals, and compatibility definitions
+- `source_groups.py` — which file holds which function
+
+In the original, the functions are in an order that mixes topics. Each file in
+`src/` keeps its functions in address order, and every function still starts
+with its `/* Ghidra address ... */` comment. For the Lattice build,
+`prepare_lc304.py` joins each module's files back into the original's address
+order, so the grouping does not change the rebuilt `GATO.PRG` at all.
 - `raw/*.json` — lossless MCP responses, one per function
 - `raw/manifest.json` — address, name, prototype, and raw-file index
 - `export_ghidra.py` — resumable exporter from Ghidra MCP HTTP
@@ -30,6 +60,10 @@ With `GATO.PRG` open in Ghidra and GhidraMCP HTTP listening on port 8089:
 python3 reconstructed/export_ghidra.py
 python3 reconstructed/build_sources.py
 ```
+
+`build_sources.py` writes the files of `source_groups.py` straight from
+Ghidra's export, so it starts over without the hand edits made in `src/` since;
+it also needs a header that agrees with that export.
 
 Syntax-check the generated translation units with a modern Clang installation:
 

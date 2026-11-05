@@ -37,7 +37,7 @@ typedef char check_GameState[(sizeof(GameState) == 3658) ? 1 : -1];
  * the resource sat at $781A2, the number was negative, and OK crashed the
  * rebuild (bus error reading $ffff0008).
  *
- * 287,608 leaves 16,376 bytes free after start-up (the original: 32,040).
+ * 287,608 leaves 16,348 bytes free after start-up (the original: 32,040).
  * That covers History's buffer and the stack, which in both programs runs
  * about 1,800 bytes past its 2,048 into the free top of the heap.
  */

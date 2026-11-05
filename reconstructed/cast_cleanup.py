@@ -7,6 +7,8 @@ import json
 import subprocess
 from pathlib import Path
 
+SRC = Path(__file__).resolve().parent / "src"     # where gato.h is, for the files in its subdirectories
+
 
 def _walk(node, parent=None):
     if isinstance(node, dict):
@@ -30,6 +32,8 @@ def redundant_cast_prefixes(path: Path) -> list[tuple[int, int]]:
             "clang",
             "-std=gnu89",
             "-Wno-everything",
+            "-I",
+            str(SRC),
             "-Xclang",
             "-ast-dump=json",
             "-fsyntax-only",

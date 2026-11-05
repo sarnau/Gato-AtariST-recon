@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build readable C modules from export_ghidra.py's lossless JSON corpus."""
+"""Build readable C modules from export_ghidra.py's lossless JSON corpus.
+
+Writes one file per group in source_groups.py. Note that the files in src/
+have been edited by hand since: running this again starts over from Ghidra's
+export.
+"""
 
 from __future__ import annotations
 
@@ -8,22 +13,20 @@ import re
 from pathlib import Path
 
 from cast_cleanup import remove_redundant_casts
+from source_groups import MODULES, TOOLBOX_STUBS, banner
 
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "reconstructed" / "raw"
 SRC = ROOT / "reconstructed" / "src"
 
-MODULES = (
-    (0x101C8, 0x13166, "toolbox.c", "QuickDraw-like, menu, event, file, image, and dialog layer"),
-    (0x13166, 0x250D6, "game.c", "Gato game logic and user interface"),
-)
-
 SUPERSEDED_SOURCES = (
     "startup.c",
     "lattice_runtime.c",
     "vdi_bindings.c",
     "aes_bindings.c",
+    "game.c",
+    "toolbox.c",
 )
 
 
@@ -425,20 +428,6 @@ void handle_ctrl_key(GameState *gs,long key)
     return code
 
 
-def banner(filename: str, description: str) -> str:
-    return f"""/*
- * {filename} - {description}
- *
- * Reconstructed from GATO.PRG with Ghidra. Function bodies retain the
- * decompiler's control flow and the project's hand-applied names, types,
- * local names, comments, call fixups, and switch overrides. See ../README.md.
- */
-
-#include \"gato.h\"
-
-"""
-
-
 def main() -> None:
     manifest = json.loads((RAW / "manifest.json").read_text())
     items = []
@@ -452,27 +441,29 @@ def main() -> None:
         path = SRC / filename
         if path.exists():
             path.unlink()
-    for start, end, filename, description in MODULES:
-        body = [banner(filename, description)]
-        selected = [(a, n, c) for a, n, c in items if start <= a < end]
-        for address, name, code in selected:
-            body.append(f"/* Ghidra address 0x{address:08x}: {name} */\n{code}\n\n")
-        if filename == "toolbox.c":
-            body.append("""/* Known single-RTS functions not created as Ghidra Function objects. */
+    by_name = {name: (address, name, code) for address, name, code in items}
+    stubs = """/* Known single-RTS functions not created as Ghidra Function objects. */
 void unused_empty_1(void) { } /* 0x000119f6 */
 void unused_empty_2(void) { } /* 0x00012266 */
 void unused_empty_3(void) { } /* 0x0001226e */
 void unused_empty_4(void) { } /* 0x00012276 */
 void unused_empty_5(void) { } /* 0x0001227e */
-""")
-        source_path = SRC / filename
-        source_path.write_text("".join(body))
-        casts_removed = remove_redundant_casts(source_path)
-        print(
-            f"{filename}: {len(selected)} decompiled functions; "
-            f"{casts_removed} redundant casts removed"
-        )
-
+"""
+    for groups in MODULES.values():
+        for filename, description, names in groups:
+            selected = sorted(by_name.pop(name) for name in names)
+            blocks = [f"/* Ghidra address 0x{address:08x}: {name} */\n{code}\n" for address, name, code in selected]
+            if filename == TOOLBOX_STUBS:
+                blocks.append(stubs)
+            source_path = SRC / filename
+            source_path.parent.mkdir(parents=True, exist_ok=True)
+            source_path.write_text(banner(filename, description) + "\n".join(blocks))
+            casts_removed = remove_redundant_casts(source_path)
+            print(
+                f"{filename}: {len(selected)} decompiled functions; "
+                f"{casts_removed} redundant casts removed"
+            )
+    assert not by_name, sorted(by_name)
 
 if __name__ == "__main__":
     main()

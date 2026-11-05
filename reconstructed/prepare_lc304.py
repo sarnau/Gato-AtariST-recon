@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Generate K&R-dialect sources accepted by Lattice C 3.04."""
+"""Generate K&R-dialect sources accepted by Lattice C 3.04.
+
+The game's and the toolbox's files in src/ are each joined into one module,
+with the functions back in the original's address order (source_groups.py).
+"""
 
 from __future__ import annotations
 
 import re
 import importlib.util
 from pathlib import Path
+
+from source_groups import module_source
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,8 +66,7 @@ DEFINITION = re.compile(
 )
 
 
-def convert_source(source: Path, destination: Path) -> None:
-    text = source.read_text()
+def convert_source(text: str, destination: Path) -> None:
     text = text.replace('#include "gato.h"', "#include <GATO.H>")
     text = DEFINITION.sub(knr_definition, text)
     text = text.replace("L'", "'")
@@ -199,9 +204,9 @@ def main() -> None:
     if legacy_header.exists():
         legacy_header.unlink()
     convert_header()
-    convert_source(RECON / "src" / "game.c", BUILD / "GAME.C")
+    convert_source(module_source("GAME"), BUILD / "GAME.C")
     game_sources = split_game_source()
-    convert_source(RECON / "src" / "toolbox.c", BUILD / "TOOLBOX.C")
+    convert_source(module_source("TOOLBOX"), BUILD / "TOOLBOX.C")
     globals_source()
     build_commands(game_sources)
     print(f"prepared {len(game_sources)} GAME modules, TOOLBOX.C, GLOBALS.C, headers, and build files")

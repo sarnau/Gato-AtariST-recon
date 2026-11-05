@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pair the original's game functions with the rebuild's, by name, with their sizes.
 
-The original's functions are the ones in src/*.c, found by their "Ghidra
+The original's functions are the ones in src/**/*.c, found by their "Ghidra
 address" comments; each runs up to the next function in raw/manifest.json.
 The rebuild's come from the TEXT section of lc304/GATO.MAP: every symbol in the
 game and toolbox modules, running up to the next symbol or the module's end. Library code (Lattice's start-up, CLIB and
@@ -30,14 +30,14 @@ GAME_MODULES = {"GAME00", "GAME01", "GAME02", "GAME03", "GAME04", "GAME05", "TOO
 
 
 def original_functions() -> dict[str, tuple[int, int]]:
-    """NAME -> (address, size) in the original, for every function in src/*.c.
+    """NAME -> (address, size) in the original, for every function in src/**/*.c.
 
     Each function in the sources follows a "Ghidra address" comment; its size in
     the original runs up to the next function in Ghidra's manifest."""
     starts = sorted(int(r["address"], 16) for r in json.loads((HERE / "raw" / "manifest.json").read_text()))
     following = dict(zip(starts, starts[1:]))
     out = {}
-    for path in sorted((HERE / "src").glob("*.c")):
+    for path in sorted((HERE / "src").rglob("*.c")):
         lines = path.read_text().splitlines()
         for i, line in enumerate(lines):
             m = re.match(r"/\* Ghidra address 0x([0-9a-fA-F]+):", line)
