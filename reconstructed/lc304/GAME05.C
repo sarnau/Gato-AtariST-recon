@@ -8,6 +8,350 @@
 
 #include <GATO.H>
 
+/* Ghidra address 0x00022d68: collect_visible_islands */
+/* Collect islands in view */
+
+void collect_visible_islands(gs)
+GameState *gs;
+
+{
+  short course;
+  int i;
+  Point pt;
+  int rel_bearing;
+  int course_int;
+  bool inside;
+  int island_x;
+  int island_y;
+  int slot;
+  int dist;
+  
+  SetPt(&pt,(gs->sub).x / 721 + 22,(gs->sub).y / 1590);
+  for (i = 0; i < 12; i = i + 1) {
+    handle_event(gs);
+    radar_update(gs);
+    inside = PtInRect(&pt,island_rects + i);
+    if (inside) {
+      island_x = island_rects[i].left +
+                 (island_rects[i].right - island_rects[i].left) / 2;
+      island_y = island_rects[i].top +
+                 (island_rects[i].bottom - island_rects[i].top) / 2;
+      dist = distance((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,island_y * 159);
+      if (dist < 6000) {
+        course = course_to((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,
+                           island_y * 159);
+        slot = view_count;
+        course_int = course;
+        rel_bearing = ((course_int -
+                       ((char)(gs->sub).periscope.direction * 90 +
+                       (gs->sub).heading.value / 100)) + 360) % 360;
+        if (((270 < rel_bearing) && (rel_bearing < 360)) ||
+           ((-46 < rel_bearing && (rel_bearing < 46)))) {
+          view_distance[view_count] = dist;
+          view_object[slot] = i + VIEW_ISLAND_Q2;
+          if (rel_bearing < 181) {
+            view_bearing[view_count] = rel_bearing;
+          }
+          else {
+            view_bearing[slot] = rel_bearing + -360;
+          }
+          view_count = view_count + 1;
+        }
+      }
+    }
+  }
+}
+
+/* Ghidra address 0x0002300e: sort_periscope_targets_by_distance */
+/* Shell sort of the periscope target list */
+
+void sort_periscope_targets_by_distance()
+
+{
+  int gap;
+  int j;
+  int i;
+  
+  if (view_count != 0) {
+    gap = view_count;
+    while (gap = gap / 2, 0 < gap) {
+      for (i = gap; i < view_count; i = i + 1) {
+        for (j = i - gap; (-1 < j && (view_distance[gap + j] < view_distance[j])); j = j - gap) {
+          swap_periscope_target_stub(&view_distance[j],&view_distance[gap + j]);
+          swap_periscope_target_stub((int *)&view_object[j],(int *)&view_object[gap + j]);
+          swap_periscope_target_stub((int *)&view_bearing[j],(int *)&view_bearing[gap + j]);
+        }
+      }
+    }
+  }
+}
+
+/* Ghidra address 0x0002310a: draw_periscope_view */
+
+void draw_periscope_view(gs)
+GameState *gs;
+
+{
+  int pic_w;
+  int pic_h;
+  int slot;
+  int local_1c;
+  int width;
+  Rect r [2];
+  
+  if (g_map_mode == MAIN_SCREEN) {
+    if (view_count != 0) {
+      SetPort(port_view);
+      xbios(Setscreen,back_screen.fd_addr,-1,-1);
+      SetRect(r,0,0,639,64);
+      vswr_mode(vdi_handle,MD_REPLACE);
+      vsf_interior(vdi_handle,FIS_SOLID);
+      set_fill_color(COLOR_WHITE);
+      FillRect(r,qd->black);
+      draw_sky();
+      draw_sea();
+      slot = view_count;
+      while (slot = slot + -1, -1 < slot) {
+        xbios(Setscreen,phys_screen,-1,-1);
+        handle_event(gs);
+        radar_update(gs);
+        SetPort(port_view);
+        xbios(Setscreen,back_screen.fd_addr,-1,-1);
+        copy_rect(r,&view_pictures[view_object[slot]].frame);
+        if (VIEW_SUB_TENDER_330 < view_object[slot]) {
+          r[0].right = r[0].right << 2;
+          r[0].bottom = r[0].bottom << 2;
+        }
+        local_1c = view_distance[slot];
+        pic_w = r[0].right;
+        pic_h = r[0].bottom;
+        if (1600 < local_1c) {
+          pic_w = (pic_w * 1600) / local_1c;
+          pic_h = (pic_h * 1600) / local_1c;
+        }
+        width = (pic_w * 1600) / local_1c;
+        local_1c = (pic_h * 1600) / local_1c;
+        r[0].left = ((short)((view_bearing[slot] * 319) / 45) + 319) - (short)((width / 4) / 2);
+        r[0].bottom = g_status.horizon_y;
+        r[0].top = r[0].bottom - local_1c / 4;
+        r[0].right = width / 4 + r[0].left;
+        DrawPicture(view_pictures + view_object[slot],r);
+      }
+    }
+    if (g_periscope_mode != VIEW_BRIDGE) {
+      draw_crosshair();
+      xbios(Setscreen,phys_screen,-1,-1);
+      radar_update(gs);
+      SetPort(port_view);
+      xbios(Setscreen,back_screen.fd_addr,-1,-1);
+      draw_periscope_mask_upper_left();
+      xbios(Setscreen,phys_screen,-1,-1);
+      radar_update(gs);
+      SetPort(port_view);
+      xbios(Setscreen,back_screen.fd_addr,-1,-1);
+      draw_periscope_mask_lower_left();
+      xbios(Setscreen,phys_screen,-1,-1);
+      radar_update(gs);
+      SetPort(port_view);
+      xbios(Setscreen,back_screen.fd_addr,-1,-1);
+      draw_periscope_mask_upper_right();
+      xbios(Setscreen,phys_screen,-1,-1);
+      radar_update(gs);
+      SetPort(port_view);
+      xbios(Setscreen,back_screen.fd_addr,-1,-1);
+      draw_periscope_mask_lower_right();
+      xbios(Setscreen,phys_screen,-1,-1);
+    }
+    xbios(Setscreen,phys_screen,-1,-1);
+    if ((g_map_mode == MAIN_SCREEN) &&
+       (((((gs->sub).periscope.up != PERISCOPE_DOWN && ((gs->sub).depth.value < 5101)) &&
+         (g_status.damaged_systems[SYS_PERISCOPE] == SYSTEM_INTACT)) || (g_periscope_mode == VIEW_BRIDGE)))) {
+      copy_mfdb(&screen_mfdb,&back_screen,port_rects + 3);
+    }
+    if (view_count == 0) {
+      draw_view_background(gs);
+    }
+  }
+  view_count = 0;
+}
+
+/* Ghidra address 0x0002361a: draw_periscope_mask_upper_left */
+/* Black out the upper-left corner outside the circular periscope view */
+
+void draw_periscope_mask_upper_left()
+
+{
+  short list [4];
+  
+  vsl_color(vdi_handle,COLOR_BLACK);
+  vswr_mode(vdi_handle,MD_REPLACE);
+  list[0] = 0;
+  list[1] = 75;
+  list[2] = 94;
+  list[3] = 75;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 76;
+  list[2] = 74;
+  list[3] = 76;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 77;
+  list[2] = 63;
+  list[3] = 77;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 78;
+  list[2] = 56;
+  list[3] = 78;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 79;
+  list[2] = 51;
+  list[3] = 79;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 80;
+  list[2] = 46;
+  list[3] = 80;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 81;
+  list[2] = 43;
+  list[3] = 81;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 82;
+  list[2] = 40;
+  list[3] = 82;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 83;
+  list[2] = 37;
+  list[3] = 83;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 84;
+  list[2] = 34;
+  list[3] = 84;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 85;
+  list[2] = 32;
+  list[3] = 85;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 86;
+  list[2] = 30;
+  list[3] = 86;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 87;
+  list[2] = 28;
+  list[3] = 87;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 88;
+  list[2] = 27;
+  list[3] = 88;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 89;
+  list[2] = 26;
+  list[3] = 89;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 90;
+  list[2] = 24;
+  list[3] = 90;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 91;
+  list[2] = 23;
+  list[3] = 91;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 92;
+  list[2] = 21;
+  list[3] = 92;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 93;
+  list[2] = 20;
+  list[3] = 93;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 94;
+  list[2] = 19;
+  list[3] = 94;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 95;
+  list[2] = 18;
+  list[3] = 95;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 96;
+  list[2] = 17;
+  list[3] = 96;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 97;
+  list[2] = 16;
+  list[3] = 97;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 98;
+  list[2] = 15;
+  list[3] = 98;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 99;
+  list[2] = 14;
+  list[3] = 99;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 100;
+  list[2] = 14;
+  list[3] = 100;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 101;
+  list[2] = 13;
+  list[3] = 101;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 102;
+  list[2] = 13;
+  list[3] = 102;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 103;
+  list[2] = 13;
+  list[3] = 103;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 104;
+  list[2] = 13;
+  list[3] = 104;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 105;
+  list[2] = 13;
+  list[3] = 105;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 106;
+  list[2] = 13;
+  list[3] = 106;
+  v_pline(vdi_handle,2,list);
+  list[0] = 0;
+  list[1] = 107;
+  list[2] = 13;
+  list[3] = 107;
+  v_pline(vdi_handle,2,list);
+}
+
 /* Ghidra address 0x00023c7c: draw_periscope_mask_lower_left */
 /* Black out the lower-left corner outside the circular periscope view */
 void draw_periscope_mask_lower_left()

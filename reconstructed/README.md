@@ -86,7 +86,7 @@ C 3.04 emits 16-bit PC-relative calls within one object, so the split prevents
 out-of-range local calls; LINK resolves cross-module calls as absolute calls.
 `_MNEED` sets the size of `malloc`'s pool. The rest of the TPA goes back
 to TOS, which AES needs to load `GATORSC.RSC`. See "Heap and stack" below for
-why the rebuild asks for 303,300 bytes where the original asks for 275,000.
+why the rebuild asks for 287,636 bytes where the original asks for 275,000.
 Fixed Atari addresses
 (`CONTERM`, `SHIFTMD`, and `_VBCLOCK`) are emitted as literal lvalues rather than
 relocatable linker symbols.
@@ -122,18 +122,31 @@ From then on, each `game_tick` dumps the seven blocks and the time-step
 globals. Output goes to `lc304/difftest/`, and `lc304/difftest/suite.sh` runs
 every case below.
 
+Each pass also dumps what the view window last drew (`view_distance`,
+`view_bearing`, `view_object`, `view_count`), so the periscope's target list
+and its sorting are compared too.
+
 **Start-state edits:**
 - `--set BLOCK+OFFSET:SIZE=VALUE` changes one field.
 - `--near N` puts the sub N units east of a ship.
-- `--scenario rescue|complete|resupply|minefield` places the sub using the
-  terrain map and the start state.
+- `--scenario` places the sub using the terrain map and the start state:
+  - `rescue`, `complete`, `resupply` and `minefield`, as below;
+  - `approach`: 30 ft, with every ship at least `--near` units away (default
+    26,000), heading for the nearest one;
+  - `charges`: a destroyer about to pass over a quiet sub at 58 ft that it
+    last heard at 45 ft;
+  - `oxygen`: 50 ft, power off, 1,501 units of oxygen left;
+  - `timeout`: 300 frames before the mission's time limit;
+  - `land`: surfaced on the diesels, heading west onto the target island.
 
 **Answering the game:** a modal alert or dialog stops the loop in both
 programs on the same pass. Alerts are answered with Return. If Return doesn't
 close it, the dialog's OK is clicked; that is how the loadout dialog closes.
 Any other key would reach the game on a pass that differs between the two
 programs. An earlier version also pressed space, and that alone caused a
-divergence.
+divergence. Where Return can't answer, `--answers` gives the answers in
+order: `ret`, or `X:Y` for a click. "Start a New Game?" needs a click on its
+OK at (271,112), and the loadout dialog after it a click at (267,128).
 
 **Menus and keys** (`--action save|load|reports|radio|mines`) can't land on
 the same pass in both programs. So an action runs with time frozen: the start
@@ -147,7 +160,26 @@ things:
    comparison starts.
 
 The snapshot is compared with those counters left out. So are saved files,
-and screens, apart from the dial that shows real time.
+and screens, apart from the dial that shows real time and the parked mouse
+pointer. Each action parks the pointer before it grabs a screen; a pointer
+caught still moving after a menu click lands in different places in the two
+programs.
+
+A freeze only holds if nothing in the game resets the time scale:
+- **A ship spotting the sub** switches Rapid Sub off and sets the time scale
+  to 1. Detection is tried on every pass with a random number, and the two
+  programs run different numbers of passes while frozen. So a sub that a
+  ship could spot must not be frozen near it, which is why `approach` keeps
+  every ship out of earshot during the action.
+- **Special › Rapid Sub** sets the time scale to 11 − scale, so 11 while
+  frozen. A one-shot breakpoint puts it back to 0 at the next pass's
+  `game_tick`, before anything moves.
+- **The radar sweep** turns with raw frames, and as it passes a ship it starts
+  the ship's echo timer. The resync clears all nine timers.
+
+A key or menu click can be lost while the game redraws the screen, in either
+program. So the actions check memory after each periscope key and each
+Settings menu toggle, and retry until it has taken.
 
 Results on 5 November 2026, with the `_MNEED` fix below. Every case matched
 byte for byte:
@@ -158,22 +190,36 @@ byte for byte:
 | Detected | level 5, surfaced, 15,000 units from ship 1: gunfire hits, then rammed | 48 | identical |
 | Hunted | the same, submerged at 90 ft | 279 | identical |
 | Pressure | Rapid Sub, level 9, 320 ft: pressure damage with `Random` until the sub is lost | 15 | identical |
-| Torpedoes | doors open, tubes 1 and 2 fired | 302 | identical |
+| Torpedoes | doors open, tubes 1 and 2 fired | 303 | identical |
 | `--scenario rescue` | heading west onto a shoal of the target quadrant: "Rescue successful." | 246 | identical |
-| `--scenario complete` | rescue done, crossing into quadrant 7: "Congratulations, mission complete" | 253 | identical |
+| `--scenario complete` | rescue done, crossing into quadrant 7: "Congratulations, mission complete" | 252 | identical |
 | `--scenario resupply` | 90° off the tender's course, low on everything and damaged; loadout dialog | 252 | identical |
 | `--action save` | File › Game 1 › Save: `GAME1`, 3,982 bytes | 123 | identical, file too |
 | `--action load` | File › Game 2 › Load of a changed save: sub moved, fuel, torpedoes, radar damage, level | 126 | identical |
-| `--action reports` | Radar, Exec, TargetBook, TimeLeft, Captain's Log, Growler's Flag, View Current, History | 123 | identical, 9 screens too |
+| `--action reports` | Radar, Exec, TargetBook, TimeLeft, Captain's Log, Growler's Flag, View Current, History | 124 | identical, 9 screens too |
 | `--action radio` | Special › Radio for help: MAYDAY, then the tender's run at double speed | 404 | identical |
 | `--action mines` | map screen, tubes 1–3 to mines, doors, tubes fired, Rapid Sub; ships run into the minefield and are sunk | 303 | identical |
+| `--action periscope` | approaching a ship 26,000 units off: periscope lowered, raised, turned starboard, astern, port, ahead; sorted target list | 504 | identical, 6 screens too |
+| `--action screens` | control room, periscope, map; grid and ship plots on the map | 404 | identical, 5 screens too |
+| `--action settings` | Settings › Level 7, Night, Sound off, Submarine and Ships dialogs with options changed | 604 | identical, 5 screens too |
+| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 703 | identical, 2 screens too |
+| `--scenario charges`, level 0 | a destroyer 3,000 units off attacks with depth charges; sub lost, new game | 402 | identical |
+| `--scenario charges`, level 5 | the same at level 5 | 406 | identical |
+| `--scenario charges`, level 9 | the same at level 9; the sub survives | 406 | identical |
+| `--scenario oxygen` | submerged with power off, oxygen run out; sub lost, new game | 305 | identical |
+| `--scenario timeout` | mission clock 5 minutes from the time limit | 303 | identical |
+| `--scenario land` | full speed on diesels into an island: rescue, then run aground; sub lost, new game | 603 | identical |
 
 Both programs call `TickCount` the same number of times per pass (42 in the
 cruise), so they also take the same paths through the time-dependent code.
 
-The one fault this found was in the build, not in the recovered code. With the
-original's `_MNEED`, Special › History crashed the rebuild; see "Heap and
-stack".
+The faults this found were all about memory layout, not the recovered logic:
+- With the original's `_MNEED`, Special › History crashed the rebuild.
+- With the first fix for that, Settings › Ships › OK crashed it.
+- Submarine Settings stored other values, because an overflow in the
+  original hit other locals.
+
+See "Heap and stack" and "Submarine Settings and the order of locals".
 
 ### Why the rebuild plays faster in real time
 
@@ -244,11 +290,43 @@ re-uses only a few of them and takes new pool memory for the rest.
 
 With 3,740 bytes left, Special › History crashed the rebuild. Its
 `malloc(0xECA)` returned NULL and `show_text_page` read address 0 (bus error
-at `show_text_page`+0x18). `src/globals.c` therefore sets `_MNEED` to
-303,300, which is 275,000 + 28,300. That leaves the same 32,040 bytes free as
-the original; measured in Hatari, History then opens and the game carries on.
+at `show_text_page`+0x18).
+
+`_MNEED` must also not move what comes after the program. AES loads
+`GATORSC.RSC` into the memory that `Mshrink` gives back, so the resource
+starts where the program's memory ends, and Settings › Ships depends on that
+address. After OK, the dialog walks past the end of its tree into
+`tree[-1]`, whose first word is the high word of the resource's own load
+address, and from there reads the low word as an object number (see
+BUGS.md, "Ship Settings › OK crashes the game on TOS 2.06"). In the original
+under TOS 1.04 with 1 MB, the resource is at $74472: $4472 is positive and
+nothing happens. With `_MNEED` at 303,300 (275,000 + 28,300, enough for the
+original's 32,040 free bytes), the rebuild's resource was at $781A2; $81A2 is
+negative, and OK was a bus error reading `$ffff0008`, back to the desktop.
+
+So `src/globals.c` sets `_MNEED` to **287,636**. The rebuild's program is
+12,636 bytes smaller than the original's, so its memory now ends at exactly
+the original's address: the resource and AES's tree pointers are at the same
+addresses as in the original ($74472 and $7581E), and Settings › Ships › OK
+works as it does there. That leaves 16,376 bytes free after start-up
+(12,584 after History), measured in Hatari.
 
 The free top of the heap matters for a second reason. In both programs the
 stack runs about 1,800 bytes past its 2,048-byte allowance, into that free
 space: in Hatari, the stack pointer in the game sits about 3,800 bytes below
 the stack's top.
+
+### Submarine Settings and the order of locals
+
+Submarine Settings › OK collects the selected buttons into `int selected[40]`,
+walking past the end of its tree the same way. With all eight rows set it
+collects 43, so three entries go past the array. In the original's stack
+frame, the next words up are `last_obj`, a copy of the first child, and the
+walk counter `i`: the overflow ends the walk, and the first 12 entries (all
+the second loop reads, `cmpi.l #12`) hold the eight rows. Lattice 3.04 lays
+out locals in declaration order, from −4(A6) down. With the decompiler's
+order, the overflow hit `child` and `selected_count` instead; the walk went
+another way, and Battery and Acceleration were never applied (Battery Slow
+stayed Medium). `sub_settings_dialog` now declares its locals in the
+original's frame order, from `x` at −2(A6) to `selected_count` at
+−0xCA(A6), so the overflow hits the same variables.

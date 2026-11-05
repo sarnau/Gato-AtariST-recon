@@ -124,20 +124,27 @@ char *s;
 void sub_settings_dialog()
 
 {
-  int exit_obj;
-  int selected_count;
-  int child;
-  int selected [40];
-  int last_obj;
-  int i;
-  OBJECT *box;
-  short exit_button;
-  OBJECT *tree;
-  short w;
-  short h;
-  short y;
+  /* Declared in the original's frame order (Lattice C allocates from -4(a6) down): x at -2(a6) ...
+     selected_count at -0xca(a6). The walk below collects up to 43 entries into selected[40], so
+     selected[40..42] overwrite last_obj, first_obj and i, which is what ends the walk in the
+     original. With another order the overflow hits other variables and the dialog stores other
+     settings. */
   short x;
-  
+  short y;
+  short h;
+  short w;
+  OBJECT *tree;
+  short exit_button;
+  OBJECT *box;
+  OBJECT *child_ob;
+  int i;
+  int first_obj;
+  int last_obj;
+  int selected [40];
+  int child;
+  int selected_count;
+  int exit_obj;
+
   selected_count = 0;
   rsrc_gaddr(R_TREE,10,&tree);
   form_center(tree,&x,&y,&w,&h);
@@ -149,13 +156,15 @@ void sub_settings_dialog()
   form_dial(FMD_FINISH,0,0,0,0,x,y,w,h);
   if ((exit_button != 1) && (exit_button == 2)) {
     i = tree->ob_head;
+    first_obj = i;
     last_obj = tree->ob_tail;
     box = tree + i;
     for (; i <= last_obj; i = i + 1) {
       child = box->ob_head;
       if (child != -1) {
         for (; child <= box->ob_tail; child = child + 1) {
-          if ((tree[child].ob_state & 1) != 0) {
+          child_ob = tree + child;
+          if ((child_ob->ob_state & 1) != 0) {
             selected[selected_count] = child;
             selected_count = selected_count + 1;
           }
@@ -1108,236 +1117,6 @@ GameState *gs;
     LineTo(639,i);
     for (j = 0; j < 2000; j = j + 1) {
     }
-  }
-}
-
-/* Ghidra address 0x0001c468: ship_hit */
-/* A torpedo or mine hit on a ship: water-plume animation on the periscope view (bigger for HIT_SUNK
-   than HIT_DAMAGED), the sinking date into the name table, the subtender message, the
-   Destroy-mission check */
-
-void ship_hit(ship,mission,gs,kind)
-ShipSlot *ship;
-MissionHeader *mission;
-GameState *gs;
-HitResult kind;
-
-{
-  short course;
-  int j;
-  int k;
-  int i;
-  int delay;
-  int dist;
-  int width;
-  int count;
-  int inset;
-  int bearing;
-  Rect plume;
-  int plume_left;
-  int rows_per_step;
-  int line_y;
-  int top_y;
-  
-  k = 0;
-  SetPort(port_view);
-  if (kind == HIT_SUNK) {
-    ship->hit_points = 99;
-    collect_visible_ships(gs);
-    collect_visible_islands(gs);
-    sort_periscope_targets_by_distance();
-    draw_periscope_view(gs);
-    ship->hit_points = 0;
-    if (ship->ship_class != SUB_TENDER) {
-      g_name_used[ship->name_index] = g_date;
-      for (i = 1; i <= (char)(gs->sub).mission.ship_count; i = i + 1) {
-        if ((gs->sub).ships[i].hit_points < 1) {
-          k = k + 1;
-        }
-      }
-      if ((char)(gs->sub).mission.ship_count <= k) {
-        EnableItem(menu_special,1);
-        EnableItem(menu_settings,1);
-        EnableItem(menu_mission,1);
-        EnableItem(menu_mission,15);
-      }
-    }
-  }
-  if (g_map_mode == MAIN_SCREEN) {
-    if ((((((gs->sub).periscope.up != PERISCOPE_DOWN) && ((gs->sub).depth.value < 5101)) &&
-         (g_status.damaged_systems[SYS_PERISCOPE] == SYSTEM_INTACT)) || (g_periscope_mode == VIEW_BRIDGE)) &&
-       (dist = distance((gs->sub).x10,(gs->sub).y10,ship->x10,ship->y10),
-       dist < 3150)) {
-      course = course_to((gs->sub).x10,(gs->sub).y10,ship->x10,ship->y10);
-      bearing = ((course -
-                 ((char)(gs->sub).periscope.direction * 90 + (gs->sub).heading.value / 100))
-                + 360) % 360;
-      if (((270 < bearing) && (bearing < 360)) || ((-46 < bearing && (bearing < 46)))) {
-        if (180 < bearing) {
-          bearing = bearing + -360;
-        }
-        copy_rect(&plume,&view_pictures
-                          [(((ship->course - (gs->sub).heading.value) +
-                             (char)(gs->sub).periscope.direction * -9000 + 73500) % 36000) /
-                           3000 + (char)ship->ship_class * 12].frame);
-        k = plume.right;
-        i = plume.bottom;
-        if (1600 < dist) {
-          k = (k * 1600) / dist;
-          i = (i * 1600) / dist;
-        }
-        width = (k * 1600) / dist;
-        dist = (i * 1600) / dist;
-        plume.left = ((short)((bearing * 319) / 45) + 319) - (short)((width / 4) / 2);
-        plume.bottom = (dist / 4);
-        plume.top = ((short)g_status.horizon_y + -1) - plume.bottom;
-        plume.right = width / 4 + plume.left;
-        plume.bottom = plume.bottom + plume.top;
-        if (kind == HIT_DAMAGED) {
-          InsetRect(&plume,(plume.right - plume.left) / 4,
-                    (plume.bottom - plume.top) / 4);
-        }
-        i = g_status.horizon_y - ((g_status.horizon_y - plume.top) * 3) / 4;
-        j = (plume.left + plume.right + -14) / 2;
-        k = (plume.right - plume.left) / 12;
-        plume_left = j - k;
-        k = k + j;
-        rows_per_step = (g_status.horizon_y - plume.top) / (k - plume_left) << 2;
-        inset = 0;
-        count = 0;
-        for (j = g_status.horizon_y; i <= j; j = j + -1) {
-          if (count == rows_per_step) {
-            inset = inset + 1;
-            count = 0;
-          }
-          vsl_color(vdi_handle,COLOR_BLUE);
-          vswr_mode(vdi_handle,MD_REPLACE);
-          xbios(Setscreen,back_screen.fd_addr,-1,-1);
-          MoveTo(inset + plume_left,j);
-          LineTo(k - inset,j);
-          if ((g_periscope_mode != VIEW_BRIDGE) &&
-             (((inset + plume_left < 94 || (k - inset < 94)) ||
-              ((545 < inset + plume_left || (545 < k - inset)))))) {
-            xbios(Setscreen,back_screen.fd_addr,-1,-1);
-            draw_periscope_mask_upper_left();
-            draw_periscope_mask_lower_left();
-            draw_periscope_mask_upper_right();
-            draw_periscope_mask_lower_right();
-          }
-          xbios(Setscreen,phys_screen,-1,-1);
-          copy_mfdb(&screen_mfdb,&back_screen,port_rects + 3);
-          SetPort(port_instruments);
-          radar_update(gs);
-          SetPort(port_view);
-          count = count + 1;
-        }
-        inset = inset + -1;
-        count = rows_per_step;
-        for (; i < g_status.horizon_y; i = i + 1) {
-          if (count == rows_per_step) {
-            inset = inset + -1;
-            count = 0;
-          }
-          vsl_color(vdi_handle,COLOR_WHITE);
-          vswr_mode(vdi_handle,MD_REPLACE);
-          xbios(Setscreen,back_screen.fd_addr,-1,-1);
-          MoveTo(inset + plume_left,i);
-          LineTo(k - inset,i);
-          if ((g_periscope_mode != VIEW_BRIDGE) &&
-             ((((inset + plume_left < 94 || (k - inset < 94)) || (545 < inset + plume_left)) ||
-              (545 < k - inset)))) {
-            xbios(Setscreen,back_screen.fd_addr,-1,-1);
-            draw_periscope_mask_upper_left();
-            draw_periscope_mask_lower_left();
-            draw_periscope_mask_upper_right();
-            draw_periscope_mask_lower_right();
-            xbios(Setscreen,phys_screen,-1,-1);
-          }
-          xbios(Setscreen,phys_screen,-1,-1);
-          copy_mfdb(&screen_mfdb,&back_screen,port_rects + 3);
-          SetPort(port_instruments);
-          radar_update(gs);
-          SetPort(port_view);
-          count = count + 1;
-        }
-        if (kind == HIT_SUNK) {
-          play_sound((char *)snd_explosion_1);
-          for (delay = 0; delay < 16000; delay = delay + 1) {
-          }
-          play_sound((char *)snd_explosion_2);
-          set_line_color(COLOR_RED);
-          vswr_mode(vdi_handle,MD_REPLACE);
-          for (k = 0; k < 30; k = k + 1) {
-            xbios(Setscreen,back_screen.fd_addr,-1,-1);
-            line_y = g_status.horizon_y;
-            i = plume.left + (plume.right - plume.left) / 2;
-            j = xbios(Random);
-            if (j < 0) {
-              j = xbios(Random);
-              j = -j;
-            }
-            else {
-              j = xbios(Random);
-            }
-            j = plume.left + j % (plume.right - plume.left);
-            top_y = plume.top;
-            MoveTo(i,line_y);
-            LineTo(j,top_y);
-            if ((g_periscope_mode != VIEW_BRIDGE) &&
-               (((i < 94 || (j < 94)) || ((545 < i || (545 < j)))))) {
-              xbios(Setscreen,back_screen.fd_addr,-1,-1);
-              draw_periscope_mask_upper_left();
-              draw_periscope_mask_lower_left();
-              draw_periscope_mask_upper_right();
-              draw_periscope_mask_lower_right();
-            }
-            xbios(Setscreen,phys_screen,-1,-1);
-            copy_mfdb(&screen_mfdb,&back_screen,port_rects + 3);
-            SetPort(port_instruments);
-            radar_update(gs);
-            SetPort(port_view);
-          }
-        }
-      }
-    }
-  }
-  else {
-    play_sound((char *)snd_explosion_1);
-    for (delay = 0; delay < 16000; delay = delay + 1) {
-    }
-    play_sound((char *)snd_explosion_2);
-  }
-  if ((ship->ship_class == SUB_TENDER) && (kind == HIT_SUNK)) {
-    alert("That was a good shot");
-    alert("Too bad it was your subtender!");
-  }
-  if (((((ship->ship_class != SUB_TENDER) && (kind == HIT_SUNK)) &&
-       (mission->category == MISSION_DESTROY)) &&
-      ((g_progress.task_done == TASK_IN_PROGRESS &&
-       ((g_progress.mission_count = g_progress.mission_count + 1,
-        (char)mission->required == g_progress.mission_count ||
-        ((char)mission->ship_count <= g_progress.mission_count)))))) &&
-     (((char)mission->hours < 15 ||
-      (g_progress.mission_clock < (char)mission->hours * 3600)))) {
-    alert("Required number of ships have been sunk.");
-    alert("Return to allied area.");
-    g_progress.task_done = TASK_DONE;
-  }
-  SetPort(port_instruments);
-  if ((0 < ship->echo_timer) && ((gs->sub).depth.value < 4600)) {
-    draw_dot(ship->echo_x,ship->echo_y);
-  }
-  SetPort(port_view);
-  if (kind == HIT_SUNK) {
-    if (g_map_mode == MAIN_SCREEN) {
-      draw_view_background(gs);
-    }
-  }
-  else {
-    collect_visible_ships(gs);
-    collect_visible_islands(gs);
-    sort_periscope_targets_by_distance();
-    draw_periscope_view(gs);
   }
 }
 

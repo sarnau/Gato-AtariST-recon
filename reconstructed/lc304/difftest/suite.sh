@@ -15,3 +15,13 @@ run --action load --passes 120 --max-alerts 4
 run --action reports --passes 120 --max-alerts 4
 run --action radio --passes 400 --max-alerts 4
 run --action mines --scenario minefield --time-scale 10 --passes 300 --max-alerts 8
+run --action periscope --scenario approach --passes 500 --max-alerts 8
+run --action screens --passes 400 --max-alerts 6
+run --action settings --scenario approach --near 40000 --passes 600 --max-alerts 8
+run --action rapid --time-scale 10 --passes 700 --max-alerts 10
+run --scenario charges --set g_status+0x22:b=0 --answers 271:112,267:128 --passes 400 --max-alerts 8
+run --scenario charges --set g_status+0x22:b=5 --answers 271:112,267:128 --passes 400 --max-alerts 8
+run --scenario charges --set g_status+0x22:b=9 --answers 271:112,267:128 --passes 400 --max-alerts 8
+run --scenario oxygen --answers ret,271:112,267:128 --passes 300 --max-alerts 8
+run --scenario timeout --passes 300 --max-alerts 8
+run --scenario land --answers ret,ret,271:112,267:128 --passes 600 --max-alerts 8

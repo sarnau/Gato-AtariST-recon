@@ -8,6 +8,415 @@
 
 #include <GATO.H>
 
+/* Ghidra address 0x0001fb28: handle_ctrl_key */
+/* Ctrl+key shortcuts select their corresponding menu command. */
+
+void handle_ctrl_key(gs,key)
+GameState *gs;
+long key;
+
+{
+  menu_hit_menu = MENU_NONE;
+  switch (key) {
+  case CTRL_D:
+    menu_hit_menu = MENU_SPECIAL;
+    menu_hit_item = 1;
+    break;
+  case CTRL_V:
+    menu_hit_menu = MENU_MISSION;
+    menu_hit_item = 2;
+    break;
+  case CTRL_M:
+    menu_hit_menu = MENU_MISSION;
+    menu_hit_item = 1;
+    break;
+  case CTRL_S:
+    menu_hit_menu = MENU_SETTINGS;
+    menu_hit_item = 2;
+    break;
+  case CTRL_L:
+    menu_hit_menu = MENU_SETTINGS;
+    menu_hit_item = 1;
+    break;
+  case CTRL_T:
+    menu_hit_menu = MENU_REPORTS;
+    menu_hit_item = 4;
+    break;
+  case CTRL_E:
+    menu_hit_menu = MENU_REPORTS;
+    menu_hit_item = 2;
+    break;
+  case CTRL_R:
+    menu_hit_menu = MENU_REPORTS;
+    menu_hit_item = 1;
+    break;
+  case CTRL_Q:
+    menu_hit_menu = MENU_FILE;
+    menu_hit_item = 9;
+    break;
+  case CTRL_N:
+    menu_hit_menu = MENU_FILE;
+    menu_hit_item = 1;
+    break;
+  default:
+    break;
+  }
+  if (menu_hit_menu != MENU_NONE) {
+    if (menus[menu_hit_menu].disabled[menu_hit_item - 1] == 0) {
+      xbios(Giaccess,psg_mixer,0x87);
+      handle_menu_command(0,gs);
+      if (menu_hit_menu != MENU_MISSION) {
+        HiliteMenu(MENU_DESK);
+      }
+    }
+    else {
+      menu_hit_menu = MENU_NONE;
+    }
+  }
+}
+
+/* Ghidra address 0x0001fcda: handle_game_key */
+/* Keyboard commands: speed, rudder, dive, periscope, radar, tubes, charts */
+
+void handle_game_key(gs,key)
+GameState *gs;
+char key;
+
+{
+  Point click;
+  
+  if (key < 0x1b) {
+    return;
+  }
+  switch(key) {
+  case 0x1b:
+    SetPt(&click,305,45);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x1c:
+    break;
+  case 0x1d:
+    break;
+  case 0x1e:
+    break;
+  case 0x1f:
+    break;
+  case 0x20:
+    break;
+  case 0x21:
+    break;
+  case 0x22:
+    break;
+  case 0x23:
+    break;
+  case 0x24:
+    break;
+  case 0x25:
+    break;
+  case 0x26:
+    break;
+  case 0x27:
+    break;
+  case 0x28:
+    break;
+  case 0x29:
+    break;
+  case 0x2a:
+    break;
+  case 0x2b:
+    break;
+  case 0x2c:
+    SetPt(&click,490,45);
+    click_rudder_planes(&gs->sub,&click);
+    break;
+  case 0x2d:
+    SetPt(&click,305,30);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x2e:
+    break;
+  case 0x2f:
+    break;
+  case 0x30:
+    SetPt(&click,358,35);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x31:
+    SetPt(&click,330,42);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x32:
+    SetPt(&click,358,42);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x33:
+    SetPt(&click,389,42);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x34:
+    SetPt(&click,330,49);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x35:
+    SetPt(&click,358,49);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x36:
+    SetPt(&click,389,49);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x37:
+    SetPt(&click,330,28);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x38:
+    SetPt(&click,360,27);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x39:
+    SetPt(&click,330,35);
+    handle_torpedo_panel_click(&gs->sub,&click);
+    break;
+  case 0x3a:
+    break;
+  case 0x3b:
+    break;
+  case 0x3c:
+    SetPt(&click,567,22);
+    handle_periscope_control_click(gs,&click);
+    break;
+  case 0x3d:
+    break;
+  case 0x3e:
+    break;
+  case 0x3f:
+    break;
+  case 0x40:
+    break;
+  case 0x41:
+    break;
+  case 0x42:
+    goto key_b_electric;
+  case 0x43:
+    goto key_c_bridge;
+  case 0x44:
+    goto key_d_diesel;
+  case 0x45:
+    goto key_e_throttle_1;
+  case 0x46:
+    break;
+  case 0x47:
+    goto key_g_plot_sub;
+  case 0x48:
+    break;
+  case 0x49:
+    SetPt(&click,567,12);
+    handle_periscope_control_click(gs,&click);
+    break;
+  case 0x4a:
+    SetPt(&click,558,17);
+    handle_periscope_control_click(gs,&click);
+    break;
+  case 0x4b:
+    SetPt(&click,600,15);
+    handle_periscope_control_click(gs,&click);
+    break;
+  case 0x4c:
+    SetPt(&click,577,17);
+    handle_periscope_control_click(gs,&click);
+    break;
+  case 0x4d:
+    goto key_m_map;
+  case 0x4e:
+    break;
+  case 0x4f:
+    goto key_o_power_off;
+  case 0x50:
+    goto key_p_periscope;
+  case 0x51:
+    goto key_q_reverse;
+  case 0x52:
+    goto key_r_throttle_2;
+  case 0x53:
+    goto key_s_plot_tender;
+  case 0x54:
+    goto key_t_throttle_3;
+  case 0x55:
+    break;
+  case 0x56:
+    break;
+  case 0x57:
+    goto key_w_stop;
+  case 0x58:
+    break;
+  case 0x59:
+    goto key_y_throttle_4;
+  case 0x5a:
+    break;
+  case 0x5b:
+    break;
+  case 0x5c:
+    break;
+  case 0x5d:
+    break;
+  case 0x5e:
+    break;
+  case 0x5f:
+    break;
+  case 0x60:
+    break;
+  case 0x61:
+    break;
+  case 0x62:
+key_b_electric:
+    SetPt(&click,460,35);
+    click_power_buttons(&gs->sub,&click);
+    break;
+  case 99:
+key_c_bridge:
+    if ((gs->sub).depth.value < 0x5dc) {
+      g_periscope_mode = VIEW_BRIDGE;
+      g_map_mode = MAIN_SCREEN;
+      redraw_port(port_view,gs);
+      redraw_port(port_minichart,gs);
+      redraw_port(port_damage,gs);
+    }
+    break;
+  case 100:
+key_d_diesel:
+    SetPt(&click,460,55);
+    click_power_buttons(&gs->sub,&click);
+    break;
+  case 0x65:
+key_e_throttle_1:
+    SetPt(&click,360,35);
+    set_throttle_from_click(&(gs->sub).throttle,&click);
+    break;
+  case 0x66:
+    break;
+  case 0x67:
+key_g_plot_sub:
+    plot_sub_on_chart((gs->sub).x,(gs->sub).y);
+    break;
+  case 0x68:
+    break;
+  case 0x69:
+    SetPt(&click,490,15);
+    click_rudder_planes(&gs->sub,&click);
+    break;
+  case 0x6a:
+    SetPt(&click,460,25);
+    click_rudder_planes(&gs->sub,&click);
+    break;
+  case 0x6b:
+    SetPt(&click,490,30);
+    click_rudder_planes(&gs->sub,&click);
+    break;
+  case 0x6c:
+    SetPt(&click,520,25);
+    click_rudder_planes(&gs->sub,&click);
+    break;
+  case 0x6d:
+key_m_map:
+    if (g_map_mode == MAIN_SCREEN) {
+      g_periscope_mode = VIEW_BRIDGE;
+      g_map_mode = MAP_SCREEN;
+      redraw_port(port_map,gs);
+      redraw_port(port_mine_control,gs);
+    }
+    break;
+  case 0x6e:
+    break;
+  case 0x6f:
+key_o_power_off:
+    SetPt(&click,460,45);
+    click_power_buttons(&gs->sub,&click);
+    break;
+  case 0x70:
+key_p_periscope:
+    if (g_periscope_mode == VIEW_BRIDGE) {
+      g_periscope_mode = VIEW_PERISCOPE;
+      g_map_mode = MAIN_SCREEN;
+      redraw_port(port_view,gs);
+      redraw_port(port_minichart,gs);
+      redraw_port(port_damage,gs);
+    }
+    break;
+  case 0x71:
+key_q_reverse:
+    SetPt(&click,360,48);
+    set_throttle_from_click(&(gs->sub).throttle,&click);
+    break;
+  case 0x72:
+key_r_throttle_2:
+    SetPt(&click,360,26);
+    set_throttle_from_click(&(gs->sub).throttle,&click);
+    break;
+  case 0x73:
+key_s_plot_tender:
+    if (((((gs->sub).ships[0].x / 50000 == (gs->sub).x / 50000) &&
+         ((gs->sub).ships[0].y / 50000 == (gs->sub).y / 50000)) || (g_map_mode != MAIN_SCREEN)) &&
+       (0 < (gs->sub).ships[0].hit_points)) {
+      plot_sub_on_chart((gs->sub).ships[0].x,(gs->sub).ships[0].y);
+    }
+    break;
+  case 0x74:
+key_t_throttle_3:
+    SetPt(&click,360,20);
+    set_throttle_from_click(&(gs->sub).throttle,&click);
+    break;
+  case 0x75:
+    break;
+  case 0x76:
+    break;
+  case 0x77:
+key_w_stop:
+    SetPt(&click,360,42);
+    set_throttle_from_click(&(gs->sub).throttle,&click);
+    break;
+  case 0x78:
+    break;
+  case 0x79:
+key_y_throttle_4:
+    SetPt(&click,360,14);
+    set_throttle_from_click(&(gs->sub).throttle,&click);
+  }
+}
+
+/* Ghidra address 0x000205e8: plot_sub_on_chart */
+
+void plot_sub_on_chart(x,y)
+int x;
+int y;
+
+{
+  short py;
+  short px;
+  short i;
+  
+  if (g_map_mode == MAIN_SCREEN) {
+    SetPort(port_minichart);
+    px = ((x % 50000) / 368);
+    py = ((y % 50000) / 794);
+  }
+  else {
+    SetPort(port_map);
+    px = x / 727 + 22;
+    py = (y / 1590);
+  }
+  vswr_mode(vdi_handle,MD_XOR);
+  vsl_type(vdi_handle,SOLID);
+  vsl_color(vdi_handle,COLOR_WHITE);
+  px = (qd->thePort->portRect).left + px;
+  py = (qd->thePort->portRect).top + py;
+  for (i = 1; i < 6; i = i + 2) {
+    v_ellipse(vdi_handle,px,py,i << 1,i);
+  }
+  for (i = 5; 0 < i; i = i + -2) {
+    v_ellipse(vdi_handle,px,py,i << 1,i);
+  }
+}
+
 /* Ghidra address 0x00020774: show_captains_log */
 /* Captain's log: missions and ships sunk with dates */
 
@@ -1236,349 +1645,5 @@ GameState *gs;
       }
     }
   }
-}
-
-/* Ghidra address 0x00022d68: collect_visible_islands */
-/* Collect islands in view */
-
-void collect_visible_islands(gs)
-GameState *gs;
-
-{
-  short course;
-  int i;
-  Point pt;
-  int rel_bearing;
-  int course_int;
-  bool inside;
-  int island_x;
-  int island_y;
-  int slot;
-  int dist;
-  
-  SetPt(&pt,(gs->sub).x / 721 + 22,(gs->sub).y / 1590);
-  for (i = 0; i < 12; i = i + 1) {
-    handle_event(gs);
-    radar_update(gs);
-    inside = PtInRect(&pt,island_rects + i);
-    if (inside) {
-      island_x = island_rects[i].left +
-                 (island_rects[i].right - island_rects[i].left) / 2;
-      island_y = island_rects[i].top +
-                 (island_rects[i].bottom - island_rects[i].top) / 2;
-      dist = distance((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,island_y * 159);
-      if (dist < 6000) {
-        course = course_to((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,
-                           island_y * 159);
-        slot = view_count;
-        course_int = course;
-        rel_bearing = ((course_int -
-                       ((char)(gs->sub).periscope.direction * 90 +
-                       (gs->sub).heading.value / 100)) + 360) % 360;
-        if (((270 < rel_bearing) && (rel_bearing < 360)) ||
-           ((-46 < rel_bearing && (rel_bearing < 46)))) {
-          view_distance[view_count] = dist;
-          view_object[slot] = i + VIEW_ISLAND_Q2;
-          if (rel_bearing < 181) {
-            view_bearing[view_count] = rel_bearing;
-          }
-          else {
-            view_bearing[slot] = rel_bearing + -360;
-          }
-          view_count = view_count + 1;
-        }
-      }
-    }
-  }
-}
-
-/* Ghidra address 0x0002300e: sort_periscope_targets_by_distance */
-/* Shell sort of the periscope target list */
-
-void sort_periscope_targets_by_distance()
-
-{
-  int gap;
-  int j;
-  int i;
-  
-  if (view_count != 0) {
-    gap = view_count;
-    while (gap = gap / 2, 0 < gap) {
-      for (i = gap; i < view_count; i = i + 1) {
-        for (j = i - gap; (-1 < j && (view_distance[gap + j] < view_distance[j])); j = j - gap) {
-          swap_periscope_target_stub(&view_distance[j],&view_distance[gap + j]);
-          swap_periscope_target_stub((int *)&view_object[j],(int *)&view_object[gap + j]);
-          swap_periscope_target_stub((int *)&view_bearing[j],(int *)&view_bearing[gap + j]);
-        }
-      }
-    }
-  }
-}
-
-/* Ghidra address 0x0002310a: draw_periscope_view */
-
-void draw_periscope_view(gs)
-GameState *gs;
-
-{
-  int pic_w;
-  int pic_h;
-  int slot;
-  int local_1c;
-  int width;
-  Rect r [2];
-  
-  if (g_map_mode == MAIN_SCREEN) {
-    if (view_count != 0) {
-      SetPort(port_view);
-      xbios(Setscreen,back_screen.fd_addr,-1,-1);
-      SetRect(r,0,0,639,64);
-      vswr_mode(vdi_handle,MD_REPLACE);
-      vsf_interior(vdi_handle,FIS_SOLID);
-      set_fill_color(COLOR_WHITE);
-      FillRect(r,qd->black);
-      draw_sky();
-      draw_sea();
-      slot = view_count;
-      while (slot = slot + -1, -1 < slot) {
-        xbios(Setscreen,phys_screen,-1,-1);
-        handle_event(gs);
-        radar_update(gs);
-        SetPort(port_view);
-        xbios(Setscreen,back_screen.fd_addr,-1,-1);
-        copy_rect(r,&view_pictures[view_object[slot]].frame);
-        if (VIEW_SUB_TENDER_330 < view_object[slot]) {
-          r[0].right = r[0].right << 2;
-          r[0].bottom = r[0].bottom << 2;
-        }
-        local_1c = view_distance[slot];
-        pic_w = r[0].right;
-        pic_h = r[0].bottom;
-        if (1600 < local_1c) {
-          pic_w = (pic_w * 1600) / local_1c;
-          pic_h = (pic_h * 1600) / local_1c;
-        }
-        width = (pic_w * 1600) / local_1c;
-        local_1c = (pic_h * 1600) / local_1c;
-        r[0].left = ((short)((view_bearing[slot] * 319) / 45) + 319) - (short)((width / 4) / 2);
-        r[0].bottom = g_status.horizon_y;
-        r[0].top = r[0].bottom - local_1c / 4;
-        r[0].right = width / 4 + r[0].left;
-        DrawPicture(view_pictures + view_object[slot],r);
-      }
-    }
-    if (g_periscope_mode != VIEW_BRIDGE) {
-      draw_crosshair();
-      xbios(Setscreen,phys_screen,-1,-1);
-      radar_update(gs);
-      SetPort(port_view);
-      xbios(Setscreen,back_screen.fd_addr,-1,-1);
-      draw_periscope_mask_upper_left();
-      xbios(Setscreen,phys_screen,-1,-1);
-      radar_update(gs);
-      SetPort(port_view);
-      xbios(Setscreen,back_screen.fd_addr,-1,-1);
-      draw_periscope_mask_lower_left();
-      xbios(Setscreen,phys_screen,-1,-1);
-      radar_update(gs);
-      SetPort(port_view);
-      xbios(Setscreen,back_screen.fd_addr,-1,-1);
-      draw_periscope_mask_upper_right();
-      xbios(Setscreen,phys_screen,-1,-1);
-      radar_update(gs);
-      SetPort(port_view);
-      xbios(Setscreen,back_screen.fd_addr,-1,-1);
-      draw_periscope_mask_lower_right();
-      xbios(Setscreen,phys_screen,-1,-1);
-    }
-    xbios(Setscreen,phys_screen,-1,-1);
-    if ((g_map_mode == MAIN_SCREEN) &&
-       (((((gs->sub).periscope.up != PERISCOPE_DOWN && ((gs->sub).depth.value < 5101)) &&
-         (g_status.damaged_systems[SYS_PERISCOPE] == SYSTEM_INTACT)) || (g_periscope_mode == VIEW_BRIDGE)))) {
-      copy_mfdb(&screen_mfdb,&back_screen,port_rects + 3);
-    }
-    if (view_count == 0) {
-      draw_view_background(gs);
-    }
-  }
-  view_count = 0;
-}
-
-/* Ghidra address 0x0002361a: draw_periscope_mask_upper_left */
-/* Black out the upper-left corner outside the circular periscope view */
-
-void draw_periscope_mask_upper_left()
-
-{
-  short list [4];
-  
-  vsl_color(vdi_handle,COLOR_BLACK);
-  vswr_mode(vdi_handle,MD_REPLACE);
-  list[0] = 0;
-  list[1] = 75;
-  list[2] = 94;
-  list[3] = 75;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 76;
-  list[2] = 74;
-  list[3] = 76;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 77;
-  list[2] = 63;
-  list[3] = 77;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 78;
-  list[2] = 56;
-  list[3] = 78;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 79;
-  list[2] = 51;
-  list[3] = 79;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 80;
-  list[2] = 46;
-  list[3] = 80;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 81;
-  list[2] = 43;
-  list[3] = 81;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 82;
-  list[2] = 40;
-  list[3] = 82;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 83;
-  list[2] = 37;
-  list[3] = 83;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 84;
-  list[2] = 34;
-  list[3] = 84;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 85;
-  list[2] = 32;
-  list[3] = 85;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 86;
-  list[2] = 30;
-  list[3] = 86;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 87;
-  list[2] = 28;
-  list[3] = 87;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 88;
-  list[2] = 27;
-  list[3] = 88;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 89;
-  list[2] = 26;
-  list[3] = 89;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 90;
-  list[2] = 24;
-  list[3] = 90;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 91;
-  list[2] = 23;
-  list[3] = 91;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 92;
-  list[2] = 21;
-  list[3] = 92;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 93;
-  list[2] = 20;
-  list[3] = 93;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 94;
-  list[2] = 19;
-  list[3] = 94;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 95;
-  list[2] = 18;
-  list[3] = 95;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 96;
-  list[2] = 17;
-  list[3] = 96;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 97;
-  list[2] = 16;
-  list[3] = 97;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 98;
-  list[2] = 15;
-  list[3] = 98;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 99;
-  list[2] = 14;
-  list[3] = 99;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 100;
-  list[2] = 14;
-  list[3] = 100;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 101;
-  list[2] = 13;
-  list[3] = 101;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 102;
-  list[2] = 13;
-  list[3] = 102;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 103;
-  list[2] = 13;
-  list[3] = 103;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 104;
-  list[2] = 13;
-  list[3] = 104;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 105;
-  list[2] = 13;
-  list[3] = 105;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 106;
-  list[2] = 13;
-  list[3] = 106;
-  v_pline(vdi_handle,2,list);
-  list[0] = 0;
-  list[1] = 107;
-  list[2] = 13;
-  list[3] = 107;
-  v_pline(vdi_handle,2,list);
 }
 

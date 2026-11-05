@@ -27,11 +27,21 @@ typedef char check_GameState[(sizeof(GameState) == 3658) ? 1 : -1];
  * left 3,740 free, and Special > History's malloc(3,786) returned NULL
  * (bus error at address 0 in show_text_page).
  *
- * 275,000 + 28,300 leaves the same 32,040 bytes free as the original. That
- * matters twice: for History's buffer, and because in both programs the
- * stack runs about 1,800 bytes past its 2,048 into the free top of the heap.
+ * The size is also chosen so that the program's memory ends where the
+ * original's does, at the same address on the same machine: the rebuild's
+ * code is smaller, so 287,636 bytes here end exactly where the original's
+ * 275,000 do. AES then loads GATORSC.RSC at the same address ($74472 under
+ * TOS 1.04 with 1 MB), and that matters: after OK, Settings > Ships walks
+ * past the end of its tree into the resource's own load address and reads
+ * its low word as an object number. At $74472 that is harmless; with 303,300
+ * the resource sat at $781A2, the number was negative, and OK crashed the
+ * rebuild (bus error reading $ffff0008).
+ *
+ * 287,636 leaves 16,376 bytes free after start-up (the original: 32,040).
+ * That covers History's buffer and the stack, which in both programs runs
+ * about 1,800 bytes past its 2,048 into the free top of the heap.
  */
-int _MNEED = 303300;
+int _MNEED = 287636;
 
 int port_count;
 UpdateRequest update_pending;

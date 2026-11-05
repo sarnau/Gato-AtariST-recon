@@ -2882,20 +2882,27 @@ int parse_number(char *s)
 void sub_settings_dialog(void)
 
 {
-  int exit_obj;
-  int selected_count;
-  int child;
-  int selected [40];
-  int last_obj;
-  int i;
-  OBJECT *box;
-  short exit_button;
-  OBJECT *tree;
-  short w;
-  short h;
-  short y;
+  /* Declared in the original's frame order (Lattice C allocates from -4(a6) down): x at -2(a6) ...
+     selected_count at -0xca(a6). The walk below collects up to 43 entries into selected[40], so
+     selected[40..42] overwrite last_obj, first_obj and i, which is what ends the walk in the
+     original. With another order the overflow hits other variables and the dialog stores other
+     settings. */
   short x;
-  
+  short y;
+  short h;
+  short w;
+  OBJECT *tree;
+  short exit_button;
+  OBJECT *box;
+  OBJECT *child_ob;
+  int i;
+  int first_obj;
+  int last_obj;
+  int selected [40];
+  int child;
+  int selected_count;
+  int exit_obj;
+
   selected_count = 0;
   rsrc_gaddr(R_TREE,10,&tree);
   form_center(tree,&x,&y,&w,&h);
@@ -2907,13 +2914,15 @@ void sub_settings_dialog(void)
   form_dial(FMD_FINISH,0,0,0,0,x,y,w,h);
   if ((exit_button != 1) && (exit_button == 2)) {
     i = tree->ob_head;
+    first_obj = i;
     last_obj = tree->ob_tail;
     box = tree + i;
     for (; i <= last_obj; i = i + 1) {
       child = box->ob_head;
       if (child != -1) {
         for (; child <= box->ob_tail; child = child + 1) {
-          if ((tree[child].ob_state & 1) != 0) {
+          child_ob = tree + child;
+          if ((child_ob->ob_state & 1) != 0) {
             selected[selected_count] = child;
             selected_count = selected_count + 1;
           }

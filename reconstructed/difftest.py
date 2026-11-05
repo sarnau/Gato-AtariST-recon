@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from hatari_check import HATARI, TOS, Hatari, find_game_state, find_text_base  # noqa: E402
+from hatari_check import HATARI, SCAN, TOS, Hatari, find_game_state, find_text_base  # noqa: E402
 
 OUT = ROOT / "reconstructed" / "lc304" / "difftest"
 SEED_ADDR = 0x0EB0           # TOS 1.04 XBIOS Random seed (_rseed)
@@ -41,6 +41,8 @@ SEED = 0x12345678
 BLOCKS = [("GameState", 3658), ("g_status", 52), ("g_condition", 40), ("g_sub_settings", 11),
           ("g_ship_settings", 17), ("g_name_used", 178), ("g_progress", 26)]
 TIMING = ["g_ship_dt", "g_dt", "g_last_tick", "g_dt_ticks"]
+# What the view window last drew: the periscope/bridge targets, sorted by distance.
+VIEW = [("view_distance", 40), ("view_bearing", 40), ("view_object", 40), ("view_count", 4)]
 
 
 def global_addresses() -> tuple[dict, dict]:
@@ -150,13 +152,19 @@ def run(label: str, start: Path, args) -> list[dict]:
         entry = tbase + b["game_tick"]
         (work / "regs.txt").write_text("r\n")
         h.cmd("debug b pc = $%x :trace :quiet :once :file regs.txt" % entry)
-        mark = len(h.log())
-        h.wait(400)
         a6 = None
-        for line in h.log()[mark:].splitlines():
-            m = re.search(r"A6 ([0-9A-F]{8})", line)
-            if m:
-                a6 = int(m.group(1), 16)
+        for attempt in range(2):
+            mark = len(h.log())
+            h.wait(400)
+            for line in h.log()[mark:].splitlines():
+                m = re.search(r"A6 ([0-9A-F]{8})", line)
+                if m:
+                    a6 = int(m.group(1), 16)
+            if a6 is not None or attempt:
+                break
+            h.click(267, 128, 120)            # a slow boot: the loadout dialog was not up yet for boot's click
+            h.park()
+            h.cmd("debug b pc = $%x :trace :quiet :once :file regs.txt" % entry)
         if a6 is None:
             h.shot("no-hit")
             h.wait(5)
@@ -181,6 +189,7 @@ def run(label: str, start: Path, args) -> list[dict]:
         (work / "start.txt").write_text("\n".join(commands) + "\n")
         dumps = [("GameState", gs, 3658)] + [(n, global_addr(label, tbase, n), s) for n, s in BLOCKS[1:]]
         dumps += [(n, global_addr(label, tbase, n), 4) for n in TIMING] + [("clock", clock, 4)]
+        dumps += [(n, global_addr(label, tbase, n), size) for n, size in VIEW]
         (work / "dump.txt").write_text("r\n" + "".join("m $%x-$%x\n" % (a, a + s) for _, a, s in dumps))
         mark = len(h.log())
         # At the instruction after game_tick's link: a fixed point before any ship slot runs (a second
@@ -212,6 +221,9 @@ def run(label: str, start: Path, args) -> list[dict]:
                 "w l $%x $%x" % (global_addr(label, tbase, "g_progress"), frozen["mission_clock"] & 0xFFFFFFFF),
                 "w l $%x $%x $%x" % (gs + 0x41C, frozen["radar_angle"] & 0xFFFFFFFF,
                                      frozen["radar_drawn"] & 0xFFFFFFFF),
+            ]
+            resync += ["w w $%x 0" % (gs + off) for off in ECHO_TIMERS]
+            resync += [
                 "m $%x-$%x" % (tick, tick + 18),
             ]
             (work / "resync.txt").write_text("\n".join(resync) + "\n")
@@ -229,6 +241,7 @@ def run(label: str, start: Path, args) -> list[dict]:
         h.cmd("debug b pc = $%x :trace :quiet :file dump.txt" % (tbase + b["game_tick"]))
         h.turbo(True)
         seen, stalled, alerts, retried = 0, 0, 0, False
+        answers = [a for a in (args.answers or "").split(",") if a]
         for _ in range(400):
             h.wait(250)
             count = h.log()[mark:].count("\n  D0 ")
@@ -241,7 +254,15 @@ def run(label: str, start: Path, args) -> list[dict]:
             if stalled >= 2:                  # an alert or report waits for the player: answer it
                 h.turbo(False)
                 h.shot("stall%d" % alerts)
-                if retried:                   # Return did not close it: the loadout dialog's OK
+                if answers:                   # --answers: this stall's answer, in order
+                    answer = answers.pop(0)
+                    if answer == "ret":
+                        h.type("\n")
+                        h.wait(30)
+                    else:
+                        h.click(*map(int, answer.split(":")), 60)
+                    retried = True            # so that the next default answer is Return
+                elif retried:                   # Return did not close it: the loadout dialog's OK
                     h.click(267, 128, 30)
                 else:                         # Return only: any other key would reach the game on a
                     h.type("\n")            # pass that differs between the two programs
@@ -264,7 +285,7 @@ def run(label: str, start: Path, args) -> list[dict]:
 def apply_edits(work: Path, args) -> None:
     """--set BLOCK+OFFSET:SIZE=VALUE (SIZE b, w or l) and --near N on the copied start blocks."""
     edits = scenario_edits(work, args) + list(args.set)
-    if args.near is not None:
+    if args.near is not None and args.scenario != "approach":
         gs = (work / "GameState.bin").read_bytes()
         ship = 0x5C8 + 242 * args.ship
         x, y = struct.unpack(">ii", gs[ship + 202:ship + 210])
@@ -370,10 +391,15 @@ def compare(a: list[dict], b: list[dict], limit: int) -> None:
 ACTION_RESULTS: dict = {}
 # Fields that keep changing while time is frozen (they count raw frames or radar ticks); left out of
 # the snapshot taken straight after an action, and reset to their start values by the resync.
-FREE_RUNNING = {"GameState": [(0x41C, 8)], "g_status": [(4, 4)], "g_progress": [(0, 4)],
+# The radar sweep also starts each ship's echo timer (ship slot +230) as it passes.
+ECHO_TIMERS = [0x5C8 + 242 * k + 230 for k in range(9)]
+FREE_RUNNING = {"GameState": [(0x41C, 8)] + [(off, 2) for off in ECHO_TIMERS], "g_status": [(4, 4)], "g_progress": [(0, 4)],
                 "g_ship_dt": [(0, 4)], "g_dt": [(0, 4)], "g_last_tick": [(0, 4)], "g_dt_ticks": [(0, 4)],
                 "clock": [(0, 4)]}
 CLOCK_DIAL = (8, 14, 116, 74)                 # x0, y0, x1, y1 in ST pixels: the dial showing real time
+# The mouse parked at (300, 120): whether its pointer is in screen memory depends on where the pass was
+PARKED_POINTER = (300, 120, 316, 136)
+MASKED = [CLOCK_DIAL, PARKED_POINTER]
 
 
 def frozen_values(work: Path) -> dict:
@@ -438,6 +464,7 @@ def act_reports(ctx):
     h, out = ctx["h"], []
     for name, x, y in REPORTS:
         h.menu(x, y)
+        h.park()                              # the pointer is still moving after the menu click
         h.wait(240)
         out.append(grab(ctx, "report-%s" % name))
         close_box(h, 3 if name in ("targetbook", "history") else 1)
@@ -475,7 +502,121 @@ def act_mines(ctx):
     return out
 
 
-ACTIONS = {"save": act_save, "load": act_load, "reports": act_reports, "radio": act_radio, "mines": act_mines}
+def shifted(h, key):
+    """Shift held round one key: the periscope's upper-case keys, and "<" (Shift+, on a US keyboard)."""
+    scan = {"<": 0x33}.get(key) or SCAN[key.lower()]
+    h.cmd("key 42 down")
+    h.wait(5)
+    h.cmd("key %d tap" % scan)
+    h.wait(5)
+    h.cmd("key 42 up")
+    h.wait(150)
+
+
+def periscope_key(ctx, key, up, direction):
+    """Shift+key until the periscope bytes (GameState+0x40E: up, direction) read as wanted: a key that arrives
+    while the view is being redrawn can be lost, in either program."""
+    h, gs = ctx["h"], ctx["gs"]
+    for _ in range(4):
+        shifted(h, key)
+        h.wait(300)                           # and let the view finish redrawing before a grab
+        if tuple(h.mem(gs + 0x40E, 2)) == (up, direction):
+            return
+    raise RuntimeError("%s: Shift+%s did not reach the game" % (ctx["label"], key))
+
+
+def act_periscope(ctx):
+    """Periscope screen, periscope lowered and raised, then a look in each direction; the lock-step runs with
+    it up, looking ahead."""
+    h, out = ctx["h"], []
+    h.type("p")
+    h.wait(400)
+    periscope_key(ctx, "K", 0, 0)             # lower (the start state has it up)
+    out.append(grab(ctx, "periscope-lowered"))
+    periscope_key(ctx, "K", 1, 0)             # and raise it again
+    out.append(grab(ctx, "periscope-ahead"))
+    for key, direction, name in (("L", 1, "starboard"), ("<", 2, "astern"), ("J", 3, "port")):
+        periscope_key(ctx, key, 1, direction)
+        out.append(grab(ctx, "periscope-%s" % name))
+    periscope_key(ctx, "I", 1, 0)
+    h.park()
+    h.wait(200)
+    return out
+
+
+def act_screens(ctx):
+    """Bridge view, periscope view, then the map screen with the sub and the tender plotted; the lock-step
+    runs on the map screen."""
+    h, out = ctx["h"], []
+    for key, name in (("c", "bridge"), ("p", "periscope"), ("m", "map")):
+        h.type(key)
+        h.wait(200)
+        out.append(grab(ctx, "screen-%s" % name))
+    for key in "gs":                          # plot the sub, then the tender
+        h.type(key)
+        h.wait(120)
+    out.append(grab(ctx, "screen-map-plotted"))
+    h.park()
+    return out
+
+
+SETTINGS_X = 290
+SUB_DIALOG = [(495, 45), (495, 61), (495, 77), (335, 93), (495, 109), (495, 125), (495, 141), (335, 157)]
+SHIP_DIALOG = [(463, 45), (463, 61), (375, 93), (232, 109), (480, 125), (480, 157)]
+
+
+def act_settings(ctx):
+    """Settings: Level 7, Night time, Sound off, every Submarine Settings row changed, and Ship Settings
+    with cruise speed 24, fast turns, other battle speeds, freighters and tankers aggressive."""
+    h, out = ctx["h"], []
+    h.menu(SETTINGS_X, 15)                    # Level
+    h.wait(150)
+    h.click(316, 112, 60)                     # 7
+    out.append(grab(ctx, "settings-level"))
+    h.click(276, 128, 120)                    # OK
+    h.park()
+    status = global_addr(ctx["label"], ctx["tbase"], "g_status")
+    for item, offset, name in ((47, 0x1E, "Night time"), (23, 0x1D, "Sound")):
+        before = h.mem(status + offset, 1)
+        for _ in range(4):                    # a menu click can fall between two polls of the game loop
+            h.menu(SETTINGS_X, item)
+            h.wait(150)
+            h.park()
+            if h.mem(status + offset, 1) != before:
+                break
+        else:
+            raise RuntimeError("%s: Settings > %s did not take" % (ctx["label"], name))
+    for title, y, clicks in (("submarine", 63, SUB_DIALOG), ("ships", 71, SHIP_DIALOG)):
+        h.menu(SETTINGS_X, y)
+        h.wait(200)
+        for x, cy in clicks:
+            h.click(x, cy, 90)
+        out.append(grab(ctx, "settings-%s" % title))
+        h.click(272, 180, 120)                # OK
+    h.park()
+    out.append(grab(ctx, "settings-night"))
+    return out
+
+
+def act_rapid(ctx):
+    """Special > Rapid Sub (run with --time-scale 10). The item sets the time scale to 11 - scale at once (11,
+    since it is 0 while frozen); a one-shot breakpoint at the next pass's game_tick puts it back to 0 before
+    anything moves, until the resync sets 10."""
+    h, work = ctx["h"], ctx["work"]
+    scale = global_addr(ctx["label"], ctx["tbase"], "g_status") + 0x21
+    (work / "refreeze.txt").write_text("w b $%x 0\n" % scale)
+    h.cmd("debug b pc = $%x && ($%x).b = 11 :trace :quiet :once :file refreeze.txt"
+          % (ctx["tbase"] + BUILDS[ctx["label"]]["game_tick"] + 4, scale))
+    h.menu(448, 15)
+    h.park()
+    h.wait(100)
+    if h.mem(scale - 0x21 + 0x1C, 1)[0] != 1 or h.mem(scale, 1)[0] != 0:
+        raise RuntimeError("%s: Rapid Sub not set, or not frozen again: %s" % (ctx["label"], h.mem(scale - 0x21 + 0x1C, 6).hex()))
+    return [grab(ctx, "rapid-sub")]
+
+
+ACTIONS = {"save": act_save, "load": act_load, "reports": act_reports, "radio": act_radio, "mines": act_mines,
+           "periscope": act_periscope, "screens": act_screens, "settings": act_settings, "rapid": act_rapid}
 
 
 def place(edits: list, x: int, y: int, heading: int, depth: int) -> None:
@@ -530,13 +671,61 @@ def scenario_edits(work: Path, args) -> list:
         print("minefield: sub at (%d, %d), %d ahead of ship %d" % (x, y, d, k))
         place(edits, x, y, 0, 4000)
         edits += ["GameState+0x4A6:b=1", "GameState+0x410:b=0", "GameState+0x413:b=0"]
+    elif args.scenario == "approach":             # 30 ft, every ship out of earshot, heading for the nearest
+        import math
+        sys.path.insert(0, str(ROOT / "tools"))
+        from hatari_play import Terrain       # noqa: E402
+        t = Terrain()
+        ships = [struct.unpack(">ii", gs[0x5C8 + 242 * k + 202:0x5C8 + 242 * k + 210])
+                 for k in range(1, 9) if 0 < gs[0x5C8 + 242 * k + 31] < 128]
+        best, low = None, args.near or 26000      # out of earshot at level 0; further for higher levels
+        for x in range(10000, 250000, 2500):
+            for y in range(10000, 200000, 2500):
+                near = min(ships, key=lambda p: math.hypot(p[0] - x, p[1] - y))
+                d = math.hypot(near[0] - x, near[1] - y)
+                if low <= d <= low + 6000 and all(t.kind(x + dx, y + dy) == "water"
+                                               for dx in (-3000, 0, 3000) for dy in (-3000, 0, 3000)):
+                    if best is None or d < best[0]:
+                        best = (d, x, y, near)
+        if not best:
+            raise SystemExit("approach: no spot found")
+        d, x, y, (sx, sy) = best
+        heading = int(math.degrees(math.atan2(sx - x, y - sy)) * 100) % 36000   # map Y grows southwards
+        print("approach: sub at (%d, %d), %d from the nearest ship, heading %d" % (x, y, d, heading))
+        place(edits, x, y, heading, 3000)
+        edits += ["GameState+0x413:b=0"]
+    elif args.scenario == "charges":              # a destroyer about to pass over a quiet sub it knows about
+        x, y = 120000, 160000                     # quadrant 3, open water
+        ship = 0x5C8 + 242 * args.ship
+        place(edits, x, y, 0, 4500 + 1300)        # 13 ft below the last known depth
+        edits += ["GameState+0x4A6:b=1", "GameState+0x410:b=0", "GameState+0x413:b=0", "GameState+0x3CA:l=0",
+                  "GameState+%#x:b=1" % (ship + 232), "GameState+%#x:b=40" % (ship + 31),
+                  "GameState+%#x:l=%d" % (ship + 202, x + 3000), "GameState+%#x:l=%d" % (ship + 206, y),
+                  "GameState+%#x:w=%d" % (ship + 222, (x + 3000) // 10), "GameState+%#x:w=%d" % (ship + 224, y // 10),
+                  "GameState+%#x:l=27000" % (ship + 218),
+                  "g_status+0x4:l=18000", "g_status+0x8:l=0", "g_status+0xC:l=%d" % (x // 10),
+                  "g_status+0x10:l=%d" % (y // 10), "g_status+0x14:l=4500"]
+    elif args.scenario == "oxygen":               # 50 ft, power off, almost out of oxygen
+        x, y = struct.unpack(">ii", gs[0x476:0x47E])
+        place(edits, x, y, s32(gs[0x3F0:0x3F4]), 5000)
+        edits += ["GameState+0x4A6:b=1", "GameState+0x410:b=0", "GameState+0x413:b=0", "GameState+0x466:l=1501"]
+    elif args.scenario == "timeout":              # 300 frames before the mission's time limit
+        hours = gs[0x5BC + 5]
+        if hours < 15:
+            raise SystemExit("timeout: the start mission has no time limit")
+        edits += ["g_progress+0:l=%d" % (hours * 3600 - 300)]
+    elif args.scenario == "land":                 # surfaced on the diesels, heading west onto the target island
+        sys.path.insert(0, str(ROOT / "tools"))
+        from hatari_play import Terrain, find_spot   # noqa: E402
+        x, y, heading = find_spot(Terrain(), gs[0x4BC + 0x104], "land")
+        place(edits, x, y, heading, 0)
+        edits += ["GameState+0x4A6:b=2", "GameState+0x410:b=4", "GameState+0x413:b=0"]
     return edits
 
 
 def screen_diff(a: bytes, b: bytes) -> tuple[int, tuple | None]:
-    """Differing pixels outside the clock dial, and their bounding box in ST pixels."""
+    """Differing pixels outside the clock dial and the parked pointer, and their bounding box in ST pixels."""
     n, box = 0, None
-    x0c, y0c, x1c, y1c = CLOCK_DIAL
     for off in range(0, min(len(a), len(b)), 4):
         if a[off:off + 4] == b[off:off + 4]:
             continue
@@ -545,7 +734,7 @@ def screen_diff(a: bytes, b: bytes) -> tuple[int, tuple | None]:
             x = word * 16 + bit
             pa = ((a[off] << 8 | a[off + 1]) >> (15 - bit) & 1) | (((a[off + 2] << 8 | a[off + 3]) >> (15 - bit) & 1) << 1)
             pb = ((b[off] << 8 | b[off + 1]) >> (15 - bit) & 1) | (((b[off + 2] << 8 | b[off + 3]) >> (15 - bit) & 1) << 1)
-            if pa != pb and not (x0c <= x <= x1c and y0c <= y <= y1c):
+            if pa != pb and not any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in MASKED):
                 n += 1
                 box = (min(box[0], x), min(box[1], y), max(box[2], x), max(box[3], y)) if box else (x, y, x, y)
     return n, box
@@ -596,9 +785,12 @@ def main() -> None:
     p.add_argument("--start", default="start", help="name of the start-state directory")
     p.add_argument("--set", action="append", default=[], metavar="BLOCK+OFF:SIZE=VALUE",
                    help="edit the start state, e.g. g_status+0x22:b=9 (level 9)")
-    p.add_argument("--near", type=int, help="put the sub this far east of a ship (map units)")
+    p.add_argument("--near", type=int, help="put the sub this far east of a ship (map units); with --scenario "
+                                           "approach, the least distance to any ship (default 26000)")
     p.add_argument("--action", choices=sorted(ACTIONS), help="UI steps run with time frozen, then lock-step")
-    p.add_argument("--scenario", choices=["rescue", "complete", "resupply", "minefield"])
+    p.add_argument("--scenario", choices=["rescue", "complete", "resupply", "minefield", "approach", "charges",
+                                          "oxygen", "timeout", "land"])
+    p.add_argument("--answers", help="how to answer stalls, in order: ret or X:Y (a click), comma-separated")
     p.add_argument("--time-scale", type=int, help="after an action: 1, or 10 for Rapid Sub (default: start's)")
     p.add_argument("--max-alerts", type=int, default=20)
     p.add_argument("--ship", type=int, default=1, help="ship slot for --near")
