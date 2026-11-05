@@ -22,6 +22,7 @@ is reported by block and offset.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import struct
@@ -251,6 +252,12 @@ def run(label: str, start: Path, args) -> list[dict]:
             (work / "resync.txt").write_text("\n".join(resync) + "\n")
             mark = len(h.log())
             h.cmd("debug b pc = $%x :trace :quiet :once :file resync.txt" % (tbase + b["game_tick"] + 4))
+            if os.environ.get("TRACE_TICKS"):
+                # Diagnosis: log the stack at every TickCount call of the first ~3 passes after the resync
+                # (the return address shows the caller), to find where the two programs' passes part.
+                (work / "ticks.txt").write_text("m a7\n")
+                h.cmd("debug b pc = $%x && ($%x).l > $%x && ($%x).l < $%x :trace :file ticks.txt"
+                      % (tick, clock, clock1 - 1, clock, clock1 + 130))
             h.wait(2)
             for _ in range(50):
                 segment = h.log()[mark:]
@@ -644,13 +651,16 @@ def act_settings(ctx):
 
 def act_rapid(ctx):
     """Special > Rapid Sub (run with --time-scale 10). The item sets the time scale to 11 - scale at once (11,
-    since it is 0 while frozen); a one-shot breakpoint at the next pass's game_tick puts it back to 0 before
-    anything moves, until the resync sets 10."""
+    since it is 0 while frozen); a one-shot breakpoint on that write puts it back to 0 at the next instruction,
+    until the resync sets 10.
+
+    The breakpoint must not wait for a fixed point in the pass: the menu is handled by whichever of the many
+    handle_event calls in a pass sees the click, and every sub_update left in that pass would move the sub
+    at scale 11, so by a different amount in each run."""
     h, work = ctx["h"], ctx["work"]
     scale = global_addr(ctx["label"], ctx["tbase"], "g_status") + 0x21
     (work / "refreeze.txt").write_text("w b $%x 0\n" % scale)
-    h.cmd("debug b pc = $%x && ($%x).b = 11 :trace :quiet :once :file refreeze.txt"
-          % (ctx["tbase"] + BUILDS[ctx["label"]]["game_tick"] + 4, scale))
+    h.cmd("debug b ($%x).b = 11 :trace :quiet :once :file refreeze.txt" % scale)
     h.menu(448, 15)
     h.park()
     h.wait(100)

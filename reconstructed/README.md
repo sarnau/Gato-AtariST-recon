@@ -194,8 +194,8 @@ so Ctrl is held down for 200 frames.
 since the mission clock adds the ticks since the last pass: a large jump
 expires the mission at once.
 
-Results on 5 November 2026, with the `_MNEED` fix below. Every case but
-`--action rapid` matched byte for byte (see the note after the table):
+Results on 5 November 2026, with the `_MNEED` fix below. Every case matched
+byte for byte:
 
 | Case | What ran | Passes | Result |
 |---|---|---:|---|
@@ -215,7 +215,7 @@ Results on 5 November 2026, with the `_MNEED` fix below. Every case but
 | `--action periscope` | approaching a ship 26,000 units off: periscope lowered, raised, turned starboard, astern, port, ahead; sorted target list | 504 | identical, 6 screens too |
 | `--action screens` | control room, periscope, map; grid and ship plots on the map | 406 | identical, 5 screens too |
 | `--action settings` | Settings › Level 7, Night, Sound off, Submarine and Ships dialogs with options changed | 604 | identical, 5 screens too |
-| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 703 | identical in 2 of 6 runs; flaky, see below |
+| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 703 | identical, 2 screens too |
 | `--scenario charges`, level 0 | a destroyer 3,000 units off attacks with depth charges; sub lost, new game | 405 | identical |
 | `--scenario charges`, level 5 | the same at level 5 | 403 | identical |
 | `--scenario charges`, level 9 | the same at level 9; the sub survives | 407 | identical |
@@ -230,19 +230,19 @@ Results on 5 November 2026, with the `_MNEED` fix below. Every case but
 Both programs call `TickCount` the same number of times per pass (42 in the
 cruise), so they also take the same paths through the time-dependent code.
 
-`--action rapid` is flaky; one run in three matches. Its snapshot and screens
-at the resync are always identical, so the difference is in state the harness
-does not dump. Most failing runs show the same pattern:
-- the original makes 42 `TickCount` calls in the first pass after the resync,
-  and 39 from then on;
-- the rebuild sometimes makes 39 calls from the first pass on.
+`--action rapid` used to match in only one run in three. The cause was the
+harness, not the rebuild:
+- Rapid Sub sets the time scale at once, and the harness froze time again only
+  at the start of the next pass.
+- In the meantime, the rest of that pass moved the sub at scale 11.
+- How much of the pass was left depended on which of the pass's many
+  `handle_event` calls saw the click, so the two programs reached the resync
+  with the sub in slightly different places.
 
-The calls that go missing are likely an event left pending from the menu
-command (a mouse-down, key or update event, each of which calls `TickCount`).
-A frozen pass takes over 100 frames, and the rebuild runs faster, so it can
-handle that event before the resync instead of after it. Waiting 600 frames
-instead of 100 before the resync did not help. The build of the previous
-commit fails the same way, so this is not caused by the latest source changes.
+`act_rapid` now freezes time again on the instruction after the write, with a
+breakpoint on the time scale itself. `TRACE_TICKS=1` found this: it logs the
+caller of every `TickCount` in the first passes after the resync, so it shows
+where two passes part.
 
 The faults this found were all about memory layout, not the recovered logic:
 - With the original's `_MNEED`, Special › History crashed the rebuild.

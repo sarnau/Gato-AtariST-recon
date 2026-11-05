@@ -183,21 +183,17 @@ sub x,y (115001, 125000) -> (166056, 101573); heading 6482 -> 6482; battery 9963
 IDENTICAL: all 604 passes match byte for byte
 clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
 ### --action rapid --time-scale 10 --passes 700 --max-alerts 10
-  GameState       +0x41f..0x41f original 0d rebuilt 0a
-  GameState       +0x423..0x423 original 0d rebuilt 0a
-  GameState       +0x428..0x429 original e232 rebuilt e67e
-  GameState       +0x42c..0x42d original e426 rebuilt e67e
-  GameState       +0x478..0x479 original 65dc rebuilt 6661
-  GameState       +0x47c..0x47d original b730 rebuilt b476
-  g_status        +0x007..0x007 original c7 rebuilt ca
-  g_progress      +0x003..0x003 original 8e rebuilt 8b
-  g_last_tick     +0x003..0x003 original 61 rebuilt 5e
-  clock           +0x003..0x003 original 7b rebuilt 78
-  view_distance   +0x003..0x003 original 55 rebuilt 16
-  view_bearing    +0x003..0x003 original 1c rebuilt 17
-bytes that changed during the run (original): {'GameState': 118, 'g_status': 8, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 1, 'view_object': 1}
-sub x,y (91502, 113612) -> (92356, 117809); heading 281 -> 32963; battery 991410 -> -90; ship 1 x,y (152076, 107446) -> (154143, 136937)
-clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114193), (1114235, 1114232), (1114274, 1114271), (1114313, 1114310)]
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen rapid-sub              identical
+  screen at-resync              identical
+action rapid: IDENTICAL snapshot, files and screens
+passes dumped: original 703, rebuilt 704
+bytes that changed during the run (original): {'GameState': 118, 'g_status': 8, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113771) -> (107581, 113112); heading 162 -> 17475; battery 993335 -> -3665; ship 1 x,y (151265, 107953) -> (183031, 125847)
+IDENTICAL: all 703 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114235, 1114235), (1114274, 1114274), (1114313, 1114313)]
 ### --scenario charges --set g_status+0x22:b=0 --answers 271:112,267:128 --passes 400 --max-alerts 8
 original: answered 2 stalls
 rebuilt: answered 2 stalls
