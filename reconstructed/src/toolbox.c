@@ -36,6 +36,7 @@ void init_toolbox(void)
   int rez;
   int j;
   int i;
+  Rect r;
   
   appl_init();
   rez = graf_handle(&gl_wchar,&gl_hchar,&gl_wbox,&gl_hbox);
@@ -48,8 +49,9 @@ void init_toolbox(void)
   qd = malloc(sizeof(QDGlobals));
   screen_port = malloc(sizeof(GrafPort));
   qd->thePort = screen_port;
-  SetRect(&screen_port->portRect,0,0,640,200);
-  SetRect(&screen_port->clipRect,0,0,640,200);
+  SetRect(&r,0,0,640,200);
+  screen_port->portRect = r;
+  screen_port->clipRect = r;
   rez = xbios(Getrez);
   if (rez == 2) {
     screen_mfdb.fd_w = 640;
@@ -1213,7 +1215,9 @@ void track_menu_bar(EventRecord *ev)
   short mstate;
   short my;
   short mx;
+  MenuId last_hit;
   
+  last_hit = MENU_NONE;
   GetPort(&port);
   SetPort(screen_port);
   vsf_color(vdi_handle,COLOR_WHITE);
@@ -1228,9 +1232,15 @@ void track_menu_bar(EventRecord *ev)
       pt.h = mx;
       pt.v = my;
       hit = PtInRect(&pt,&menus[i].titleRect);
-      if (hit && (i != MENU_NONE)) {
+      if (hit && (i != last_hit)) {
+        /* last_hit is MENU_NONE again after every pull_down_menu, so this never runs */
+        if (last_hit != MENU_NONE) {
+          InvertRect(&menus[last_hit].titleRect);
+        }
         InvertRect(&menus[i].titleRect);
+        last_hit = i;
         pull_down_menu(i,ev);
+        last_hit = MENU_NONE;
         local_14 = 0;
         graf_mkstate(&mx,&my,&mstate,&kstate);
       }
@@ -1250,8 +1260,7 @@ void pull_down_menu(MenuId menu,EventRecord *ev)
   int hilite_item;
   short kstate;
   short mstate;
-  short my;
-  short mx;
+  Point pt;                      /* the mouse, as graf_mkstate leaves it */
   int item;
   int y;
   int x;
@@ -1298,13 +1307,10 @@ void pull_down_menu(MenuId menu,EventRecord *ev)
     y = y + 8;
   }
   vst_effects(vdi_handle,TXT_NORMAL);
-  graf_mkstate(&mx,&my,&mstate,&kstate);
-  while ((!chosen) &&
-         (((left <= mx) && (mx <= right) && (11 <= my) && (my <= bottom)) ||
-          ((menus[menu].titleRect.left <= mx) && (mx <= menus[menu].titleRect.right) &&
-           (menus[menu].titleRect.top <= my) && (my <= menus[menu].titleRect.bottom)))) {
-    item = (my + -11) / 8;
-    if (((item != hilite_item) && (11 < my)) && (my < bottom + -1)) {
+  graf_mkstate(&pt.h,&pt.v,&mstate,&kstate);
+  while ((PtInRect(&pt,&r) || PtInRect(&pt,&menus[menu].titleRect)) && !chosen) {
+    item = (pt.v + -11) / 8;
+    if (((item != hilite_item) && (11 < pt.v)) && (pt.v < bottom + -1)) {
       if (hilite_item != -1) {
         InvertRect(&r2);
       }
@@ -1322,8 +1328,8 @@ void pull_down_menu(MenuId menu,EventRecord *ev)
         hilite_item = -1;
       }
     }
-    graf_mkstate(&mx,&my,&mstate,&kstate);
-    if ((mstate == 1) && (11 < my)) {
+    graf_mkstate(&pt.h,&pt.v,&mstate,&kstate);
+    if ((mstate == 1) && (11 < pt.v)) {
       ev->what = mouseDown;
       (ev->where).h = menu;
       (ev->where).v = hilite_item + 1;

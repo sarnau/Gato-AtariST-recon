@@ -1,7 +1,12 @@
 #!/bin/sh
 # Every scenario and action of difftest.py, one after the other.
 cd "$(dirname "$0")/../.."
-run() { echo "### $*"; python3 difftest.py --reuse-start "$@" 2>&1 | grep -v '^  [DA][0-7] ' | tail -14; }
+# COVERAGE=1 also records which of the rebuild's functions each case ran (coverage_report.py adds them up).
+run() {
+    echo "### $*"
+    set -- "$@" ${COVERAGE:+--coverage "$(echo "$*" | tr -cs 'A-Za-z0-9' '_' | sed 's/^_*//;s/_*$//')"}
+    python3 difftest.py --reuse-start "$@" 2>&1 | grep -v '^  [DA][0-7] ' | grep -v '^coverage:' | tail -15
+}
 run --passes 400
 run --passes 400 --near 15000 --max-alerts 3 --set g_status+0x22:b=5 --set g_status+0x4:l=18000
 run --passes 400 --near 15000 --max-alerts 6 --set g_status+0x22:b=5 --set g_status+0x4:l=18000 --set GameState+0x3A4:l=9000
@@ -25,3 +30,7 @@ run --scenario charges --set g_status+0x22:b=9 --answers 271:112,267:128 --passe
 run --scenario oxygen --answers ret,271:112,267:128 --passes 300 --max-alerts 8
 run --scenario timeout --passes 300 --max-alerts 8
 run --scenario land --answers ret,ret,271:112,267:128 --passes 600 --max-alerts 8
+run --action panel --passes 200 --max-alerts 6
+run --action ctrlkeys --passes 150 --max-alerts 4
+run --action mission --passes 300 --max-alerts 6
+run --action mission --set g_status+0x22:b=8 --passes 300 --max-alerts 6

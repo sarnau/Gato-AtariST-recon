@@ -77,7 +77,18 @@ def global_addr(label: str, tbase: int, name: str) -> int:
     return tbase + MAP[name.upper()]
 
 
-def boot(label: str, work: Path) -> tuple[Hatari, int]:
+# Where TOS 1.04 with 1 MB loads the rebuild's text (checked after boot): the coverage breakpoints go
+# in before the program is loaded, so that start-up counts too.
+REBUILT_TEXT = 0x12596
+
+
+def coverage_points() -> dict[int, str]:
+    """Text offset -> name of every game function in the rebuild, from lc304/GATO.MAP."""
+    from funcpairs import rebuilt_functions
+    return {off: name for name, (off, _) in rebuilt_functions().items()}
+
+
+def boot(label: str, work: Path, coverage: bool = False) -> tuple[Hatari, int]:
     if work.exists():
         shutil.rmtree(work)
     game_dir = work / "C" / "GATO"
@@ -89,9 +100,19 @@ def boot(label: str, work: Path) -> tuple[Hatari, int]:
         shutil.copy2(ROOT / "reconstructed" / "lc304" / "GATO.PRG", game_dir / "GATO.PRG")
     (work / "empty.cfg").write_text("")
     h = Hatari(str(work), HATARI, TOS, extra=Hatari.FAST)
+    if coverage:
+        # One one-shot breakpoint per function entry, also checking the entry's first word so that
+        # nothing at that address before the program is loaded counts. Whatever is left at the end never ran.
+        prg = (ROOT / "reconstructed" / "lc304" / "GATO.PRG").read_bytes()
+        for off in sorted(coverage_points()):
+            word = struct.unpack_from(">H", prg, 0x1C + off)[0]
+            h.cmd("debug b pc = $%x && ($%x).w = $%x :trace :quiet :once"
+                  % (REBUILT_TEXT + off, REBUILT_TEXT + off, word))
     h.wait(200)
     h.fast(1300)
     tbase = find_text_base(h)
+    if coverage and tbase != REBUILT_TEXT:
+        raise RuntimeError("coverage: text at $%x, not $%x" % (tbase, REBUILT_TEXT))
     h.type("0603\n")
     h.wait(30)
     h.type("y")
@@ -135,7 +156,8 @@ def make_start_state(args) -> Path:
 
 def run(label: str, start: Path, args) -> list[dict]:
     work = OUT / label
-    h, tbase = boot(label, work)
+    coverage = bool(args.coverage) and label == "rebuilt"
+    h, tbase = boot(label, work, coverage)
     b = BUILDS[label]
     try:
         gs = find_game_state(h)
@@ -275,11 +297,26 @@ def run(label: str, start: Path, args) -> list[dict]:
                 if alerts > args.max_alerts:
                     break
         print("%s: answered %d stalls" % (label, alerts))
+        if coverage:
+            write_coverage(h, tbase, args.coverage)
         h.cmd("debug bc all")
         log = h.log()[mark:]
     finally:
         h.quit()
     return parse(log, tick, dumps, label)
+
+
+def write_coverage(h: Hatari, tbase: int, name: str) -> None:
+    """The functions whose one-shot breakpoint has gone ran: one name a line, in coverage/NAME.txt."""
+    _, lines = h.cmd("debug b")
+    if not lines:                             # the listing went to the log instead of the reply
+        lines = h.log().splitlines()[-400:]
+    armed = {int(m.group(1), 16) for line in lines for m in [re.search(r"pc = \$([0-9a-f]+) && ", line, re.I)] if m}
+    points = coverage_points()
+    ran = sorted(name_ for off, name_ in points.items() if tbase + off not in armed)
+    (OUT / "coverage").mkdir(exist_ok=True)
+    (OUT / "coverage" / ("%s.txt" % name)).write_text("".join(n + "\n" for n in ran))
+    print("coverage: %d of %d functions ran" % (len(ran), len(points)))
 
 
 def apply_edits(work: Path, args) -> None:
@@ -399,7 +436,10 @@ FREE_RUNNING = {"GameState": [(0x41C, 8)] + [(off, 2) for off in ECHO_TIMERS], "
 CLOCK_DIAL = (8, 14, 116, 74)                 # x0, y0, x1, y1 in ST pixels: the dial showing real time
 # The mouse parked at (300, 120): whether its pointer is in screen memory depends on where the pass was
 PARKED_POINTER = (300, 120, 316, 136)
-MASKED = [CLOCK_DIAL, PARKED_POINTER]
+# The radar scope: an echo fades on its timer (ECHO_TIMERS), which counts raw frames, so during an action
+# an echo pixel can be on in one program and off in the other. The timers are compared after the resync.
+RADAR_SCOPE = (248, 11, 385, 74)
+MASKED = [CLOCK_DIAL, PARKED_POINTER, RADAR_SCOPE]
 
 
 def frozen_values(work: Path) -> dict:
@@ -409,8 +449,13 @@ def frozen_values(work: Path) -> dict:
 
 
 def grab(ctx, name: str) -> Path:
-    """Raw screen memory (ST medium: 640x200, 2 planes, 160 bytes a line)."""
+    """Raw screen memory (ST medium: 640x200, 2 planes, 160 bytes a line).
+
+    The pointer is parked (in the masked area) first: left where the last click was, whether it is in
+    screen memory depends on when the game last hid and showed it, which differs between the programs."""
     h, work = ctx["h"], ctx["work"]
+    h.park()
+    h.wait(20)
     base = (h.mem(0xFF8201, 1)[0] << 16) | (h.mem(0xFF8203, 1)[0] << 8)
     h.cmd("debug savebin %s.scr $%x 32000" % (name, base))
     h.shot(name)
@@ -464,7 +509,6 @@ def act_reports(ctx):
     h, out = ctx["h"], []
     for name, x, y in REPORTS:
         h.menu(x, y)
-        h.park()                              # the pointer is still moving after the menu click
         h.wait(240)
         out.append(grab(ctx, "report-%s" % name))
         close_box(h, 3 if name in ("targetbook", "history") else 1)
@@ -615,8 +659,148 @@ def act_rapid(ctx):
     return [grab(ctx, "rapid-sub")]
 
 
+def click_until(ctx, x, y, offset, want, what):
+    """Click until GameState+offset reads want: a click during a redraw can be lost, in either program."""
+    h, gs = ctx["h"], ctx["gs"]
+    for _ in range(4):
+        h.click(x, y, 150)
+        if h.mem(gs + offset, 1)[0] == want & 0xFF:
+            return
+    raise RuntimeError("%s: the click on %s did not reach the game" % (ctx["label"], what))
+
+
+def act_panel(ctx):
+    """The control panel by mouse: dive planes and rudder, throttle, power, doors, two tubes fired.
+
+    Panel coordinates are panel_zones and the button rectangles (panel-local, the panel starts at y 140).
+    Throttle GameState+0x410, planes +0x412, rudder +0x413, doors +0x1D0/+0x1D1, power +0x4A6."""
+    h, gs = ctx["h"], ctx["gs"]
+    click_until(ctx, 498, 156, 0x412, -1, "planes up")
+    click_until(ctx, 470, 171, 0x413, -1, "rudder left")
+    click_until(ctx, 498, 171, 0x413, 0, "helm centre")
+    click_until(ctx, 528, 171, 0x413, 1, "rudder right")
+    click_until(ctx, 498, 185, 0x412, 1, "planes down")
+    click_until(ctx, 436, 172, 0x410, 1, "throttle notch 1")
+    click_until(ctx, 436, 154, 0x410, 4, "throttle notch 4")
+    out = [grab(ctx, "panel-helm")]
+    click_until(ctx, 570, 184, 0x4A6, 1, "power off")
+    click_until(ctx, 570, 190, 0x4A6, 2, "diesel")
+    out.append(grab(ctx, "panel-diesel"))
+    click_until(ctx, 570, 175, 0x4A6, 0, "battery")
+    click_until(ctx, 310, 188, 0x1D1, 1, "bow doors")
+    click_until(ctx, 310, 170, 0x1D0, 1, "stern doors")
+    torpedoes = struct.unpack(">i", h.mem(gs + 0x1D2, 4))[0]
+    click_until(ctx, 340, 183, 0x1D5, torpedoes - 1, "tube 1")
+    click_until(ctx, 340, 165, 0x1D5, torpedoes - 2, "tube 7")
+    out.append(grab(ctx, "panel-fired"))
+    return out
+
+
+CTRL = 0x1D
+
+
+def ctrl_key(h, key):
+    """Ctrl+key. The game reads the modifiers when it gets to the event, which can be a whole pass (over 100
+    frames) after the key: Ctrl stays down until then."""
+    h.cmd("key %d down" % CTRL)
+    h.wait(5)
+    h.cmd("key %d tap" % SCAN[key])
+    h.wait(200)
+    h.cmd("key %d up" % CTRL)
+    h.wait(30)
+
+
+def act_ctrlkeys(ctx):
+    """Ctrl+S twice (sound off, on), Ctrl+E and Ctrl+R (reports), Ctrl+L (the Level dialog, OK)."""
+    h = ctx["h"]
+    sound = global_addr(ctx["label"], ctx["tbase"], "g_status") + 0x1D
+    for want in (0, 1):
+        for _ in range(4):
+            ctrl_key(h, "s")
+            if h.mem(sound, 1)[0] == want:
+                break
+        else:
+            raise RuntimeError("%s: Ctrl+S did not reach the game" % ctx["label"])
+    out = []
+    base = (h.mem(0xFF8201, 1)[0] << 16) | (h.mem(0xFF8203, 1)[0] << 8)
+    line = base + 100 * 160                   # a screen line through the report's box
+    for key, name in (("e", "exec"), ("r", "radar")):
+        h.wait(150)
+        before = h.mem(line, 160)
+        for _ in range(4):
+            ctrl_key(h, key)
+            h.wait(240)
+            if h.mem(line, 160) != before:
+                break
+        else:
+            raise RuntimeError("%s: Ctrl+%s did not open its report" % (ctx["label"], key.upper()))
+        out.append(grab(ctx, "ctrl-%s" % name))
+        close_box(h)
+    ctrl_key(h, "l")
+    h.wait(120)
+    out.append(grab(ctx, "ctrl-level"))
+    h.click(276, 128, 120)                    # OK
+    h.park()
+    return out
+
+
+def menu_with_clock(ctx, title_x, item_y, clock_value):
+    """A menu command, with TickCount's clock and the XBIOS seed set while the menu is down (the game waits
+    in the menu): New Mission picks its mission from TickCount and its ships with Random, and the two
+    programs reach the menu with different clocks, after different numbers of frozen passes."""
+    h, b = ctx["h"], BUILDS[ctx["label"]]
+    clock = ctx["tbase"] + b["tickcount"] + 14
+    h.cmd("mouse abs %d 5" % title_x)
+    h.wait(150)
+    h.cmd("mouse rel 5 %d" % (item_y // 2))
+    h.wait(10)
+    h.cmd("mouse rel 0 %d" % (item_y - 5 - item_y // 2))
+    h.wait(30)
+    h.cmd("debug w l $%x $%x" % (clock, clock_value))
+    h.cmd("debug w l $%x $%x" % (SEED_ADDR, SEED))
+    h.cmd("button left click")
+
+
+def act_mission(ctx):
+    """Mission > New Mission (mission 1, a 45-hour mine mission), its orders and loadout; View Current;
+    Reports > TimeLeft; Extra Missions; Desk > About; File > Quit, cancelled."""
+    h, gs = ctx["h"], ctx["gs"]
+    # A little ahead of where the frozen passes have taken the clock (mission_clock adds the ticks since the
+    # last pass, so a big jump would expire the mission), and 98309 % 15 == 14: mission 2 at the second call.
+    menu_with_clock(ctx, 370, 15, 98309)
+    h.fast(6000)                              # the orders in Morse
+    h.type(" ")
+    h.wait(200)
+    out = [grab(ctx, "mission-new")]
+    h.menu(370, 23)                           # Mission > View Current
+    h.fast(3000)
+    h.type(" ")
+    h.wait(200)
+    h.menu(200, 39)                           # Reports > TimeLeft
+    h.wait(240)
+    out.append(grab(ctx, "mission-timeleft"))
+    close_box(h)
+    h.menu(370, 39)                           # Mission > Extra Missions...
+    h.wait(240)
+    out.append(grab(ctx, "mission-extra"))
+    h.click(240, 144, 240)                    # OK: without the additional missions disk, nothing happens
+    h.park()
+    h.menu(40, 15)                            # Desk > About Gato
+    h.wait(240)
+    out.append(grab(ctx, "mission-about"))
+    h.click(316, 140, 120)                    # OK
+    h.park()
+    h.menu(90, 79)                            # File > Quit
+    h.wait(240)
+    out.append(grab(ctx, "mission-quit"))
+    h.click(358, 112, 120)                    # Cancel
+    h.park()
+    return out
+
+
 ACTIONS = {"save": act_save, "load": act_load, "reports": act_reports, "radio": act_radio, "mines": act_mines,
-           "periscope": act_periscope, "screens": act_screens, "settings": act_settings, "rapid": act_rapid}
+           "periscope": act_periscope, "screens": act_screens, "settings": act_settings, "rapid": act_rapid,
+           "panel": act_panel, "ctrlkeys": act_ctrlkeys, "mission": act_mission}
 
 
 def place(edits: list, x: int, y: int, heading: int, depth: int) -> None:
@@ -775,6 +959,22 @@ def compare_action(action: str) -> bool:
     return same
 
 
+def check_resource_address() -> None:
+    """GATORSC.RSC sits right above the program's memory, and Settings > Ships > OK reads its address as an
+    object number (src/globals.c, _MNEED): it has to be where the original's is. Both RAM dumps (from $10000,
+    taken by find_game_state) are searched for the file's header."""
+    header = (ROOT / "extracted" / "GATO" / "GATORSC.RSC").read_bytes()[:36]
+    at = {}
+    for label in ("original", "rebuilt"):
+        i = (OUT / label / "ram.bin").read_bytes().find(header)
+        at[label] = 0x10000 + i if i >= 0 else None
+    if at["original"] == at["rebuilt"]:
+        print("resource at $%x in both" % at["original"])
+    else:
+        print("RESOURCE MOVED: original $%x, rebuilt $%x: adjust _MNEED in src/globals.c by %+d"
+              % (at["original"], at["rebuilt"], at["original"] - at["rebuilt"]))
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--passes", type=int, default=200)
@@ -794,6 +994,8 @@ def main() -> None:
     p.add_argument("--time-scale", type=int, help="after an action: 1, or 10 for Rapid Sub (default: start's)")
     p.add_argument("--max-alerts", type=int, default=20)
     p.add_argument("--ship", type=int, default=1, help="ship slot for --near")
+    p.add_argument("--coverage", metavar="NAME", help="also record which of the rebuild's functions ran, "
+                                                      "in coverage/NAME.txt")
     args = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     start = OUT / args.start
@@ -801,6 +1003,7 @@ def main() -> None:
         start = make_start_state(args)
     a = run("original", start, args)
     b = run("rebuilt", start, args)
+    check_resource_address()
     if args.action:
         compare_action(args.action)
     compare(a, b, args.limit)

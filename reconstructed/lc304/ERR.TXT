@@ -42,21 +42,21 @@ Copyright (C) 1984 Lattice, Inc.
 Module size P=00002376 D=00000000 U=00000000
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
-TOOLBOX.c 48 Warning 30: pointers do not point to same object
 TOOLBOX.c 49 Warning 30: pointers do not point to same object
-TOOLBOX.c 80 Warning 30: pointers do not point to same object
-TOOLBOX.c 81 Warning 30: pointers do not point to same object
-TOOLBOX.c 148 Warning 94: uninitialized auto variable "result"
-TOOLBOX.c 493 Warning 85: function return value mismatch
-TOOLBOX.c 789 Warning 30: pointers do not point to same object
-TOOLBOX.c 873 Warning 85: function return value mismatch
-TOOLBOX.c 1105 Warning 30: pointers do not point to same object
-TOOLBOX.c 1246 Warning 94: uninitialized auto variable "mx"
-TOOLBOX.c 1247 Warning 94: uninitialized auto variable "my"
-TOOLBOX.c 1617 Warning 30: pointers do not point to same object
+TOOLBOX.c 50 Warning 30: pointers do not point to same object
+TOOLBOX.c 82 Warning 30: pointers do not point to same object
+TOOLBOX.c 83 Warning 30: pointers do not point to same object
+TOOLBOX.c 150 Warning 94: uninitialized auto variable "result"
+TOOLBOX.c 495 Warning 85: function return value mismatch
+TOOLBOX.c 791 Warning 30: pointers do not point to same object
+TOOLBOX.c 875 Warning 85: function return value mismatch
+TOOLBOX.c 1107 Warning 30: pointers do not point to same object
+TOOLBOX.c 1248 Warning 94: uninitialized auto variable "mx"
+TOOLBOX.c 1249 Warning 94: uninitialized auto variable "my"
+TOOLBOX.c 1623 Warning 30: pointers do not point to same object
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00002EAC D=00000070 U=00000000
+Module size P=00002E8A D=00000070 U=00000000
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 Lattice 68000 C Compiler (Phase 2) V3.04

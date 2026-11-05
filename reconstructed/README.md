@@ -14,6 +14,8 @@ represent as functions.
 - `raw/manifest.json` — address, name, prototype, and raw-file index
 - `export_ghidra.py` — resumable exporter from Ghidra MCP HTTP
 - `build_sources.py` — deterministic JSON-to-module generator
+- `funcpairs.py` — pairs the original's and the rebuild's functions: sizes, calls
+- `coverage_report.py` — adds up which functions the lock-step suite ran
 
 Startup, the standard C runtime, and GEM bindings are intentionally not
 duplicated under `src/`: the Lattice build links their official implementations
@@ -86,7 +88,7 @@ C 3.04 emits 16-bit PC-relative calls within one object, so the split prevents
 out-of-range local calls; LINK resolves cross-module calls as absolute calls.
 `_MNEED` sets the size of `malloc`'s pool. The rest of the TPA goes back
 to TOS, which AES needs to load `GATORSC.RSC`. See "Heap and stack" below for
-why the rebuild asks for 287,636 bytes where the original asks for 275,000.
+why the rebuild asks for 287,608 bytes where the original asks for 275,000.
 Fixed Atari addresses
 (`CONTERM`, `SHIFTMD`, and `_VBCLOCK`) are emitted as literal lvalues rather than
 relocatable linker symbols.
@@ -148,7 +150,7 @@ divergence. Where Return can't answer, `--answers` gives the answers in
 order: `ret`, or `X:Y` for a click. "Start a New Game?" needs a click on its
 OK at (271,112), and the loadout dialog after it a click at (267,128).
 
-**Menus and keys** (`--action save|load|reports|radio|mines`) can't land on
+**Menus, keys and clicks** (`--action save|load|reports|radio|mines|periscope|screens|settings|rapid|panel|ctrlkeys|mission`) can't land on
 the same pass in both programs. So an action runs with time frozen: the start
 state has a time scale of 0, which makes `g_dt` and `g_ship_dt` 0. A second
 one-shot breakpoint on `game_tick`'s second instruction then does three
@@ -160,10 +162,11 @@ things:
    comparison starts.
 
 The snapshot is compared with those counters left out. So are saved files,
-and screens, apart from the dial that shows real time and the parked mouse
-pointer. Each action parks the pointer before it grabs a screen; a pointer
-caught still moving after a menu click lands in different places in the two
-programs.
+and screens, apart from the dial that shows real time, the radar scope (an
+echo fades on a timer that counts raw frames) and the parked mouse
+pointer. Every screen grab parks the pointer first: left where the last click
+was, whether it is in screen memory depends on when each program last hid and
+showed it.
 
 A freeze only holds if nothing in the game resets the time scale:
 - **A ship spotting the sub** switches Rapid Sub off and sets the time scale
@@ -178,11 +181,21 @@ A freeze only holds if nothing in the game resets the time scale:
   the ship's echo timer. The resync clears all nine timers.
 
 A key or menu click can be lost while the game redraws the screen, in either
-program. So the actions check memory after each periscope key and each
-Settings menu toggle, and retry until it has taken.
+program. So the actions check memory after each periscope key, each Settings
+menu toggle and each click on the control panel, and retry until it has
+taken; a Ctrl key is retried until its report's box is on the screen. The
+game reads the Ctrl modifier only when it gets to the key, up to a pass later,
+so Ctrl is held down for 200 frames.
 
-Results on 5 November 2026, with the `_MNEED` fix below. Every case matched
-byte for byte:
+**New Mission** picks the mission from `TickCount` and places its ships with
+`Random`, and the two programs reach the menu with different clocks. So
+`--action mission` sets the clock and the XBIOS seed while the menu is down
+(the game waits in the menu loop). The clock is set only a little ahead,
+since the mission clock adds the ticks since the last pass: a large jump
+expires the mission at once.
+
+Results on 5 November 2026, with the `_MNEED` fix below. Every case but
+`--action rapid` matched byte for byte (see the note after the table):
 
 | Case | What ran | Passes | Result |
 |---|---|---:|---|
@@ -190,9 +203,9 @@ byte for byte:
 | Detected | level 5, surfaced, 15,000 units from ship 1: gunfire hits, then rammed | 48 | identical |
 | Hunted | the same, submerged at 90 ft | 279 | identical |
 | Pressure | Rapid Sub, level 9, 320 ft: pressure damage with `Random` until the sub is lost | 15 | identical |
-| Torpedoes | doors open, tubes 1 and 2 fired | 303 | identical |
+| Torpedoes | doors open, tubes 1 and 2 fired | 302 | identical |
 | `--scenario rescue` | heading west onto a shoal of the target quadrant: "Rescue successful." | 246 | identical |
-| `--scenario complete` | rescue done, crossing into quadrant 7: "Congratulations, mission complete" | 252 | identical |
+| `--scenario complete` | rescue done, crossing into quadrant 7: "Congratulations, mission complete" | 253 | identical |
 | `--scenario resupply` | 90° off the tender's course, low on everything and damaged; loadout dialog | 252 | identical |
 | `--action save` | File › Game 1 › Save: `GAME1`, 3,982 bytes | 123 | identical, file too |
 | `--action load` | File › Game 2 › Load of a changed save: sub moved, fuel, torpedoes, radar damage, level | 126 | identical |
@@ -200,18 +213,36 @@ byte for byte:
 | `--action radio` | Special › Radio for help: MAYDAY, then the tender's run at double speed | 404 | identical |
 | `--action mines` | map screen, tubes 1–3 to mines, doors, tubes fired, Rapid Sub; ships run into the minefield and are sunk | 303 | identical |
 | `--action periscope` | approaching a ship 26,000 units off: periscope lowered, raised, turned starboard, astern, port, ahead; sorted target list | 504 | identical, 6 screens too |
-| `--action screens` | control room, periscope, map; grid and ship plots on the map | 404 | identical, 5 screens too |
+| `--action screens` | control room, periscope, map; grid and ship plots on the map | 406 | identical, 5 screens too |
 | `--action settings` | Settings › Level 7, Night, Sound off, Submarine and Ships dialogs with options changed | 604 | identical, 5 screens too |
-| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 703 | identical, 2 screens too |
-| `--scenario charges`, level 0 | a destroyer 3,000 units off attacks with depth charges; sub lost, new game | 402 | identical |
-| `--scenario charges`, level 5 | the same at level 5 | 406 | identical |
-| `--scenario charges`, level 9 | the same at level 9; the sub survives | 406 | identical |
-| `--scenario oxygen` | submerged with power off, oxygen run out; sub lost, new game | 305 | identical |
+| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 703 | identical in 2 of 6 runs; flaky, see below |
+| `--scenario charges`, level 0 | a destroyer 3,000 units off attacks with depth charges; sub lost, new game | 405 | identical |
+| `--scenario charges`, level 5 | the same at level 5 | 403 | identical |
+| `--scenario charges`, level 9 | the same at level 9; the sub survives | 407 | identical |
+| `--scenario oxygen` | submerged with power off, oxygen run out; sub lost, new game | 307 | identical |
 | `--scenario timeout` | mission clock 5 minutes from the time limit | 303 | identical |
-| `--scenario land` | full speed on diesels into an island: rescue, then run aground; sub lost, new game | 603 | identical |
+| `--scenario land` | full speed on diesels into an island: rescue, then run aground; sub lost, new game | 606 | identical |
+| `--action panel` | helm: planes up and down, rudder left, centre, right; throttle 1 and 4; power off, diesels, battery; bow and stern doors; tubes 1 and 7 fired | 204 | identical, 4 screens too |
+| `--action ctrlkeys` | Ctrl+S sound off and on, Ctrl+E Exec, Ctrl+R Radar, Ctrl+L level dialog | 154 | identical, 4 screens too |
+| `--action mission` | Mission › New Mission (orders in Morse), View Current, TimeLeft, Extra Missions, About, Quit › Cancel | 303 | identical, 6 screens too |
+| `--action mission`, level 8 | the same at level 8, where the orders go through `level_passthrough_stub` | 304 | identical, 6 screens too |
 
 Both programs call `TickCount` the same number of times per pass (42 in the
 cruise), so they also take the same paths through the time-dependent code.
+
+`--action rapid` is flaky; one run in three matches. Its snapshot and screens
+at the resync are always identical, so the difference is in state the harness
+does not dump. Most failing runs show the same pattern:
+- the original makes 42 `TickCount` calls in the first pass after the resync,
+  and 39 from then on;
+- the rebuild sometimes makes 39 calls from the first pass on.
+
+The calls that go missing are likely an event left pending from the menu
+command (a mouse-down, key or update event, each of which calls `TickCount`).
+A frozen pass takes over 100 frames, and the rebuild runs faster, so it can
+handle that event before the resync instead of after it. Waiting 600 frames
+instead of 100 before the resync did not help. The build of the previous
+commit fails the same way, so this is not caused by the latest source changes.
 
 The faults this found were all about memory layout, not the recovered logic:
 - With the original's `_MNEED`, Special › History crashed the rebuild.
@@ -242,17 +273,82 @@ this one library routine accounts for most of the speed difference.
 ### Size
 
 | | Original | Rebuild |
-|---|---:|---|
-| Game code (206 functions paired by address) | 84,728 bytes | 85,008 bytes (+0.3%) |
-| Startup, C library and GEM bindings | 39,032 bytes | 26,116 bytes |
-| Text segment | 123,760 bytes | 111,124 bytes |
+|---|---:|---:|
+| Game code (209 functions paired by name) | 85,774 bytes | 86,100 bytes (+0.4%) |
+| Startup, C library and GEM bindings | 37,986 bytes | 25,052 bytes |
+| Text segment | 123,760 bytes | 111,152 bytes |
 
-56 functions have the same size in both, 69 are smaller in the rebuild and 81
-are larger. Three functions could not be paired by name, because their names
-are cut short in `GATO.MAP`:
-- `draw_periscope_direction_indicator`
-- `init_ship_avoidance_island_rects`
-- `sort_periscope_targets_by_distance`
+56 functions have the same size in both, 71 are smaller in the rebuild and 82
+are larger. `funcpairs.py` pairs them by the "Ghidra address" comment in front
+of each function in `src/`, with the sizes from Ghidra's function list and from
+`lc304/GATO.MAP`, and lists the largest differences (`--all` for every pair):
+
+```bash
+python3 reconstructed/funcpairs.py
+```
+
+A size difference alone does not say whether the logic differs. So
+`funcpairs.py --calls` disassembles both programs (with capstone) and compares
+which game functions each pair calls, and how often:
+
+```bash
+python3 reconstructed/funcpairs.py --calls
+```
+
+All 209 pairs call the same functions the same number of times. In 187 the
+calls also come in the same order in the code; in the other 22 the two
+compilers lay out if/else arms, switch cases and loop tests differently.
+Most of the remaining differences in constants are the same comparison written
+another way (`< 1401` against `<= 1400`) or addresses.
+
+The check found three functions where the reconstruction had rewritten the
+original's code in an equivalent way. They now have the original's structure:
+- `init_toolbox` fills one `Rect` with `SetRect` and copies it into the screen
+  port's `portRect` and `clipRect`; the reconstruction called `SetRect` twice.
+- `track_menu_bar` keeps the last highlighted title and un-highlights it if
+  there is one. It is reset after every `pull_down_menu`, so that never
+  happens; Ghidra dropped the branch as unreachable and the reconstruction
+  had a constant in place of the variable.
+- `pull_down_menu` loops while `PtInRect` finds the mouse in the menu or its
+  title, with `graf_mkstate` writing straight into the `Point`; the
+  reconstruction had the eight comparisons written out.
+
+### Coverage
+
+With `--coverage NAME`, `difftest.py` also records which of the rebuild's
+functions ran: before the program loads, it sets a one-shot breakpoint on
+every function entry from `GATO.MAP` (also checking the entry's first word),
+and whatever has gone at the end ran. `COVERAGE=1` gives every case of
+`suite.sh` a name, and `coverage_report.py` adds them up into
+`lc304/difftest/coverage.txt`:
+
+```bash
+COVERAGE=1 sh reconstructed/lc304/difftest/suite.sh > reconstructed/lc304/difftest/suite.log
+python3 reconstructed/coverage_report.py > reconstructed/lc304/difftest/coverage.txt
+```
+
+(Hatari's own profiler starts afresh at every debugger command, and the
+lock-step runs give many, so it cannot add up a whole case.)
+
+The breakpoints are set only in the rebuild, which can change its timing. In
+the coverage run, `--scenario complete` was one tick off at its last pass,
+though it matched in both runs without `--coverage`. So the results above come
+from a run without it, and a coverage run only answers what ran.
+
+The 27 cases ran 199 of the rebuild's 214 game functions (85,468 of its
+86,110 bytes). Of the 15 that never ran, 13 cannot run, since nothing in
+either program calls them:
+- the five `unused_empty_*` stubs;
+- `read_mission_header` and `read_ship_slot`, since `load_mission` reads the
+  mission file itself;
+- `copy_mfdb_rects`, `Line`, `set_write_mode`, `set_line_width`, `swap16` and
+  `draw_string_at_pen` in the toolbox.
+
+That leaves two that can run but no case reaches yet:
+- `restore_palette` runs only when the game quits, or when a new game is
+  declined.
+- `InsetRect` runs only for the smoke plume of a damaged ship in the periscope
+  view.
 
 ### Heap and stack
 
@@ -304,12 +400,14 @@ nothing happens. With `_MNEED` at 303,300 (275,000 + 28,300, enough for the
 original's 32,040 free bytes), the rebuild's resource was at $781A2; $81A2 is
 negative, and OK was a bus error reading `$ffff0008`, back to the desktop.
 
-So `src/globals.c` sets `_MNEED` to **287,636**. The rebuild's program is
-12,636 bytes smaller than the original's, so its memory now ends at exactly
-the original's address: the resource and AES's tree pointers are at the same
+So `src/globals.c` sets `_MNEED` to **287,608**, the value at which the
+rebuild's memory ends at exactly the original's address (found by searching
+both programs' memory for the resource's header; it moves whenever the
+rebuild's program changes size): the resource and AES's tree pointers are at the same
 addresses as in the original ($74472 and $7581E), and Settings › Ships › OK
-works as it does there. That leaves 16,376 bytes free after start-up
-(12,584 after History), measured in Hatari.
+works as it does there. That leaves 16,348 bytes free after start-up
+(12,556 after History): 28 bytes fewer than the 16,376 measured in Hatari
+with the previous build's 287,636, with the same allocations.
 
 The free top of the heap matters for a second reason. In both programs the
 stack runs about 1,800 bytes past its 2,048-byte allowance, into that free

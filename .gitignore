@@ -14,3 +14,18 @@ __pycache__/
 
 # Ghidra temporary files (written while the project is open)
 Gato.rep/**/tmp*.ps
+
+# Run outputs of the Lattice rebuild's tests: rewritten by every run.
+# The start snapshots (difftest/start, difftest/torp) and suite.log stay tracked.
+reconstructed/lc304/hatari.log
+reconstructed/lc304/lc304-smoke.png
+reconstructed/lc304/smoke/
+reconstructed/lc304/smoke-original/
+reconstructed/lc304/difftest/original/
+reconstructed/lc304/difftest/rebuilt/
+reconstructed/lc304/difftest/mcp-rebuilt/
+reconstructed/lc304/difftest/explore/
+reconstructed/lc304/difftest/shots-*/
+reconstructed/lc304/difftest/start/hatari.log
+reconstructed/lc304/difftest/torp/hatari.log
+reconstructed/lc304/difftest/coverage/
