@@ -13,8 +13,25 @@ typedef char check_ShipSlot[(sizeof(ShipSlot) == 242) ? 1 : -1];
 typedef char check_Sub[(sizeof(Sub) == 3416) ? 1 : -1];
 typedef char check_GameState[(sizeof(GameState) == 3658) ? 1 : -1];
 
-/* Keep enough of the TPA free for AES to allocate GATORSC.RSC. */
-int _MNEED = 275000;
+/*
+ * Heap size for malloc. The original's start-up and Lattice C 3.04's c.o
+ * follow the same rules: _heap_size/_MNEED bytes for malloc (0 = all free
+ * memory minus 4 KB, negative = all free memory minus that much), with the
+ * 2,048-byte stack (_stack_size/_STACK) just above the heap; the rest of the
+ * TPA goes back to TOS, where AES allocates GATORSC.RSC.
+ *
+ * The original asks for 275,000 bytes. Its start-up allocations take
+ * 242,960 of them and leave 32,040 free. Lattice 3.04's malloc re-uses fewer
+ * of the blocks freed at start-up (load_gex_picture's 10,000-byte buffers),
+ * and the same requests take 271,260 bytes from the pool. With 275,000 that
+ * left 3,740 free, and Special > History's malloc(3,786) returned NULL
+ * (bus error at address 0 in show_text_page).
+ *
+ * 275,000 + 28,300 leaves the same 32,040 bytes free as the original. That
+ * matters twice: for History's buffer, and because in both programs the
+ * stack runs about 1,800 bytes past its 2,048 into the free top of the heap.
+ */
+int _MNEED = 303300;
 
 int port_count;
 UpdateRequest update_pending;

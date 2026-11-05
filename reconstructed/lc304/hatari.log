@@ -11,6 +11,6 @@ CPU=$fc0ee2, VBL=58, FrameCycles=349864, HBL=172, LineCycles=360, DSP=N/A
 00fc0ee2 8a00                     or.b d0,d5
 Bus error exception at 0xfc0ee2!
 
-CPU=$fc0ee2, VBL=11604, FrameCycles=253672, HBL=124, LineCycles=1704, DSP=N/A
+CPU=$fc0ee2, VBL=11605, FrameCycles=438520, HBL=215, LineCycles=1640, DSP=N/A
 00fc0ee2 8a00                     or.b d0,d5
-INFO : SPEED: 784.3 VBL/s (12086/15.4s), diff=0.0%
+INFO : SPEED: 785.0 VBL/s (12121/15.4s), diff=0.0%

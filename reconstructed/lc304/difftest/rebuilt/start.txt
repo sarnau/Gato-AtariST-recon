@@ -1,4 +1,4 @@
-loadbin GameState.bin $7032e
+loadbin GameState.bin $771ba
 loadbin g_status.bin $2c4d2
 loadbin g_condition.bin $2c4aa
 loadbin g_sub_settings.bin $2c54a
@@ -7,7 +7,7 @@ loadbin g_name_used.bin $2c5b6
 loadbin g_progress.bin $2c506
 w w $254de $52b9 $2 $54ec $2039 $2 $54ec $4e75
 w l $254ec $10000
-w l $70304 $10000
+w l $77190 $10000
 w l $2c53a $10000
 w l $2c546 $10000
 w l $2c532 0

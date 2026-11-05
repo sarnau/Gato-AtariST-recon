@@ -431,10 +431,7 @@ def act_load(ctx):
 
 
 REPORTS = [("radar", 200, 15), ("exec", 200, 23), ("targetbook", 200, 31), ("timeleft", 200, 39),
-           ("log", 200, 55), ("flag", 200, 63), ("view", 370, 23)]
-# Special > History is left out: in the rebuild malloc(0xECA) returns NULL there and show_text_page
-# reads address 0 (bus error). Lattice C 3.04's allocator re-uses less freed memory at start-up, so
-# only 3,740 bytes of the 275,000-byte _MNEED pool are left, against the original's 32,040.
+           ("log", 200, 55), ("flag", 200, 63), ("view", 370, 23), ("history", 448, 23)]
 
 
 def act_reports(ctx):
@@ -443,7 +440,7 @@ def act_reports(ctx):
         h.menu(x, y)
         h.wait(240)
         out.append(grab(ctx, "report-%s" % name))
-        close_box(h, 3 if name == "targetbook" else 1)
+        close_box(h, 3 if name in ("targetbook", "history") else 1)
     return out
 
 
@@ -507,13 +504,30 @@ def scenario_edits(work: Path, args) -> list:
         edits += ["GameState+0x446:l=100000", "GameState+0x426:l=300000", "GameState+0x1D2:l=5",
                   "g_status+0x28:b=1", "g_status+0x2F:b=1", "g_condition+0:l=13",
                   "GameState+0x410:b=0", "GameState+0x413:b=0"]
-    elif args.scenario == "minefield":            # 40 ft, engine off, 30,000 ahead of ship 1 on its course
+    elif args.scenario == "minefield":            # 40 ft, engine off, in open water on a live ship's course
         import math
-        ship = 0x5C8 + 242 * args.ship
-        sx, sy = struct.unpack(">ii", gs[ship + 202:ship + 210])
-        course = s32(gs[ship + 218:ship + 222]) / 100.0
-        x = int(sx + 30000 * math.sin(math.radians(course)))
-        y = int(sy + 30000 * math.cos(math.radians(course)))
+        sys.path.insert(0, str(ROOT / "tools"))
+        from hatari_play import Terrain       # noqa: E402
+        t = Terrain()
+        found = None
+        for k in [args.ship] + [n for n in range(1, 9) if n != args.ship]:
+            ship = 0x5C8 + 242 * k
+            if not 0 < gs[ship + 31] < 128:
+                continue
+            sx, sy = struct.unpack(">ii", gs[ship + 202:ship + 210])
+            c = math.radians(s32(gs[ship + 218:ship + 222]) / 100.0)
+            for d in range(24000, 4000, -2000):
+                x, y = int(sx + d * math.sin(c)), int(sy + d * math.cos(c))
+                if 0 < x < 250000 and 0 < y < 200000 and all(
+                        t.kind(x + dx, y + dy) == "water" for dx in (-2500, 0, 2500) for dy in (-2500, 0, 2500)):
+                    found = (k, d, x, y)
+                    break
+            if found:
+                break
+        if not found:
+            raise SystemExit("minefield: no open water ahead of any ship")
+        k, d, x, y = found
+        print("minefield: sub at (%d, %d), %d ahead of ship %d" % (x, y, d, k))
         place(edits, x, y, 0, 4000)
         edits += ["GameState+0x4A6:b=1", "GameState+0x410:b=0", "GameState+0x413:b=0"]
     return edits
