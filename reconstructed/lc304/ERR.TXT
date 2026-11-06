@@ -4,7 +4,7 @@ GAME00.c 853 Warning 85: function return value mismatch
 GAME00.c 855 Warning 85: function return value mismatch
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00002FC0 D=00000121 U=00000018
+Module size P=00002FC0 D=00000121 U=0000001C
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 GAME01.c 213 Warning 85: function return value mismatch
@@ -61,4 +61,4 @@ Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00000000 D=00000062 U=00001F4C
+Module size P=00000000 D=00000062 U=00001F40

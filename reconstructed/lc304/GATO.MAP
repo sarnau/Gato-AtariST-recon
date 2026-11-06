@@ -1164,53 +1164,53 @@ Type      Start     End       Module/entry                          Section name
 
           000191DA  000191DA  _32K.O
 
-SECTION   000191DA  0001B22C                                               UDATA
+SECTION   000191DA  0001B224                                               UDATA
 
           000191DA  000191DA  
 
-          000191DA  000191F2  GAME00
+          000191DA  000191F6  GAME00
 
-          000191F2  000191F4  GAME01
+          000191F6  000191F8  GAME01
 
-          000191F4  000191F6  GAME02
+          000191F8  000191FA  GAME02
 
-          000191F6  000191FE  GAME03
+          000191FA  00019202  GAME03
 
-          000191FE  000191FE  GAME04
+          00019202  00019202  GAME04
 
-          000191FE  000191FE  GAME05
+          00019202  00019202  GAME05
 
-          000191FE  000192BC  TOOLBOX
+          00019202  000192C0  TOOLBOX
 
-          000192BC  0001B208  GLOBALS
-                    000192BC    UPDATE_PENDING
-                    000192C0    PHYS_HANDLE
-                    000192C2    VDI_HANDLE
-                    000192C4    CURSOR_STATE
-                    000192C6    PSG_MIXER
-                    000192C8    LEVEL_CHOICE
-                    000192CA    MOUSE_LATCH
-                    000192CC    QD
-                    000192D0    SCREEN_PORT
-                    000192D4    SCREEN_MFDB
-                    000192E8    MENU_SAVE_MFDB
-                    000192FC    MENUS
-                    00019F14    MENU_COUNT
-                    00019F18    MENU_HIT_MENU
-                    00019F1C    MENU_HIT_ITEM
-                    00019F20    SAVED_PALETTE
-                    00019F40    DLG_X
-                    00019F42    DLG_Y
-                    00019F44    DLG_H
-                    00019F46    DLG_W
-                    00019F48    DLG_TREE
-                    00019F4C    G_CONDITION
-                    00019F74    G_STATUS
-                    00019FA8    G_PROGRESS
-                    00019FC2    G_SHIP_SETTINGS
-                    00019FD4    G_SHIP_DT
-                    00019FD8    G_DT
-                    00019FDC    G_LAST_TICK
+          000192C0  0001B200  GLOBALS
+                    000192C0    UPDATE_PENDING
+                    000192C4    PHYS_HANDLE
+                    000192C6    VDI_HANDLE
+                    000192C8    CURSOR_STATE
+                    000192CA    PSG_MIXER
+                    000192CC    LEVEL_CHOICE
+                    000192CE    MOUSE_LATCH
+                    000192D0    QD
+                    000192D4    SCREEN_PORT
+                    000192D8    SCREEN_MFDB
+                    000192EC    MENU_SAVE_MFDB
+                    00019300    MENUS
+                    00019F18    MENU_COUNT
+                    00019F1C    MENU_HIT_MENU
+                    00019F20    MENU_HIT_ITEM
+                    00019F24    SAVED_PALETTE
+                    00019F44    DLG_X
+                    00019F46    DLG_Y
+                    00019F48    DLG_H
+                    00019F4A    DLG_W
+                    00019F4C    DLG_TREE
+                    00019F50    G_CONDITION
+                    00019F78    G_STATUS
+                    00019FAC    G_PROGRESS
+                    00019FC6    G_SHIP_SETTINGS
+                    00019FD8    G_SHIP_DT
+                    00019FDC    G_DT
+                    00019FE0    G_LAST_TICK
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  22
@@ -1222,8 +1222,7 @@ Load map - continued
 Type      Start     End       Module/entry                          Section name
 ================================================================================
 
-                    00019FE0    G_DT_TICKS
-                    00019FE4    RADAR_LAST_TICK
+                    00019FE4    G_DT_TICKS
                     00019FE8    G_SUB_SETTINGS
                     00019FF4    ISLAND_RECTS
                     0001A054    G_NAME_USED
@@ -1271,6 +1270,7 @@ Type      Start     End       Module/entry                          Section name
                     0001A3EE    HELM_UP_POS
                     0001A3F6    HELM_DOWN_POS
                     0001A3FE    HELM_CENTRE_POS
+                    0001A406    CHART_PICTURES
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  23
@@ -1282,55 +1282,55 @@ Load map - continued
 Type      Start     End       Module/entry                          Section name
 ================================================================================
 
-                    0001A406    CHART_PICTURES
                     0001A646    VIEW_PICTURES
                     0001B0C6    PIC_CRACKED_GAUGE
                     0001B0E6    PIC_CRACKED_VIEW
                     0001B106    MINE_RECTS
-                    0001B15E    CHART_NUMBER_RECT
-                    0001B166    MINES_LEFT_RECT
-                    0001B16E    PHYS_SCREEN
-                    0001B172    VIEW_DISTANCE
-                    0001B19A    VIEW_BEARING
-                    0001B1C2    VIEW_OBJECT
-                    0001B1EA    VIEW_COUNT
-                    0001B1EE    EASTER_EGG_TEXT
+                    0001B15E    MINES_LEFT_RECT
+                    0001B166    PHYS_SCREEN
+                    0001B16A    VIEW_DISTANCE
+                    0001B192    VIEW_BEARING
+                    0001B1BA    VIEW_OBJECT
+                    0001B1E2    VIEW_COUNT
+                    0001B1E6    EASTER_EGG_TEXT
 
-          0001B208  0001B208  _MAIN.O
+          0001B200  0001B200  _MAIN.O
 
-          0001B208  0001B208  FPUTS.O
+          0001B200  0001B200  FPUTS.O
 
-          0001B208  0001B208  FPUTC.O
+          0001B200  0001B200  FPUTC.O
 
-          0001B208  0001B208  _FMODE.O
+          0001B200  0001B200  _FMODE.O
 
-          0001B208  0001B208  EXIT.O
+          0001B200  0001B200  EXIT.O
 
-          0001B208  0001B20C  MALLOC.O
+          0001B200  0001B204  MALLOC.O
 
-          0001B20C  0001B20C  _FLSBF.O
+          0001B204  0001B204  _FLSBF.O
 
-          0001B20C  0001B20C  _GETBF.O
+          0001B204  0001B204  _GETBF.O
 
-          0001B20C  0001B20C  ENVUNPK.O
+          0001B204  0001B204  ENVUNPK.O
 
-          0001B20C  0001B224  ENVDATA.O
-                    0001B20C    _VBASE
-                    0001B210    _VSIZE
-                    0001B214    _VENV
-                    0001B218    _VARG
-                    0001B21C    _VENVP
-                    0001B220    _VENVL
+          0001B204  0001B21C  ENVDATA.O
+                    0001B204    _VBASE
+                    0001B208    _VSIZE
+                    0001B20C    _VENV
+                    0001B210    _VARG
+                    0001B214    _VENVP
+                    0001B218    _VENVL
 
-          0001B224  0001B224  GETMEM.O
+          0001B21C  0001B21C  GETMEM.O
 
-          0001B224  0001B224  RLSMEM.O
+          0001B21C  0001B21C  RLSMEM.O
 
-          0001B224  0001B224  OPEN.O
+          0001B21C  0001B21C  OPEN.O
 
-          0001B224  0001B224  WRITE.O
+          0001B21C  0001B21C  WRITE.O
 
-          0001B224  0001B224  READ.O
+          0001B21C  0001B21C  READ.O
+
+          0001B21C  0001B21C  CLOSE.O
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  24
@@ -1343,53 +1343,53 @@ Type      Start     End       Module/entry                          Section name
 ================================================================================
 
 
-          0001B224  0001B224  CLOSE.O
+          0001B21C  0001B21C  CHKUFB.O
 
-          0001B224  0001B224  CHKUFB.O
+          0001B21C  0001B21C  _IOB.O
 
-          0001B224  0001B224  _IOB.O
+          0001B21C  0001B21C  _EXIT.O
 
-          0001B224  0001B224  _EXIT.O
+          0001B21C  0001B21C  SBRK
 
-          0001B224  0001B224  SBRK
+          0001B21C  0001B21C  RBRK
 
-          0001B224  0001B224  RBRK
+          0001B21C  0001B21C  DOPEN.O
 
-          0001B224  0001B224  DOPEN.O
+          0001B21C  0001B21C  DCREAT.O
 
-          0001B224  0001B224  DCREAT.O
+          0001B21C  0001B21C  DCLOSE.O
 
-          0001B224  0001B224  DCLOSE.O
+          0001B21C  0001B21C  DREAD.O
 
-          0001B224  0001B224  DREAD.O
+          0001B21C  0001B21C  DWRITE.O
 
-          0001B224  0001B224  DWRITE.O
+          0001B21C  0001B21C  DSEEK.O
 
-          0001B224  0001B224  DSEEK.O
+          0001B21C  0001B21C  STRCAT.O
 
-          0001B224  0001B224  STRCAT.O
+          0001B21C  0001B21C  MOVMEM.O
 
-          0001B224  0001B224  MOVMEM.O
+          0001B21C  0001B21C  CXD33.O
 
-          0001B224  0001B224  CXD33.O
+          0001B21C  0001B21C  CXM33.O
 
-          0001B224  0001B224  CXM33.O
+          0001B21C  0001B21C  STRCPY.O
 
-          0001B224  0001B224  STRCPY.O
+          0001B21C  0001B21C  BUFSIZ.O
 
-          0001B224  0001B224  BUFSIZ.O
+          0001B21C  0001B21C  _POOL.O
 
-          0001B224  0001B224  _POOL.O
+          0001B21C  0001B21C  STRLEN.O
 
-          0001B224  0001B224  STRLEN.O
+          0001B21C  0001B21C  _IOMODE.O
 
-          0001B224  0001B224  _IOMODE.O
+          0001B21C  0001B21C  CTYPE.O
 
-          0001B224  0001B224  CTYPE.O
+          0001B21C  0001B21C  _UFBS.O
 
-          0001B224  0001B224  _UFBS.O
+          0001B21C  0001B21C  _STACK.O
 
-          0001B224  0001B224  _STACK.O
+          0001B21C  0001B21C  MEMCPY.O
 
 
 
@@ -1402,33 +1402,31 @@ Load map - continued
 Type      Start     End       Module/entry                          Section name
 ================================================================================
 
-          0001B224  0001B224  MEMCPY.O
+          0001B21C  0001B220  GEMDOS.O
 
-          0001B224  0001B228  GEMDOS.O
+          0001B220  0001B224  XBIOS.O
 
-          0001B228  0001B22C  XBIOS.O
+          0001B224  0001B224  ERRNO.O
 
-          0001B22C  0001B22C  ERRNO.O
+          0001B224  0001B224  _32K.O
 
-          0001B22C  0001B22C  _32K.O
+SECTION   0001B224  0001B224                                               DEBUG
 
-SECTION   0001B22C  0001B22C                                               DEBUG
+          0001B224  0001B224  GAME00
 
-          0001B22C  0001B22C  GAME00
+          0001B224  0001B224  GAME01
 
-          0001B22C  0001B22C  GAME01
+          0001B224  0001B224  GAME02
 
-          0001B22C  0001B22C  GAME02
+          0001B224  0001B224  GAME03
 
-          0001B22C  0001B22C  GAME03
+          0001B224  0001B224  GAME04
 
-          0001B22C  0001B22C  GAME04
+          0001B224  0001B224  GAME05
 
-          0001B22C  0001B22C  GAME05
+          0001B224  0001B224  TOOLBOX
 
-          0001B22C  0001B22C  TOOLBOX
-
-          0001B22C  0001B22C  GLOBALS
+          0001B224  0001B224  GLOBALS
 
 
 Absolute symbols (sorted by value) :
@@ -1462,7 +1460,6 @@ Address   Symbol              Section             Module
 0001A278  BOW_DOORS_RECT      UDATA               GLOBALS 
 00017B90  CALLAES             TEXT                LIB0 
 00017B86  CALLVDI             TEXT                LIB0 
-0001B15E  CHART_NUMBER_RECT   UDATA               GLOBALS 
 0001A406  CHART_PICTURES      UDATA               GLOBALS 
 00012A3C  CHECKITEM           TEXT                TOOLBOX 
 0001645E  CHKUFB              TEXT                CHKUFB.O 
@@ -1484,7 +1481,7 @@ Address   Symbol              Section             Module
 00003BFC  COURSE_TO           TEXT                GAME01 
 000160A6  CREAT               TEXT                OPEN.O 
 000016C2  CREATE_AND_SET_PORT TEXT                GAME00 
-000192C4  CURSOR_STATE        UDATA               GLOBALS 
+000192C8  CURSOR_STATE        UDATA               GLOBALS 
 00016B18  CXD22               TEXT                CXD33.O 
 00016AE6  CXD33               TEXT                CXD33.O 
 00000000  CXINIT              TEXT                
@@ -1495,7 +1492,8 @@ Address   Symbol              Section             Module
 00016846  DCREAT              TEXT                DCREAT.O 
 00012A0A  DISABLEITEM         TEXT                TOOLBOX 
 00003CAA  DISTANCE            TEXT                GAME01 
-00019F44  DLG_H               UDATA               GLOBALS 
+00019F48  DLG_H               UDATA               GLOBALS 
+00019F4C  DLG_TREE            UDATA               GLOBALS 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  27
@@ -1507,10 +1505,9 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-00019F48  DLG_TREE            UDATA               GLOBALS 
-00019F46  DLG_W               UDATA               GLOBALS 
-00019F40  DLG_X               UDATA               GLOBALS 
-00019F42  DLG_Y               UDATA               GLOBALS 
+00019F4A  DLG_W               UDATA               GLOBALS 
+00019F44  DLG_X               UDATA               GLOBALS 
+00019F46  DLG_Y               UDATA               GLOBALS 
 0001A396  DOOR_BUTTON_LIT     UDATA               GLOBALS 
 0001A3D6  DOOR_BUTTON_UNLIT   UDATA               GLOBALS 
 000167F6  DOPEN               TEXT                DOPEN.O 
@@ -1556,6 +1553,7 @@ Address   Symbol              Section             Module
 000047FC  DRAW_VIEW_BACKGROUND                    TEXT                GAME01 
 00016902  DREAD               TEXT                DREAD.O 
 00016A52  DSEEK               TEXT                DSEEK.O 
+000169FE  DWRITE              TEXT                DWRITE.O 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  28
@@ -1567,8 +1565,7 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-000169FE  DWRITE              TEXT                DWRITE.O 
-0001B1EE  EASTER_EGG_TEXT     UDATA               GLOBALS 
+0001B1E6  EASTER_EGG_TEXT     UDATA               GLOBALS 
 000129DA  ENABLEITEM          TEXT                TOOLBOX 
 0001845A  ENVIRON             DATA                
 00015B76  ENVUNPK             TEXT                ENVUNPK.O 
@@ -1604,18 +1601,19 @@ Address   Symbol              Section             Module
 00017042  GRAF_HANDLE         TEXT                LIB13-7 
 000170D2  GRAF_MKSTATE        TEXT                LIB13-9 
 00017092  GRAF_MOUSE          TEXT                LIB13-8 
-00019F4C  G_CONDITION         UDATA               GLOBALS 
+00019F50  G_CONDITION         UDATA               GLOBALS 
 0001A106  G_DATE              UDATA               GLOBALS 
-00019FD8  G_DT                UDATA               GLOBALS 
-00019FE0  G_DT_TICKS          UDATA               GLOBALS 
-00019FDC  G_LAST_TICK         UDATA               GLOBALS 
+00019FDC  G_DT                UDATA               GLOBALS 
+00019FE4  G_DT_TICKS          UDATA               GLOBALS 
+00019FE0  G_LAST_TICK         UDATA               GLOBALS 
 00018FC6  G_MAP_MODE          DATA                GLOBALS 
 0001A054  G_NAME_USED         UDATA               GLOBALS 
 00018FC7  G_PERISCOPE_MODE    DATA                GLOBALS 
-00019FA8  G_PROGRESS          UDATA               GLOBALS 
-00019FD4  G_SHIP_DT           UDATA               GLOBALS 
-00019FC2  G_SHIP_SETTINGS     UDATA               GLOBALS 
-00019F74  G_STATUS            UDATA               GLOBALS 
+00019FAC  G_PROGRESS          UDATA               GLOBALS 
+00019FD8  G_SHIP_DT           UDATA               GLOBALS 
+00019FC6  G_SHIP_SETTINGS     UDATA               GLOBALS 
+00019F78  G_STATUS            UDATA               GLOBALS 
+00019FE8  G_SUB_SETTINGS      UDATA               GLOBALS 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  29
@@ -1627,7 +1625,6 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-00019FE8  G_SUB_SETTINGS      UDATA               GLOBALS 
 0000C10E  HANDLE_CONTENT_CLICK                    TEXT                GAME03 
 0000CD36  HANDLE_CTRL_KEY     TEXT                GAME04 
 000023F4  HANDLE_EVENT        TEXT                GAME00 
@@ -1676,6 +1673,7 @@ Address   Symbol              Section             Module
 00019FF4  ISLAND_RECTS        UDATA               GLOBALS 
 00003C34  ISQRT               TEXT                GAME01 
 0001A386  LAMP_LIT            UDATA               GLOBALS 
+0001A3C6  LAMP_UNLIT          UDATA               GLOBALS 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  30
@@ -1687,10 +1685,9 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-0001A3C6  LAMP_UNLIT          UDATA               GLOBALS 
 00001760  LAUNCH_TORPEDO      TEXT                GAME00 
 000050C0  LAY_MINE            TEXT                GAME01 
-000192C8  LEVEL_CHOICE        UDATA               GLOBALS 
+000192CC  LEVEL_CHOICE        UDATA               GLOBALS 
 00005E9E  LEVEL_DIALOG        TEXT                GAME01 
 0000C0EE  LEVEL_PASSTHROUGH_STUB                  TEXT                GAME03 
 00012F5A  LINE                TEXT                TOOLBOX 
@@ -1708,19 +1705,19 @@ Address   Symbol              Section             Module
 000001B4  MAIN                TEXT                GAME00 
 000156A4  MALLOC              TEXT                MALLOC.O 
 00016CCE  MEMCPY              TEXT                MEMCPY.O 
-000192FC  MENUS               UDATA               GLOBALS 
+00019300  MENUS               UDATA               GLOBALS 
 000128E2  MENUSELECT          TEXT                TOOLBOX 
-00019F14  MENU_COUNT          UDATA               GLOBALS 
+00019F18  MENU_COUNT          UDATA               GLOBALS 
 00018F6A  MENU_GAME           DATA                GLOBALS 
-00019F1C  MENU_HIT_ITEM       UDATA               GLOBALS 
-00019F18  MENU_HIT_MENU       UDATA               GLOBALS 
+00019F20  MENU_HIT_ITEM       UDATA               GLOBALS 
+00019F1C  MENU_HIT_MENU       UDATA               GLOBALS 
 00018F76  MENU_MISSION        DATA                GLOBALS 
 00018F6E  MENU_REPORTS        DATA                GLOBALS 
-000192E8  MENU_SAVE_MFDB      UDATA               GLOBALS 
+000192EC  MENU_SAVE_MFDB      UDATA               GLOBALS 
 00018F72  MENU_SETTINGS       DATA                GLOBALS 
 00018F7A  MENU_SPECIAL        DATA                GLOBALS 
 00013FD0  METAFILE_BOUNDS     TEXT                TOOLBOX 
-0001B166  MINES_LEFT_RECT     UDATA               GLOBALS 
+0001B15E  MINES_LEFT_RECT     UDATA               GLOBALS 
 00001492  MINES_UPDATE        TEXT                GAME00 
 0001B106  MINE_RECTS          UDATA               GLOBALS 
 00013D5E  MIRROR_METAFILE_HORIZONTALLY            TEXT                TOOLBOX 
@@ -1730,12 +1727,13 @@ Address   Symbol              Section             Module
 0000F732  MORSE_CHAR          TEXT                GAME04 
 0000FC86  MORSE_DASH          TEXT                GAME04 
 0000FC0E  MORSE_DOT           TEXT                GAME04 
-000192CA  MOUSE_LATCH         UDATA               GLOBALS 
+000192CE  MOUSE_LATCH         UDATA               GLOBALS 
 00012F32  MOVETO              TEXT                TOOLBOX 
 00016ABE  MOVMEM              TEXT                MOVMEM.O 
 0001431E  NEWPORT             TEXT                TOOLBOX 
 00017352  OBJC_CHANGE         TEXT                LIB11-7 
 000172F6  OBJC_DRAW           TEXT                LIB11-2 
+00012C32  OFFSETRECT          TEXT                TOOLBOX 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  31
@@ -1747,15 +1745,14 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-00012C32  OFFSETRECT          TEXT                TOOLBOX 
 00015E7A  OPEN                TEXT                OPEN.O 
 0000BA66  OPEN_AND_READ_ALLOCATED_FILE            TEXT                GAME03 
 0001505E  OPEN_DIALOG         TEXT                TOOLBOX 
 00012382  OPEN_VWORK          TEXT                TOOLBOX 
 0001A144  PANEL_ZONES         UDATA               GLOBALS 
 00006CF4  PARSE_NUMBER        TEXT                GAME02 
-000192C0  PHYS_HANDLE         UDATA               GLOBALS 
-0001B16E  PHYS_SCREEN         UDATA               GLOBALS 
+000192C4  PHYS_HANDLE         UDATA               GLOBALS 
+0001B166  PHYS_SCREEN         UDATA               GLOBALS 
 0001B0C6  PIC_CRACKED_GAUGE   UDATA               GLOBALS 
 0001B0E6  PIC_CRACKED_VIEW    UDATA               GLOBALS 
 0001A108  PIC_MAIN_SCREEN     UDATA               GLOBALS 
@@ -1772,15 +1769,14 @@ Address   Symbol              Section             Module
 0001A208  PORT_VIEW           UDATA               GLOBALS 
 0001A38E  POWER_BUTTON_LIT    UDATA               GLOBALS 
 0001A3CE  POWER_BUTTON_UNLIT  UDATA               GLOBALS 
-000192C6  PSG_MIXER           UDATA               GLOBALS 
+000192CA  PSG_MIXER           UDATA               GLOBALS 
 00012C72  PTINRECT            TEXT                TOOLBOX 
 00017DDE  PTSIN               TEXT                LIB0 
 000181DE  PTSOUT              TEXT                LIB0 
 000147BA  PULL_DOWN_MENU      TEXT                TOOLBOX 
-000192CC  QD                  UDATA               GLOBALS 
+000192D0  QD                  UDATA               GLOBALS 
 00008EE2  QUIT_DIALOG         TEXT                GAME02 
 00002128  RADAR_DRAW_SCOPE    TEXT                GAME00 
-00019FE4  RADAR_LAST_TICK     UDATA               GLOBALS 
 00001F8C  RADAR_UPDATE        TEXT                GAME00 
 0000FB38  RADIO_FOR_HELP      TEXT                GAME04 
 0000F3E4  RADIO_MESSAGE       TEXT                GAME04 
@@ -1796,6 +1792,8 @@ Address   Symbol              Section             Module
 00008AA4  REDRAW_PORT         TEXT                GAME02 
 0000F9FE  RELEASE_NAMES       TEXT                GAME04 
 000043EA  REMOVE_MINE         TEXT                GAME01 
+00003EC4  RESOLVE_SHIP_CONTACTS                   TEXT                GAME01 
+0001501E  RESTORE_PALETTE     TEXT                TOOLBOX 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  32
@@ -1807,8 +1805,6 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-00003EC4  RESOLVE_SHIP_CONTACTS                   TEXT                GAME01 
-0001501E  RESTORE_PALETTE     TEXT                TOOLBOX 
 0000C0FE  RESUPPLY_STEP_HOOK_STUB                 TEXT                GAME03 
 0000471E  REVERSE_STRING      TEXT                GAME01 
 00015D4A  RLSMEM              TEXT                RLSMEM.O 
@@ -1816,13 +1812,13 @@ Address   Symbol              Section             Module
 000173F2  RSRC_FREE           TEXT                LIB17-1 
 00017422  RSRC_GADDR          TEXT                LIB17-2 
 000173BA  RSRC_LOAD           TEXT                LIB17-0 
-00019F20  SAVED_PALETTE       UDATA               GLOBALS 
+00019F24  SAVED_PALETTE       UDATA               GLOBALS 
 00008FC6  SAVE_GAME           TEXT                GAME02 
 00008E6A  SAVE_LOAD_DIALOG    TEXT                GAME02 
 00014FD8  SAVE_PALETTE        TEXT                TOOLBOX 
 00016778  SBRK                TEXT                SBRK 
-000192D4  SCREEN_MFDB         UDATA               GLOBALS 
-000192D0  SCREEN_PORT         UDATA               GLOBALS 
+000192D8  SCREEN_MFDB         UDATA               GLOBALS 
+000192D4  SCREEN_PORT         UDATA               GLOBALS 
 0001444A  SETFPOS             TEXT                TOOLBOX 
 00012B22  SETPORT             TEXT                TOOLBOX 
 000143C0  SETPT               TEXT                TOOLBOX 
@@ -1856,6 +1852,8 @@ Address   Symbol              Section             Module
 00016BCA  STRCPY              TEXT                STRCPY.O 
 00016BFA  STRLEN              TEXT                STRLEN.O 
 00001052  SUB_DEPTH           TEXT                GAME00 
+0000094C  SUB_MOVE_POSITION   TEXT                GAME00 
+00000C6C  SUB_OXYGEN          TEXT                GAME00 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  33
@@ -1867,8 +1865,6 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-0000094C  SUB_MOVE_POSITION   TEXT                GAME00 
-00000C6C  SUB_OXYGEN          TEXT                GAME00 
 00000E5E  SUB_POWER           TEXT                GAME00 
 00006D5C  SUB_SETTINGS_DIALOG TEXT                GAME02 
 00000794  SUB_SPEED           TEXT                GAME00 
@@ -1892,14 +1888,14 @@ Address   Symbol              Section             Module
 0001520A  UNUSED_EMPTY_5      TEXT                TOOLBOX 
 00005C08  UPDATE_GAUGES       TEXT                GAME01 
 00005E02  UPDATE_LEVEL_READOUT                    TEXT                GAME01 
-000192BC  UPDATE_PENDING      UDATA               GLOBALS 
+000192C0  UPDATE_PENDING      UDATA               GLOBALS 
 00002206  UPDATE_SHIP_RADAR_ECHO                  TEXT                GAME00 
 00017B9A  VDIPB               TEXT                LIB0 
-000192C2  VDI_HANDLE          UDATA               GLOBALS 
-0001B19A  VIEW_BEARING        UDATA               GLOBALS 
-0001B1EA  VIEW_COUNT          UDATA               GLOBALS 
-0001B172  VIEW_DISTANCE       UDATA               GLOBALS 
-0001B1C2  VIEW_OBJECT         UDATA               GLOBALS 
+000192C6  VDI_HANDLE          UDATA               GLOBALS 
+0001B192  VIEW_BEARING        UDATA               GLOBALS 
+0001B1E2  VIEW_COUNT          UDATA               GLOBALS 
+0001B16A  VIEW_DISTANCE       UDATA               GLOBALS 
+0001B1BA  VIEW_OBJECT         UDATA               GLOBALS 
 0001A646  VIEW_PICTURES       UDATA               GLOBALS 
 00016E86  VQT_WIDTH           TEXT                LIB6-7 
 00017472  VRO_CPYFM           TEXT                LIB4-0 
@@ -1916,6 +1912,8 @@ Address   Symbol              Section             Module
 0001774A  VSM_COLOR           TEXT                LIB3-9 
 0001771A  VSM_HEIGHT          TEXT                LIB3-8 
 000176EA  VSM_TYPE            TEXT                LIB3-7 
+0001783A  VST_ALIGNMENT       TEXT                LIB3-16 
+000177DA  VST_COLOR           TEXT                LIB3-14 
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  34
@@ -1927,8 +1925,6 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-0001783A  VST_ALIGNMENT       TEXT                LIB3-16 
-000177DA  VST_COLOR           TEXT                LIB3-14 
 0001780A  VST_EFFECTS         TEXT                LIB3-15 
 000177AA  VST_FONT            TEXT                LIB3-13 
 0001777A  VST_ROTATION        TEXT                LIB3-12 
@@ -1976,6 +1972,8 @@ Address   Symbol              Section             Module
 00018F66  _MNEED              DATA                GLOBALS 
 0001844E  _MNEXT              DATA                
 00018452  _MSIZE              DATA                
+00016C12  _NUFBS              TEXT                _UFBS.O 
+00018422  _ONAME              DATA                
 
 
 GST 68000 Linker                              00:03 Thursday  06/04/89  Page  35
@@ -1987,8 +1985,6 @@ Symbol table - continued
 Address   Symbol              Section             Module
 ========================================================
 
-00016C12  _NUFBS              TEXT                _UFBS.O 
-00018422  _ONAME              DATA                
 00018466  _ONEXIT             DATA                
 0001845E  _OSERR              DATA                
 00018456  _PBASE              DATA                
@@ -1996,12 +1992,12 @@ Address   Symbol              Section             Module
 00016CC2  _STACK              TEXT                _STACK.O 
 00018446  _TOP                DATA                
 00016C16  _UFBS               TEXT                _UFBS.O 
-0001B218  _VARG               UDATA               ENVDATA.O 
-0001B20C  _VBASE              UDATA               ENVDATA.O 
-0001B214  _VENV               UDATA               ENVDATA.O 
-0001B220  _VENVL              UDATA               ENVDATA.O 
-0001B21C  _VENVP              UDATA               ENVDATA.O 
-0001B210  _VSIZE              UDATA               ENVDATA.O 
+0001B210  _VARG               UDATA               ENVDATA.O 
+0001B204  _VBASE              UDATA               ENVDATA.O 
+0001B20C  _VENV               UDATA               ENVDATA.O 
+0001B218  _VENVL              UDATA               ENVDATA.O 
+0001B214  _VENVP              UDATA               ENVDATA.O 
+0001B208  _VSIZE              UDATA               ENVDATA.O 
 
 ****** TOTAL ERRORS    0 
 **** TOTAL WARNINGS    0 

@@ -18,6 +18,7 @@ Never ran, largest first (name, original address, size in the original / the reb
   UNUSED_EMPTY_5                                  /     2
 
 Ran, by number of cases:
+  CLICK_CONTROL_PANEL               1
   CLICK_POWER_BUTTONS               1
   CLICK_RUDDER_PLANES               1
   DRAW_LOG_FRAME                    1
@@ -47,9 +48,9 @@ Ran, by number of cases:
   TOGGLE_TUBE_LOAD_FROM_CLICK       1
   ABOUT_DIALOG                      2
   ASSIGN_SHIP_NAME                  2
-  CLICK_CONTROL_PANEL               2
   DRAW_PATROL_CHART                 2
   EXTRA_MISSIONS_DIALOG             2
+  GLOBALTOLOCAL                     2
   HANDLE_TORPEDO_PANEL_CLICK        2
   LEVEL_DIALOG                      2
   LOAD_MISSION                      2
@@ -67,13 +68,12 @@ Ran, by number of cases:
   XO_REPORT                         2
   DRAW_TUBE_BUTTON                  3
   EXTRACT_BIT_FIELD                 3
-  GLOBALTOLOCAL                     3
   HANDLE_CONTENT_CLICK              3
   MORSE_CHAR                        3
   MORSE_DASH                        3
   MORSE_DOT                         3
   RADIO_MESSAGE                     3
-  SWAP_PERISCOPE_TARGET_STUB        4
+  SWAP_PERISCOPE_TARGET_STUB        5
   ALERT                             6
   DAMAGE_SUBSYSTEM                  6
   DRAW_MINES_LEFT                   6
@@ -81,17 +81,17 @@ Ran, by number of cases:
   CLOSE_DIALOG                      8
   CONFIRM_NEW_GAME                  8
   MENUSELECT                        8
-  PULL_DOWN_MENU                    8
   SHOW_SUB_LOST                     8
   HANDLE_MENU_COMMAND               9
   HILITEMENU                        9
   OFFSETRECT                        9
+  PULL_DOWN_MENU                    9
   FINDWINDOW                       11
   DO_DIALOG                        12
   OPEN_DIALOG                      12
   INVERTRECT                       17
   PLAY_SOUND                       18
-  TRACK_MENU_BAR                   18
+  TRACK_MENU_BAR                   19
   COPY_RECT                        25
   DRAWPICTURE                      26
   DRAW_METAFILE                    26

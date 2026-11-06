@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 """Build readable C modules from export_ghidra.py's lossless JSON corpus.
 
-Writes one file per group in source_groups.py. Note that the files in src/
-have been edited by hand since: running this again starts over from Ghidra's
-export.
+Writes one file per group in source_groups.py, by default into regenerated/
+(not tracked), where it can be compared with src/: the files in src/ have been
+edited by hand since, and the generator starts over from Ghidra's export.
+--in-place writes into src/ instead.
+
+The static variables that src/ keeps inside functions are globals in Ghidra;
+the generator copies their declarations from src/ into the same functions so
+the output still compiles against src/gato.h. A file that clang rejects is
+written without the cast cleanup, and its first errors are shown.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
 from pathlib import Path
 
 from cast_cleanup import remove_redundant_casts
-from source_groups import MODULES, TOOLBOX_STUBS, banner
+from source_groups import MODULES, TOOLBOX_STUBS, banner, read_blocks
 
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "reconstructed" / "raw"
 SRC = ROOT / "reconstructed" / "src"
+REGENERATED = ROOT / "reconstructed" / "regenerated"
 
 SUPERSEDED_SOURCES = (
     "startup.c",
@@ -428,19 +437,86 @@ void handle_ctrl_key(GameState *gs,long key)
     return code
 
 
+def function_statics() -> dict[str, list[str]]:
+    """The static declarations at the top of each function in src/, by function name."""
+    statics: dict[str, list[str]] = {}
+    for path in SRC.rglob("*.c"):
+        for _, name, block in read_blocks(path.read_text()):
+            lines = block.splitlines()
+            start = next((i for i, line in enumerate(lines) if line == "{"), None)
+            if start is None:
+                continue
+            found, open_init = [], False
+            for line in lines[start + 1:]:
+                if open_init:  # an initializer over several lines, up to its "};"
+                    found.append(line)
+                    open_init = not line.rstrip().endswith("};")
+                    continue
+                if not line.startswith("  static "):
+                    break
+                found.append(line)
+                open_init = not re.sub(r"/\*.*?\*/", "", line).rstrip().endswith(";")
+            if found:
+                statics[name] = found
+    return statics
+
+
+def src_signatures() -> dict[str, str]:
+    """Each src/ function's heading, the text between its address comment and its body."""
+    out = {}
+    for path in SRC.rglob("*.c"):
+        for _, name, block in read_blocks(path.read_text()):
+            head, brace, _ = block.partition("\n{\n")
+            if brace and head.startswith("/* Ghidra address"):
+                out[name] = head.split("\n", 1)[1]
+    return out
+
+
+def src_names() -> dict[int, str]:
+    """The function name src/ uses at each Ghidra address."""
+    return {address: name for path in SRC.rglob("*.c") for address, name, _ in read_blocks(path.read_text())}
+
+
+def add_statics(code: str, lines: list[str]) -> str:
+    head, brace, body = code.partition("\n{\n")
+    assert brace, "no function body"
+    return head + brace + "".join(line + "\n" for line in lines) + body
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--in-place", action="store_true", help="write into src/, replacing the hand-edited files")
+    out = SRC if parser.parse_args().in_place else REGENERATED
+    statics = function_statics()
+    signatures = src_signatures()
     manifest = json.loads((RAW / "manifest.json").read_text())
+    # Functions renamed in src/ after the export: rename them, calls included.
+    current = src_names()
+    renamed = {e["name"]: current[int(e["address"], 16)] for e in manifest
+               if current.get(int(e["address"], 16), e["name"]) != e["name"]}
+    rename = re.compile(r"\b(%s)\b" % "|".join(map(re.escape, renamed))) if renamed else None
     items = []
     for entry in manifest:
         address = int(entry["address"], 16)
         payload = json.loads((ROOT / entry["raw_file"]).read_text())
-        items.append((address, entry["name"], clean(payload["decompiled"])))
+        code = clean(payload["decompiled"])
+        name = renamed.get(entry["name"], entry["name"])
+        if rename:
+            code = rename.sub(lambda m: renamed[m.group(1)], code)
+        # The parameter and return types in src/ were fixed by hand after the
+        # export; take the heading from there so the body sees the same types.
+        if name in signatures and "\n{\n" in code:
+            code = signatures[name] + "\n{\n" + code.partition("\n{\n")[2]
+        if name in statics:
+            code = add_statics(code, statics[name])
+        items.append((address, name, code))
 
-    SRC.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     for filename in SUPERSEDED_SOURCES:
-        path = SRC / filename
+        path = out / filename
         if path.exists():
             path.unlink()
+    failed = 0
     by_name = {name: (address, name, code) for address, name, code in items}
     stubs = """/* Known single-RTS functions not created as Ghidra Function objects. */
 void unused_empty_1(void) { } /* 0x000119f6 */
@@ -455,15 +531,32 @@ void unused_empty_5(void) { } /* 0x0001227e */
             blocks = [f"/* Ghidra address 0x{address:08x}: {name} */\n{code}\n" for address, name, code in selected]
             if filename == TOOLBOX_STUBS:
                 blocks.append(stubs)
-            source_path = SRC / filename
+            source_path = out / filename
             source_path.parent.mkdir(parents=True, exist_ok=True)
             source_path.write_text(banner(filename, description) + "\n".join(blocks))
-            casts_removed = remove_redundant_casts(source_path)
+            try:
+                casts_removed = remove_redundant_casts(source_path)
+            except subprocess.CalledProcessError as error:
+                failed += 1
+                errors = [line for line in error.stderr.splitlines() if " error: " in line]
+                print(f"{filename}: {len(selected)} decompiled functions; clang rejects it, casts kept:")
+                for line in errors[:5]:
+                    print("    " + line.replace(str(out) + "/", ""))
+                continue
             print(
                 f"{filename}: {len(selected)} decompiled functions; "
                 f"{casts_removed} redundant casts removed"
             )
-    assert not by_name, sorted(by_name)
+    # What is left is startup, C runtime and GEM bindings, linked from the
+    # Lattice libraries rather than kept in src/.
+    print(f"{len(by_name)} library functions not written (see README)")
+    if renamed:
+        print(f"{len(renamed)} functions renamed in src/ since the export")
+    if out != SRC:
+        print(f"written to {out.relative_to(ROOT)}; compare with: diff -r reconstructed/src reconstructed/regenerated")
+    if failed:
+        print(f"{failed} file(s) do not compile against src/gato.h: the export in raw/ predates "
+              "fixes made in Ghidra since; re-export with export_ghidra.py while Ghidra is open")
 
 if __name__ == "__main__":
     main()

@@ -101,6 +101,23 @@ def called(code: bytes, start: int, size: int, names: dict[int, str]) -> list[st
     return out
 
 
+# Pairs whose calls come in another order, checked one by one against src/: in
+# each, every difference is in how the two compilers lay out branches. The
+# original's compiler puts an else arm before its then arm (flash_button,
+# draw_tube_button, draw_sky, morse_char, save_load_dialog ...), orders switch
+# cases differently (handle_event, handle_game_key, handle_menu_command) and
+# places loop exits elsewhere (ask_date, show_text_page, mission_tick); the
+# straight-line code between branches calls in the same order. A reordered
+# pair missing here is listed by name, to be checked the same way.
+REORDER_CHECKED = {
+    "SUB_POWER", "SUB_DEPTH", "DRAW_TUBE_PANEL", "FLASH_BUTTON", "HANDLE_EVENT", "SHIP_DETECT_SUB",
+    "SHIP_MOVE", "RESOLVE_SHIP_CONTACTS", "DRAW_VIEW_BACKGROUND", "DRAW_TUBE_BUTTON", "DRAW_SKY",
+    "MISSION_TICK", "SHOW_TEXT_PAGE", "ASK_DATE", "SAVE_LOAD_DIALOG", "LOAD_GAME",
+    "HANDLE_TORPEDO_PANEL_CLICK", "HANDLE_PERISCOPE_CONTROL_CLICK", "HANDLE_GAME_KEY",
+    "HANDLE_MENU_COMMAND", "START_MISSION", "MORSE_CHAR",
+}
+
+
 def compare_calls(rows: list[dict]) -> None:
     from collections import Counter
     root = HERE.parent
@@ -108,7 +125,7 @@ def compare_calls(rows: list[dict]) -> None:
     rebuilt = (root / "reconstructed" / "lc304" / "GATO.PRG").read_bytes()[0x1C:]
     onames = {r["orig_addr"] - 0x10000: r["name"] for r in rows}
     rnames = {r["offset"]: r["name"] for r in rows}
-    same, reordered = 0, 0
+    same, reordered, checked = 0, 0, 0
     for r in sorted(rows, key=lambda x: x["orig_addr"]):
         a = called(orig, r["orig_addr"] - 0x10000, r["orig_size"], onames)
         b = called(rebuilt, r["offset"], r["size"], rnames)
@@ -116,12 +133,15 @@ def compare_calls(rows: list[dict]) -> None:
             same += 1
         elif Counter(a) == Counter(b):
             reordered += 1
+            checked += r["name"] in REORDER_CHECKED
+            if r["name"] not in REORDER_CHECKED:
+                print("%-28s same calls in another order, not checked yet" % r["name"])
         else:
             extra_o, extra_r = Counter(a) - Counter(b), Counter(b) - Counter(a)
             print("%-28s original also calls %s; rebuild also calls %s"
                   % (r["name"], dict(extra_o) or "nothing", dict(extra_r) or "nothing"))
     print("%d pairs make the same calls in the same order, %d the same calls in another order"
-          % (same, reordered))
+          " (%d of them checked: branch layout)" % (same, reordered, checked))
 
 
 def main() -> None:

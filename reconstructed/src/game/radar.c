@@ -16,6 +16,7 @@ void radar_update(GameState *gs)
 
 {
   static int radar_tick; /* 0002cca6 */
+  static int radar_last_tick; /* 0002ccaa */
   int i;
   int *sweep_p;
   

@@ -54,6 +54,10 @@ def global_addresses() -> tuple[dict, dict]:
         name = re.findall(r"([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*\s*$", m.group(2))
         if name:
             orig[name[0]] = int(m.group(1), 16)
+    # Static variables inside functions carry the original's address as a comment.
+    for path in (ROOT / "reconstructed" / "src").rglob("*.c"):
+        for m in re.finditer(r"(?m)^  static [^;]*?\b(\w+)(?:\[[^\]]*\])*\s*(?:=[^;]*)?;\s*/\* ([0-9a-f]{8})", path.read_text()):
+            orig[m.group(1)] = int(m.group(2), 16)
     mapped = {}
     for line in open(ROOT / "reconstructed" / "lc304" / "GATO.MAP", errors="replace"):
         m = re.match(r"^([0-9A-F]{8})\s+(\S+)\s+(TEXT|DATA|UDATA|BSS)\s", line)
@@ -72,9 +76,29 @@ BUILDS = {
 }
 
 
+# Static variables have no symbol in GATO.MAP: the rebuild's address is the
+# absolute operand of an instruction in the one function that uses it.
+# name -> (function, opcode word whose long operand is the variable)
+STATIC_OPERANDS = {
+    "radar_last_tick": ("RADAR_UPDATE", 0x90B9),     # sub.l radar_last_tick,d0
+}
+
+
+def static_operand(function: str, opcode: int) -> int:
+    """Text offset of the variable a function's first `opcode abs.l` instruction uses."""
+    text = (ROOT / "reconstructed" / "lc304" / "GATO.PRG").read_bytes()[0x1C:]
+    start = MAP[function]
+    for off in range(start, start + 0x100, 2):
+        if struct.unpack_from(">H", text, off)[0] == opcode:
+            return struct.unpack_from(">I", text, off + 2)[0]
+    raise SystemExit("no $%04x in %s" % (opcode, function))
+
+
 def global_addr(label: str, tbase: int, name: str) -> int:
     if label == "original":
         return tbase + ORIG_GLOBALS[name] - 0x10000
+    if name in STATIC_OPERANDS:
+        return tbase + static_operand(*STATIC_OPERANDS[name])
     return tbase + MAP[name.upper()]
 
 
@@ -709,15 +733,28 @@ def act_panel(ctx):
 CTRL = 0x1D
 
 
-def ctrl_key(h, key):
-    """Ctrl+key. The game reads the modifiers when it gets to the event, which can be a whole pass (over 100
-    frames) after the key: Ctrl stays down until then."""
+def ctrl_key(ctx, key):
+    """Ctrl+key. The game reads the modifiers when it gets to the event, which can be more than a whole pass
+    after the key, and without Ctrl the letter is a game command (E and R set the throttle, S plots the
+    tender, L turns the periscope). So Ctrl stays down until a one-shot breakpoint shows that
+    handle_ctrl_key has run. Returns False if it did not within about 1,000 frames (the key was lost)."""
+    h = ctx["h"]
+    entry = ctx["tbase"] + (0x1FB28 - 0x10000 if ctx["label"] == "original" else MAP["HANDLE_CTRL_KEY"])
+    (ctx["work"] / "ctrlhit.txt").write_text("m $%x-$%x\n" % (entry, entry + 2))
+    mark = len(h.log())
+    h.cmd("debug b pc = $%x :trace :quiet :once :file ctrlhit.txt" % entry)
     h.cmd("key %d down" % CTRL)
     h.wait(5)
     h.cmd("key %d tap" % SCAN[key])
-    h.wait(200)
+    hit = False
+    for _ in range(50):
+        h.wait(20)
+        if re.search(r"(?mi)^%08x: " % entry, h.log()[mark:]):
+            hit = True
+            break
     h.cmd("key %d up" % CTRL)
     h.wait(30)
+    return hit
 
 
 def act_ctrlkeys(ctx):
@@ -726,7 +763,7 @@ def act_ctrlkeys(ctx):
     sound = global_addr(ctx["label"], ctx["tbase"], "g_status") + 0x1D
     for want in (0, 1):
         for _ in range(4):
-            ctrl_key(h, "s")
+            ctrl_key(ctx, "s")
             if h.mem(sound, 1)[0] == want:
                 break
         else:
@@ -738,15 +775,19 @@ def act_ctrlkeys(ctx):
         h.wait(150)
         before = h.mem(line, 160)
         for _ in range(4):
-            ctrl_key(h, key)
-            h.wait(240)
-            if h.mem(line, 160) != before:
-                break
+            if ctrl_key(ctx, key):
+                h.wait(120)
+                if h.mem(line, 160) != before:
+                    break
         else:
             raise RuntimeError("%s: Ctrl+%s did not open its report" % (ctx["label"], key.upper()))
         out.append(grab(ctx, "ctrl-%s" % name))
         close_box(h)
-    ctrl_key(h, "l")
+    for _ in range(4):
+        if ctrl_key(ctx, "l"):
+            break
+    else:
+        raise RuntimeError("%s: Ctrl+L did not reach the game" % ctx["label"])
     h.wait(120)
     out.append(grab(ctx, "ctrl-level"))
     h.click(276, 128, 120)                    # OK

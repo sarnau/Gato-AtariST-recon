@@ -1736,7 +1736,6 @@ struct ShipListEntry {
 /* 0002cc9a */ extern int g_dt;
 /* 0002cc9e */ extern int g_last_tick;
 /* 0002cca2 */ extern int g_dt_ticks;
-/* 0002ccaa */ extern int radar_last_tick;
 /* 0002ccc3 */ extern SubSettings g_sub_settings;
 /* 0002ccd0 */ extern Rect island_rects[12];
 /* 0002cd30 */ extern short g_name_used[SHIP_NAME_COUNT];
@@ -1789,7 +1788,6 @@ struct ShipListEntry {
 /* 0002de2e */ extern Picture pic_cracked_gauge;
 /* 0002de4e */ extern Picture pic_cracked_view;
 /* 0002de6e */ extern Rect mine_rects[11];
-/* 0002dec6 */ extern Rect chart_number_rect;
 /* 0002dec6 */ extern Rect mines_left_rect;
 /* 0002ded2 */ extern void * phys_screen;
 /* 0002ded6 */ extern int view_distance[10];

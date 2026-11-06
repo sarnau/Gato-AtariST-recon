@@ -6,8 +6,7 @@
  * libraries and are only declared in gato.h.
  *
  * Globals that only one function uses are static variables in that function
- * instead, each with its address in the original as a comment (radar_last_tick
- * stays here: the lock-step harness writes it, at its address in GATO.MAP).
+ * instead, each with its address in the original as a comment.
  */
 
 #include <GATO.H>
@@ -33,7 +32,7 @@ typedef char check_GameState[(sizeof(GameState) == 3658) ? 1 : -1];
  *
  * The size is also chosen so that the program's memory ends where the
  * original's does, at the same address on the same machine: the rebuild's
- * code is smaller, so 287,612 bytes here end exactly where the original's
+ * code is smaller, so 287,620 bytes here end exactly where the original's
  * 275,000 do. AES then loads GATORSC.RSC at the same address ($74472 under
  * TOS 1.04 with 1 MB), and that matters: after OK, Settings > Ships walks
  * past the end of its tree into the resource's own load address and reads
@@ -41,11 +40,11 @@ typedef char check_GameState[(sizeof(GameState) == 3658) ? 1 : -1];
  * the resource sat at $781A2, the number was negative, and OK crashed the
  * rebuild (bus error reading $ffff0008).
  *
- * 287,612 leaves 16,352 bytes free after start-up (the original: 32,040).
+ * 287,620 leaves 16,360 bytes free after start-up (the original: 32,040).
  * That covers History's buffer and the stack, which in both programs runs
  * about 1,800 bytes past its 2,048 into the free top of the heap.
  */
-int _MNEED = 287612;
+int _MNEED = 287620;
 
 UpdateRequest update_pending;
 MenuId menu_game = MENU_GAME;
@@ -95,7 +94,6 @@ int g_ship_dt;
 int g_dt;
 int g_last_tick;
 int g_dt_ticks;
-int radar_last_tick;
 SubSettings g_sub_settings;
 Rect island_rects[12];
 short g_name_used[SHIP_NAME_COUNT];
@@ -148,7 +146,6 @@ Picture view_pictures[VIEW_PICTURE_COUNT];
 Picture pic_cracked_gauge;
 Picture pic_cracked_view;
 Rect mine_rects[11];
-Rect chart_number_rect;
 Rect mines_left_rect;
 void *phys_screen;
 int view_distance[10];

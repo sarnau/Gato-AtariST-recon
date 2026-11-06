@@ -2,10 +2,10 @@
 original: answered 0 stalls
 rebuilt: answered 0 stalls
 resource at $74472 in both
-passes dumped: original 402, rebuilt 402
-bytes that changed during the run (original): {'GameState': 104, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
-sub x,y (91500, 113941) -> (96648, 121299); heading 42 -> 29029; battery 996260 -> 675460; ship 1 x,y (151265, 107953) -> (178847, 112263)
-IDENTICAL: all 402 passes match byte for byte
+passes dumped: original 403, rebuilt 403
+bytes that changed during the run (original): {'GameState': 103, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (96554, 121264); heading 42 -> 29102; battery 996260 -> 674660; ship 1 x,y (151265, 107953) -> (178906, 112326)
+IDENTICAL: all 403 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65578, 65578), (65620, 65620), (65662, 65662), (65704, 65704), (65746, 65746)]
 ### --passes 400 --near 15000 --max-alerts 3 --set g_status+0x22:b=5 --set g_status+0x4:l=18000
 original: answered 4 stalls
@@ -38,7 +38,7 @@ clock at the first passes (original, rebuilt): [(65571, 65571), (65606, 65606), 
 original: answered 0 stalls
 rebuilt: answered 0 stalls
 resource at $74472 in both
-passes dumped: original 302, rebuilt 305
+passes dumped: original 302, rebuilt 303
 bytes that changed during the run (original): {'GameState': 96, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2}
 sub x,y (91500, 111828) -> (91500, 88350); heading 0 -> 0; battery 974645 -> 748895; ship 1 x,y (116873, 76409) -> (125814, 98366)
 IDENTICAL: all 302 passes match byte for byte
@@ -62,13 +62,13 @@ sub x,y (102494, 125000) -> (50717, 125000); heading 27000 -> 27000; battery 997
 IDENTICAL: all 252 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65578, 65578), (65620, 65620), (65662, 65662), (65704, 65704), (65746, 65746)]
 ### --scenario resupply --passes 250 --max-alerts 6
-original: answered 3 stalls
+original: answered 2 stalls
 rebuilt: answered 2 stalls
 resource at $74472 in both
-passes dumped: original 252, rebuilt 252
-bytes that changed during the run (original): {'GameState': 93, 'g_status': 7, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4}
-sub x,y (25819, 148277) -> (25814, 148282); heading 22840 -> 22840; battery 999895 -> 959735; ship 1 x,y (151265, 107953) -> (171155, 105592)
-IDENTICAL: all 252 passes match byte for byte
+passes dumped: original 253, rebuilt 253
+bytes that changed during the run (original): {'GameState': 91, 'g_status': 7, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4}
+sub x,y (25819, 148277) -> (25814, 148282); heading 22840 -> 22840; battery 999895 -> 959575; ship 1 x,y (151265, 107953) -> (171227, 105640)
+IDENTICAL: all 253 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65584, 65584), (65623, 65623), (65662, 65662), (65701, 65701), (65740, 65740)]
 ### --action save --passes 120 --max-alerts 4
 original: answered 0 stalls
@@ -77,7 +77,7 @@ resource at $74472 in both
   file saved-GAME1              identical (3982 bytes, free-running counters masked)
   screen at-resync              identical
 action save: IDENTICAL snapshot, files and screens
-passes dumped: original 123, rebuilt 124
+passes dumped: original 123, rebuilt 123
 bytes that changed during the run (original): {'GameState': 93, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
 sub x,y (91500, 113941) -> (98708, 106175); heading 42 -> 8662; battery 996260 -> 898660; ship 1 x,y (151265, 107953) -> (160628, 103783)
 IDENTICAL: all 123 passes match byte for byte
@@ -88,10 +88,10 @@ rebuilt: answered 0 stalls
 resource at $74472 in both
   screen at-resync              identical
 action load: IDENTICAL snapshot, files and screens
-passes dumped: original 128, rebuilt 126
-bytes that changed during the run (original): {'GameState': 93, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 4, 'view_bearing': 5}
-sub x,y (140006, 60000) -> (147842, 67452); heading 9006 -> 17845; battery 996260 -> 896260; ship 1 x,y (151265, 107953) -> (163530, 103738)
-IDENTICAL: all 126 passes match byte for byte
+passes dumped: original 128, rebuilt 125
+bytes that changed during the run (original): {'GameState': 91, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 4, 'view_bearing': 5}
+sub x,y (140006, 60000) -> (147839, 67354); heading 9006 -> 17772; battery 996260 -> 897060; ship 1 x,y (151265, 107953) -> (163423, 103741)
+IDENTICAL: all 125 passes match byte for byte
 clock at the first passes (original, rebuilt): [(1114152, 1114152), (1114192, 1114192), (1114232, 1114232), (1114272, 1114272), (1114312, 1114312)]
 ### --action reports --passes 120 --max-alerts 4
   screen report-radar           identical
@@ -104,19 +104,19 @@ clock at the first passes (original, rebuilt): [(1114152, 1114152), (1114192, 11
   screen report-history         identical
   screen at-resync              identical
 action reports: IDENTICAL snapshot, files and screens
-passes dumped: original 124, rebuilt 124
-bytes that changed during the run (original): {'GameState': 95, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
-sub x,y (91500, 113941) -> (98806, 106171); heading 42 -> 8735; battery 996260 -> 897860; ship 1 x,y (151265, 107953) -> (160714, 103787)
-IDENTICAL: all 124 passes match byte for byte
+passes dumped: original 123, rebuilt 123
+bytes that changed during the run (original): {'GameState': 93, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (98708, 106175); heading 42 -> 8662; battery 996260 -> 898660; ship 1 x,y (151265, 107953) -> (160628, 103783)
+IDENTICAL: all 123 passes match byte for byte
 clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
 ### --action radio --passes 400 --max-alerts 4
-original: answered 0 stalls
+original: answered 1 stalls
 rebuilt: answered 0 stalls
 resource at $74472 in both
   screen radio                  identical
   screen at-resync              identical
 action radio: IDENTICAL snapshot, files and screens
-passes dumped: original 403, rebuilt 405
+passes dumped: original 403, rebuilt 406
 bytes that changed during the run (original): {'GameState': 107, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
 sub x,y (91500, 113941) -> (96554, 121264); heading 42 -> 29102; battery 996260 -> 674660; ship 1 x,y (151265, 107953) -> (178906, 112326)
 IDENTICAL: all 403 passes match byte for byte
@@ -130,7 +130,7 @@ resource at $74472 in both
   screen mine-control           identical
   screen at-resync              identical
 action mines: IDENTICAL snapshot, files and screens
-passes dumped: original 304, rebuilt 304
+passes dumped: original 304, rebuilt 306
 bytes that changed during the run (original): {'GameState': 134, 'g_status': 16, 'g_condition': 1, 'g_name_used': 4, 'g_progress': 2, 'g_ship_dt': 1, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2, 'view_distance': 4, 'view_bearing': 5, 'view_object': 2}
 sub x,y (211041, 119364) -> (211041, 119364); heading 0 -> 0; battery 996585 -> 996585; ship 1 x,y (151265, 107953) -> (210212, 119876)
 IDENTICAL: all 304 passes match byte for byte
@@ -146,7 +146,7 @@ resource at $74472 in both
   screen periscope-port         identical
   screen at-resync              identical
 action periscope: IDENTICAL snapshot, files and screens
-passes dumped: original 503, rebuilt 503
+passes dumped: original 503, rebuilt 504
 bytes that changed during the run (original): {'GameState': 126, 'g_status': 20, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 8, 'view_bearing': 16, 'view_object': 4}
 sub x,y (160000, 177500) -> (168550, 163310); heading 3261 -> 3261; battery 996260 -> 594660; ship 1 x,y (151265, 107953) -> (175400, 147155)
 IDENTICAL: all 503 passes match byte for byte
@@ -156,11 +156,11 @@ original: answered 0 stalls
 rebuilt: answered 0 stalls
 resource at $74472 in both
   screen screen-bridge          identical
-  screen screen-periscope       identical
+  screen screen-periscope       4081 pixels differ in (0, 75, 639, 139)
   screen screen-map             identical
   screen screen-map-plotted     identical
   screen at-resync              identical
-action screens: IDENTICAL snapshot, files and screens
+action screens: DIFFERENCES
 passes dumped: original 404, rebuilt 408
 bytes that changed during the run (original): {'GameState': 103, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
 sub x,y (91500, 113941) -> (102613, 120757); heading 42 -> 24339; battery 996260 -> 724235; ship 1 x,y (151265, 107953) -> (178960, 112393)
@@ -169,7 +169,7 @@ clock at the first passes (original, rebuilt): [(1114139, 1114139), (1114166, 11
 ### --action settings --scenario approach --near 40000 --passes 600 --max-alerts 8
 original: answered 0 stalls
 approach: sub at (115000, 125000), 40071 from the nearest ship, heading 6482
-rebuilt: answered 0 stalls
+rebuilt: answered 1 stalls
 resource at $74472 in both
   screen settings-level         identical
   screen settings-submarine     identical
@@ -177,7 +177,7 @@ resource at $74472 in both
   screen settings-night         identical
   screen at-resync              identical
 action settings: IDENTICAL snapshot, files and screens
-passes dumped: original 604, rebuilt 607
+passes dumped: original 604, rebuilt 605
 bytes that changed during the run (original): {'GameState': 113, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 6, 'view_bearing': 12, 'view_object': 3}
 sub x,y (115001, 125000) -> (166056, 101573); heading 6482 -> 6482; battery 996325 -> 610405; ship 1 x,y (151265, 107953) -> (181318, 127244)
 IDENTICAL: all 604 passes match byte for byte
@@ -198,37 +198,44 @@ clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 11
 original: answered 2 stalls
 rebuilt: answered 2 stalls
 resource at $74472 in both
-passes dumped: original 407, rebuilt 404
-bytes that changed during the run (original): {'GameState': 1566, 'g_status': 16, 'g_name_used': 12, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2}
+passes dumped: original 406, rebuilt 406
+bytes that changed during the run (original): {'GameState': 1564, 'g_status': 16, 'g_name_used': 12, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2}
 sub x,y (120000, 160000) -> (91500, 114000); heading 0 -> 0; battery 996585 -> 1000000; ship 1 x,y (123000, 160000) -> (0, 0)
-IDENTICAL: all 404 passes match byte for byte
+IDENTICAL: all 406 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65571, 65571), (65606, 65606), (65641, 65641), (65676, 65676), (65711, 65711)]
 ### --scenario charges --set g_status+0x22:b=5 --answers 271:112,267:128 --passes 400 --max-alerts 8
 original: answered 2 stalls
 rebuilt: answered 2 stalls
 resource at $74472 in both
-passes dumped: original 407, rebuilt 406
+passes dumped: original 402, rebuilt 402
 bytes that changed during the run (original): {'GameState': 1564, 'g_status': 20, 'g_name_used': 12, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2}
 sub x,y (120000, 160000) -> (91500, 114000); heading 0 -> 0; battery 996585 -> 1000000; ship 1 x,y (123000, 160000) -> (0, 0)
-IDENTICAL: all 406 passes match byte for byte
+IDENTICAL: all 402 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65571, 65571), (65606, 65606), (65641, 65641), (65676, 65676), (65711, 65711)]
 ### --scenario charges --set g_status+0x22:b=9 --answers 271:112,267:128 --passes 400 --max-alerts 8
-original: answered 0 stalls
-rebuilt: answered 0 stalls
-resource at $74472 in both
-passes dumped: original 407, rebuilt 409
+  g_progress      +0x003..0x003 original 36 rebuilt 35
+  clock           +0x003..0x003 original 23 rebuilt 22
+pass 1:
+  g_status        +0x007..0x007 original 2d rebuilt 2e
+  g_progress      +0x003..0x003 original 59 rebuilt 57
+  g_last_tick     +0x003..0x003 original 30 rebuilt 2f
+  clock           +0x003..0x003 original 46 rebuilt 44
+pass 2:
+  g_status        +0x007..0x007 original 2d rebuilt 2e
+  g_progress      +0x003..0x003 original 7c rebuilt 79
+  g_last_tick     +0x003..0x003 original 53 rebuilt 51
+  clock           +0x003..0x003 original 69 rebuilt 66
 bytes that changed during the run (original): {'GameState': 84, 'g_status': 7, 'g_condition': 1, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2}
 sub x,y (120000, 160000) -> (120000, 160000); heading 0 -> 0; battery 996585 -> 996585; ship 1 x,y (123000, 160000) -> (123428, 161866)
-IDENTICAL: all 407 passes match byte for byte
-clock at the first passes (original, rebuilt): [(65571, 65571), (65606, 65606), (65641, 65641), (65676, 65676), (65711, 65711)]
+clock at the first passes (original, rebuilt): [(65571, 65570), (65606, 65604), (65641, 65638), (65676, 65672), (65711, 65706)]
 ### --scenario oxygen --answers ret,271:112,267:128 --passes 300 --max-alerts 8
 original: answered 3 stalls
 rebuilt: answered 3 stalls
 resource at $74472 in both
-passes dumped: original 307, rebuilt 305
-bytes that changed during the run (original): {'GameState': 1568, 'g_status': 6, 'g_name_used': 12, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2}
+passes dumped: original 306, rebuilt 308
+bytes that changed during the run (original): {'GameState': 1564, 'g_status': 6, 'g_name_used': 12, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2}
 sub x,y (91500, 113941) -> (91500, 114000); heading 36 -> 0; battery 996585 -> 1000000; ship 1 x,y (151265, 107953) -> (0, 0)
-IDENTICAL: all 305 passes match byte for byte
+IDENTICAL: all 306 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65578, 65578), (65620, 65620), (65662, 65662), (65704, 65704), (65746, 65746)]
 ### --scenario timeout --passes 300 --max-alerts 8
 original: answered 1 stalls
@@ -243,10 +250,10 @@ clock at the first passes (original, rebuilt): [(65578, 65578), (65620, 65620), 
 original: answered 4 stalls
 rebuilt: answered 4 stalls
 resource at $74472 in both
-passes dumped: original 607, rebuilt 602
+passes dumped: original 608, rebuilt 604
 bytes that changed during the run (original): {'GameState': 1572, 'g_status': 6, 'g_name_used': 12, 'g_progress': 2, 'g_dt': 1, 'g_last_tick': 2, 'clock': 2, 'view_distance': 4, 'view_bearing': 2, 'view_object': 2}
 sub x,y (230816, 134355) -> (91500, 114000); heading 27000 -> 0; battery 997365 -> 1000000; ship 1 x,y (151265, 107953) -> (0, 0)
-IDENTICAL: all 602 passes match byte for byte
+IDENTICAL: all 604 passes match byte for byte
 clock at the first passes (original, rebuilt): [(65575, 65575), (65614, 65614), (65653, 65653), (65692, 65692), (65731, 65731)]
 ### --action panel --passes 200 --max-alerts 6
 original: answered 0 stalls
@@ -257,7 +264,7 @@ resource at $74472 in both
   screen panel-fired            identical
   screen at-resync              identical
 action panel: IDENTICAL snapshot, files and screens
-passes dumped: original 204, rebuilt 209
+passes dumped: original 204, rebuilt 206
 bytes that changed during the run (original): {'GameState': 129, 'g_status': 7, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
 sub x,y (91500, 113941) -> (100458, 106775); heading 42 -> 10472; battery 996260 -> 832060; ship 1 x,y (151265, 107953) -> (167594, 103671)
 IDENTICAL: all 204 passes match byte for byte
@@ -271,10 +278,10 @@ resource at $74472 in both
   screen ctrl-level             identical
   screen at-resync              identical
 action ctrlkeys: IDENTICAL snapshot, files and screens
-passes dumped: original 153, rebuilt 155
-bytes that changed during the run (original): {'GameState': 93, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
-sub x,y (91500, 113941) -> (101642, 106480); heading 42 -> 10852; battery 996260 -> 874660; ship 1 x,y (151265, 107953) -> (163208, 103746)
-IDENTICAL: all 153 passes match byte for byte
+passes dumped: original 154, rebuilt 154
+bytes that changed during the run (original): {'GameState': 96, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (101737, 106507); heading 42 -> 10925; battery 996260 -> 873860; ship 1 x,y (151265, 107953) -> (163294, 103737)
+IDENTICAL: all 154 passes match byte for byte
 clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
 ### --action mission --passes 300 --max-alerts 6
 original: answered 0 stalls
@@ -287,7 +294,7 @@ resource at $74472 in both
   screen mission-quit           identical
   screen at-resync              identical
 action mission: IDENTICAL snapshot, files and screens
-passes dumped: original 304, rebuilt 305
+passes dumped: original 304, rebuilt 304
 bytes that changed during the run (original): {'GameState': 99, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
 sub x,y (91500, 113941) -> (105439, 118762); heading 42 -> 21875; battery 996260 -> 753860; ship 1 x,y (150894, 108171) -> (174502, 107893)
 IDENTICAL: all 304 passes match byte for byte
@@ -303,8 +310,8 @@ resource at $74472 in both
   screen mission-quit           identical
   screen at-resync              identical
 action mission: IDENTICAL snapshot, files and screens
-passes dumped: original 304, rebuilt 304
-bytes that changed during the run (original): {'GameState': 129, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
-sub x,y (91500, 113939) -> (102805, 120873); heading 44 -> 24321; battery 996160 -> 723460; ship 1 x,y (164529, 157257) -> (176211, 187553)
-IDENTICAL: all 304 passes match byte for byte
+passes dumped: original 304, rebuilt 303
+bytes that changed during the run (original): {'GameState': 125, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (102905, 120825); heading 44 -> 24240; battery 996160 -> 724360; ship 1 x,y (164529, 157257) -> (176073, 187590)
+IDENTICAL: all 303 passes match byte for byte
 clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
