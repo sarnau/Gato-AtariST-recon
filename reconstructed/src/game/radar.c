@@ -15,6 +15,7 @@
 void radar_update(GameState *gs)
 
 {
+  static int radar_tick; /* 0002cca6 */
   int i;
   int *sweep_p;
   
@@ -79,6 +80,7 @@ void radar_draw_scope(GameState *gs)
 void update_ship_radar_echo(ShipSlot *ship,Sub *sub)
 
 {
+  static byte snd_radar_ping[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,0}; /* 00029fc4; YM2149 register image for play_sound(). */
   short tmp;
   int dist;
   short sine;

@@ -1,4 +1,4 @@
-27 cases. 199 of 214 functions ran (85468 of 86110 bytes of the rebuild's game code).
+27 cases. 199 of 214 functions ran (85462 of 86104 bytes of the rebuild's game code).
 
 Never ran, largest first (name, original address, size in the original / the rebuild):
   READ_SHIP_SLOT                   0002282a   140 /   138

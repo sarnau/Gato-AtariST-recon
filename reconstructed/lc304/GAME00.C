@@ -8,6 +8,8 @@ int argc;
 char **argv;
 
 {
+  static Rect screen_rect = {0,0,199,639}; /* 00029f70 */
+  static MFDB pic_title; /* 0002cdf8 */
   int old_mixer;
   void *tmp;
   int rez;
@@ -432,6 +434,7 @@ Sub *sub;
 GameState *gs;
 
 {
+  static byte snd_pressure[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,4}; /* 0002a018; YM2149 register image for play_sound(). */
   int v;
   int *depth_p;
   
@@ -622,6 +625,7 @@ Sub *sub;
 int tube;
 
 {
+  static byte snd_torpedo_launch[14] = {0,0,0,0,0,0,31,7,16,16,16,0,20,15}; /* 00029fe0; YM2149 register image for play_sound(). */
   TubeSlot *slot;
   int *torpedoes_p;
   
@@ -858,6 +862,7 @@ void radar_update(gs)
 GameState *gs;
 
 {
+  static int radar_tick; /* 0002cca6 */
   int i;
   int *sweep_p;
   
@@ -925,6 +930,7 @@ ShipSlot *ship;
 Sub *sub;
 
 {
+  static byte snd_radar_ping[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,0}; /* 00029fc4; YM2149 register image for play_sound(). */
   short tmp;
   int dist;
   short sine;
@@ -1022,6 +1028,7 @@ Sub *sub;
 GameState *gs;
 
 {
+  static byte snd_alarm[14] = {44,0,0,0,0,0,0,56,16,0,0,0,21,3}; /* 0002a00a; YM2149 register image for play_sound(). */
   Propulsion PVar1;
   int horiz_dist;
   int tmp;

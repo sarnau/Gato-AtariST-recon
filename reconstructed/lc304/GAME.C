@@ -8,6 +8,8 @@ int argc;
 char **argv;
 
 {
+  static Rect screen_rect = {0,0,199,639}; /* 00029f70 */
+  static MFDB pic_title; /* 0002cdf8 */
   int old_mixer;
   void *tmp;
   int rez;
@@ -432,6 +434,7 @@ Sub *sub;
 GameState *gs;
 
 {
+  static byte snd_pressure[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,4}; /* 0002a018; YM2149 register image for play_sound(). */
   int v;
   int *depth_p;
   
@@ -622,6 +625,7 @@ Sub *sub;
 int tube;
 
 {
+  static byte snd_torpedo_launch[14] = {0,0,0,0,0,0,31,7,16,16,16,0,20,15}; /* 00029fe0; YM2149 register image for play_sound(). */
   TubeSlot *slot;
   int *torpedoes_p;
   
@@ -858,6 +862,7 @@ void radar_update(gs)
 GameState *gs;
 
 {
+  static int radar_tick; /* 0002cca6 */
   int i;
   int *sweep_p;
   
@@ -925,6 +930,7 @@ ShipSlot *ship;
 Sub *sub;
 
 {
+  static byte snd_radar_ping[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,0}; /* 00029fc4; YM2149 register image for play_sound(). */
   short tmp;
   int dist;
   short sine;
@@ -1022,6 +1028,7 @@ Sub *sub;
 GameState *gs;
 
 {
+  static byte snd_alarm[14] = {44,0,0,0,0,0,0,56,16,0,0,0,21,3}; /* 0002a00a; YM2149 register image for play_sound(). */
   Propulsion PVar1;
   int horiz_dist;
   int tmp;
@@ -1371,6 +1378,8 @@ ShipSlot *ship;
 GameState *gs;
 
 {
+  static byte snd_gunfire[14] = {0,0,0,0,0,0,11,7,16,16,16,0,24,0}; /* 00029fd2; YM2149 register image for play_sound(). */
+  static byte snd_depth_charge[14] = {0,0,0,0,0,0,31,7,16,16,16,0,112,0}; /* 00029fee; YM2149 register image for play_sound(). */
   int i2;
   bool at_waypoint;
   short course2;
@@ -1620,6 +1629,16 @@ int atan_sector(ratio)
 int ratio;
 
 {
+  static short atan_table[91] = { /* 0002a098 */
+    32767,32767,29324,19539,14644,11704,9743,8340,7286,6465,
+    5807,5268,4818,4435,4107,3822,3571,3349,3152,2974,2813,
+    2668,2534,2412,2300,2200,2100,2010,1926,1847,1774,1704,
+    1639,1577,1518,1462,1409,1359,1311,1265,1220,1178,1137,
+    1098,1060,1024,989,955,922,890,859,829,800,772,744,717,
+    691,665,640,615,591,568,544,522,499,477,456,435,414,393,
+    373,353,333,313,294,274,255,236,218,199,181,162,144,126,
+    108,90,72,54,36,18,0
+  };
   short val;
   
   if (ratio < 0) {
@@ -1712,6 +1731,7 @@ ShipSlot *ship;
 GameState *gs;
 
 {
+  static byte mine_hit_reported; /* 0002ccce */
   sbyte hp_left;
   bool in_mine_area;
   int i;
@@ -3812,6 +3832,7 @@ GameState *gs;
 int slot;
 
 {
+  static char save_name[6] = {'G','A','M','E',' ',0}; /* 00029cde */
   int i;
   int fd;
   
@@ -3838,6 +3859,8 @@ GameState *gs;
 int slot;
 
 {
+  static char load_name[6] = {'G','A','M','E',' ',0}; /* 00029ce4 */
+  static byte unused_flag; /* 00029f4e */
   int j;
   int sunk_count;
   int i;
@@ -3979,6 +4002,8 @@ GameState *gs;
 HitResult kind;
 
 {
+  static byte snd_explosion_1[14] = {0,0,0,0,0,0,28,7,16,16,16,0,27,0}; /* 0002a034; YM2149 register image for play_sound(). */
+  static byte snd_explosion_2[14] = {0,0,0,0,0,0,31,7,16,16,16,0,122,3}; /* 0002a042; YM2149 register image for play_sound(). */
   short course;
   int j;
   int k;
@@ -4351,6 +4376,9 @@ GameState *gs;
 void init_menus()
 
 {
+  static char rapid_sub_key[2] = {'D',0}; /* 00029ee6 */
+  static GrafPort *port_view_alt; /* 0002cf34 */
+  static GrafPort *port_lower_right; /* 0002cf3c */
   port_view_alt = create_and_set_port(port_rects + 6,7,2);
   port_map = create_and_set_port(port_rects + 5,6,2);
   port_panel = create_and_set_port(port_rects + 4,5,2);
@@ -4834,6 +4862,7 @@ Sub *sub;
 Point *mouse;
 
 {
+  static byte snd_click[14] = {220,0,0,0,0,0,0,56,16,0,0,0,6,16}; /* 00029ffc; YM2149 register image for play_sound(). */
   int i;
   bool on_door;
   bool on_tube;
@@ -5876,6 +5905,7 @@ void tender_resupply(gs)
 GameState *gs;
 
 {
+  static byte snd_pump[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,4}; /* 0002a026; YM2149 register image for play_sound(). */
   DamageSystem sys;
   int delay;
   LevelGauge *gauge;
@@ -6425,6 +6455,11 @@ void morse_char(c)
 char c;
 
 {
+  static byte morse_table[44] = { /* 0002a06c; length in the high three bits, followed by dot/dash bits. */
+    191,175,167,163,161,160,176,184,188,190,0,0,0,0,0,0,0,
+    72,144,148,112,32,132,120,128,64,142,116,136,88,80,124,
+    140,154,104,96,48,100,130,108,146,150,152,0
+  };
   uint bits;
   uint bits2;
   int j;
@@ -6636,6 +6671,7 @@ GameState *gs;
 void morse_dot()
 
 {
+  static byte snd_morse_dot[14] = {120,0,0,0,0,0,0,56,15,0,0,0,0,0}; /* 0002a05e; YM2149 register image for play_sound(). */
   int i;
   
   xbios(Giaccess,level_choice,7);
@@ -6650,6 +6686,7 @@ void morse_dot()
 void morse_dash()
 
 {
+  static byte snd_morse_dash[14] = {120,0,0,0,0,0,0,56,15,0,0,0,0,0}; /* 0002a050; YM2149 register image for play_sound(). */
   int i;
   
   xbios(Giaccess,level_choice,7);

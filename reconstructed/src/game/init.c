@@ -96,6 +96,9 @@ void init_game_ui_state(GameState *gs)
 void init_menus(void)
 
 {
+  static char rapid_sub_key[2] = {'D',0}; /* 00029ee6 */
+  static GrafPort *port_view_alt; /* 0002cf34 */
+  static GrafPort *port_lower_right; /* 0002cf3c */
   port_view_alt = create_and_set_port(port_rects + 6,7,2);
   port_map = create_and_set_port(port_rects + 5,6,2);
   port_panel = create_and_set_port(port_rects + 4,5,2);

@@ -959,6 +959,7 @@ GameState *gs;
 int slot;
 
 {
+  static char save_name[6] = {'G','A','M','E',' ',0}; /* 00029cde */
   int i;
   int fd;
   
@@ -985,6 +986,8 @@ GameState *gs;
 int slot;
 
 {
+  static char load_name[6] = {'G','A','M','E',' ',0}; /* 00029ce4 */
+  static byte unused_flag; /* 00029f4e */
   int j;
   int sunk_count;
   int i;

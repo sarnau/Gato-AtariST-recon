@@ -285,6 +285,7 @@ void sub_power(Sub *sub)
 void sub_depth(Sub *sub,GameState *gs)
 
 {
+  static byte snd_pressure[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,4}; /* 0002a018; YM2149 register image for play_sound(). */
   int v;
   int *depth_p;
   
@@ -438,6 +439,7 @@ void mines_update(Sub *sub,MissionHeader *mission)
 void launch_torpedo(Sub *sub,int tube)
 
 {
+  static byte snd_torpedo_launch[14] = {0,0,0,0,0,0,31,7,16,16,16,0,20,15}; /* 00029fe0; YM2149 register image for play_sound(). */
   TubeSlot *slot;
   int *torpedoes_p;
   

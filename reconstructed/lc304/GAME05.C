@@ -2,6 +2,60 @@
 
 #include <GATO.H>
 
+/* Ghidra address 0x00022d68: collect_visible_islands */
+/* Collect islands in view */
+
+void collect_visible_islands(gs)
+GameState *gs;
+
+{
+  short course;
+  int i;
+  Point pt;
+  int rel_bearing;
+  int course_int;
+  bool inside;
+  int island_x;
+  int island_y;
+  int slot;
+  int dist;
+  
+  SetPt(&pt,(gs->sub).x / 721 + 22,(gs->sub).y / 1590);
+  for (i = 0; i < 12; i = i + 1) {
+    handle_event(gs);
+    radar_update(gs);
+    inside = PtInRect(&pt,island_rects + i);
+    if (inside) {
+      island_x = island_rects[i].left +
+                 (island_rects[i].right - island_rects[i].left) / 2;
+      island_y = island_rects[i].top +
+                 (island_rects[i].bottom - island_rects[i].top) / 2;
+      dist = distance((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,island_y * 159);
+      if (dist < 6000) {
+        course = course_to((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,
+                           island_y * 159);
+        slot = view_count;
+        course_int = course;
+        rel_bearing = ((course_int -
+                       ((char)(gs->sub).periscope.direction * 90 +
+                       (gs->sub).heading.value / 100)) + 360) % 360;
+        if (((270 < rel_bearing) && (rel_bearing < 360)) ||
+           ((-46 < rel_bearing && (rel_bearing < 46)))) {
+          view_distance[view_count] = dist;
+          view_object[slot] = i + VIEW_ISLAND_Q2;
+          if (rel_bearing < 181) {
+            view_bearing[view_count] = rel_bearing;
+          }
+          else {
+            view_bearing[slot] = rel_bearing + -360;
+          }
+          view_count = view_count + 1;
+        }
+      }
+    }
+  }
+}
+
 /* Ghidra address 0x0002300e: sort_periscope_targets_by_distance */
 /* Shell sort of the periscope target list */
 

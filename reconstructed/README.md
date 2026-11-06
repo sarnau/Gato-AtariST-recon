@@ -31,7 +31,10 @@ represent as functions.
   (workstation, resolution, palette, NEO pictures), `quickdraw.c` (ports,
   rectangles, lines, fills, text), `pictures.c` (GEX metafiles), `menus.c`,
   `events.c` (events, pointer, `TickCount`), `files.c` and `dialogs.c`
-- `src/globals.c` — the program's global variables
+- `src/globals.c` — the program's global variables. The 37 that only one
+  function uses are `static` variables in that function instead, with their
+  address in the original as a comment; only `radar_last_tick` stays global
+  although one function uses it, because the lock-step harness writes it
 - `src/gato.h` — canonical types, prototypes, globals, and compatibility definitions
 - `source_groups.py` — which file holds which function
 
@@ -122,7 +125,7 @@ C 3.04 emits 16-bit PC-relative calls within one object, so the split prevents
 out-of-range local calls; LINK resolves cross-module calls as absolute calls.
 `_MNEED` sets the size of `malloc`'s pool. The rest of the TPA goes back
 to TOS, which AES needs to load `GATORSC.RSC`. See "Heap and stack" below for
-why the rebuild asks for 287,608 bytes where the original asks for 275,000.
+why the rebuild asks for 287,612 bytes where the original asks for 275,000.
 Fixed Atari addresses
 (`CONTERM`, `SHIFTMD`, and `_VBCLOCK`) are emitted as literal lvalues rather than
 relocatable linker symbols.
@@ -308,9 +311,9 @@ this one library routine accounts for most of the speed difference.
 
 | | Original | Rebuild |
 |---|---:|---:|
-| Game code (209 functions paired by name) | 85,774 bytes | 86,100 bytes (+0.4%) |
-| Startup, C library and GEM bindings | 37,986 bytes | 25,052 bytes |
-| Text segment | 123,760 bytes | 111,152 bytes |
+| Game code (209 functions paired by name) | 85,774 bytes | 86,094 bytes (+0.4%) |
+| Startup, C library and GEM bindings | 37,986 bytes | 25,054 bytes |
+| Text segment | 123,760 bytes | 111,148 bytes |
 
 56 functions have the same size in both, 71 are smaller in the rebuild and 82
 are larger. `funcpairs.py` pairs them by the "Ghidra address" comment in front
@@ -369,8 +372,8 @@ the coverage run, `--scenario complete` was one tick off at its last pass,
 though it matched in both runs without `--coverage`. So the results above come
 from a run without it, and a coverage run only answers what ran.
 
-The 27 cases ran 199 of the rebuild's 214 game functions (85,468 of its
-86,110 bytes). Of the 15 that never ran, 13 cannot run, since nothing in
+The 27 cases ran 199 of the rebuild's 214 game functions (85,462 of its
+86,104 bytes). Of the 15 that never ran, 13 cannot run, since nothing in
 either program calls them:
 - the five `unused_empty_*` stubs;
 - `read_mission_header` and `read_ship_slot`, since `load_mission` reads the
@@ -434,14 +437,15 @@ nothing happens. With `_MNEED` at 303,300 (275,000 + 28,300, enough for the
 original's 32,040 free bytes), the rebuild's resource was at $781A2; $81A2 is
 negative, and OK was a bus error reading `$ffff0008`, back to the desktop.
 
-So `src/globals.c` sets `_MNEED` to **287,608**, the value at which the
+So `src/globals.c` sets `_MNEED` to **287,612**, the value at which the
 rebuild's memory ends at exactly the original's address (found by searching
 both programs' memory for the resource's header; it moves whenever the
 rebuild's program changes size): the resource and AES's tree pointers are at the same
 addresses as in the original ($74472 and $7581E), and Settings › Ships › OK
-works as it does there. That leaves 16,348 bytes free after start-up
-(12,556 after History): 28 bytes fewer than the 16,376 measured in Hatari
-with the previous build's 287,636, with the same allocations.
+works as it does there. That leaves 16,352 bytes free after start-up
+(12,560 after History), with the same allocations as the 16,376 measured in
+Hatari with an earlier build's 287,636. (Moving the single-use globals into
+their functions shifted the resource by 4 bytes, from 287,608.)
 
 The free top of the heap matters for a second reason. In both programs the
 stack runs about 1,800 bytes past its 2,048-byte allowance, into that free

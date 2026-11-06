@@ -147,6 +147,11 @@ wrap_set:
 void morse_char(char c)
 
 {
+  static byte morse_table[44] = { /* 0002a06c; length in the high three bits, followed by dot/dash bits. */
+    191,175,167,163,161,160,176,184,188,190,0,0,0,0,0,0,0,
+    72,144,148,112,32,132,120,128,64,142,116,136,88,80,124,
+    140,154,104,96,48,100,130,108,146,150,152,0
+  };
   uint bits;
   uint bits2;
   int j;
@@ -191,6 +196,7 @@ void radio_for_help(GameState *gs)
 void morse_dot(void)
 
 {
+  static byte snd_morse_dot[14] = {120,0,0,0,0,0,0,56,15,0,0,0,0,0}; /* 0002a05e; YM2149 register image for play_sound(). */
   int i;
   
   xbios(Giaccess,level_choice,7);
@@ -205,6 +211,7 @@ void morse_dot(void)
 void morse_dash(void)
 
 {
+  static byte snd_morse_dash[14] = {120,0,0,0,0,0,0,56,15,0,0,0,0,0}; /* 0002a050; YM2149 register image for play_sound(). */
   int i;
   
   xbios(Giaccess,level_choice,7);

@@ -791,6 +791,7 @@ void tender_resupply(gs)
 GameState *gs;
 
 {
+  static byte snd_pump[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,4}; /* 0002a026; YM2149 register image for play_sound(). */
   DamageSystem sys;
   int delay;
   LevelGauge *gauge;
@@ -1340,6 +1341,11 @@ void morse_char(c)
 char c;
 
 {
+  static byte morse_table[44] = { /* 0002a06c; length in the high three bits, followed by dot/dash bits. */
+    191,175,167,163,161,160,176,184,188,190,0,0,0,0,0,0,0,
+    72,144,148,112,32,132,120,128,64,142,116,136,88,80,124,
+    140,154,104,96,48,100,130,108,146,150,152,0
+  };
   uint bits;
   uint bits2;
   int j;
@@ -1551,6 +1557,7 @@ GameState *gs;
 void morse_dot()
 
 {
+  static byte snd_morse_dot[14] = {120,0,0,0,0,0,0,56,15,0,0,0,0,0}; /* 0002a05e; YM2149 register image for play_sound(). */
   int i;
   
   xbios(Giaccess,level_choice,7);
@@ -1565,6 +1572,7 @@ void morse_dot()
 void morse_dash()
 
 {
+  static byte snd_morse_dash[14] = {120,0,0,0,0,0,0,56,15,0,0,0,0,0}; /* 0002a050; YM2149 register image for play_sound(). */
   int i;
   
   xbios(Giaccess,level_choice,7);
@@ -1635,60 +1643,6 @@ GameState *gs;
             }
             view_count = view_count + 1;
           }
-        }
-      }
-    }
-  }
-}
-
-/* Ghidra address 0x00022d68: collect_visible_islands */
-/* Collect islands in view */
-
-void collect_visible_islands(gs)
-GameState *gs;
-
-{
-  short course;
-  int i;
-  Point pt;
-  int rel_bearing;
-  int course_int;
-  bool inside;
-  int island_x;
-  int island_y;
-  int slot;
-  int dist;
-  
-  SetPt(&pt,(gs->sub).x / 721 + 22,(gs->sub).y / 1590);
-  for (i = 0; i < 12; i = i + 1) {
-    handle_event(gs);
-    radar_update(gs);
-    inside = PtInRect(&pt,island_rects + i);
-    if (inside) {
-      island_x = island_rects[i].left +
-                 (island_rects[i].right - island_rects[i].left) / 2;
-      island_y = island_rects[i].top +
-                 (island_rects[i].bottom - island_rects[i].top) / 2;
-      dist = distance((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,island_y * 159);
-      if (dist < 6000) {
-        course = course_to((gs->sub).x10,(gs->sub).y10,(island_x + -22) * 72,
-                           island_y * 159);
-        slot = view_count;
-        course_int = course;
-        rel_bearing = ((course_int -
-                       ((char)(gs->sub).periscope.direction * 90 +
-                       (gs->sub).heading.value / 100)) + 360) % 360;
-        if (((270 < rel_bearing) && (rel_bearing < 360)) ||
-           ((-46 < rel_bearing && (rel_bearing < 46)))) {
-          view_distance[view_count] = dist;
-          view_object[slot] = i + VIEW_ISLAND_Q2;
-          if (rel_bearing < 181) {
-            view_bearing[view_count] = rel_bearing;
-          }
-          else {
-            view_bearing[slot] = rel_bearing + -360;
-          }
-          view_count = view_count + 1;
         }
       }
     }

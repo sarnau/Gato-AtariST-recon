@@ -4,6 +4,10 @@
  * Initial values are reconstructed from the data image in GATO.PRG.
  * Lattice C, GEM, and TOS runtime globals remain provided by their official
  * libraries and are only declared in gato.h.
+ *
+ * Globals that only one function uses are static variables in that function
+ * instead, each with its address in the original as a comment (radar_last_tick
+ * stays here: the lock-step harness writes it, at its address in GATO.MAP).
  */
 
 #include "gato.h"
@@ -24,7 +28,7 @@
  *
  * The size is also chosen so that the program's memory ends where the
  * original's does, at the same address on the same machine: the rebuild's
- * code is smaller, so 287,608 bytes here end exactly where the original's
+ * code is smaller, so 287,612 bytes here end exactly where the original's
  * 275,000 do. AES then loads GATORSC.RSC at the same address ($74472 under
  * TOS 1.04 with 1 MB), and that matters: after OK, Settings > Ships walks
  * past the end of its tree into the resource's own load address and reads
@@ -32,24 +36,18 @@
  * the resource sat at $781A2, the number was negative, and OK crashed the
  * rebuild (bus error reading $ffff0008).
  *
- * 287,608 leaves 16,348 bytes free after start-up (the original: 32,040).
+ * 287,612 leaves 16,352 bytes free after start-up (the original: 32,040).
  * That covers History's buffer and the stack, which in both programs runs
  * about 1,800 bytes past its 2,048 into the free top of the heap.
  */
-int _MNEED = 287608;
+int _MNEED = 287612;
 
-int port_count;
 UpdateRequest update_pending;
-char save_name[6] = {'G','A','M','E',' ',0};
-char load_name[6] = {'G','A','M','E',' ',0};
-char rapid_sub_key[2] = {'D',0};
-byte unused_flag;
 MenuId menu_game = MENU_GAME;
 MenuId menu_reports = MENU_REPORTS;
 MenuId menu_settings = MENU_SETTINGS;
 MenuId menu_mission = MENU_MISSION;
 MenuId menu_special = MENU_SPECIAL;
-Rect screen_rect = {0,0,199,639};
 Rect port_rects[9] = {
     {11,0,74,247},
     {11,248,74,385},
@@ -64,64 +62,9 @@ Rect port_rects[9] = {
 MapScreen g_map_mode = MAIN_SCREEN;
 ViewKind g_periscope_mode = VIEW_PERISCOPE;
 
-/* YM2149 register images consumed by play_sound(). */
-byte snd_radar_ping[14] =
-    {255,0,0,0,0,0,0,56,16,0,0,0,3,0};
-byte snd_gunfire[14] =
-    {0,0,0,0,0,0,11,7,16,16,16,0,24,0};
-byte snd_torpedo_launch[14] =
-    {0,0,0,0,0,0,31,7,16,16,16,0,20,15};
-byte snd_depth_charge[14] =
-    {0,0,0,0,0,0,31,7,16,16,16,0,112,0};
-byte snd_click[14] =
-    {220,0,0,0,0,0,0,56,16,0,0,0,6,16};
-byte snd_alarm[14] =
-    {44,0,0,0,0,0,0,56,16,0,0,0,21,3};
-byte snd_pressure[14] =
-    {255,0,0,0,0,0,0,56,16,0,0,0,3,4};
-byte snd_pump[14] =
-    {255,0,0,0,0,0,0,56,16,0,0,0,3,4};
-byte snd_explosion_1[14] =
-    {0,0,0,0,0,0,28,7,16,16,16,0,27,0};
-byte snd_explosion_2[14] =
-    {0,0,0,0,0,0,31,7,16,16,16,0,122,3};
-byte snd_morse_dash[14] =
-    {120,0,0,0,0,0,0,56,15,0,0,0,0,0};
-byte snd_morse_dot[14] =
-    {120,0,0,0,0,0,0,56,15,0,0,0,0,0};
-
-/* Length in the high three bits, followed by dot/dash bits. */
-byte morse_table[44] = {
-    191,175,167,163,161,160,176,184,188,190,0,0,0,0,0,0,0,
-    72,144,148,112,32,132,120,128,64,142,116,136,88,80,124,
-    140,154,104,96,48,100,130,108,146,150,152,0
-};
-
-short atan_table[91] = {
-    32767,32767,29324,19539,14644,11704,9743,8340,7286,6465,
-    5807,5268,4818,4435,4107,3822,3571,3349,3152,2974,2813,
-    2668,2534,2412,2300,2200,2100,2010,1926,1847,1774,1704,
-    1639,1577,1518,1462,1409,1359,1311,1265,1220,1178,1137,
-    1098,1060,1024,989,955,922,890,859,829,800,772,744,717,
-    691,665,640,615,591,568,544,522,499,477,456,435,414,393,
-    373,353,333,313,294,274,255,236,218,199,181,162,144,126,
-    108,90,72,54,36,18,0
-};
-
-short gl_hchar;
-short gl_wbox;
-short gl_wchar;
-short gl_hbox;
 short phys_handle;
 short vdi_handle;
-short desk_x;
-short desk_y;
-short desk_h;
-short desk_w;
 CursorState cursor_state;
-short unused_toolbox_word;
-short work_in[11];
-short work_out[57];
 short psg_mixer;
 short level_choice;
 MouseLatch mouse_latch;
@@ -131,7 +74,6 @@ MFDB screen_mfdb;
 MFDB menu_save_mfdb;
 Menu menus[9];
 int menu_count;
-GrafPort *port_list[8];
 MenuId menu_hit_menu;
 int menu_hit_item;
 short saved_palette[16];
@@ -148,15 +90,12 @@ int g_ship_dt;
 int g_dt;
 int g_last_tick;
 int g_dt_ticks;
-int radar_tick;
 int radar_last_tick;
 SubSettings g_sub_settings;
-byte mine_hit_reported;
 Rect island_rects[12];
 short g_name_used[SHIP_NAME_COUNT];
 short g_date;
 MFDB pic_main_screen;
-MFDB pic_title;
 MFDB pic_map_screen;
 MFDB back_screen;
 Rect panel_zones[PANEL_ZONE_COUNT];
@@ -168,9 +107,7 @@ GrafPort *port_damage;
 GrafPort *port_view;
 GrafPort *port_panel;
 GrafPort *port_map;
-GrafPort *port_view_alt;
 GrafPort *port_mine_control;
-GrafPort *port_lower_right;
 Rect tube_rects[11];
 Rect stern_doors_rect;
 Rect bow_doors_rect;

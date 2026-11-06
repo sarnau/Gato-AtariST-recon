@@ -293,6 +293,8 @@ void GetPen(Point *pt)
 GrafPort * NewPort(int id,Rect *bounds)
 
 {
+  static int port_count; /* 000299f2 */
+  static GrafPort *port_list[8]; /* 0002ba2c */
   GrafPort *port;
   
   port = malloc(sizeof(GrafPort));

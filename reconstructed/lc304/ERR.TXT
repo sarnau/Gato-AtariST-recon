@@ -1,64 +1,64 @@
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
-GAME00.c 849 Warning 85: function return value mismatch
-GAME00.c 851 Warning 85: function return value mismatch
+GAME00.c 853 Warning 85: function return value mismatch
+GAME00.c 855 Warning 85: function return value mismatch
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00002FC0 D=000000E1 U=00000000
+Module size P=00002FC0 D=00000121 U=00000018
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
-GAME01.c 211 Warning 85: function return value mismatch
-GAME01.c 332 Warning 85: function return value mismatch
-GAME01.c 1386 Warning 30: pointers do not point to same object
+GAME01.c 213 Warning 85: function return value mismatch
+GAME01.c 344 Warning 85: function return value mismatch
+GAME01.c 1399 Warning 30: pointers do not point to same object
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=000037FA D=0000015B U=00000000
+Module size P=000037F4 D=0000022D U=00000001
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 GAME02.c 950 Warning 85: function return value mismatch
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00002CAC D=0000002F U=00000000
+Module size P=00002CAC D=0000003B U=00000001
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
-GAME03.c 690 Warning 94: uninitialized auto variable "x"
-GAME03.c 690 Warning 94: uninitialized auto variable "y"
-GAME03.c 690 Warning 94: uninitialized auto variable "w"
-GAME03.c 690 Warning 94: uninitialized auto variable "h"
+GAME03.c 695 Warning 94: uninitialized auto variable "x"
+GAME03.c 695 Warning 94: uninitialized auto variable "y"
+GAME03.c 695 Warning 94: uninitialized auto variable "w"
+GAME03.c 695 Warning 94: uninitialized auto variable "h"
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00003722 D=00000262 U=00000000
+Module size P=00003722 D=0000028E U=00000008
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 GAME04.c 446 Warning 94: uninitialized auto variable "sunk_count"
-GAME04.c 1377 Warning 85: function return value mismatch
+GAME04.c 1383 Warning 85: function return value mismatch
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=000035B2 D=0000041B U=00000000
+Module size P=000032D6 D=00000471 U=00000000
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=0000209A D=00000000 U=00000000
+Module size P=00002376 D=00000000 U=00000000
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
-TOOLBOX.c 43 Warning 30: pointers do not point to same object
-TOOLBOX.c 44 Warning 30: pointers do not point to same object
-TOOLBOX.c 76 Warning 30: pointers do not point to same object
-TOOLBOX.c 77 Warning 30: pointers do not point to same object
-TOOLBOX.c 144 Warning 94: uninitialized auto variable "result"
-TOOLBOX.c 489 Warning 85: function return value mismatch
-TOOLBOX.c 785 Warning 30: pointers do not point to same object
-TOOLBOX.c 869 Warning 85: function return value mismatch
-TOOLBOX.c 1101 Warning 30: pointers do not point to same object
-TOOLBOX.c 1242 Warning 94: uninitialized auto variable "mx"
-TOOLBOX.c 1243 Warning 94: uninitialized auto variable "my"
-TOOLBOX.c 1617 Warning 30: pointers do not point to same object
+TOOLBOX.c 54 Warning 30: pointers do not point to same object
+TOOLBOX.c 55 Warning 30: pointers do not point to same object
+TOOLBOX.c 87 Warning 30: pointers do not point to same object
+TOOLBOX.c 88 Warning 30: pointers do not point to same object
+TOOLBOX.c 155 Warning 94: uninitialized auto variable "result"
+TOOLBOX.c 500 Warning 85: function return value mismatch
+TOOLBOX.c 796 Warning 30: pointers do not point to same object
+TOOLBOX.c 880 Warning 85: function return value mismatch
+TOOLBOX.c 1114 Warning 30: pointers do not point to same object
+TOOLBOX.c 1255 Warning 94: uninitialized auto variable "mx"
+TOOLBOX.c 1256 Warning 94: uninitialized auto variable "my"
+TOOLBOX.c 1630 Warning 30: pointers do not point to same object
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00002E8A D=00000070 U=00000000
+Module size P=00002E8A D=00000070 U=000000BE
 Lattice 68000 C Compiler (Phase 1) V3.04
 Copyright (C) 1984 Lattice, Inc.
 Lattice 68000 C Compiler (Phase 2) V3.04
 Copyright (C) 1984 Lattice, Inc.
-Module size P=00000000 D=00000202 U=0000202C
+Module size P=00000000 D=00000062 U=00001F4C

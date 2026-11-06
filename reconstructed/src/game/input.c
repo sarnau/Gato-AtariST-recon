@@ -127,6 +127,7 @@ void click_control_panel(GameState *gs,Point *pt)
 void handle_torpedo_panel_click(Sub *sub,Point *mouse)
 
 {
+  static byte snd_click[14] = {220,0,0,0,0,0,0,56,16,0,0,0,6,16}; /* 00029ffc; YM2149 register image for play_sound(). */
   int i;
   bool on_door;
   bool on_tube;

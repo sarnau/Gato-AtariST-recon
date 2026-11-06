@@ -11,6 +11,8 @@ ShipSlot *ship;
 GameState *gs;
 
 {
+  static byte snd_gunfire[14] = {0,0,0,0,0,0,11,7,16,16,16,0,24,0}; /* 00029fd2; YM2149 register image for play_sound(). */
+  static byte snd_depth_charge[14] = {0,0,0,0,0,0,31,7,16,16,16,0,112,0}; /* 00029fee; YM2149 register image for play_sound(). */
   int i2;
   bool at_waypoint;
   short course2;
@@ -260,6 +262,16 @@ int atan_sector(ratio)
 int ratio;
 
 {
+  static short atan_table[91] = { /* 0002a098 */
+    32767,32767,29324,19539,14644,11704,9743,8340,7286,6465,
+    5807,5268,4818,4435,4107,3822,3571,3349,3152,2974,2813,
+    2668,2534,2412,2300,2200,2100,2010,1926,1847,1774,1704,
+    1639,1577,1518,1462,1409,1359,1311,1265,1220,1178,1137,
+    1098,1060,1024,989,955,922,890,859,829,800,772,744,717,
+    691,665,640,615,591,568,544,522,499,477,456,435,414,393,
+    373,353,333,313,294,274,255,236,218,199,181,162,144,126,
+    108,90,72,54,36,18,0
+  };
   short val;
   
   if (ratio < 0) {
@@ -352,6 +364,7 @@ ShipSlot *ship;
 GameState *gs;
 
 {
+  static byte mine_hit_reported; /* 0002ccce */
   sbyte hp_left;
   bool in_mine_area;
   int i;

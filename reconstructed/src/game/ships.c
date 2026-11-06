@@ -16,6 +16,7 @@
 void ship_detect_sub(ShipSlot *ship,Sub *sub,GameState *gs)
 
 {
+  static byte snd_alarm[14] = {44,0,0,0,0,0,0,56,16,0,0,0,21,3}; /* 0002a00a; YM2149 register image for play_sound(). */
   Propulsion PVar1;
   int horiz_dist;
   int tmp;
@@ -181,6 +182,8 @@ void ship_init(ShipSlot *ship)
 void ship_move(ShipSlot *ship,GameState *gs)
 
 {
+  static byte snd_gunfire[14] = {0,0,0,0,0,0,11,7,16,16,16,0,24,0}; /* 00029fd2; YM2149 register image for play_sound(). */
+  static byte snd_depth_charge[14] = {0,0,0,0,0,0,31,7,16,16,16,0,112,0}; /* 00029fee; YM2149 register image for play_sound(). */
   int i2;
   bool at_waypoint;
   short course2;
@@ -371,6 +374,7 @@ void ship_move(ShipSlot *ship,GameState *gs)
 void resolve_ship_contacts(ShipSlot *ship,GameState *gs)
 
 {
+  static byte mine_hit_reported; /* 0002ccce */
   sbyte hp_left;
   bool in_mine_area;
   int i;
@@ -535,6 +539,8 @@ Terrain island_at(int x,int y)
 void ship_hit(ShipSlot *ship,MissionHeader *mission,GameState *gs,HitResult kind)
 
 {
+  static byte snd_explosion_1[14] = {0,0,0,0,0,0,28,7,16,16,16,0,27,0}; /* 0002a034; YM2149 register image for play_sound(). */
+  static byte snd_explosion_2[14] = {0,0,0,0,0,0,31,7,16,16,16,0,122,3}; /* 0002a042; YM2149 register image for play_sound(). */
   short course;
   int j;
   int k;
@@ -833,6 +839,7 @@ void resupply_step_hook_stub(int param_1)
 void tender_resupply(GameState *gs)
 
 {
+  static byte snd_pump[14] = {255,0,0,0,0,0,0,56,16,0,0,0,3,4}; /* 0002a026; YM2149 register image for play_sound(). */
   DamageSystem sys;
   int delay;
   LevelGauge *gauge;

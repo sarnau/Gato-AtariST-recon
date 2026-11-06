@@ -14,6 +14,8 @@ GameState *gs;
 HitResult kind;
 
 {
+  static byte snd_explosion_1[14] = {0,0,0,0,0,0,28,7,16,16,16,0,27,0}; /* 0002a034; YM2149 register image for play_sound(). */
+  static byte snd_explosion_2[14] = {0,0,0,0,0,0,31,7,16,16,16,0,122,3}; /* 0002a042; YM2149 register image for play_sound(). */
   short course;
   int j;
   int k;
@@ -386,6 +388,9 @@ GameState *gs;
 void init_menus()
 
 {
+  static char rapid_sub_key[2] = {'D',0}; /* 00029ee6 */
+  static GrafPort *port_view_alt; /* 0002cf34 */
+  static GrafPort *port_lower_right; /* 0002cf3c */
   port_view_alt = create_and_set_port(port_rects + 6,7,2);
   port_map = create_and_set_port(port_rects + 5,6,2);
   port_panel = create_and_set_port(port_rects + 4,5,2);
@@ -869,6 +874,7 @@ Sub *sub;
 Point *mouse;
 
 {
+  static byte snd_click[14] = {220,0,0,0,0,0,0,56,16,0,0,0,6,16}; /* 00029ffc; YM2149 register image for play_sound(). */
   int i;
   bool on_door;
   bool on_tube;

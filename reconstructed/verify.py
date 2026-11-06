@@ -111,6 +111,16 @@ def main() -> None:
             globals_source,
         )
     }
+    # Globals that only one function uses are statics in it, with the original's address as a comment.
+    function_statics = {}
+    for match in re.finditer(r"(?m)^  static [^=;\n]*?\b([A-Za-z_$][A-Za-z0-9_$]*)\s*(?:\[[^]]*\])?\s*[=;][^\n]*",
+                             game_source + toolbox_source):
+        address = re.search(r"/\* ([0-9a-f]{8})", match.group(0))
+        assert address, match.group(0)
+        function_statics[match.group(1)] = int(address.group(1), 16)
+    assert not set(function_statics) & required_globals, set(function_statics) & required_globals
+    assert all(0x29CDE <= a <= 0x2DF52 or a == 0x299F2 for a in function_statics.values()), function_statics
+    defined_globals |= set(function_statics)
     missing_globals = sorted(required_globals - defined_globals)
     assert not missing_globals, missing_globals
     for name in (
@@ -127,11 +137,12 @@ def main() -> None:
     def initializer_values(name: str) -> list[int]:
         match = re.search(
             rf"\b{re.escape(name)}\s*\[[^]]*\]\s*=\s*\{{(.*?)\}}\s*;",
-            globals_source,
+            globals_source + game_source + toolbox_source,
             re.S,
         )
         assert match, name
-        return [int(value) for value in re.findall(r"-?\d+", match.group(1))]
+        values = re.sub(r"/\*.*?\*/", "", match.group(1), flags=re.S)
+        return [int(value) for value in re.findall(r"-?\d+", values)]
 
     sound_names = (
         "snd_radar_ping", "snd_gunfire", "snd_torpedo_launch",

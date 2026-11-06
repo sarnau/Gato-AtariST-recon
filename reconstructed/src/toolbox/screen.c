@@ -15,6 +15,8 @@
 void open_vwork(void)
 
 {
+  static short work_in[11]; /* 0002ad36 */
+  static short work_out[57]; /* 0002ad4c */
   int i;
   
   i = 0;
@@ -34,6 +36,15 @@ void open_vwork(void)
 void init_toolbox(void)
 
 {
+  static short gl_hchar; /* 0002a8e6 */
+  static short gl_wbox; /* 0002a8e8 */
+  static short gl_wchar; /* 0002a8ea */
+  static short gl_hbox; /* 0002a8ec */
+  static short desk_x; /* 0002a90a */
+  static short desk_y; /* 0002a90c */
+  static short desk_h; /* 0002a90e */
+  static short desk_w; /* 0002a910 */
+  static short unused_toolbox_word; /* 0002a91c */
   int rez;
   int j;
   int i;

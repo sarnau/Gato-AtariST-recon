@@ -13,6 +13,8 @@
 void main(int argc,char **argv)
 
 {
+  static Rect screen_rect = {0,0,199,639}; /* 00029f70 */
+  static MFDB pic_title; /* 0002cdf8 */
   int old_mixer;
   void *tmp;
   int rez;
