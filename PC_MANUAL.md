@@ -165,7 +165,7 @@ The PC version switches between full screens (radar, two charts, log, damage rep
 |---|---|---|---|---|
 | Rating | Your efficiency is rated by COMSUBPAC | No score or rank. The record is the Captain's Log and Growler's Flag (missions completed by type) | Different | [CONTROLS.md](CONTROLS.md#menus), *show_growlers_flag, mission_complete* |
 | Captain's Log | Ships sunk and total tonnage | The same, with a date per ship (wrong for January to September, a bug) | Same | [BUGS.md](BUGS.md#the-captains-log-prints-dates-from-january-to-september-wrongly) |
-| Log across sessions | Kept when you start the game again, unless you were sunk | Kept only in a saved game. Starting the program, File › New Game and the restart after losing the sub all load `GAME0`, whose log is empty | Different | [FORMATS.md](FORMATS.md#game0game5-saved-games) |
+| Log across sessions | Kept when you start the game again, unless you were sunk | Kept only in a saved game. Starting the program, File › New Game and the restart after losing the sub all load `GAME0`, whose log is empty | Different | [FORMATS.md](formats/GAMEn.md) |
 | Clearing the log | A parameter (7), or automatically when the known enemy ships run out | No option. When 80 of the 89 ship names are used, New Mission refuses ("You sunk the entire enemy fleet") and the log stays as it is | Different | *start_mission, 0x11FCE* |
 | Saving | Esc ends the game and saves the log | File › Game 1–5 › Save stores everything; Quit saves nothing | Different | [CONTROLS.md](CONTROLS.md#menus) |
 

@@ -19,7 +19,7 @@ To see where every mission's enemies start and go, run `python3 tools/gato_maps.
 
 ## Missions and how they are won
 
-Each mission header ([FORMATS.md](FORMATS.md#mission-header-264-bytes)) sets a **category**, a **number required**, a **target quadrant** and a **time byte**. The game checks success every tick.
+Each mission header ([FORMATS.md](formats/M.md#mission-header-264-bytes-missionheader)) sets a **category**, a **number required**, a **target quadrant** and a **time byte**. The game checks success every tick.
 
 | Category | Success condition | Message |
 |---|---|---|
