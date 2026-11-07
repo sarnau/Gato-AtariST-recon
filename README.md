@@ -15,6 +15,7 @@ The game itself is not reproduced here. These files describe how it works and co
 | Every window and control on screen, with its coordinates and the code that draws it | [SCREEN.md](SCREEN.md) |
 | Every bug found in the program and its data | [BUGS.md](BUGS.md) |
 | How to play well, from the rules in the code | [STRATEGY.md](STRATEGY.md) |
+| Each of the 20 missions: orders, goal, a map of the routes and islands, and how to win it | [missions/README.md](missions/README.md) |
 | How to play the ST version, as a player's manual | [MANUAL.md](MANUAL.md) |
 | Where the PC manual is wrong for the ST version | [PC_MANUAL.md](PC_MANUAL.md) |
 | Every type, function and global as C declarations | [reconstructed/src/gato.h](reconstructed/src/gato.h) |
@@ -45,6 +46,7 @@ All are Python 3 with no extra packages (except the shell script `lcrun.sh`), ru
 | `tools/neo.py` | NEOchrome pictures to PNG |
 | `tools/gato_dump.py` | Ship list and missions to CSV, vector pictures to SVG, save-game summaries |
 | `tools/gato_maps.py` | Every mission's enemy routes on the quadrant grid, as SVG |
+| `tools/gato_mission_docs.py` | The mission pages in `missions/`: a Markdown page and a map with islands and shallows for each |
 | `tools/gato_save.py` | Show a save game, or change named fields into a new file |
 | `tools/gato_mission.py` | List missions, export one as JSON, write an edited one into a copy of `M` |
 | `tools/rsc_dump.py` | List every dialog object in `GATORSC.RSC` (the menus are built in code, not in the resource) |
@@ -80,6 +82,7 @@ python3 tools/gato_dump.py extracted/GATO decoded
 
 ```bash
 python3 tools/gato_maps.py extracted/GATO decoded/maps
+python3 tools/gato_mission_docs.py extracted/GATO missions
 ```
 
 ```bash

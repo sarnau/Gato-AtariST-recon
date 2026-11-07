@@ -3,9 +3,11 @@
 
     python3 tools/gato_maps.py extracted/GATO decoded/maps
 
-The map is 5 x 4 quadrants of 50,000 units. The game numbers them
-(3 - Y // 50000) * 5 + X // 50000 + 1, so quadrant 1 is top left and Y grows
-upward (routine at 0x86D0 in GATO.PRG).
+The map is 5 x 4 quadrants of 50,000 units. X grows east and Y grows south,
+and the game numbers the quadrants (3 - Y // 50000) * 5 + X // 50000 + 1
+(mission_tick, 0x86D0 in GATO.PRG), so quadrant 1 is the bottom-left
+(south-west) corner. The maps are drawn with north up, as on the game's
+patrol area chart.
 """
 import os
 import struct
@@ -27,7 +29,7 @@ def quadrant(x, y):
 
 
 def px(x, y):
-    return x * S, (H - y) * S
+    return x * S, y * S
 
 
 def routes(record):
@@ -47,7 +49,7 @@ def svg(n, h, rs):
     e = ['<rect width="500" height="400" fill="#eaf2f8"/>']
     tq = h["quadrant"]
     for q in range(1, 21):
-        c, r = (q - 1) % 5, (q - 1) // 5
+        c, r = (q - 1) % 5, 3 - (q - 1) // 5
         fill = "#f9e79f" if q == tq else "none"
         e.append('<rect x="%d" y="%d" width="100" height="100" fill="%s" stroke="#aab7c4"/>' % (c * 100, r * 100, fill))
         e.append('<text x="%d" y="%d" font-size="11" fill="#7b8a97">%d</text>' % (c * 100 + 4, r * 100 + 13, q))
@@ -58,7 +60,8 @@ def svg(n, h, rs):
         e.append('<circle cx="%.1f" cy="%.1f" r="3.5" fill="%s"/>' % (x0, y0, COLOURS.get(cls, "#555")))
     sx, sy = px(*SUB_START)
     e.append('<path d="M%.1f %.1f l6 6 l-12 0 z" fill="#111"/>' % (sx, sy - 6))
-    title = "Mission %d: %s, quadrant %d, %d h" % (n, h["category"], tq, h["hours"])
+    limit = "time limit %d" % h["hours"] if h["hours"] >= 15 else "no time limit"
+    title = "Mission %d: %s, quadrant %d, %s" % (n, h["category"], tq, limit)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -24 500 424" width="500" '
             'font-family="sans-serif"><text x="0" y="-8" font-size="14">%s</text>%s</svg>' % (title, "".join(e)))
 
