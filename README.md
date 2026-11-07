@@ -48,6 +48,7 @@ All are Python 3 with no extra packages (except the shell script `lcrun.sh`), ru
 | `tools/gato_maps.py` | Every mission's enemy routes on the quadrant grid, as SVG |
 | `tools/gato_mission_docs.py` | The mission pages in `missions/`: a Markdown page and a map with islands and shallows for each |
 | `tools/moof_extract.py` | Reads an Applesauce `.moof` image of a 400K Macintosh disk: sectors, then the MFS files with both forks (used for the Mac version in [formats/other-versions.md](formats/other-versions.md)) |
+| `tools/mac_artwork.py` | Renders the Mac version's PICT and ICON resources and its startup screen as PNGs, with a gallery page, in `other-versions/mac/artwork/` |
 | `tools/gato_save.py` | Show a save game, or change named fields into a new file |
 | `tools/gato_mission.py` | List missions, export one as JSON, write an edited one into a copy of `M` |
 | `tools/rsc_dump.py` | List every dialog object in `GATORSC.RSC` (the menus are built in code, not in the resource) |

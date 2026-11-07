@@ -111,6 +111,8 @@ DOS has no saved-game file in this copy; its `LOG` keeps the sinkings.
 | `T.0` title, NEOchrome | `PICT` 20–22 (Spectrum HoloByte, Presents…, Gato) and `StartupScreen`, a raw 512 × 342 one-bit screen (21,888 bytes) | – |
 | `1.1` control room, `P.1` map and mine panel, NEOchrome | `PICT` 1–7 (radar, damage window, periscope frames, instruments), 32 `that old mine window`, 91–99 (throttle, periscope buttons) | – |
 
+All the Mac's pictures, icons and its startup screen are rendered in [other-versions/mac/artwork/](../other-versions/mac/artwork/README.md) by [`tools/mac_artwork.py`](../tools/mac_artwork.py).
+
 The ST's metafiles are little-endian, like a PC GEM file, but the DOS version itself draws with BASIC `DRAW` strings; the pictures follow the Mac's set (same classes, islands and cracks), reduced to 7 views per class.
 
 ## The other files
