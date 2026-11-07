@@ -1,6 +1,6 @@
 {
   "address": "0x121f4",
-  "decompiled": "\n/* Allocate a 0x76-byte port with the given rect as port and clip rect, register it in 0x1BA2C */\n\nGrafPort * NewPort(int id,Rect *bounds)\n\n{\n  GrafPort *mem;\n  \n  mem = malloc(0x76);\n  port_list[port_count] = mem;\n  port_count = port_count + 1;\n  (mem->portRect).top = bounds->top;\n  (mem->portRect).left = bounds->left;\n  (mem->portRect).right = bounds->right;\n  (mem->portRect).bottom = bounds->bottom;\n  (mem->clipRect).top = bounds->top;\n  (mem->clipRect).left = bounds->left;\n  (mem->clipRect).right = bounds->right;\n  (mem->clipRect).bottom = bounds->bottom;\n  return mem;\n}\n\n",
+  "decompiled": "\n/* Allocate a 0x76-byte port with the given rect as port and clip rect, register it in 0x1BA2C */\n\nGrafPort * NewPort(int id,Rect *bounds)\n\n{\n  GrafPort *port;\n  \n  port = malloc(0x76);\n  port_list[port_count] = port;\n  port_count = port_count + 1;\n  (port->portRect).top = bounds->top;\n  (port->portRect).left = bounds->left;\n  (port->portRect).right = bounds->right;\n  (port->portRect).bottom = bounds->bottom;\n  (port->clipRect).top = bounds->top;\n  (port->clipRect).left = bounds->left;\n  (port->clipRect).right = bounds->right;\n  (port->clipRect).bottom = bounds->bottom;\n  return port;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "NewPort",
   "program": "GATO.PRG",

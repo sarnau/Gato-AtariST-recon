@@ -1,0 +1,18 @@
+{
+  "address": "0x11b9c",
+  "decompiled": "\n/* Reflect every point across the metafile's right edge */\n\nint mirror_metafile_horizontally(short *data)\n\n{\n  int iVar1;\n  short max_y;\n  short max_x;\n  short min_y;\n  short min_x;\n  short ints [26];\n  short n_ints;\n  short done;\n  short pos;\n  int i;\n  bool done2;\n  short n_ints2;\n  short n_pts;\n  \n  pos = 0;\n  max_y = 0;\n  max_x = 0;\n  done = 0;\n  min_y = 1000;\n  min_x = 1000;\n  while (done == 0) {\n    if (data[pos] == -1) {\n      done = 1;\n    }\n    else {\n      n_pts = data[(short)(pos + 1)];\n      n_ints = data[(short)(pos + 2)];\n      pos = pos + 4;\n      if (0 < n_pts) {\n        for (i = 0; i < n_pts; i = i + 1) {\n          if (data[pos] < min_x) {\n            min_x = data[pos];\n          }\n          if (max_x < data[pos]) {\n            max_x = data[pos];\n          }\n          if ((data[pos + 1] < min_y) && (1 < n_pts)) {\n            min_y = data[pos + 1];\n          }\n          if ((max_y < data[pos + 1]) && (1 < n_pts)) {\n            max_y = data[pos + 1];\n          }\n          pos = pos + 2;\n        }\n      }\n      if (0 < n_ints) {\n        for (i = 0; i < n_ints; i = i + 1) {\n          ints[i] = data[pos];\n          pos = pos + 1;\n        }\n      }\n    }\n  }\n  iVar1 = 0;\n  pos = 0;\n  done2 = false;\n  while (!done2) {\n    iVar1 = CONCAT22((short)((uint)(pos * 2) >> 0x10),data[pos] + 1);\n    if ((short)(data[pos] + 1) == 0) {\n      done2 = true;\n    }\n    else {\n      n_pts = data[(short)(pos + 1)];\n      iVar1 = CONCAT22((short)((uint)((short)(pos + 1) * 2) >> 0x10),n_pts);\n      n_ints2 = data[(short)(pos + 2)];\n      pos = pos + 4;\n      if (0 < n_pts) {\n        for (i = 0; iVar1 = (int)n_pts, i < iVar1; i = i + 1) {\n          data[pos] = max_x - data[pos];\n          pos = pos + 2;\n        }\n      }\n      if (0 < n_ints2) {\n        for (i = 0; iVar1 = (int)n_ints2, i < iVar1; i = i + 1) {\n          pos = pos + 1;\n        }\n      }\n    }\n  }\n  return iVar1;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "mirror_metafile_horizontally",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

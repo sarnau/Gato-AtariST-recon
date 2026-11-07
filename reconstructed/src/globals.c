@@ -27,7 +27,7 @@
  *
  * The size is also chosen so that the program's memory ends where the
  * original's does, at the same address on the same machine: the rebuild's
- * code is smaller, so 287,620 bytes here end exactly where the original's
+ * code is smaller, so 287,608 bytes here end exactly where the original's
  * 275,000 do. AES then loads GATORSC.RSC at the same address ($74472 under
  * TOS 1.04 with 1 MB), and that matters: after OK, Settings > Ships walks
  * past the end of its tree into the resource's own load address and reads
@@ -35,11 +35,11 @@
  * the resource sat at $781A2, the number was negative, and OK crashed the
  * rebuild (bus error reading $ffff0008).
  *
- * 287,620 leaves 16,360 bytes free after start-up (the original: 32,040).
+ * 287,608 leaves 16,348 bytes free after start-up (the original: 32,040).
  * That covers History's buffer and the stack, which in both programs runs
  * about 1,800 bytes past its 2,048 into the free top of the heap.
  */
-int _MNEED = 287620;
+int _MNEED = 287608;
 
 UpdateRequest update_pending;
 MenuId menu_game = MENU_GAME;

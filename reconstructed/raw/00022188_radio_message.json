@@ -1,6 +1,6 @@
 {
   "address": "0x22188",
-  "decompiled": "\n/* Print a message, sending it in Morse when sound is on */\n\nint radio_message(char *text,char wrap,char morse)\n\n{\n  int key_status;\n  Point pt;\n  \n  while( true ) {\n    if (*text == '\\0') {\n      return 0;\n    }\n    key_status = gemdos(Cconis);\n    if ((short)key_status != 0) break;\n    GetPen(&pt);\n    if (((390 < pt.h) && (wrap != '\\0')) && (*text == 32)) {\n      MoveTo(3,pt.v + 14);\n    }\n    if (wrap != 0) {\n      DrawChar((int)(short)*text);\n    }\n    if (morse != 0) {\n      morse_char(*text);\n    }\n    text = text + 1;\n  }\n  return 1;\n}\n\n",
+  "decompiled": "\n/* Print a message, sending it in Morse when sound is on */\n\nbool radio_message(char *text,bool wrap,bool morse)\n\n{\n  int key_status;\n  Point pt;\n  \n  while( true ) {\n    if (*text == '\\0') {\n      return false;\n    }\n    key_status = gemdos(Cconis);\n    if ((short)key_status != 0) break;\n    GetPen(&pt);\n    if (((390 < pt.h) && (wrap)) && (*text == 32)) {\n      MoveTo(3,pt.v + 14);\n    }\n    if (wrap) {\n      DrawChar((int)(short)*text);\n    }\n    if (morse) {\n      morse_char(*text);\n    }\n    text = text + 1;\n  }\n  return true;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "radio_message",
   "program": "GATO.PRG",

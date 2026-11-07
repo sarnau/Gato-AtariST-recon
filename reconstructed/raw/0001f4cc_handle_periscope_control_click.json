@@ -1,0 +1,18 @@
+{
+  "address": "0x1f4cc",
+  "decompiled": "\n/* Toggle the periscope or select its direction from the clicked bitmap hotspot */\n\nvoid handle_periscope_control_click(GameState *gs,Point *pt)\n\n{\n  bool on_button;\n  short color;\n  short pel;\n  Periscope *periscope;\n  PeriscopeDirection old_direction;\n  \n  periscope = &(gs->sub).periscope;\n  old_direction = (gs->sub).periscope.direction;\n  on_button = PtInRect(pt,&periscope->button);\n  if ((on_button) && (g_status.damaged_systems[0] == SYSTEM_INTACT)) {\n    periscope->up = periscope->up == PERISCOPE_DOWN;\n    draw_periscope_lamp(periscope);\n    draw_view_background(gs);\n  }\n  else {\n    pt->h = pt->h + -546;\n    pt->v = pt->v + 55;\n    xbios(Setscreen,(int)pic_map_screen.fd_addr,-1,-1);\n    v_get_pixel((int)vdi_handle,(int)pt->h,(int)pt->v,&pel,&color);\n    xbios(Setscreen,(int)phys_screen,-1,-1);\n    if ((pel == 1) || (pel == 2)) {\n      if ((color == 2) && (21 < pt->h)) {\n        periscope->direction = LOOK_STARBOARD;\n      }\n      if ((color == 2) && (pt->h < 21)) {\n        periscope->direction = LOOK_PORT;\n      }\n      if ((color == 3) && (pt->v < 72)) {\n        periscope->direction = LOOK_AHEAD;\n      }\n      if ((color == 3) && (72 < pt->v)) {\n        periscope->direction = LOOK_ASTERN;\n      }\n      if (old_direction != periscope->direction) {\n        draw_periscope_direction_indicator(periscope);\n        draw_view_background(gs);\n        view_count = 0;\n      }\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "handle_periscope_control_click",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

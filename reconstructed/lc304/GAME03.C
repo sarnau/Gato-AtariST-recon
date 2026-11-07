@@ -155,8 +155,7 @@ HitResult kind;
         }
         if (kind == HIT_SUNK) {
           play_sound((char *)snd_explosion_1);
-          for (delay = 0; delay < 16000; delay = delay + 1) {
-          }
+          DELAY_LOOP(delay,16000);
           play_sound((char *)snd_explosion_2);
           set_line_color(COLOR_RED);
           vswr_mode(vdi_handle,MD_REPLACE);
@@ -196,8 +195,7 @@ HitResult kind;
   }
   else {
     play_sound((char *)snd_explosion_1);
-    for (delay = 0; delay < 16000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,16000);
     play_sound((char *)snd_explosion_2);
   }
   if ((ship->ship_class == SUB_TENDER) && (kind == HIT_SUNK)) {
@@ -691,6 +689,8 @@ void init_dialog_states()
   short x;
   OBJECT *tree;
   
+  /* x, y, w and h are never set, in the original too: with redraw 0, objc_change does not use its
+     clipping rectangle */
   rsrc_gaddr(R_TREE,1,&tree);
   objc_change(tree,2,0,x,y,w,h,1,0);
   rsrc_gaddr(R_TREE,10,&tree);

@@ -305,8 +305,7 @@ void ship_move(ShipSlot *ship,GameState *gs)
               rnd = xbios(Random);
               rnd = rnd * i2;
             }
-            for (i = 0; i < 6000; i = i + 1) {
-            }
+            DELAY_LOOP(i,6000);
             for (i = 0; i < 4; i = i + 1) {
               xbios(Setcolor,i,saved_colors[i]);
             }
@@ -680,8 +679,7 @@ void ship_hit(ShipSlot *ship,MissionHeader *mission,GameState *gs,HitResult kind
         }
         if (kind == HIT_SUNK) {
           play_sound((char *)snd_explosion_1);
-          for (delay = 0; delay < 16000; delay = delay + 1) {
-          }
+          DELAY_LOOP(delay,16000);
           play_sound((char *)snd_explosion_2);
           set_line_color(COLOR_RED);
           vswr_mode(vdi_handle,MD_REPLACE);
@@ -721,8 +719,7 @@ void ship_hit(ShipSlot *ship,MissionHeader *mission,GameState *gs,HitResult kind
   }
   else {
     play_sound((char *)snd_explosion_1);
-    for (delay = 0; delay < 16000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,16000);
     play_sound((char *)snd_explosion_2);
   }
   if ((ship->ship_class == SUB_TENDER) && (kind == HIT_SUNK)) {
@@ -852,8 +849,7 @@ void tender_resupply(GameState *gs)
     gauge = &(gs->sub).fuel;
     gauge->value = gauge->value + 10000;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     update_level_readout(&(gs->sub).fuel);
     resupply_step_hook_stub(500);
   }
@@ -863,8 +859,7 @@ void tender_resupply(GameState *gs)
     gauge = &(gs->sub).battery;
     gauge->value = gauge->value + 10000;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     update_level_readout(&(gs->sub).battery);
     resupply_step_hook_stub(250);
   }
@@ -891,8 +886,7 @@ void tender_resupply(GameState *gs)
     torpedoes_p = &(gs->sub).tube_panel.torpedoes;
     *torpedoes_p = *torpedoes_p + 1;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     draw_torpedo_count(&(gs->sub).tube_panel);
     resupply_step_hook_stub(350);
   }

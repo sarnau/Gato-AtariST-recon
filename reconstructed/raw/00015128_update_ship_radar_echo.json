@@ -1,0 +1,18 @@
+{
+  "address": "0x15128",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Update one ship's timed radar echo and ping it when the sweep crosses its bearing */\n\nvoid update_ship_radar_echo(ShipSlot *ship,Sub *sub)\n\n{\n  short tmp;\n  int dist;\n  short sine;\n  short angle;\n  \n  if ((0 < ship->echo_timer) &&\n     (tmp = ship->echo_timer - (short)g_dt_ticks, ship->echo_timer = tmp, tmp < 1)) {\n    draw_dot((int)ship->echo_x,(int)ship->echo_y);\n  }\n  dist = distance((int)sub->x10,(int)sub->y10,(int)ship->x10,(int)ship->y10);\n  if (dist < 3500) {\n    tmp = course_to((int)sub->x10,(int)sub->y10,(int)ship->x10,(int)ship->y10);\n    if (sub->radar_angle < sub->radar_drawn_angle) {\n      angle = (short)sub->radar_drawn_angle + -360;\n    }\n    else {\n      angle = (short)sub->radar_drawn_angle;\n    }\n    tmp = (short)((short)((((int)tmp - (sub->heading).value / 100) + 360) % 360) + 270) % 360;\n    if ((((int)tmp <= sub->radar_angle) && ((int)angle < (int)tmp)) && (ship->echo_timer < 1)) {\n      sine = isin(tmp + 90);\n      ship->echo_x = (short)((sine * dist) / 735937) + 60;\n      tmp = isin(tmp + 180);\n      ship->echo_y = (short)((-(int)tmp * dist) / 1471875) + 32;\n      ship->echo_timer = 110;\n      draw_dot((int)ship->echo_x,(int)ship->echo_y);\n      play_sound((char *)snd_radar_ping);\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "update_ship_radar_echo",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

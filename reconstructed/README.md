@@ -47,6 +47,7 @@ order, so the grouping does not change the rebuilt `GATO.PRG` at all.
 - `export_ghidra.py` — resumable exporter from Ghidra MCP HTTP
 - `build_sources.py` — deterministic JSON-to-module generator
 - `funcpairs.py` — pairs the original's and the rebuild's functions: sizes, calls
+- `measure_delays.py` — times `delay_loop` in a `GATO_TIMED_DELAYS` build
 - `coverage_report.py` — adds up which functions the lock-step suite ran
 
 Startup, the standard C runtime, and GEM bindings are intentionally not
@@ -69,9 +70,56 @@ into `src/` instead, which starts over without the hand edits made there since.
 It renames functions renamed in `src/` after the export (matched by address),
 takes each function's heading from `src/`, and copies in the static variables
 that `src/` keeps inside functions, so the output compiles against
-`src/gato.h`. Where it still does not, the export predates fixes made in Ghidra
-since (today: the arguments of the two stub calls and the Ctrl-key enum), and
-the script says which files.
+`src/gato.h`. With the export of 6 November every file compiles; a file that
+does not means the export predates fixes made in Ghidra since, and the script
+says which.
+
+### What `src/` adds to Ghidra's output
+
+On 6 November, 77 of the 214 functions in `src/` differ from `regenerated/`
+(about 1,160 changed lines, most of them in `draw_metafile`), down from 81 and
+1,480 before the changes to the Ghidra project below. The hand edits are of
+four kinds:
+
+- **Readability, the bulk of it.** Named constants where Ghidra shows
+  numbers (`SYS_RADAR` for a `damaged_systems` index, `VIEW_DESTROYER_090`
+  for a picture, `PANEL_ZONE_*`, `SHIP_NAME_COUNT`, `DAMAGE_SYSTEM_COUNT`),
+  named locals for `bVar1` and `iVar3` (all of `draw_metafile`'s), tests
+  written as `== SYSTEM_DAMAGED` instead of `!= SYSTEM_INTACT` and `!x`
+  instead of `x == false`, `0` for `'\0'`, `sizeof` for sizes, and narrowing
+  casts dropped where the value fits (`(short)(width / 4)`, `(int)` on
+  `Setscreen`'s addresses). Half of the 81 functions differ only in these.
+- **The original's structure, in C that compiles to it.** `init_toolbox`
+  copies one `Rect`, `track_menu_bar` keeps its last highlighted title,
+  `pull_down_menu` reads the mouse into `pt`, `mission_tick` and
+  `handle_periscope_control_click` have their branches in the original's
+  order, `handle_event` passes `MenuSelect`'s result straight on,
+  `radio_message_page` keeps the Morse flag apart from the result, and
+  `sub_settings_dialog` declares its locals in the original's frame order,
+  which its array overflow depends on.
+- **Decompiler output fixed by hand.** `level_passthrough_stub` returns
+  `g_status.level` where Ghidra shows an unset `in_D0`;
+  `assign_ship_name` compares with `SHIP_NAME_COUNT` where Ghidra reads 89
+  as two ship-name flags or'ed together; `sort_periscope_targets_by_distance`
+  passes element addresses to the swap stub.
+- **For Lattice C only.** The casts on `malloc`'s result and on seven
+  `return` values, which silence Lattice's warnings 30 and 85.
+
+(`about_dialog` also passed the dialog to `do_dialog` where Ghidra shows a
+null pointer. The original does pass 0, and `do_dialog` ignores it, so
+`src/` now passes 0 too.) The local names that line up one to one between
+the two are now in the Ghidra project too (20 in 10 functions, 9 of them in
+`draw_metafile`); where Ghidra merges two of `src/`'s locals into one, as in
+`handle_torpedo_panel_click`, they stay in `src/`. Named counts are equates in the Ghidra project now:
+`DAMAGE_SYSTEM_COUNT` on the instructions with 14 and `SHIP_NAME_COUNT` on
+those with 89, wherever `src/` names them, and the decompiler prints the names.
+Equates cannot do the rest. A constant array index, as in
+`damaged_systems[SYS_RADAR]` or `view_pictures[VIEW_DESTROYER_090]`, is folded
+into the instruction's address, so no operand is left to carry the name; and
+in `assign_ship_name`, where `name` is a `ShipName`, the decompiler shows the
+enum's members instead of the equate (and the MCP bridge cannot add a
+`SHIP_NAME_COUNT` member to an existing enum). The structural edits belong in
+`src/`, since they are about how the C compiles.
 
 Syntax-check the generated translation units with a modern Clang installation:
 
@@ -95,6 +143,17 @@ original ABI directly: Lattice C used 32-bit `int` and pointers, with 16-bit
 
 The original compiler appears older than Lattice C 3.04, so a byte-identical
 rebuild is not presently possible with the compiler preserved in this folder.
+
+The `pad_0x…` members in `gato.h` are bytes no code reads or writes: Ghidra's
+decompiles show no access to them, and no instruction uses their offsets
+(checked on 6 November). Inside `GameState` some of them hold data in the
+saved games: the 242 bytes before `sub`, 72 bytes after `sub.next_mine_slot`
+that look like nine rectangles, two ranges in every ship slot and two in
+every tube slot. They come from the whole blocks the game saves and loads,
+from the mission file for the ship slots, and otherwise from whatever the
+`malloc`'d memory held before (some look like addresses). The one exception
+was the four bytes after the mission header, whose address the game passes to
+`show_captains_log`; they are `Sub.captains_log` now.
 
 ## Lattice C 3.04 port
 
@@ -130,13 +189,52 @@ C 3.04 emits 16-bit PC-relative calls within one object, so the split prevents
 out-of-range local calls; LINK resolves cross-module calls as absolute calls.
 `_MNEED` sets the size of `malloc`'s pool. The rest of the TPA goes back
 to TOS, which AES needs to load `GATORSC.RSC`. See "Heap and stack" below for
-why the rebuild asks for 287,620 bytes where the original asks for 275,000.
+why the rebuild asks for 287,608 bytes where the original asks for 275,000.
 Fixed Atari addresses
 (`CONTERM`, `SHIFTMD`, and `_VBCLOCK`) are emitted as literal lvalues rather than
 relocatable linker symbols.
 
 `HELLO.PRG` is a smaller official-runtime smoke test and has also executed
 successfully under Hatari.
+
+### Delay loops
+
+The game times its Morse code, sound effects and some pauses with 14 empty
+`for` loops. Both the original and the rebuild compile them to the same four
+instructions on a counter in the stack frame, `cmpi.l #N,-x(a6)`, `bge.b`,
+`addq.l #1,-x(a6)` and `bra.b`, so one pass takes 66 cycles on a 68000, or 68 on
+the ST, which aligns its bus cycles to 4 (`bra.b` takes 12 instead of 10). At
+the PAL ST's 8.0107 MHz, and without the time TOS's interrupts take on top:
+
+| Function | Passes | Time on an ST | What it times |
+|---|---:|---:|---|
+| `show_sub_lost` | 2,000 | 17.0 ms | each of the 200 lines of the "sub lost" wipe (3.4 s in all) |
+| `morse_char` | 6,000 | 50.9 ms | the gap after a dot or dash |
+| `ship_move` | 6,000 | 50.9 ms | the pause before the four depth-charge explosions |
+| `morse_dot` | 9,000 | 76.4 ms | a Morse dot (the tone is on) |
+| `morse_char` | 10,000 | 84.9 ms | the gap between letters |
+| `tender_resupply` (3) | 12,000 | 101.9 ms | after each pump sound, per refill step |
+| `ship_hit` (2) | 16,000 | 135.8 ms | between the two parts of the explosion sound |
+| `morse_dash` | 18,000 | 152.8 ms | a Morse dash |
+| `start_mission`, `save_game`, `load_game` | 400,000 | 3.40 s | before the orders, after saving, after loading |
+
+In `src/` each of them is `DELAY_LOOP(counter, passes)` (`gato.h`), which is
+that same empty loop. With `#define GATO_TIMED_DELAYS` uncommented in `gato.h`,
+it calls `delay_loop(passes)` instead (in `toolbox/events.c`), which waits as
+long as the loop takes on an 8 MHz ST, on the 200 Hz system timer `_hz200`
+rather than the CPU, so that a faster machine keeps the game's timing. A tick
+is 5 ms. Waiting for n ticks to go by, from wherever in a tick the call starts,
+takes n − ½ ticks on average, so each call waits half a tick more, rounded to
+whole ticks, and carries the difference (at most half a tick either way) into
+the next one. The default build does not contain the function and is
+byte-identical to the build without the macro.
+
+`measure_delays.py` boots such a build, starts a new mission (its orders come
+in Morse code) and logs `_hz200` at every call's entry and return. In one run
+of 514 calls, the waits less the half tick the method adds were 10.20 ticks
+for 6,000 passes (the loop: 10.19), 15.25 for 9,000 (15.28), 17.01 for 10,000
+(16.98), 30.54 for 18,000 (30.56) and 678.5 for the one call of 400,000
+(679.1).
 
 ## Lock-step comparison with the original
 
@@ -166,7 +264,12 @@ programs:
 
 From then on, each `game_tick` dumps the seven blocks and the time-step
 globals. Output goes to `lc304/difftest/`, and `lc304/difftest/suite.sh` runs
-every case below.
+every case below; a case that matched keeps its last 15 lines in the log, one
+that did not keeps all of its output:
+
+```bash
+HATARI_TURBO=1 sh reconstructed/lc304/difftest/suite.sh > reconstructed/lc304/difftest/suite.log
+```
 
 Each pass also dumps what the view window last drew (`view_distance`,
 `view_bearing`, `view_object`, `view_count`), so the periscope's target list
@@ -225,9 +328,19 @@ A freeze only holds if nothing in the game resets the time scale:
   the ship's echo timer. The resync clears all nine timers.
 
 A key or menu click can be lost while the game redraws the screen, in either
-program. So the actions check memory after each periscope key, each Settings
-menu toggle and each click on the control panel, and retry until it has
-taken; a Ctrl key is retried until its report's box is on the screen. The
+program. So every action checks that each step has taken and repeats it until
+it has, or stops the case with an error:
+- in memory, where the step changes something: the periscope keys, the
+  Settings toggles and the level, the clicks on the control panel, the map,
+  periscope and bridge keys, the mine tubes and doors, the saved level after
+  a load, the tender's waypoint after Radio for help;
+- on disk for File › Save, which must write `GAME1`;
+- on the screen for a menu item that opens a report, page or dialog: every
+  tenth line from 30 to 190 must change. The item is only chosen again while
+  nothing has opened, so a retry cannot open it twice. After the Submarine
+  and Ship Settings dialogs their settings must differ from before.
+
+A Ctrl key is retried until its report's box is on the screen. The
 game reads the Ctrl modifier only when it gets to the key, which can be more
 than a pass later, and without Ctrl the letter is a game command (E and R set
 the throttle, S plots the tender, L turns the periscope). So Ctrl stays down
@@ -241,15 +354,28 @@ frames was too short about one run in five.
 since the mission clock adds the ticks since the last pass: a large jump
 expires the mission at once.
 
-Results on 6 November 2026 (`lc304/difftest/suite.log`). "Passes" is how
-many passes both programs dumped and were compared; it differs by a few from
-run to run, since the harness checks the count only every 250 ms of real time
-and stops a little past `--passes` (cases where the sub is lost or a dialog
-waits stop earlier). In the suite run, `--scenario charges` at level 9
-differed from the first pass on: the rebuild's clock was one tick behind, so
-the two parted during the resync pass, before any comparison. Three runs of
-that case alone matched, and its row shows the first of them; why that one
-run parted is not known yet. Every other case matched in the suite run:
+Results on 7 November 2026 (`lc304/difftest/suite.log`, the last of three
+runs in a row): every case matched byte for byte in all three. In two of the
+runs one step of the mines case took a second try (the bow doors key once,
+tube 3 once), which the step's check caught and repeated. "Passes" is how many passes both programs dumped and were
+compared; it differs by a few from run to run, since the harness counts them
+every 250 frames and stops a little past `--passes` (cases where the sub is
+lost or a dialog waits stop earlier). The suite ran with `HATARI_TURBO=1`
+(`tools/hatari_check.py`), which keeps every Hatari at maximum speed
+throughout: emulated time is the same, and the 29 cases take 40 to 47 minutes
+instead of about two hours.
+
+A case counts a stall, where an alert or a report waits for the player, after
+1,000 frames without a new pass. With 500, a pass with a long animation (a
+torpedo's plume, depth charges) could be taken for one, and the Return that
+answers it is then a key event in a program that was not waiting: one more
+`TickCount`, and the clocks one tick apart from the first pass on. That is
+what the plume case did in turbo, and what an earlier run of depth charges at
+level 9 did once. The plume case's first pass takes some 550 to 600 frames,
+about two checks. Without turbo the run started at frame 3,351 and the second
+check (3,917) already saw the next pass; in turbo it started at 3,380, 29
+frames later, since the commands before the resync took a few more emulated
+frames, and its checks at 3,663 and 3,946 both fell inside the long pass.
 
 | Case | What ran | Passes | Result |
 |---|---|---:|---|
@@ -257,29 +383,31 @@ run parted is not known yet. Every other case matched in the suite run:
 | Detected | level 5, surfaced, 15,000 units from ship 1: gunfire hits, then rammed | 48 | identical |
 | Hunted | the same, submerged at 90 ft | 279 | identical |
 | Pressure | Rapid Sub, level 9, 320 ft: pressure damage with `Random` until the sub is lost | 15 | identical |
-| Torpedoes | doors open, tubes 1 and 2 fired | 302 | identical |
+| Torpedoes | doors open, tubes 1 and 2 fired | 303 | identical |
 | `--scenario rescue` | heading west onto a shoal of the target quadrant: "Rescue successful." | 246 | identical |
-| `--scenario complete` | rescue done, crossing into quadrant 7: "Congratulations, mission complete" | 252 | identical |
-| `--scenario resupply` | 90° off the tender's course, low on everything and damaged; loadout dialog | 253 | identical |
+| `--scenario complete` | rescue done, crossing into quadrant 7: "Congratulations, mission complete" | 253 | identical |
+| `--scenario resupply` | 90° off the tender's course, low on everything and damaged; loadout dialog | 252 | identical |
 | `--action save` | File › Game 1 › Save: `GAME1`, 3,982 bytes | 123 | identical, file too |
-| `--action load` | File › Game 2 › Load of a changed save: sub moved, fuel, torpedoes, radar damage, level | 125 | identical |
-| `--action reports` | Radar, Exec, TargetBook, TimeLeft, Captain's Log, Growler's Flag, View Current, History | 123 | identical, 9 screens too |
+| `--action load` | File › Game 2 › Load of a changed save: sub moved, fuel, torpedoes, radar damage, level | 126 | identical |
+| `--action reports` | Radar, Exec, TargetBook, TimeLeft, Captain's Log, Growler's Flag, View Current, History | 124 | identical, 9 screens too |
 | `--action radio` | Special › Radio for help: MAYDAY, then the tender's run at double speed | 403 | identical |
-| `--action mines` | map screen, tubes 1–3 to mines, doors, tubes fired, Rapid Sub; ships run into the minefield and are sunk | 304 | identical |
+| `--action mines` | map screen, tubes 1–3 to mines, doors, tubes fired, Rapid Sub; ships run into the minefield and are sunk | 303 | identical |
 | `--action periscope` | approaching a ship 26,000 units off: periscope lowered, raised, turned starboard, astern, port, ahead; sorted target list | 503 | identical, 6 screens too |
 | `--action screens` | control room, periscope, map; grid and ship plots on the map | 404 | identical, 5 screens too |
 | `--action settings` | Settings › Level 7, Night, Sound off, Submarine and Ships dialogs with options changed | 604 | identical, 5 screens too |
-| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 704 | identical, 2 screens too |
-| `--scenario charges`, level 0 | a destroyer 3,000 units off attacks with depth charges; sub lost, new game | 406 | identical |
-| `--scenario charges`, level 5 | the same at level 5 | 402 | identical |
+| `--action rapid` | Special › Rapid Sub at time scale 10, run until the battery is flat | 703 | identical, 2 screens too |
+| `--scenario charges`, level 0 | a destroyer 3,000 units off attacks with depth charges; sub lost, new game | 403 | identical |
+| `--scenario charges`, level 5 | the same at level 5 | 406 | identical |
 | `--scenario charges`, level 9 | the same at level 9; the sub survives | 407 | identical |
 | `--scenario oxygen` | submerged with power off, oxygen run out; sub lost, new game | 306 | identical |
-| `--scenario timeout` | mission clock 5 minutes from the time limit | 302 | identical |
-| `--scenario land` | full speed on diesels into an island: rescue, then run aground; sub lost, new game | 604 | identical |
+| `--scenario timeout` | mission clock 5 minutes from the time limit | 303 | identical |
+| `--scenario land` | full speed on diesels into an island: rescue, then run aground; sub lost, new game | 602 | identical |
 | `--action panel` | helm: planes up and down, rudder left, centre, right; throttle 1 and 4; power off, diesels, battery; bow and stern doors; tubes 1 and 7 fired | 204 | identical, 4 screens too |
 | `--action ctrlkeys` | Ctrl+S sound off and on, Ctrl+E Exec, Ctrl+R Radar, Ctrl+L level dialog | 154 | identical, 4 screens too |
-| `--action mission` | Mission › New Mission (orders in Morse), View Current, TimeLeft, Extra Missions, About, Quit › Cancel | 304 | identical, 6 screens too |
+| `--action mission` | Mission › New Mission (orders in Morse), View Current, TimeLeft, Extra Missions, About, Quit › Cancel | 303 | identical, 6 screens too |
 | `--action mission`, level 8 | the same at level 8, where the orders go through `level_passthrough_stub` | 303 | identical, 6 screens too |
+| `--start torp --scenario plume` | a ship at 127 hit points just ahead of torpedo 1: damaged, not sunk; its water plume in the periscope view | 302 | identical |
+| `--scenario charges`, new game cancelled | sub lost to depth charges, "Start a New Game?" › Cancel: the game quits | 259 | identical up to the exit |
 
 Both programs call `TickCount` the same number of times per pass (42 in the
 cruise), so they also take the same paths through the time-dependent code.
@@ -328,9 +456,9 @@ this one library routine accounts for most of the speed difference.
 
 | | Original | Rebuild |
 |---|---:|---:|
-| Game code (209 functions paired by name) | 85,774 bytes | 86,094 bytes (+0.4%) |
-| Startup, C library and GEM bindings | 37,986 bytes | 25,054 bytes |
-| Text segment | 123,760 bytes | 111,148 bytes |
+| Game code (209 functions paired by name) | 85,774 bytes | 86,106 bytes (+0.4%) |
+| Startup, C library and GEM bindings | 37,986 bytes | 25,036 bytes |
+| Text segment | 123,760 bytes | 111,152 bytes |
 
 56 functions have the same size in both, 71 are smaller in the rebuild and 82
 are larger. `funcpairs.py` pairs them by the "Ghidra address" comment in front
@@ -393,20 +521,23 @@ the coverage run, `--scenario complete` was one tick off at its last pass,
 though it matched in both runs without `--coverage`. So the results above come
 from a run without it, and a coverage run only answers what ran.
 
-The 27 cases ran 199 of the rebuild's 214 game functions (85,462 of its
-86,104 bytes). Of the 15 that never ran, 13 cannot run, since nothing in
-either program calls them:
+The 29 cases ran 201 of the rebuild's 214 game functions (85,602 of its
+86,116 bytes). The 13 that never ran cannot run, since nothing in either
+program calls them:
 - the five `unused_empty_*` stubs;
 - `read_mission_header` and `read_ship_slot`, since `load_mission` reads the
   mission file itself;
 - `copy_mfdb_rects`, `Line`, `set_write_mode`, `set_line_width`, `swap16` and
   `draw_string_at_pen` in the toolbox.
 
-That leaves two that can run but no case reaches yet:
-- `restore_palette` runs only when the game quits, or when a new game is
-  declined.
-- `InsetRect` runs only for the smoke plume of a damaged ship in the periscope
-  view.
+Two cases exist only to reach the last two functions that can run:
+- `--start torp --scenario plume` puts a ship at 127 hit points just ahead of
+  the first running torpedo, 2,700 units in front of the surfaced sub. The hit
+  damages it without sinking it, and a damaged ship's water plume in the
+  periscope view is the only call of `InsetRect`.
+- `--scenario charges --answers 367:112` cancels "Start a New Game?" after the
+  sub is lost, and the game quits through `restore_palette`. Both programs
+  match up to their exit.
 
 ### Heap and stack
 
@@ -458,16 +589,17 @@ nothing happens. With `_MNEED` at 303,300 (275,000 + 28,300, enough for the
 original's 32,040 free bytes), the rebuild's resource was at $781A2; $81A2 is
 negative, and OK was a bus error reading `$ffff0008`, back to the desktop.
 
-So `src/globals.c` sets `_MNEED` to **287,620**, the value at which the
+So `src/globals.c` sets `_MNEED` to **287,608**, the value at which the
 rebuild's memory ends at exactly the original's address (found by searching
 both programs' memory for the resource's header; it moves whenever the
 rebuild's program changes size): the resource and AES's tree pointers are at the same
 addresses as in the original ($74472 and $7581E), and Settings › Ships › OK
-works as it does there. That leaves 16,360 bytes free after start-up
-(12,568 after History), with the same allocations as the 16,376 measured in
-Hatari with an earlier build's 287,636. (Moving the single-use globals into
-their functions and dropping a duplicate label shifted the resource by
-12 bytes, from 287,608.)
+works as it does there. That leaves 16,348 bytes free after start-up
+(12,556 after History), with the same allocations as the 16,376 measured in
+Hatari with an earlier build's 287,636. (The value moves with the code: moving the single-use
+globals into their functions and dropping a duplicate label took it to
+287,620, and the argument that `show_captains_log` now gets brought it
+back to 287,608.)
 
 The free top of the heap matters for a second reason. In both programs the
 stack runs about 1,800 bytes past its 2,048-byte allowance, into that free

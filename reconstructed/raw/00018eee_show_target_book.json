@@ -1,0 +1,18 @@
+{
+  "address": "0x18eee",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Ship identification book: PT Boat, Destroyer, Freighter, Troop Carrier, Tanker, Subtender */\n\nvoid show_target_book(void)\n\n{\n  int key_status;\n  short key;\n  Rect r;\n  GrafPort *port;\n  \n  HideCursor();\n  GetPort(&port);\n  SetPort(screen_port);\n  SetRect(&r,0,0,639,199);\n  EraseRect(&r);\n  MoveTo(265,10);\n  DrawString(\"Target Book\");\n  SetRect(&r,(int)view_pictures[3].frame.left,view_pictures[3].frame.top + 20,\n          (int)view_pictures[3].frame.right,view_pictures[3].frame.bottom + 20);\n  DrawPicture(view_pictures + 3,&r);\n  MoveTo(12,50);\n  DrawString(\"PT Boat\");\n  SetRect(&r,view_pictures[0xf].frame.left + 300,view_pictures[0xf].frame.top + 16,\n          view_pictures[0xf].frame.right + 300,view_pictures[0xf].frame.bottom + 16);\n  DrawPicture(view_pictures + 0xf,&r);\n  MoveTo(320,50);\n  DrawString(\"Destroyer\");\n  SetRect(&r,(int)view_pictures[0x1b].frame.left,view_pictures[0x1b].frame.top + 84,\n          (int)view_pictures[0x1b].frame.right / 2,(int)view_pictures[0x1b].frame.bottom / 2 + 84);\n  DrawPicture(view_pictures + 0x1b,&r);\n  MoveTo(12,115);\n  DrawString(\"Freighter\");\n  SetRect(&r,view_pictures[0x27].frame.left + 320,view_pictures[0x27].frame.top + 81,\n          (int)view_pictures[0x27].frame.right / 2 + 320,\n          (int)view_pictures[0x27].frame.bottom / 2 + 81);\n  DrawPicture(view_pictures + 0x27,&r);\n  MoveTo(320,115);\n  DrawString(\"Troop Carrier\");\n  SetRect(&r,(int)view_pictures[0x33].frame.left,view_pictures[0x33].frame.top + 147,\n          (int)view_pictures[0x33].frame.right / 2,(int)view_pictures[0x33].frame.bottom / 2 + 147);\n  DrawPicture(view_pictures + 0x33,&r);\n  MoveTo(12,180);\n  DrawString(\"Tanker\");\n  SetRect(&r,view_pictures[0x3f].frame.left + 320,view_pictures[0x3f].frame.top + 152,\n          (int)view_pictures[0x3f].frame.right / 2 + 320,\n          (int)view_pictures[0x3f].frame.bottom / 2 + 152);\n  DrawPicture(view_pictures + 0x3f,&r);\n  MoveTo(320,180);\n  DrawString(\"Subtender\");\n  key = 0;\n  while (key == 0) {\n    key_status = gemdos(Cconis);\n    key = (short)key_status;\n  }\n  SetRect(&r,0,0,640,200);\n  EraseRect(&r);\n  DrawMenuBar();\n  HiliteMenu(MENU_DESK);\n  update_pending = UPDATE_REQUESTED;\n  SetPort(port);\n  ShowCursor();\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "show_target_book",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

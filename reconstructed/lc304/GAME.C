@@ -850,9 +850,9 @@ int degrees;
     return sin_table[180 - degrees];
   }
   if (degrees <= 270) {
-    return -sin_table[degrees - 180];
+    return (short)-sin_table[degrees - 180];
   }
-  return -sin_table[360 - degrees];
+  return (short)-sin_table[360 - degrees];
 }
 
 /* Ghidra address 0x00014eb4: radar_update */
@@ -1502,8 +1502,7 @@ GameState *gs;
               rnd = xbios(Random);
               rnd = rnd * i2;
             }
-            for (i = 0; i < 6000; i = i + 1) {
-            }
+            DELAY_LOOP(i,6000);
             for (i = 0; i < 4; i = i + 1) {
               xbios(Setcolor,i,saved_colors[i]);
             }
@@ -1578,7 +1577,7 @@ int y2;
   int angle;
   
   angle = atan2_deg((short)(y2) - (short)(y1),(short)(x2) - (short)(x1));
-  return (short)angle / 4;
+  return (short)((short)angle / 4);
 }
 
 /* Ghidra address 0x00016a90: isqrt */
@@ -1709,7 +1708,7 @@ int dy;
   if ((dy < 0) && (dx < 0)) {
     angle = angle + 1080;
   }
-  return angle;
+  return (int)angle;
 }
 
 /* Ghidra address 0x00016ccc: copy_rect */
@@ -2601,7 +2600,8 @@ void about_dialog()
   Dialog *dlg_mem;
   
   dlg_mem = open_dialog(TREE_ABOUT);
-  do_dialog(dlg_mem,&exit_object);
+  /* The original passes a null pointer here (clr.l -(a7)); do_dialog does not read it */
+  do_dialog((Dialog *)0x0,&exit_object);
   close_dialog(dlg_mem);
 }
 
@@ -2764,7 +2764,7 @@ void show_history()
   GrafPort *port;
   
   HideCursor();
-  mem = malloc(0xeca);
+  mem = (char *)malloc(0xeca);
   GetPort(&port);
   SetPort(screen_port);
   SetRect(&r,0,0,639,199);
@@ -3821,7 +3821,7 @@ GameState *gs;
     DisableItem(menu_reports,4);
   }
   close_dialog(dlg_mem);
-  return exit_object == 1;
+  return (bool)(exit_object == 1);
 }
 
 /* Ghidra address 0x0001bde6: save_game */
@@ -3847,8 +3847,7 @@ int slot;
   FSWrite(fd,0xb2,g_name_used);
   FSWrite(fd,0x1a,&g_progress);
   FSClose(fd);
-  for (i = 0; i < 400000; i = i + 1) {
-  }
+  DELAY_LOOP(i,400000);
 }
 
 /* Ghidra address 0x0001beec: load_game */
@@ -3942,8 +3941,7 @@ int slot;
   else {
     EnableItem(menu_special,3);
   }
-  for (j = 0; j < 400000; j = j + 1) {
-  }
+  DELAY_LOOP(j,400000);
 }
 
 /* Ghidra address 0x0001c2ae: show_sub_lost */
@@ -3986,8 +3984,7 @@ GameState *gs;
   for (i = 199; -1 < i; i = i + -1) {
     MoveTo(0,i);
     LineTo(639,i);
-    for (j = 0; j < 2000; j = j + 1) {
-    }
+    DELAY_LOOP(j,2000);
   }
 }
 
@@ -4144,8 +4141,7 @@ HitResult kind;
         }
         if (kind == HIT_SUNK) {
           play_sound((char *)snd_explosion_1);
-          for (delay = 0; delay < 16000; delay = delay + 1) {
-          }
+          DELAY_LOOP(delay,16000);
           play_sound((char *)snd_explosion_2);
           set_line_color(COLOR_RED);
           vswr_mode(vdi_handle,MD_REPLACE);
@@ -4185,8 +4181,7 @@ HitResult kind;
   }
   else {
     play_sound((char *)snd_explosion_1);
-    for (delay = 0; delay < 16000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,16000);
     play_sound((char *)snd_explosion_2);
   }
   if ((ship->ship_class == SUB_TENDER) && (kind == HIT_SUNK)) {
@@ -4680,6 +4675,8 @@ void init_dialog_states()
   short x;
   OBJECT *tree;
   
+  /* x, y, w and h are never set, in the original too: with redraw 0, objc_change does not use its
+     clipping rectangle */
   rsrc_gaddr(R_TREE,1,&tree);
   objc_change(tree,2,0,x,y,w,h,1,0);
   rsrc_gaddr(R_TREE,10,&tree);
@@ -5527,9 +5524,12 @@ int y;
 }
 
 /* Ghidra address 0x00020774: show_captains_log */
-/* Captain's log: missions and ships sunk with dates */
+/* Captain's log: missions and ships sunk with dates. The original passes the address of
+   Sub.captains_log, at GameState+0x5C4, and never reads it. sunk_count is never set to 0, also in the
+   original (-0x14(a6)), so the count starts from what is on the stack. */
 
-void show_captains_log()
+void show_captains_log(log)
+byte *log;
 
 {
   int key_status;
@@ -5812,7 +5812,7 @@ GameState *gs;
       case 5:
         break;
       case 6:
-        show_captains_log();
+        show_captains_log((gs->sub).captains_log);
         break;
       case 7:
         show_growlers_flag();
@@ -5919,8 +5919,7 @@ GameState *gs;
     gauge = &(gs->sub).fuel;
     gauge->value = gauge->value + 10000;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     update_level_readout(&(gs->sub).fuel);
     resupply_step_hook_stub(500);
   }
@@ -5930,8 +5929,7 @@ GameState *gs;
     gauge = &(gs->sub).battery;
     gauge->value = gauge->value + 10000;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     update_level_readout(&(gs->sub).battery);
     resupply_step_hook_stub(250);
   }
@@ -5958,8 +5956,7 @@ GameState *gs;
     torpedoes_p = &(gs->sub).tube_panel.torpedoes;
     *torpedoes_p = *torpedoes_p + 1;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     draw_torpedo_count(&(gs->sub).tube_panel);
     resupply_step_hook_stub(350);
   }
@@ -6283,8 +6280,7 @@ int mission;
       ship_init((gs->sub).ships + i);
       i = i + 1;
     }
-    for (j = 0; j < 400000; j = j + 1) {
-    }
+    DELAY_LOOP(j,400000);
     radio_message_page((gs->sub).mission.orders,(char)g_status.level < 8,true);
     g_progress.mission_clock = 0;
     g_progress.mission_count = 0;
@@ -6479,11 +6475,9 @@ char c;
       else {
         morse_dash();
       }
-      for (j = 0; j < 6000; j = j + 1) {
-      }
+      DELAY_LOOP(j,6000);
     }
-    for (j = 0; j < 10000; j = j + 1) {
-    }
+    DELAY_LOOP(j,10000);
   }
 }
 
@@ -6495,7 +6489,7 @@ int high_bit;
 uint count;
 
 {
-  return ~(-1 << (count & 0x3f)) & (char)value >> ((high_bit + 1) - count & 0x3f);
+  return (uint)(~(-1 << (count & 0x3f)) & (char)value >> ((high_bit + 1) - count & 0x3f));
 }
 
 /* Ghidra address 0x000225e6: read_mission_header */
@@ -6677,8 +6671,7 @@ void morse_dot()
   
   xbios(Giaccess,level_choice,7);
   play_sound((char *)snd_morse_dot);
-  for (i = 0; i < 9000; i = i + 1) {
-  }
+  DELAY_LOOP(i,9000);
   xbios(Giaccess,0,0x88);
   xbios(Giaccess,psg_mixer,0x87);
 }
@@ -6692,8 +6685,7 @@ void morse_dash()
   
   xbios(Giaccess,level_choice,7);
   play_sound((char *)snd_morse_dash);
-  for (i = 0; i < 18000; i = i + 1) {
-  }
+  DELAY_LOOP(i,18000);
   xbios(Giaccess,0,0x88);
   xbios(Giaccess,psg_mixer,0x87);
 }

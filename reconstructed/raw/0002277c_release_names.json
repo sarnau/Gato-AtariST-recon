@@ -1,6 +1,6 @@
 {
   "address": "0x2277c",
-  "decompiled": "\n/* Turn 'in use' (-1) name entries back to free (0) */\n\nvoid release_names(void)\n\n{\n  int i;\n  \n  for (i = 0; i < 89; i = i + 1) {\n    if (g_name_used[i] == -1) {\n      g_name_used[i] = 0;\n    }\n  }\n  return;\n}\n\n",
+  "decompiled": "\n/* Turn 'in use' (-1) name entries back to free (0) */\n\nvoid release_names(void)\n\n{\n  int i;\n  \n  for (i = 0; i < SHIP_NAME_COUNT; i = i + 1) {\n    if (g_name_used[i] == -1) {\n      g_name_used[i] = 0;\n    }\n  }\n  return;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "release_names",
   "program": "GATO.PRG",

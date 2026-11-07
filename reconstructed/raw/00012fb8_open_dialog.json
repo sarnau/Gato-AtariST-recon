@@ -1,6 +1,6 @@
 {
   "address": "0x12fb8",
-  "decompiled": "\n/* rsrc_gaddr tree, form_center, form_dial(FMD_START), objc_draw */\n\nvoid * open_dialog(DialogTree tree)\n\n{\n  void *mem;\n  \n  mem = malloc(0x76);\n  rsrc_gaddr(R_TREE,tree,&dlg_tree);\n  form_center(dlg_tree,&dlg_x,&dlg_y,&dlg_w,&dlg_h);\n  form_dial(FMD_START,0,0,0,0,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h);\n  objc_draw(dlg_tree,0,10,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h);\n  return mem;\n}\n\n",
+  "decompiled": "\n/* rsrc_gaddr tree, form_center, form_dial(FMD_START), objc_draw */\n\nDialog * open_dialog(DialogTree tree)\n\n{\n  Dialog *mem;\n  \n  mem = malloc(0x76);\n  rsrc_gaddr(R_TREE,tree,&dlg_tree);\n  form_center(dlg_tree,&dlg_x,&dlg_y,&dlg_w,&dlg_h);\n  form_dial(FMD_START,0,0,0,0,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h);\n  objc_draw(dlg_tree,0,10,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h);\n  return mem;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "open_dialog",
   "program": "GATO.PRG",

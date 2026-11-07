@@ -1,0 +1,18 @@
+{
+  "address": "0x227b4",
+  "decompiled": "\n/* Map a ShipList name-table index to its ship class */\n\nShipClass ship_class_from_name_index(ShipName index)\n\n{\n  if (index < TK_GENYO_MARU) {\n    return FREIGHTER;\n  }\n  if ((FR_YAMAURA_MARU < index) && (index < TC_AYATOSAN)) {\n    return TANKER;\n  }\n  if ((TK_YOSHIDA_MARU < index) && (index < PT_T14_538)) {\n    return TROOP_CARRIER;\n  }\n  if ((TC_IKUSHIMA < index) && (index < DD_AKIGUMO)) {\n    return PT_BOAT;\n  }\n  if (index < DD_AKIGUMO) {\n    return (ShipClass)index;\n  }\n  return DESTROYER;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "ship_class_from_name_index",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

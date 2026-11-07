@@ -26,6 +26,9 @@ def redundant_cast_prefixes(path: Path) -> list[tuple[int, int]]:
     Explicit narrowing, signed-byte interpretation, pointer conversion, and
     unsigned conversion remain intact.  The selected cases have the same value
     under both Lattice C's 32-bit int model and the host syntax checker.
+    A cast that is a return statement's whole value stays too: Lattice C warns
+    (85) when a return value's type differs from the function's, widening
+    included, and the cast states the conversion.
     """
     result = subprocess.run(
         [
@@ -47,6 +50,8 @@ def redundant_cast_prefixes(path: Path) -> list[tuple[int, int]]:
     ranges: list[tuple[int, int]] = []
     for node, parent in _walk(ast):
         if node.get("kind") != "CStyleCastExpr":
+            continue
+        if parent is not None and parent.get("kind") == "ReturnStmt":
             continue
         children = node.get("inner", [])
         if not children:

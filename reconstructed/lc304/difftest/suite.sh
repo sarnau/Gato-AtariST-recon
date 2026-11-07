@@ -2,10 +2,17 @@
 # Every scenario and action of difftest.py, one after the other.
 cd "$(dirname "$0")/../.."
 # COVERAGE=1 also records which of the rebuild's functions each case ran (coverage_report.py adds them up).
+# A case that matched keeps its last 15 lines; one that did not keeps all of its output (the screen
+# comparisons, the stalls answered, every differing pass), for finding out why.
 run() {
     echo "### $*"
     set -- "$@" ${COVERAGE:+--coverage "$(echo "$*" | tr -cs 'A-Za-z0-9' '_' | sed 's/^_*//;s/_*$//')"}
-    python3 difftest.py --reuse-start "$@" 2>&1 | grep -v '^  [DA][0-7] ' | grep -v '^coverage:' | tail -15
+    out=$(python3 difftest.py --reuse-start "$@" 2>&1 | grep -v '^  [DA][0-7] ' | grep -v '^coverage:')
+    if echo "$out" | grep -q 'passes match byte for byte'; then
+        echo "$out" | tail -15
+    else
+        echo "$out"
+    fi
 }
 run --passes 400
 run --passes 400 --near 15000 --max-alerts 3 --set g_status+0x22:b=5 --set g_status+0x4:l=18000
@@ -34,3 +41,5 @@ run --action panel --passes 200 --max-alerts 6
 run --action ctrlkeys --passes 150 --max-alerts 4
 run --action mission --passes 300 --max-alerts 6
 run --action mission --set g_status+0x22:b=8 --passes 300 --max-alerts 6
+run --start torp --scenario plume --passes 300 --max-alerts 6
+run --scenario charges --set g_status+0x22:b=0 --answers 367:112 --passes 400 --max-alerts 4

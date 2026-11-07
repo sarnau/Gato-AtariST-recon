@@ -1,6 +1,6 @@
 {
   "address": "0x1310e",
-  "decompiled": "\n/* form_dial(FMD_FINISH) and request a redraw */\n\nvoid close_dialog(void)\n\n{\n  form_dial(FMD_FINISH,0,0,0,0,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h);\n  update_pending = UPDATE_REQUESTED;\n  return;\n}\n\n",
+  "decompiled": "\n/* form_dial(FMD_FINISH) and request a redraw */\n\nvoid close_dialog(Dialog *dialog)\n\n{\n  form_dial(FMD_FINISH,0,0,0,0,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h);\n  update_pending = UPDATE_REQUESTED;\n  return;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "close_dialog",
   "program": "GATO.PRG",

@@ -1,6 +1,6 @@
 {
   "address": "0x27c06",
-  "decompiled": "\nint vst_effects(int handle,int effect)\n\n{\n  intin[0] = effect._2_2_;\n  contrl[6] = handle._2_2_;\n  contrl[1] = 0;\n  contrl[3] = 1;\n  contrl[0] = 0x6a;\n  vdi(&_VDIpb);\n  return (int)intout[0];\n}\n\n",
+  "decompiled": "\nint vst_effects(int handle,VDI_TEXT_EFFECT effects)\n\n{\n  intin[0] = effects._2_2_;\n  contrl[6] = handle._2_2_;\n  contrl[1] = 0;\n  contrl[3] = 1;\n  contrl[0] = 0x6a;\n  vdi(&_VDIpb);\n  return (int)intout[0];\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "vst_effects",
   "program": "GATO.PRG",

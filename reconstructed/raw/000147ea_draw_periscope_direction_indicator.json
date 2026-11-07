@@ -1,0 +1,18 @@
+{
+  "address": "0x147ea",
+  "decompiled": "\n/* Highlight the periscope direction button: ahead, starboard, astern, port */\n\nvoid draw_periscope_direction_indicator(Periscope *p)\n\n{\n  Rect r;\n  Rect r2;\n  \n  SetPort(port_panel);\n  SetRect(&r,547,8,583,26);\n  switch(p->direction) {\n  case LOOK_AHEAD:\n    SetRect(&r2,168,6,204,24);\n    break;\n  case LOOK_STARBOARD:\n    SetRect(&r2,234,6,270,24);\n    break;\n  case LOOK_ASTERN:\n    SetRect(&r2,300,6,336,24);\n    break;\n  case LOOK_PORT:\n    SetRect(&r2,366,6,403,24);\n  }\n  CopyBits(&pic_map_screen,&r,&r2);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "draw_periscope_direction_indicator",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

@@ -1,6 +1,6 @@
 {
   "address": "0x14e00",
-  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Sine of whole degrees x 10000, from a quarter-wave table at 0x1CFA8 */\n\nshort isin(int degrees)\n\n{\n  short deg;\n  short val;\n  \n  deg = (short)(degrees._2_2_ + 360) % 360;\n  switch((int)deg / 90) {\n  case 0:\n    val = sin_table[deg];\n    break;\n  case 1:\n    val = sin_table[0xb4 - deg];\n    break;\n  case 2:\n    val = -sin_table[deg + -180];\n    break;\n  case 3:\n    val = -sin_table[360 - deg];\n  }\n  return val;\n}\n\n",
+  "decompiled": "\n/* WARNING: Function: ldiv replaced with injection: lattice_ldiv */\n/* Sine of whole degrees x 10000, from a quarter-wave table at 0x1CFA8 */\n\nshort isin(int degrees)\n\n{\n  short deg;\n  short val;\n  \n  deg = (short)(degrees._2_2_ + 360) % 360;\n  switch((int)deg / 90) {\n  case 0:\n    val = sin_table[deg];\n    break;\n  case 1:\n    val = sin_table[180 - deg];\n    break;\n  case 2:\n    val = -sin_table[deg + -180];\n    break;\n  case 3:\n    val = -sin_table[360 - deg];\n  }\n  return val;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "isin",
   "program": "GATO.PRG",

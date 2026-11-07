@@ -1,6 +1,6 @@
 {
   "address": "0x1bc72",
-  "decompiled": "\nchar save_load_dialog(GameState *gs,int slot)\n\n{\n  char loaded;\n  int exit_object;\n  void *dlg_mem;\n  \n  loaded = '\\0';\n  dlg_mem = open_dialog(TREE_LOAD_SAVE);\n  do_dialog((void *)0x0,&exit_object);\n  if (exit_object == 2) {\n    save_game(gs,slot);\n  }\n  else if ((exit_object != 3) && (exit_object == 1)) {\n    load_game(gs,slot);\n    loaded = '\\x01';\n  }\n  close_dialog();\n  return loaded;\n}\n\n",
+  "decompiled": "\nbool save_load_dialog(GameState *gs,int slot)\n\n{\n  bool loaded;\n  int exit_object;\n  Dialog *dlg_mem;\n  \n  loaded = false;\n  dlg_mem = open_dialog(TREE_LOAD_SAVE);\n  do_dialog((Dialog *)0x0,&exit_object);\n  if (exit_object == 2) {\n    save_game(gs,slot);\n  }\n  else if ((exit_object != 3) && (exit_object == 1)) {\n    load_game(gs,slot);\n    loaded = true;\n  }\n  close_dialog(dlg_mem);\n  return loaded;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "save_load_dialog",
   "program": "GATO.PRG",

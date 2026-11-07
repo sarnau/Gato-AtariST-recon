@@ -297,7 +297,7 @@ GrafPort * NewPort(int id,Rect *bounds)
   static GrafPort *port_list[8]; /* 0002ba2c */
   GrafPort *port;
   
-  port = malloc(sizeof(GrafPort));
+  port = (GrafPort *)malloc(sizeof(GrafPort));
   port_list[port_count] = port;
   port_count = port_count + 1;
   (port->portRect).top = bounds->top;

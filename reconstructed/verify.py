@@ -67,7 +67,7 @@ def main() -> None:
     assert all("close_dialog();" not in path.read_text() for path in sources)
     assert all("do_dialog(0," not in path.read_text() for path in sources)
     assert "Dialog * open_dialog(DialogTree tree)" in toolbox_source
-    assert "mem = malloc(sizeof(Dialog));" in toolbox_source
+    assert "mem = (Dialog *)malloc(sizeof(Dialog));" in toolbox_source
     assert all("void *dlg_mem" not in path.read_text() for path in sources)
     subprocess.run(
         ["clang", "-std=gnu89", "-Wno-everything", "-I", str(SRC),
@@ -115,6 +115,8 @@ def main() -> None:
     function_statics = {}
     for match in re.finditer(r"(?m)^  static [^=;\n]*?\b([A-Za-z_$][A-Za-z0-9_$]*)\s*(?:\[[^]]*\])?\s*[=;][^\n]*",
                              game_source + toolbox_source):
+        if "/* not in the original */" in match.group(0):   # delay_loop's, for GATO_TIMED_DELAYS
+            continue
         address = re.search(r"/\* ([0-9a-f]{8})", match.group(0))
         assert address, match.group(0)
         function_statics[match.group(1)] = int(address.group(1), 16)
@@ -194,9 +196,9 @@ def main() -> None:
         assert meaningful_name in draw_metafile_source
     assert "opcode_plus_one" not in draw_metafile_source
     assert "if (opcode == -1)" in draw_metafile_source
-    assert "qd = malloc(sizeof(QDGlobals));" in toolbox_source
-    assert "screen_port = malloc(sizeof(GrafPort));" in toolbox_source
-    assert "port = malloc(sizeof(GrafPort));" in toolbox_source
+    assert "qd = (QDGlobals *)malloc(sizeof(QDGlobals));" in toolbox_source
+    assert "screen_port = (GrafPort *)malloc(sizeof(GrafPort));" in toolbox_source
+    assert "port = (GrafPort *)malloc(sizeof(GrafPort));" in toolbox_source
     assert "bool GetNextEvent(int mask,EventRecord *ev)" in toolbox_source
     assert "return false;" in toolbox_source
     assert "return true;" in toolbox_source
@@ -350,8 +352,8 @@ def main() -> None:
     assert "SetRect(&r,0,0,640,200);" in init_toolbox_source
     assert "screen_port->portRect = r;" in init_toolbox_source
     assert "screen_port->clipRect = r;" in init_toolbox_source
-    assert "menus[i].items[j].text = malloc(50);" in init_toolbox_source
-    assert "menus[i].items[j].shortcut = malloc(2);" in init_toolbox_source
+    assert "menus[i].items[j].text = (char *)malloc(50);" in init_toolbox_source
+    assert "menus[i].items[j].shortcut = (char *)malloc(2);" in init_toolbox_source
     assert 'strcpy(menus[i].items[j].shortcut,"");' in init_toolbox_source
     for source in sources:
         redundant = redundant_cast_prefixes(source)

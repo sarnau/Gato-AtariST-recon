@@ -1,6 +1,6 @@
 {
   "address": "0x1bcf4",
-  "decompiled": "\n/* Confirm, restore the palette, close VDI and AES, exit */\n\nvoid quit_dialog(void)\n\n{\n  int exit_object;\n  void *dlg_mem;\n  \n  dlg_mem = open_dialog(TREE_QUIT);\n  do_dialog((void *)0x0,&exit_object);\n  if (exit_object != 3) {\n    if (exit_object != 2) {\n      return;\n    }\n    close_dialog();\n    restore_palette();\n    v_clsvwk((int)vdi_handle);\n    appl_exit();\n    exit(0);\n  }\n  close_dialog();\n  return;\n}\n\n",
+  "decompiled": "\n/* Confirm, restore the palette, close VDI and AES, exit */\n\nvoid quit_dialog(void)\n\n{\n  int exit_object;\n  Dialog *dlg_mem;\n  \n  dlg_mem = open_dialog(TREE_QUIT);\n  do_dialog((Dialog *)0x0,&exit_object);\n  if (exit_object != 3) {\n    if (exit_object != 2) {\n      return;\n    }\n    close_dialog(dlg_mem);\n    restore_palette();\n    v_clsvwk((int)vdi_handle);\n    appl_exit();\n    exit(0);\n  }\n  close_dialog(dlg_mem);\n  return;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "quit_dialog",
   "program": "GATO.PRG",

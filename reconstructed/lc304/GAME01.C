@@ -134,8 +134,7 @@ GameState *gs;
               rnd = xbios(Random);
               rnd = rnd * i2;
             }
-            for (i = 0; i < 6000; i = i + 1) {
-            }
+            DELAY_LOOP(i,6000);
             for (i = 0; i < 4; i = i + 1) {
               xbios(Setcolor,i,saved_colors[i]);
             }
@@ -210,7 +209,7 @@ int y2;
   int angle;
   
   angle = atan2_deg((short)(y2) - (short)(y1),(short)(x2) - (short)(x1));
-  return (short)angle / 4;
+  return (short)((short)angle / 4);
 }
 
 /* Ghidra address 0x00016a90: isqrt */
@@ -341,7 +340,7 @@ int dy;
   if ((dy < 0) && (dx < 0)) {
     angle = angle + 1080;
   }
-  return angle;
+  return (int)angle;
 }
 
 /* Ghidra address 0x00016ccc: copy_rect */
@@ -1233,7 +1232,8 @@ void about_dialog()
   Dialog *dlg_mem;
   
   dlg_mem = open_dialog(TREE_ABOUT);
-  do_dialog(dlg_mem,&exit_object);
+  /* The original passes a null pointer here (clr.l -(a7)); do_dialog does not read it */
+  do_dialog((Dialog *)0x0,&exit_object);
   close_dialog(dlg_mem);
 }
 
@@ -1396,7 +1396,7 @@ void show_history()
   GrafPort *port;
   
   HideCursor();
-  mem = malloc(0xeca);
+  mem = (char *)malloc(0xeca);
   GetPort(&port);
   SetPort(screen_port);
   SetRect(&r,0,0,639,199);

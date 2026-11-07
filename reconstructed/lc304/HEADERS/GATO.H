@@ -1185,7 +1185,7 @@ struct Sub {
     struct Flash power_flash;
     struct Flash damage_flash;
     struct MissionHeader mission;
-    byte pad_0x4d2[4];
+    byte captains_log[4]; /* Never read or written, 0 in every saved game: the program only passes its address to show_captains_log */
     struct ShipSlot ships[9];
 };
 
@@ -1667,6 +1667,19 @@ struct ShipListEntry {
 /* Atari system variables and shifter register. */
 #define _vbclock (*(uint *)0x462L)
 #define conterm (*(byte *)0x484L)
+#define _hz200 (*(uint *)0x4BAL)
+
+/* Delay loops. The original waits in empty for loops, 68 cycles a pass on an 8 MHz ST, so its
+   Morse code, sound effects and pauses run faster on a faster CPU. With GATO_TIMED_DELAYS defined,
+   each of them calls delay_loop() instead, which waits as long on the 200 Hz timer _hz200, whatever
+   the CPU. Off by default, so that the rebuild's code matches the original's. */
+/* #define GATO_TIMED_DELAYS */
+#ifdef GATO_TIMED_DELAYS
+void delay_loop();
+#define DELAY_LOOP(counter, count) ((counter) = (count), delay_loop((long)(count)))
+#else
+#define DELAY_LOOP(counter, count) for ((counter) = 0; (counter) < (count); (counter) = (counter) + 1) { }
+#endif
 /* 0002912e */ extern VDIPB _VDIpb;
 /* 00029142 */ extern AESPB _AESpb;
 /* 0002915a */ extern short contrl[12];

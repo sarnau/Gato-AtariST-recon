@@ -1,0 +1,18 @@
+{
+  "address": "0x1f2b0",
+  "decompiled": "\n/* WARNING: Function: lmul replaced with injection: lattice_lmul */\n/* Toggle a bow/stern door or fire the clicked tube's torpedo or mine */\n\nvoid handle_torpedo_panel_click(Sub *sub,Point *mouse)\n\n{\n  int iVar1;\n  TubePanel *tp;\n  bool now_open;\n  char tube;\n  \n  tp = &sub->tube_panel;\n  now_open = PtInRect(mouse,&stern_doors_rect);\n  if ((now_open) && (g_status.damaged_systems[6] == SYSTEM_INTACT)) {\n    now_open = tp->stern_open == DOORS_CLOSED;\n    tp->stern_open = now_open;\n    if (now_open) {\n      CopyBits(&pic_map_screen,&stern_doors_rect,&door_button_lit);\n    }\n    else {\n      CopyBits(&pic_main_screen,&stern_doors_rect,&door_button_unlit);\n    }\n    play_sound((char *)snd_click);\n  }\n  now_open = PtInRect(mouse,&bow_doors_rect);\n  if ((now_open) && (g_status.damaged_systems[7] == SYSTEM_INTACT)) {\n    now_open = (sub->tube_panel).bow_open == DOORS_CLOSED;\n    (sub->tube_panel).bow_open = now_open;\n    if (now_open) {\n      CopyBits(&pic_map_screen,&bow_doors_rect,&door_button_lit);\n    }\n    else {\n      CopyBits(&pic_main_screen,&bow_doors_rect,&door_button_unlit);\n    }\n    play_sound((char *)snd_click);\n  }\n  if ((sub->depth).value < 6000) {\n    tube = 0;\n    for (iVar1 = 1; iVar1 < 11; iVar1 = iVar1 + 1) {\n      now_open = PtInRect(mouse,tube_rects + iVar1);\n      if (now_open) {\n        tube = (char)iVar1;\n      }\n    }\n    iVar1 = (int)(short)tube;\n    if (((iVar1 != 0) && (tp->tubes[iVar1].run_time < 1)) &&\n       ((((sub->tube_panel).bow_open != DOORS_CLOSED && (iVar1 < 7)) ||\n        ((tp->stern_open != DOORS_CLOSED && (6 < tube)))))) {\n      iVar1 = (int)(short)tube;\n      if (tp->tubes[iVar1].is_mine == LOAD_TORPEDO) {\n        if (0 < (sub->tube_panel).torpedoes) {\n          launch_torpedo(sub,(int)(short)tube);\n        }\n      }\n      else {\n        lay_mine((sub->tube_panel).tubes + iVar1,sub,(int)sub->x10,(int)sub->y10,iVar1);\n      }\n    }\n  }\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "handle_torpedo_panel_click",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

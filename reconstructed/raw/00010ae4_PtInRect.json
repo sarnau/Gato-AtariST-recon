@@ -1,6 +1,6 @@
 {
   "address": "0x10ae4",
-  "decompiled": "\nint PtInRect(Point *pt,Rect *r)\n\n{\n  if ((r->left <= pt->h) && (pt->h <= r->right)) {\n    if ((r->top <= pt->v) && (pt->v <= r->bottom)) {\n      return 1;\n    }\n  }\n  return 0;\n}\n\n",
+  "decompiled": "\nbool PtInRect(Point *pt,Rect *r)\n\n{\n  if ((r->left <= pt->h) && (pt->h <= r->right)) {\n    if ((r->top <= pt->v) && (pt->v <= r->bottom)) {\n      return true;\n    }\n  }\n  return false;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "PtInRect",
   "program": "GATO.PRG",

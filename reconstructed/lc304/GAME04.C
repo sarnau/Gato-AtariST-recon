@@ -412,9 +412,12 @@ int y;
 }
 
 /* Ghidra address 0x00020774: show_captains_log */
-/* Captain's log: missions and ships sunk with dates */
+/* Captain's log: missions and ships sunk with dates. The original passes the address of
+   Sub.captains_log, at GameState+0x5C4, and never reads it. sunk_count is never set to 0, also in the
+   original (-0x14(a6)), so the count starts from what is on the stack. */
 
-void show_captains_log()
+void show_captains_log(log)
+byte *log;
 
 {
   int key_status;
@@ -697,7 +700,7 @@ GameState *gs;
       case 5:
         break;
       case 6:
-        show_captains_log();
+        show_captains_log((gs->sub).captains_log);
         break;
       case 7:
         show_growlers_flag();
@@ -804,8 +807,7 @@ GameState *gs;
     gauge = &(gs->sub).fuel;
     gauge->value = gauge->value + 10000;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     update_level_readout(&(gs->sub).fuel);
     resupply_step_hook_stub(500);
   }
@@ -815,8 +817,7 @@ GameState *gs;
     gauge = &(gs->sub).battery;
     gauge->value = gauge->value + 10000;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     update_level_readout(&(gs->sub).battery);
     resupply_step_hook_stub(250);
   }
@@ -843,8 +844,7 @@ GameState *gs;
     torpedoes_p = &(gs->sub).tube_panel.torpedoes;
     *torpedoes_p = *torpedoes_p + 1;
     play_sound((char *)snd_pump);
-    for (delay = 0; delay < 12000; delay = delay + 1) {
-    }
+    DELAY_LOOP(delay,12000);
     draw_torpedo_count(&(gs->sub).tube_panel);
     resupply_step_hook_stub(350);
   }
@@ -1168,8 +1168,7 @@ int mission;
       ship_init((gs->sub).ships + i);
       i = i + 1;
     }
-    for (j = 0; j < 400000; j = j + 1) {
-    }
+    DELAY_LOOP(j,400000);
     radio_message_page((gs->sub).mission.orders,(char)g_status.level < 8,true);
     g_progress.mission_clock = 0;
     g_progress.mission_count = 0;
@@ -1364,11 +1363,9 @@ char c;
       else {
         morse_dash();
       }
-      for (j = 0; j < 6000; j = j + 1) {
-      }
+      DELAY_LOOP(j,6000);
     }
-    for (j = 0; j < 10000; j = j + 1) {
-    }
+    DELAY_LOOP(j,10000);
   }
 }
 
@@ -1380,7 +1377,7 @@ int high_bit;
 uint count;
 
 {
-  return ~(-1 << (count & 0x3f)) & (char)value >> ((high_bit + 1) - count & 0x3f);
+  return (uint)(~(-1 << (count & 0x3f)) & (char)value >> ((high_bit + 1) - count & 0x3f));
 }
 
 /* Ghidra address 0x000225e6: read_mission_header */
@@ -1562,8 +1559,7 @@ void morse_dot()
   
   xbios(Giaccess,level_choice,7);
   play_sound((char *)snd_morse_dot);
-  for (i = 0; i < 9000; i = i + 1) {
-  }
+  DELAY_LOOP(i,9000);
   xbios(Giaccess,0,0x88);
   xbios(Giaccess,psg_mixer,0x87);
 }
@@ -1577,8 +1573,7 @@ void morse_dash()
   
   xbios(Giaccess,level_choice,7);
   play_sound((char *)snd_morse_dash);
-  for (i = 0; i < 18000; i = i + 1) {
-  }
+  DELAY_LOOP(i,18000);
   xbios(Giaccess,0,0x88);
   xbios(Giaccess,psg_mixer,0x87);
 }

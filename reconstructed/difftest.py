@@ -304,7 +304,10 @@ def run(label: str, start: Path, args) -> list[dict]:
                 retried = False
             stalled = stalled + 1 if count == seen else 0
             seen = count
-            if stalled >= 2:                  # an alert or report waits for the player: answer it
+            # An alert or report waits for the player: answer it. 1,000 frames without a new pass, since a
+            # pass with a long animation (a torpedo's plume, depth charges) can take over 500, and an answer
+            # (a Return) given to a program that is not waiting is a key event, one more TickCount.
+            if stalled >= 4:
                 h.turbo(False)
                 h.shot("stall%d" % alerts)
                 if answers:                   # --answers: this stall's answer, in order
@@ -503,10 +506,20 @@ def close_box(h, presses=1):
 
 
 def act_save(ctx):
+    """File > Game 1 > Save, until GAME1 is written (a click can be lost, in either program)."""
     h, game = ctx["h"], ctx["work"] / "C" / "GATO"
-    h.menu(90, 31)                            # File > Game 1
-    h.click(400, 112, 300)                    # Save
-    h.park()
+    before = (game / "GAME1").read_bytes()
+    (game / "GAME1").write_bytes(b"")
+    for attempt in range(4):
+        h.menu(90, 31)                        # File > Game 1
+        h.click(400, 112, 300)                # Save
+        h.park()
+        if (game / "GAME1").stat().st_size:
+            break
+        print("%s: save, try %d" % (ctx["label"], attempt + 2))
+    else:
+        (game / "GAME1").write_bytes(before)
+        raise RuntimeError("%s: File > Game 1 > Save did not write GAME1" % ctx["label"])
     out = ctx["work"] / "saved-GAME1"
     shutil.copy2(game / "GAME1", out)
     return [out]
@@ -525,10 +538,14 @@ def act_load(ctx):
     blocks["g_status"][0x22] = 3                                         # level
     blocks["g_status"][0x21] = 0                                         # stay frozen until the resync
     (work / "C" / "GATO" / "GAME2").write_bytes(b"".join(bytes(blocks[n]) for n, _ in BLOCKS))
-    h.menu(90, 39)                            # File > Game 2
-    h.click(232, 112, 600)                    # Load
-    h.park()
-    h.wait(120)
+    level = global_addr(ctx["label"], ctx["tbase"], "g_status") + 0x22
+
+    def load():
+        h.menu(90, 39)                        # File > Game 2
+        h.click(232, 112, 600)                # Load
+        h.park()
+        h.wait(120)
+    until(ctx, load, level, 3, "the load")    # the saved level is in memory once the game has loaded
     return []
 
 
@@ -536,43 +553,85 @@ REPORTS = [("radar", 200, 15), ("exec", 200, 23), ("targetbook", 200, 31), ("tim
            ("log", 200, 55), ("flag", 200, 63), ("view", 370, 23), ("history", 448, 23)]
 
 
+def screen_lines(h):
+    """Every tenth screen line from 30 to 190, below the menus, to see whether a box or page has opened."""
+    base = (h.mem(0xFF8201, 1)[0] << 16) | (h.mem(0xFF8203, 1)[0] << 8)
+    return [h.mem(base + y * 160, 160) for y in range(30, 200, 10)]
+
+
+def menu_opens(ctx, title_x, item_y, frames, what):
+    """A menu item that opens a report, page or dialog: chosen again until the screen changes, since a menu
+    click can be lost. Nothing has opened when it is chosen again, so the retry cannot open it twice."""
+    h = ctx["h"]
+    before = screen_lines(h)
+    for attempt in range(4):
+        h.menu(title_x, item_y)
+        h.wait(frames)
+        if screen_lines(h) != before:
+            if attempt:
+                print("%s: %s took %d tries" % (ctx["label"], what, attempt + 1))
+            return
+    raise RuntimeError("%s: %s did not open" % (ctx["label"], what))
+
+
 def act_reports(ctx):
     h, out = ctx["h"], []
     for name, x, y in REPORTS:
-        h.menu(x, y)
-        h.wait(240)
+        menu_opens(ctx, x, y, 240, "report " + name)
         out.append(grab(ctx, "report-%s" % name))
         close_box(h, 3 if name in ("targetbook", "history") else 1)
     return out
 
 
 def act_radio(ctx):
-    h = ctx["h"]
-    h.menu(448, 31)                           # Special > Radio for help
-    h.fast(3000)                              # the MAYDAY in Morse
-    out = [grab(ctx, "radio")]
-    for _ in range(3):
-        h.type(" ")
-        h.wait(120)
-    h.park()
-    return out
+    h, gs = ctx["h"], ctx["gs"]
+    sub_x = struct.unpack(">i", h.mem(gs + 0x476, 4))[0]
+    waypoint = gs + 0x5C8 + 34                # the tender's (ship slot 0) waypoint_x[0]
+    for attempt in range(4):
+        h.menu(448, 31)                       # Special > Radio for help
+        h.fast(3000)                          # the MAYDAY in Morse
+        out = [grab(ctx, "radio")]
+        for _ in range(3):
+            h.type(" ")
+            h.wait(120)
+        h.park()
+        # radio_for_help sends the tender to 1,800 west and north of the sub once the box is closed
+        if struct.unpack(">i", h.mem(waypoint, 4))[0] == sub_x - 1800:
+            return out
+        print("%s: radio, try %d" % (ctx["label"], attempt + 2))
+    raise RuntimeError("%s: Special > Radio for help did not reach the game" % ctx["label"])
 
 
-def act_mines(ctx):
-    """Map screen: tubes 1-3 to mines; doors open; fire tubes 1-3 (time frozen, so all at one spot)."""
-    h = ctx["h"]
-    h.type("m")
-    h.wait(200)
-    for k in (1, 2, 3):
-        h.click(49 + 37 * (k - 1), 100, 120)
+TUBES = 0x1D6          # GameState: the tube panel's TubeSlot array, 0x26 bytes a slot (active, is_mine, ...)
+
+
+def until(ctx, step, address, want, what):
+    """Repeat a key or click until the byte at address reads want: one that arrives during a redraw can be
+    lost, in either program."""
+    for attempt in range(4):
+        step()
+        if ctx["h"].mem(address, 1)[0] == want:
+            if attempt:
+                print("%s: %s took %d tries" % (ctx["label"], what, attempt + 1))
+            return
+    raise RuntimeError("%s: %s did not reach the game" % (ctx["label"], what))
+
+
+def act_mines(ctx, tubes="123"):
+    """Map screen: tubes 1-3 to mines; back to the periscope; doors open; fire tubes 1-3 (time frozen, so all
+    at one spot). Each step is checked in memory: the map mode, each tube's load, the bow doors, each tube."""
+    h, gs = ctx["h"], ctx["gs"]
+    map_mode = global_addr(ctx["label"], ctx["tbase"], "g_map_mode")
+    key = lambda k, frames: lambda: (h.type(k), h.wait(frames))
+    until(ctx, key("m", 200), map_mode, 1, "the map key")
+    for k in tubes:
+        until(ctx, lambda: h.click(49 + 37 * (int(k) - 1), 100, 120), gs + TUBES + 0x26 * int(k) + 1, 1,
+              "the click on mine tube " + k)
     out = [grab(ctx, "mine-control")]
-    h.type("p")
-    h.wait(200)
-    h.type("\x1b")
-    h.wait(120)
-    for k in "123":
-        h.type(k)
-        h.wait(120)
+    until(ctx, key("p", 200), map_mode, 0, "the periscope key")
+    until(ctx, key("\x1b", 120), gs + 0x1D1, 1, "the bow doors key")
+    for k in tubes:
+        until(ctx, key(k, 120), gs + TUBES + 0x26 * int(k), 1, "tube " + k)
     h.park()
     return out
 
@@ -623,9 +682,11 @@ def act_screens(ctx):
     """Bridge view, periscope view, then the map screen with the sub and the tender plotted; the lock-step
     runs on the map screen."""
     h, out = ctx["h"], []
-    for key, name in (("c", "bridge"), ("p", "periscope"), ("m", "map")):
-        h.type(key)
-        h.wait(200)
+    view = global_addr(ctx["label"], ctx["tbase"], "g_periscope_mode")
+    map_mode = global_addr(ctx["label"], ctx["tbase"], "g_map_mode")
+    for key, name, address, want in (("c", "bridge", view, 0), ("p", "periscope", view, 1),
+                                     ("m", "map", map_mode, 1)):
+        until(ctx, lambda: (h.type(key), h.wait(200)), address, want, "the %s key" % name)
         out.append(grab(ctx, "screen-%s" % name))
     for key in "gs":                          # plot the sub, then the tender
         h.type(key)
@@ -644,13 +705,14 @@ def act_settings(ctx):
     """Settings: Level 7, Night time, Sound off, every Submarine Settings row changed, and Ship Settings
     with cruise speed 24, fast turns, other battle speeds, freighters and tankers aggressive."""
     h, out = ctx["h"], []
-    h.menu(SETTINGS_X, 15)                    # Level
-    h.wait(150)
+    status = global_addr(ctx["label"], ctx["tbase"], "g_status")
+    menu_opens(ctx, SETTINGS_X, 15, 150, "Settings > Level")
     h.click(316, 112, 60)                     # 7
     out.append(grab(ctx, "settings-level"))
     h.click(276, 128, 120)                    # OK
     h.park()
-    status = global_addr(ctx["label"], ctx["tbase"], "g_status")
+    if h.mem(status + 0x22, 1)[0] != 7:
+        raise RuntimeError("%s: the level is not 7 after the Level dialog" % ctx["label"])
     for item, offset, name in ((47, 0x1E, "Night time"), (23, 0x1D, "Sound")):
         before = h.mem(status + offset, 1)
         for _ in range(4):                    # a menu click can fall between two polls of the game loop
@@ -661,13 +723,17 @@ def act_settings(ctx):
                 break
         else:
             raise RuntimeError("%s: Settings > %s did not take" % (ctx["label"], name))
-    for title, y, clicks in (("submarine", 63, SUB_DIALOG), ("ships", 71, SHIP_DIALOG)):
-        h.menu(SETTINGS_X, y)
-        h.wait(200)
+    for title, y, clicks, block, size in (("submarine", 63, SUB_DIALOG, "g_sub_settings", 11),
+                                          ("ships", 71, SHIP_DIALOG, "g_ship_settings", 17)):
+        address = global_addr(ctx["label"], ctx["tbase"], block)
+        before = h.mem(address, size)
+        menu_opens(ctx, SETTINGS_X, y, 200, "Settings > %s" % title)
         for x, cy in clicks:
             h.click(x, cy, 90)
         out.append(grab(ctx, "settings-%s" % title))
         h.click(272, 180, 120)                # OK
+        if h.mem(address, size) == before:
+            raise RuntimeError("%s: the %s settings did not change" % (ctx["label"], title))
     h.park()
     out.append(grab(ctx, "settings-night"))
     return out
@@ -823,26 +889,22 @@ def act_mission(ctx):
     h.type(" ")
     h.wait(200)
     out = [grab(ctx, "mission-new")]
-    h.menu(370, 23)                           # Mission > View Current
+    menu_opens(ctx, 370, 23, 60, "Mission > View Current")
     h.fast(3000)
     h.type(" ")
     h.wait(200)
-    h.menu(200, 39)                           # Reports > TimeLeft
-    h.wait(240)
+    menu_opens(ctx, 200, 39, 240, "Reports > TimeLeft")
     out.append(grab(ctx, "mission-timeleft"))
     close_box(h)
-    h.menu(370, 39)                           # Mission > Extra Missions...
-    h.wait(240)
+    menu_opens(ctx, 370, 39, 240, "Mission > Extra Missions")
     out.append(grab(ctx, "mission-extra"))
     h.click(240, 144, 240)                    # OK: without the additional missions disk, nothing happens
     h.park()
-    h.menu(40, 15)                            # Desk > About Gato
-    h.wait(240)
+    menu_opens(ctx, 40, 15, 240, "Desk > About")
     out.append(grab(ctx, "mission-about"))
     h.click(316, 140, 120)                    # OK
     h.park()
-    h.menu(90, 79)                            # File > Quit
-    h.wait(240)
+    menu_opens(ctx, 90, 79, 240, "File > Quit")
     out.append(grab(ctx, "mission-quit"))
     h.click(358, 112, 120)                    # Cancel
     h.park()
@@ -906,6 +968,23 @@ def scenario_edits(work: Path, args) -> list:
         print("minefield: sub at (%d, %d), %d ahead of ship %d" % (x, y, d, k))
         place(edits, x, y, 0, 4000)
         edits += ["GameState+0x4A6:b=1", "GameState+0x410:b=0", "GameState+0x413:b=0"]
+    elif args.scenario == "plume":                # with --start torp: a ship just ahead of torpedo 1
+        # The sub goes 2,000 behind torpedo 2 (heading north, surfaced, periscope up and ahead), and the
+        # ship, at 127 hit points, 30 past torpedo 1 and heading north too (inside the 50-unit hit radius
+        # for that angle): a torpedo takes at most (9 - level) * (7 - hull hardness) + 51 = 114, so the hit
+        # damages it without sinking it, about 2,700 from the sub and in the periscope's view. A damaged
+        # ship's water plume is the only path to InsetRect.
+        t1, t2 = 0x1D6 + 0x26, 0x1D6 + 0x26 * 2
+        if not (gs[t1] and gs[t2]):
+            raise SystemExit("plume: needs --start torp, with tubes 1 and 2 running")
+        x1, y1 = struct.unpack(">ii", gs[t1 + 18:t1 + 26])
+        x2, y2 = struct.unpack(">ii", gs[t2 + 18:t2 + 26])
+        place(edits, x2, y2 + 2000, 0, 0)
+        ship = 0x5C8 + 242 * args.ship
+        edits += ["GameState+%#x:b=127" % (ship + 31),
+                  "GameState+%#x:l=%d" % (ship + 202, x1), "GameState+%#x:l=%d" % (ship + 206, y1 - 30),
+                  "GameState+%#x:w=%d" % (ship + 222, x1 // 10), "GameState+%#x:w=%d" % (ship + 224, (y1 - 30) // 10),
+                  "GameState+%#x:l=0" % (ship + 218)]
     elif args.scenario == "approach":             # 30 ft, every ship out of earshot, heading for the nearest
         import math
         sys.path.insert(0, str(ROOT / "tools"))
@@ -1039,7 +1118,7 @@ def main() -> None:
     p.add_argument("--near", type=int, help="put the sub this far east of a ship (map units); with --scenario "
                                            "approach, the least distance to any ship (default 26000)")
     p.add_argument("--action", choices=sorted(ACTIONS), help="UI steps run with time frozen, then lock-step")
-    p.add_argument("--scenario", choices=["rescue", "complete", "resupply", "minefield", "approach", "charges",
+    p.add_argument("--scenario", choices=["rescue", "complete", "resupply", "minefield", "plume", "approach", "charges",
                                           "oxygen", "timeout", "land"])
     p.add_argument("--answers", help="how to answer stalls, in order: ret or X:Y (a click), comma-separated")
     p.add_argument("--time-scale", type=int, help="after an action: 1, or 10 for Rapid Sub (default: start's)")

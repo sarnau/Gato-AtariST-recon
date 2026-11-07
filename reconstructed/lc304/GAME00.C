@@ -850,9 +850,9 @@ int degrees;
     return sin_table[180 - degrees];
   }
   if (degrees <= 270) {
-    return -sin_table[degrees - 180];
+    return (short)-sin_table[degrees - 180];
   }
-  return -sin_table[360 - degrees];
+  return (short)-sin_table[360 - degrees];
 }
 
 /* Ghidra address 0x00014eb4: radar_update */

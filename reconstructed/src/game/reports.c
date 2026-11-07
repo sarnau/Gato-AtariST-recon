@@ -87,7 +87,7 @@ void show_history(void)
   GrafPort *port;
   
   HideCursor();
-  mem = malloc(0xeca);
+  mem = (char *)malloc(0xeca);
   GetPort(&port);
   SetPort(screen_port);
   SetRect(&r,0,0,639,199);
@@ -167,9 +167,11 @@ int show_text_page(char *text)
 }
 
 /* Ghidra address 0x00020774: show_captains_log */
-/* Captain's log: missions and ships sunk with dates */
+/* Captain's log: missions and ships sunk with dates. The original passes the address of
+   Sub.captains_log, at GameState+0x5C4, and never reads it. sunk_count is never set to 0, also in the
+   original (-0x14(a6)), so the count starts from what is on the stack. */
 
-void show_captains_log(void)
+void show_captains_log(byte *log)
 
 {
   int key_status;

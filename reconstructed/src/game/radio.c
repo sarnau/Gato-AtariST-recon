@@ -170,11 +170,9 @@ void morse_char(char c)
       else {
         morse_dash();
       }
-      for (j = 0; j < 6000; j = j + 1) {
-      }
+      DELAY_LOOP(j,6000);
     }
-    for (j = 0; j < 10000; j = j + 1) {
-    }
+    DELAY_LOOP(j,10000);
   }
 }
 
@@ -201,8 +199,7 @@ void morse_dot(void)
   
   xbios(Giaccess,level_choice,7);
   play_sound((char *)snd_morse_dot);
-  for (i = 0; i < 9000; i = i + 1) {
-  }
+  DELAY_LOOP(i,9000);
   xbios(Giaccess,0,0x88);
   xbios(Giaccess,psg_mixer,0x87);
 }
@@ -216,8 +213,7 @@ void morse_dash(void)
   
   xbios(Giaccess,level_choice,7);
   play_sound((char *)snd_morse_dash);
-  for (i = 0; i < 18000; i = i + 1) {
-  }
+  DELAY_LOOP(i,18000);
   xbios(Giaccess,0,0x88);
   xbios(Giaccess,psg_mixer,0x87);
 }

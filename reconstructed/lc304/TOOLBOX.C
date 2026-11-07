@@ -51,8 +51,8 @@ void init_toolbox()
   cursor_state = CURSOR_ARROW;
   unused_toolbox_word = 0;
   mouse_latch = MOUSE_RELEASED;
-  qd = malloc(sizeof(QDGlobals));
-  screen_port = malloc(sizeof(GrafPort));
+  qd = (QDGlobals *)malloc(sizeof(QDGlobals));
+  screen_port = (GrafPort *)malloc(sizeof(GrafPort));
   qd->thePort = screen_port;
   SetRect(&r,0,0,640,200);
   screen_port->portRect = r;
@@ -84,8 +84,8 @@ void init_toolbox()
   menu_save_mfdb.fd_addr = malloc(32000);
   for (i = 0; i < 9; i = i + 1) {
     for (j = 0; j < 20; j = j + 1) {
-      menus[i].items[j].text = malloc(50);
-      menus[i].items[j].shortcut = malloc(2);
+      menus[i].items[j].text = (char *)malloc(50);
+      menus[i].items[j].shortcut = (char *)malloc(2);
       strcpy(menus[i].items[j].shortcut,"");
     }
   }
@@ -152,6 +152,7 @@ Point *where;
   
   menu_hit_menu = where->h;
   menu_hit_item = where->v;
+  /* result is never set, in the original too; handle_menu_command, which gets it, does not read it */
   return result;
 }
 
@@ -497,8 +498,37 @@ int TickCount()
   stack = (void *)gemdos(Super,(void *)0x0);
   ticks = _vbclock;
   gemdos(Super,stack);
-  return ticks;
+  return (int)ticks;
 }
+
+#ifdef GATO_TIMED_DELAYS
+/* Not in the original (see DELAY_LOOP in gato.h): waits as long as an empty for loop of count passes
+   takes on an 8 MHz ST, 68 cycles a pass (cmpi.l, bge.b, addq.l and bra.b on the counter in memory)
+   at 8.0107 MHz, but on the 200 Hz timer _hz200 instead of the CPU. Times are in half cycles: a 5 ms
+   tick is 80,107 of them. Waiting for n ticks to pass, from wherever in a tick the call starts,
+   takes n - 1/2 ticks on average, so the call waits for the time it should take plus half a tick,
+   rounded to whole ticks, and carry keeps what it waited too long or too short (at most half a tick
+   either way) for the next call. */
+void delay_loop(count)
+long count;
+
+{
+  static long carry; /* not in the original */
+  long total;
+  long ticks;
+  uint start;
+  void *stack;
+
+  total = count * 136 + carry + 80107;
+  ticks = total / 80107;
+  carry = total % 80107 - 40053;
+  stack = (void *)gemdos(Super,(void *)0x0);
+  start = _hz200;
+  while ((long)(_hz200 - start) < ticks) {
+  }
+  gemdos(Super,stack);
+}
+#endif
 
 /* Ghidra address 0x00010e12: set_fill_color */
 void set_fill_color(color)
@@ -793,7 +823,7 @@ char *name;
   char fname [20];
   uint nread;
   
-  memptr = malloc(10000);
+  memptr = (char *)malloc(10000);
   if (memptr == 0) {
     form_alert(1,"[3][No mem allocated for Gem picture][OK]");
   }
@@ -877,7 +907,7 @@ short swap16(w)
 short w;
 
 {
-  return w * 256 + (w >> 8);
+  return (short)(w * 256 + (w >> 8));
 }
 
 /* Ghidra address 0x00011b68: swap_word_bytes */
@@ -1111,7 +1141,7 @@ Rect *bounds;
   static GrafPort *port_list[8]; /* 0002ba2c */
   GrafPort *port;
   
-  port = malloc(sizeof(GrafPort));
+  port = (GrafPort *)malloc(sizeof(GrafPort));
   port_list[port_count] = port;
   port_count = port_count + 1;
   (port->portRect).top = bounds->top;
@@ -1252,6 +1282,8 @@ EventRecord *ev;
     tmp = gemdos(Crawcin);
     ev->what = keyDown;
     ev->message = tmp;
+    /* mx and my are read before graf_mkstate sets them, in the original too; nothing reads a key
+       event's position */
     (ev->where).h = mx;
     (ev->where).v = my;
     tmp = TickCount();
@@ -1627,7 +1659,7 @@ DialogTree tree;
 {
   Dialog *mem;
   
-  mem = malloc(sizeof(Dialog));
+  mem = (Dialog *)malloc(sizeof(Dialog));
   rsrc_gaddr(R_TREE,tree,&dlg_tree);
   form_center(dlg_tree,&dlg_x,&dlg_y,&dlg_w,&dlg_h);
   form_dial(FMD_START,0,0,0,0,dlg_x,dlg_y,dlg_w,dlg_h);

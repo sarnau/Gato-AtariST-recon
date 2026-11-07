@@ -45,8 +45,36 @@ int TickCount(void)
   stack = (void *)gemdos(Super,(void *)0x0);
   ticks = _vbclock;
   gemdos(Super,stack);
-  return ticks;
+  return (int)ticks;
 }
+
+#ifdef GATO_TIMED_DELAYS
+/* Not in the original (see DELAY_LOOP in gato.h): waits as long as an empty for loop of count passes
+   takes on an 8 MHz ST, 68 cycles a pass (cmpi.l, bge.b, addq.l and bra.b on the counter in memory)
+   at 8.0107 MHz, but on the 200 Hz timer _hz200 instead of the CPU. Times are in half cycles: a 5 ms
+   tick is 80,107 of them. Waiting for n ticks to pass, from wherever in a tick the call starts,
+   takes n - 1/2 ticks on average, so the call waits for the time it should take plus half a tick,
+   rounded to whole ticks, and carry keeps what it waited too long or too short (at most half a tick
+   either way) for the next call. */
+void delay_loop(long count)
+
+{
+  static long carry; /* not in the original */
+  long total;
+  long ticks;
+  uint start;
+  void *stack;
+
+  total = count * 136 + carry + 80107;
+  ticks = total / 80107;
+  carry = total % 80107 - 40053;
+  stack = (void *)gemdos(Super,(void *)0x0);
+  start = _hz200;
+  while ((long)(_hz200 - start) < ticks) {
+  }
+  gemdos(Super,stack);
+}
+#endif
 
 /* Ghidra address 0x00012286: FindWindow */
 /* Where is a point: 1 menu bar, 3 content */
@@ -84,6 +112,8 @@ bool GetNextEvent(int mask,EventRecord *ev)
     tmp = gemdos(Crawcin);
     ev->what = keyDown;
     ev->message = tmp;
+    /* mx and my are read before graf_mkstate sets them, in the original too; nothing reads a key
+       event's position */
     (ev->where).h = mx;
     (ev->where).v = my;
     tmp = TickCount();

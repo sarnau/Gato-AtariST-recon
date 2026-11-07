@@ -1,6 +1,6 @@
 {
   "address": "0x228b6",
-  "decompiled": "\n/* Special > Radio for help: MAYDAY message, then the subtender (slot 0) gets waypoint 0 = sub\n   position - (1800, 1800) and heads there at double speed; it resumes its route at waypoint 1 (seen\n   in Hatari) */\n\nvoid radio_for_help(GameState *gs)\n\n{\n  radio_message_box(\"MAYDAY... MAYDAY... USS GROWLER REQUEST EMERGENCY       ASSISTANCE.\",1);\n  (gs->sub).ships[0].waypoint_x[0] = (gs->sub).x + -1800;\n  (gs->sub).ships[0].waypoint_y[0] = (gs->sub).y + -1800;\n  (gs->sub).ships[0].next_waypoint = 0;\n  return;\n}\n\n",
+  "decompiled": "\n/* Special > Radio for help: MAYDAY message, then the subtender (slot 0) gets waypoint 0 = sub\n   position - (1800, 1800) and heads there at double speed; it resumes its route at waypoint 1 (seen\n   in Hatari) */\n\nvoid radio_for_help(GameState *gs)\n\n{\n  radio_message_box(\"MAYDAY... MAYDAY... USS GROWLER REQUEST EMERGENCY       ASSISTANCE.\",true);\n  (gs->sub).ships[0].waypoint_x[0] = (gs->sub).x + -1800;\n  (gs->sub).ships[0].waypoint_y[0] = (gs->sub).y + -1800;\n  (gs->sub).ships[0].next_waypoint = 0;\n  return;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "radio_for_help",
   "program": "GATO.PRG",

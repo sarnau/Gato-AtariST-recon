@@ -947,7 +947,7 @@ GameState *gs;
     DisableItem(menu_reports,4);
   }
   close_dialog(dlg_mem);
-  return exit_object == 1;
+  return (bool)(exit_object == 1);
 }
 
 /* Ghidra address 0x0001bde6: save_game */
@@ -973,8 +973,7 @@ int slot;
   FSWrite(fd,0xb2,g_name_used);
   FSWrite(fd,0x1a,&g_progress);
   FSClose(fd);
-  for (i = 0; i < 400000; i = i + 1) {
-  }
+  DELAY_LOOP(i,400000);
 }
 
 /* Ghidra address 0x0001beec: load_game */
@@ -1068,8 +1067,7 @@ int slot;
   else {
     EnableItem(menu_special,3);
   }
-  for (j = 0; j < 400000; j = j + 1) {
-  }
+  DELAY_LOOP(j,400000);
 }
 
 /* Ghidra address 0x0001c2ae: show_sub_lost */
@@ -1112,8 +1110,7 @@ GameState *gs;
   for (i = 199; -1 < i; i = i + -1) {
     MoveTo(0,i);
     LineTo(639,i);
-    for (j = 0; j < 2000; j = j + 1) {
-    }
+    DELAY_LOOP(j,2000);
   }
 }
 

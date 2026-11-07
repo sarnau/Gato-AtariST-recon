@@ -831,7 +831,7 @@ void handle_menu_command(int menu_hit,GameState *gs)
       case 5:
         break;
       case 6:
-        show_captains_log();
+        show_captains_log((gs->sub).captains_log);
         break;
       case 7:
         show_growlers_flag();

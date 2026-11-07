@@ -104,8 +104,7 @@ void start_mission(GameState *gs,int mission)
       ship_init((gs->sub).ships + i);
       i = i + 1;
     }
-    for (j = 0; j < 400000; j = j + 1) {
-    }
+    DELAY_LOOP(j,400000);
     radio_message_page((gs->sub).mission.orders,(char)g_status.level < 8,true);
     g_progress.mission_clock = 0;
     g_progress.mission_count = 0;

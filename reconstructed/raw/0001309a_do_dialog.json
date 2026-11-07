@@ -1,6 +1,6 @@
 {
   "address": "0x1309a",
-  "decompiled": "\n/* form_do, deselect the exit button, return its object number */\n\nvoid do_dialog(void *unused,int *exit_object)\n\n{\n  int exit_obj;\n  \n  exit_obj = form_do(dlg_tree,0);\n  objc_change(dlg_tree,(int)(short)exit_obj,0,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h,0,0);\n  *exit_object = (int)(short)exit_obj;\n  return;\n}\n\n",
+  "decompiled": "\n/* form_do, deselect the exit button, return its object number */\n\nvoid do_dialog(Dialog *dialog,int *exit_object)\n\n{\n  int exit_obj;\n  \n  exit_obj = form_do(dlg_tree,0);\n  objc_change(dlg_tree,(int)(short)exit_obj,0,(int)dlg_x,(int)dlg_y,(int)dlg_w,(int)dlg_h,0,0);\n  *exit_object = (int)(short)exit_obj;\n  return;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "do_dialog",
   "program": "GATO.PRG",

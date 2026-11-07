@@ -52,8 +52,7 @@ void save_game(GameState *gs,int slot)
   FSWrite(fd,0xb2,g_name_used);
   FSWrite(fd,0x1a,&g_progress);
   FSClose(fd);
-  for (i = 0; i < 400000; i = i + 1) {
-  }
+  DELAY_LOOP(i,400000);
 }
 
 /* Ghidra address 0x0001beec: load_game */
@@ -145,6 +144,5 @@ void load_game(GameState *gs,int slot)
   else {
     EnableItem(menu_special,3);
   }
-  for (j = 0; j < 400000; j = j + 1) {
-  }
+  DELAY_LOOP(j,400000);
 }

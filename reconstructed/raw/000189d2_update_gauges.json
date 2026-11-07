@@ -1,6 +1,6 @@
 {
   "address": "0x189d2",
-  "decompiled": "\n/* Depth, speed and heading dials, battery and fuel bars, oxygen */\n\nvoid update_gauges(Sub *sub)\n\n{\n  if (g_status.damaged_systems[4] == 0) {\n    draw_dial_needle(&sub->depth);\n    draw_dial_value(&sub->depth);\n  }\n  if (g_status.damaged_systems[3] == 0) {\n    draw_dial_needle(&sub->speed);\n    draw_dial_value(&sub->speed);\n  }\n  if (g_status.damaged_systems[5] == 0) {\n    draw_dial_needle(&sub->heading);\n    draw_dial_value(&sub->heading);\n  }\n  update_level_readout(&sub->battery);\n  update_level_readout(&sub->fuel);\n  draw_oxygen_gauge(&sub->oxygen);\n  return;\n}\n\n",
+  "decompiled": "\n/* Depth, speed and heading dials, battery and fuel bars, oxygen */\n\nvoid update_gauges(Sub *sub)\n\n{\n  if (g_status.damaged_systems[4] == SYSTEM_INTACT) {\n    draw_dial_needle(&sub->depth);\n    draw_dial_value(&sub->depth);\n  }\n  if (g_status.damaged_systems[3] == SYSTEM_INTACT) {\n    draw_dial_needle(&sub->speed);\n    draw_dial_value(&sub->speed);\n  }\n  if (g_status.damaged_systems[5] == SYSTEM_INTACT) {\n    draw_dial_needle(&sub->heading);\n    draw_dial_value(&sub->heading);\n  }\n  update_level_readout(&sub->battery);\n  update_level_readout(&sub->fuel);\n  draw_oxygen_gauge(&sub->oxygen);\n  return;\n}\n\n",
   "language_id": "68000:BE:32:default",
   "name": "update_gauges",
   "program": "GATO.PRG",

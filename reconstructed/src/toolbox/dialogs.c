@@ -17,7 +17,7 @@ Dialog * open_dialog(DialogTree tree)
 {
   Dialog *mem;
   
-  mem = malloc(sizeof(Dialog));
+  mem = (Dialog *)malloc(sizeof(Dialog));
   rsrc_gaddr(R_TREE,tree,&dlg_tree);
   form_center(dlg_tree,&dlg_x,&dlg_y,&dlg_w,&dlg_h);
   form_dial(FMD_START,0,0,0,0,dlg_x,dlg_y,dlg_w,dlg_h);

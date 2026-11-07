@@ -54,6 +54,11 @@ def clean(code: str) -> str:
         code,
         flags=re.S,
     )
+    # The original's empty delay loops are DELAY_LOOP in src/ (see gato.h).
+    code = re.sub(r"for \((\w+) = 0; \1 < (\d+); \1 = \1 \+ 1\) \{\n\s*\}", r"DELAY_LOOP(\1,\2);", code)
+    # Ghidra shows undefined bytes in a structure as field_0xN; the header
+    # exports them as arrays pad_0xN[], whose name is already the address.
+    code = re.sub(r"&\(([^()]*)\)\.field_0x([0-9a-f]+)", r"(\1).pad_0x\2", code)
     # Ghidra notation for the low 16 bits of a 32-bit Lattice int. Every
     # occurrence in this program is a scalar argument/local and is faithfully
     # expressed by a signed-short cast in ordinary C.

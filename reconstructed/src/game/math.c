@@ -26,9 +26,9 @@ short isin(int degrees)
     return sin_table[180 - degrees];
   }
   if (degrees <= 270) {
-    return -sin_table[degrees - 180];
+    return (short)-sin_table[degrees - 180];
   }
-  return -sin_table[360 - degrees];
+  return (short)-sin_table[360 - degrees];
 }
 
 /* Ghidra address 0x00016a4c: course_to */
@@ -40,7 +40,7 @@ short course_to(int x1,int y1,int x2,int y2)
   int angle;
   
   angle = atan2_deg((short)(y2) - (short)(y1),(short)(x2) - (short)(x1));
-  return (short)angle / 4;
+  return (short)((short)angle / 4);
 }
 
 /* Ghidra address 0x00016a90: isqrt */
@@ -163,7 +163,7 @@ int atan2_deg(int dx,int dy)
   if ((dy < 0) && (dx < 0)) {
     angle = angle + 1080;
   }
-  return angle;
+  return (int)angle;
 }
 
 /* Ghidra address 0x00016ccc: copy_rect */
@@ -312,5 +312,5 @@ int parse_number(char *s)
 uint extract_bit_field(int value,int high_bit,uint count)
 
 {
-  return ~(-1 << (count & 0x3f)) & (char)value >> ((high_bit + 1) - count & 0x3f);
+  return (uint)(~(-1 << (count & 0x3f)) & (char)value >> ((high_bit + 1) - count & 0x3f));
 }

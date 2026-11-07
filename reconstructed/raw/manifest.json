@@ -142,7 +142,7 @@
   {
     "address": "0x00010ae4",
     "name": "PtInRect",
-    "prototype": "int PtInRect(Point * pt, Rect * r)",
+    "prototype": "bool PtInRect(Point * pt, Rect * r)",
     "raw_file": "reconstructed/raw/00010ae4_PtInRect.json",
     "decompiled": true
   },
@@ -233,7 +233,7 @@
   {
     "address": "0x00010e6c",
     "name": "draw_metafile",
-    "prototype": "int draw_metafile(short * data, Rect * r, Picture * pic)",
+    "prototype": "void draw_metafile(short * data, Rect * r, Picture * pic)",
     "raw_file": "reconstructed/raw/00010e6c_draw_metafile.json",
     "decompiled": true
   },
@@ -254,7 +254,7 @@
   {
     "address": "0x00011a50",
     "name": "DrawChar",
-    "prototype": "void DrawChar(int c)",
+    "prototype": "void DrawChar(char c)",
     "raw_file": "reconstructed/raw/00011a50_DrawChar.json",
     "decompiled": true
   },
@@ -274,16 +274,16 @@
   },
   {
     "address": "0x00011b68",
-    "name": "swap_bytes",
-    "prototype": "void swap_bytes(char * p, int n)",
-    "raw_file": "reconstructed/raw/00011b68_swap_bytes.json",
+    "name": "swap_word_bytes",
+    "prototype": "void swap_word_bytes(char * p, int n)",
+    "raw_file": "reconstructed/raw/00011b68_swap_word_bytes.json",
     "decompiled": true
   },
   {
     "address": "0x00011b9c",
-    "name": "normalise_metafile",
-    "prototype": "int normalise_metafile(short * data)",
-    "raw_file": "reconstructed/raw/00011b9c_normalise_metafile.json",
+    "name": "mirror_metafile_horizontally",
+    "prototype": "int mirror_metafile_horizontally(short * data)",
+    "raw_file": "reconstructed/raw/00011b9c_mirror_metafile_horizontally.json",
     "decompiled": true
   },
   {
@@ -366,7 +366,7 @@
   {
     "address": "0x000123a6",
     "name": "GetNextEvent",
-    "prototype": "int GetNextEvent(int mask, EventRecord * ev)",
+    "prototype": "bool GetNextEvent(int mask, EventRecord * ev)",
     "raw_file": "reconstructed/raw/000123a6_GetNextEvent.json",
     "decompiled": true
   },
@@ -443,21 +443,21 @@
   {
     "address": "0x00012fb8",
     "name": "open_dialog",
-    "prototype": "void * open_dialog(DialogTree tree)",
+    "prototype": "Dialog * open_dialog(DialogTree tree)",
     "raw_file": "reconstructed/raw/00012fb8_open_dialog.json",
     "decompiled": true
   },
   {
     "address": "0x0001309a",
     "name": "do_dialog",
-    "prototype": "void do_dialog(void * unused, int * exit_object)",
+    "prototype": "void do_dialog(Dialog * dialog, int * exit_object)",
     "raw_file": "reconstructed/raw/0001309a_do_dialog.json",
     "decompiled": true
   },
   {
     "address": "0x0001310e",
     "name": "close_dialog",
-    "prototype": "void close_dialog(void)",
+    "prototype": "void close_dialog(Dialog * dialog)",
     "raw_file": "reconstructed/raw/0001310e_close_dialog.json",
     "decompiled": true
   },
@@ -554,9 +554,9 @@
   },
   {
     "address": "0x000145b0",
-    "name": "new_port_set",
-    "prototype": "GrafPort * new_port_set(Rect * bounds, int id, int kind)",
-    "raw_file": "reconstructed/raw/000145b0_new_port_set.json",
+    "name": "create_and_set_port",
+    "prototype": "GrafPort * create_and_set_port(Rect * bounds, int id, int kind)",
+    "raw_file": "reconstructed/raw/000145b0_create_and_set_port.json",
     "decompiled": true
   },
   {
@@ -582,9 +582,9 @@
   },
   {
     "address": "0x000147ea",
-    "name": "draw_view_direction",
-    "prototype": "void draw_view_direction(Periscope * p)",
-    "raw_file": "reconstructed/raw/000147ea_draw_view_direction.json",
+    "name": "draw_periscope_direction_indicator",
+    "prototype": "void draw_periscope_direction_indicator(Periscope * p)",
+    "raw_file": "reconstructed/raw/000147ea_draw_periscope_direction_indicator.json",
     "decompiled": true
   },
   {
@@ -645,9 +645,9 @@
   },
   {
     "address": "0x00015128",
-    "name": "radar_sweep",
-    "prototype": "void radar_sweep(ShipSlot * ship, Sub * sub)",
-    "raw_file": "reconstructed/raw/00015128_radar_sweep.json",
+    "name": "update_ship_radar_echo",
+    "prototype": "void update_ship_radar_echo(ShipSlot * ship, Sub * sub)",
+    "raw_file": "reconstructed/raw/00015128_update_ship_radar_echo.json",
     "decompiled": true
   },
   {
@@ -673,9 +673,9 @@
   },
   {
     "address": "0x00015946",
-    "name": "damage_system",
-    "prototype": "void damage_system(Sub * sub, int n)",
-    "raw_file": "reconstructed/raw/00015946_damage_system.json",
+    "name": "damage_subsystem",
+    "prototype": "void damage_subsystem(Sub * sub, int n)",
+    "raw_file": "reconstructed/raw/00015946_damage_subsystem.json",
     "decompiled": true
   },
   {
@@ -743,9 +743,9 @@
   },
   {
     "address": "0x00016cf0",
-    "name": "ship_contacts",
-    "prototype": "void ship_contacts(ShipSlot * ship, GameState * gs)",
-    "raw_file": "reconstructed/raw/00016cf0_ship_contacts.json",
+    "name": "resolve_ship_contacts",
+    "prototype": "void resolve_ship_contacts(ShipSlot * ship, GameState * gs)",
+    "raw_file": "reconstructed/raw/00016cf0_resolve_ship_contacts.json",
     "decompiled": true
   },
   {
@@ -813,9 +813,9 @@
   },
   {
     "address": "0x00017da8",
-    "name": "draw_slider_knob",
-    "prototype": "void draw_slider_knob(Throttle * t)",
-    "raw_file": "reconstructed/raw/00017da8_draw_slider_knob.json",
+    "name": "draw_throttle_knob",
+    "prototype": "void draw_throttle_knob(Throttle * t)",
+    "raw_file": "reconstructed/raw/00017da8_draw_throttle_knob.json",
     "decompiled": true
   },
   {
@@ -848,9 +848,9 @@
   },
   {
     "address": "0x00018134",
-    "name": "update_mines_left",
-    "prototype": "void update_mines_left(Sub * sub)",
-    "raw_file": "reconstructed/raw/00018134_update_mines_left.json",
+    "name": "redraw_mines_left",
+    "prototype": "void redraw_mines_left(Sub * sub)",
+    "raw_file": "reconstructed/raw/00018134_redraw_mines_left.json",
     "decompiled": true
   },
   {
@@ -925,9 +925,9 @@
   },
   {
     "address": "0x00018eee",
-    "name": "target_book",
-    "prototype": "void target_book(void)",
-    "raw_file": "reconstructed/raw/00018eee_target_book.json",
+    "name": "show_target_book",
+    "prototype": "void show_target_book(void)",
+    "raw_file": "reconstructed/raw/00018eee_show_target_book.json",
     "decompiled": true
   },
   {
@@ -1024,7 +1024,7 @@
   {
     "address": "0x0001bc72",
     "name": "save_load_dialog",
-    "prototype": "char save_load_dialog(GameState * gs, int slot)",
+    "prototype": "bool save_load_dialog(GameState * gs, int slot)",
     "raw_file": "reconstructed/raw/0001bc72_save_load_dialog.json",
     "decompiled": true
   },
@@ -1037,9 +1037,9 @@
   },
   {
     "address": "0x0001bd76",
-    "name": "load_game_dialog",
-    "prototype": "char load_game_dialog(GameState * gs)",
-    "raw_file": "reconstructed/raw/0001bd76_load_game_dialog.json",
+    "name": "confirm_new_game",
+    "prototype": "bool confirm_new_game(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001bd76_confirm_new_game.json",
     "decompiled": true
   },
   {
@@ -1072,16 +1072,16 @@
   },
   {
     "address": "0x0001d004",
-    "name": "init_island_chart_rects",
-    "prototype": "void init_island_chart_rects(void)",
-    "raw_file": "reconstructed/raw/0001d004_init_island_chart_rects.json",
+    "name": "init_ship_avoidance_island_rects",
+    "prototype": "void init_ship_avoidance_island_rects(void)",
+    "raw_file": "reconstructed/raw/0001d004_init_ship_avoidance_island_rects.json",
     "decompiled": true
   },
   {
     "address": "0x0001d21c",
-    "name": "init_tables",
-    "prototype": "void init_tables(GameState * gs)",
-    "raw_file": "reconstructed/raw/0001d21c_init_tables.json",
+    "name": "init_game_ui_state",
+    "prototype": "void init_game_ui_state(GameState * gs)",
+    "raw_file": "reconstructed/raw/0001d21c_init_game_ui_state.json",
     "decompiled": true
   },
   {
@@ -1100,30 +1100,30 @@
   },
   {
     "address": "0x0001e1ca",
-    "name": "load_pictures",
-    "prototype": "void load_pictures(void)",
-    "raw_file": "reconstructed/raw/0001e1ca_load_pictures.json",
+    "name": "load_ship_and_island_pictures",
+    "prototype": "void load_ship_and_island_pictures(void)",
+    "raw_file": "reconstructed/raw/0001e1ca_load_ship_and_island_pictures.json",
     "decompiled": true
   },
   {
     "address": "0x0001e64a",
-    "name": "copy_pictures",
-    "prototype": "void copy_pictures(void)",
-    "raw_file": "reconstructed/raw/0001e64a_copy_pictures.json",
+    "name": "generate_mirrored_ship_views",
+    "prototype": "void generate_mirrored_ship_views(void)",
+    "raw_file": "reconstructed/raw/0001e64a_generate_mirrored_ship_views.json",
     "decompiled": true
   },
   {
     "address": "0x0001e858",
-    "name": "copy_picture",
-    "prototype": "void copy_picture(Picture * dst, Picture * src)",
-    "raw_file": "reconstructed/raw/0001e858_copy_picture.json",
+    "name": "copy_and_mirror_picture",
+    "prototype": "void copy_and_mirror_picture(Picture * dst, Picture * src)",
+    "raw_file": "reconstructed/raw/0001e858_copy_and_mirror_picture.json",
     "decompiled": true
   },
   {
     "address": "0x0001e8d6",
-    "name": "open_and_read",
-    "prototype": "void open_and_read(int * fd, char * name, void * * buf, uint n)",
-    "raw_file": "reconstructed/raw/0001e8d6_open_and_read.json",
+    "name": "open_and_read_allocated_file",
+    "prototype": "void open_and_read_allocated_file(int * fd, char * name, void * * buf, uint n)",
+    "raw_file": "reconstructed/raw/0001e8d6_open_and_read_allocated_file.json",
     "decompiled": true
   },
   {
@@ -1135,9 +1135,9 @@
   },
   {
     "address": "0x0001ea76",
-    "name": "close_and_free",
-    "prototype": "void close_and_free(int fd, void * buf)",
-    "raw_file": "reconstructed/raw/0001ea76_close_and_free.json",
+    "name": "close_file_and_free_buffer",
+    "prototype": "void close_file_and_free_buffer(int fd, void * buf)",
+    "raw_file": "reconstructed/raw/0001ea76_close_file_and_free_buffer.json",
     "decompiled": true
   },
   {
@@ -1149,30 +1149,30 @@
   },
   {
     "address": "0x0001ef6a",
-    "name": "stub_a",
-    "prototype": "int stub_a(void)",
-    "raw_file": "reconstructed/raw/0001ef6a_stub_a.json",
+    "name": "level_passthrough_stub",
+    "prototype": "int level_passthrough_stub(void)",
+    "raw_file": "reconstructed/raw/0001ef6a_level_passthrough_stub.json",
     "decompiled": true
   },
   {
     "address": "0x0001ef6c",
-    "name": "stub_b",
-    "prototype": "void stub_b(void)",
-    "raw_file": "reconstructed/raw/0001ef6c_stub_b.json",
+    "name": "resupply_step_hook_stub",
+    "prototype": "void resupply_step_hook_stub(int param_1)",
+    "raw_file": "reconstructed/raw/0001ef6c_resupply_step_hook_stub.json",
     "decompiled": true
   },
   {
     "address": "0x0001ef6e",
-    "name": "swap_stub",
-    "prototype": "void swap_stub(void)",
-    "raw_file": "reconstructed/raw/0001ef6e_swap_stub.json",
+    "name": "swap_periscope_target_stub",
+    "prototype": "void swap_periscope_target_stub(int * param_1, int * param_2)",
+    "raw_file": "reconstructed/raw/0001ef6e_swap_periscope_target_stub.json",
     "decompiled": true
   },
   {
     "address": "0x0001ef70",
-    "name": "do_content_click",
-    "prototype": "void do_content_click(GrafPort * window, GameState * gs, EventRecord * ev)",
-    "raw_file": "reconstructed/raw/0001ef70_do_content_click.json",
+    "name": "handle_content_click",
+    "prototype": "void handle_content_click(GrafPort * window, GameState * gs, EventRecord * ev)",
+    "raw_file": "reconstructed/raw/0001ef70_handle_content_click.json",
     "decompiled": true
   },
   {
@@ -1184,16 +1184,16 @@
   },
   {
     "address": "0x0001f2b0",
-    "name": "fire_tubes",
-    "prototype": "void fire_tubes(Sub * sub, Point * mouse)",
-    "raw_file": "reconstructed/raw/0001f2b0_fire_tubes.json",
+    "name": "handle_torpedo_panel_click",
+    "prototype": "void handle_torpedo_panel_click(Sub * sub, Point * mouse)",
+    "raw_file": "reconstructed/raw/0001f2b0_handle_torpedo_panel_click.json",
     "decompiled": true
   },
   {
     "address": "0x0001f4cc",
-    "name": "click_panel_hotspot",
-    "prototype": "void click_panel_hotspot(GameState * gs, Point * pt)",
-    "raw_file": "reconstructed/raw/0001f4cc_click_panel_hotspot.json",
+    "name": "handle_periscope_control_click",
+    "prototype": "void handle_periscope_control_click(GameState * gs, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f4cc_handle_periscope_control_click.json",
     "decompiled": true
   },
   {
@@ -1205,9 +1205,9 @@
   },
   {
     "address": "0x0001f772",
-    "name": "click_tube_panel",
-    "prototype": "void click_tube_panel(Sub * sub, Point * pt)",
-    "raw_file": "reconstructed/raw/0001f772_click_tube_panel.json",
+    "name": "toggle_tube_load_from_click",
+    "prototype": "void toggle_tube_load_from_click(Sub * sub, Point * pt)",
+    "raw_file": "reconstructed/raw/0001f772_toggle_tube_load_from_click.json",
     "decompiled": true
   },
   {
@@ -1219,23 +1219,23 @@
   },
   {
     "address": "0x0001fa58",
-    "name": "click_slider",
-    "prototype": "void click_slider(Throttle * t, Point * pt)",
-    "raw_file": "reconstructed/raw/0001fa58_click_slider.json",
+    "name": "set_throttle_from_click",
+    "prototype": "void set_throttle_from_click(Throttle * t, Point * pt)",
+    "raw_file": "reconstructed/raw/0001fa58_set_throttle_from_click.json",
     "decompiled": true
   },
   {
     "address": "0x0001fb28",
-    "name": "do_ctrl_key",
-    "prototype": "void do_ctrl_key(GameState * gs, long key)",
-    "raw_file": "reconstructed/raw/0001fb28_do_ctrl_key.json",
+    "name": "handle_ctrl_key",
+    "prototype": "void handle_ctrl_key(GameState * gs, long key)",
+    "raw_file": "reconstructed/raw/0001fb28_handle_ctrl_key.json",
     "decompiled": true
   },
   {
     "address": "0x0001fcda",
-    "name": "do_key_command",
-    "prototype": "void do_key_command(GameState * gs, char key)",
-    "raw_file": "reconstructed/raw/0001fcda_do_key_command.json",
+    "name": "handle_game_key",
+    "prototype": "void handle_game_key(GameState * gs, char key)",
+    "raw_file": "reconstructed/raw/0001fcda_handle_game_key.json",
     "decompiled": true
   },
   {
@@ -1247,9 +1247,9 @@
   },
   {
     "address": "0x00020774",
-    "name": "captains_log",
-    "prototype": "void captains_log(void)",
-    "raw_file": "reconstructed/raw/00020774_captains_log.json",
+    "name": "show_captains_log",
+    "prototype": "void show_captains_log(byte * log)",
+    "raw_file": "reconstructed/raw/00020774_show_captains_log.json",
     "decompiled": true
   },
   {
@@ -1261,16 +1261,16 @@
   },
   {
     "address": "0x00020d0e",
-    "name": "growlers_flag",
-    "prototype": "void growlers_flag(void)",
-    "raw_file": "reconstructed/raw/00020d0e_growlers_flag.json",
+    "name": "show_growlers_flag",
+    "prototype": "void show_growlers_flag(void)",
+    "raw_file": "reconstructed/raw/00020d0e_show_growlers_flag.json",
     "decompiled": true
   },
   {
     "address": "0x00020f1c",
-    "name": "do_menu_command",
-    "prototype": "void do_menu_command(int menu_hit, GameState * gs)",
-    "raw_file": "reconstructed/raw/00020f1c_do_menu_command.json",
+    "name": "handle_menu_command",
+    "prototype": "void handle_menu_command(int menu_hit, GameState * gs)",
+    "raw_file": "reconstructed/raw/00020f1c_handle_menu_command.json",
     "decompiled": true
   },
   {
@@ -1311,21 +1311,21 @@
   {
     "address": "0x00022188",
     "name": "radio_message",
-    "prototype": "int radio_message(char * text, char wrap, char morse)",
+    "prototype": "bool radio_message(char * text, bool wrap, bool morse)",
     "raw_file": "reconstructed/raw/00022188_radio_message.json",
     "decompiled": true
   },
   {
     "address": "0x00022244",
     "name": "radio_message_page",
-    "prototype": "void radio_message_page(char * text, char wrap, char morse)",
+    "prototype": "void radio_message_page(char * text, bool wrap, bool morse)",
     "raw_file": "reconstructed/raw/00022244_radio_message_page.json",
     "decompiled": true
   },
   {
     "address": "0x000223be",
     "name": "radio_message_box",
-    "prototype": "void radio_message_box(char * text, char morse)",
+    "prototype": "void radio_message_box(char * text, bool morse)",
     "raw_file": "reconstructed/raw/000223be_radio_message_box.json",
     "decompiled": true
   },
@@ -1338,9 +1338,9 @@
   },
   {
     "address": "0x000225be",
-    "name": "get_bits",
-    "prototype": "uint get_bits(int value, int high_bit, uint count)",
-    "raw_file": "reconstructed/raw/000225be_get_bits.json",
+    "name": "extract_bit_field",
+    "prototype": "uint extract_bit_field(int value, int high_bit, uint count)",
+    "raw_file": "reconstructed/raw/000225be_extract_bit_field.json",
     "decompiled": true
   },
   {
@@ -1373,9 +1373,9 @@
   },
   {
     "address": "0x000227b4",
-    "name": "class_of_shiplist_index",
-    "prototype": "ShipClass class_of_shiplist_index(ShipName index)",
-    "raw_file": "reconstructed/raw/000227b4_class_of_shiplist_index.json",
+    "name": "ship_class_from_name_index",
+    "prototype": "ShipClass ship_class_from_name_index(ShipName index)",
+    "raw_file": "reconstructed/raw/000227b4_ship_class_from_name_index.json",
     "decompiled": true
   },
   {
@@ -1422,23 +1422,23 @@
   },
   {
     "address": "0x00022ad0",
-    "name": "periscope_scan",
-    "prototype": "void periscope_scan(GameState * gs)",
-    "raw_file": "reconstructed/raw/00022ad0_periscope_scan.json",
+    "name": "collect_visible_ships",
+    "prototype": "void collect_visible_ships(GameState * gs)",
+    "raw_file": "reconstructed/raw/00022ad0_collect_visible_ships.json",
     "decompiled": true
   },
   {
     "address": "0x00022d68",
-    "name": "periscope_islands",
-    "prototype": "void periscope_islands(GameState * gs)",
-    "raw_file": "reconstructed/raw/00022d68_periscope_islands.json",
+    "name": "collect_visible_islands",
+    "prototype": "void collect_visible_islands(GameState * gs)",
+    "raw_file": "reconstructed/raw/00022d68_collect_visible_islands.json",
     "decompiled": true
   },
   {
     "address": "0x0002300e",
-    "name": "sort_by_distance",
-    "prototype": "void sort_by_distance(void)",
-    "raw_file": "reconstructed/raw/0002300e_sort_by_distance.json",
+    "name": "sort_periscope_targets_by_distance",
+    "prototype": "void sort_periscope_targets_by_distance(void)",
+    "raw_file": "reconstructed/raw/0002300e_sort_periscope_targets_by_distance.json",
     "decompiled": true
   },
   {
@@ -1450,30 +1450,30 @@
   },
   {
     "address": "0x0002361a",
-    "name": "draw_view_mask_1",
-    "prototype": "void draw_view_mask_1(void)",
-    "raw_file": "reconstructed/raw/0002361a_draw_view_mask_1.json",
+    "name": "draw_periscope_mask_upper_left",
+    "prototype": "void draw_periscope_mask_upper_left(void)",
+    "raw_file": "reconstructed/raw/0002361a_draw_periscope_mask_upper_left.json",
     "decompiled": true
   },
   {
     "address": "0x00023c7c",
-    "name": "draw_view_mask_2",
-    "prototype": "void draw_view_mask_2(void)",
-    "raw_file": "reconstructed/raw/00023c7c_draw_view_mask_2.json",
+    "name": "draw_periscope_mask_lower_left",
+    "prototype": "void draw_periscope_mask_lower_left(void)",
+    "raw_file": "reconstructed/raw/00023c7c_draw_periscope_mask_lower_left.json",
     "decompiled": true
   },
   {
     "address": "0x000242f8",
-    "name": "draw_view_mask_3",
-    "prototype": "void draw_view_mask_3(void)",
-    "raw_file": "reconstructed/raw/000242f8_draw_view_mask_3.json",
+    "name": "draw_periscope_mask_upper_right",
+    "prototype": "void draw_periscope_mask_upper_right(void)",
+    "raw_file": "reconstructed/raw/000242f8_draw_periscope_mask_upper_right.json",
     "decompiled": true
   },
   {
     "address": "0x0002499c",
-    "name": "draw_view_mask_4",
-    "prototype": "void draw_view_mask_4(void)",
-    "raw_file": "reconstructed/raw/0002499c_draw_view_mask_4.json",
+    "name": "draw_periscope_mask_lower_right",
+    "prototype": "void draw_periscope_mask_lower_right(void)",
+    "raw_file": "reconstructed/raw/0002499c_draw_periscope_mask_lower_right.json",
     "decompiled": true
   },
   {
@@ -2235,7 +2235,7 @@
   {
     "address": "0x00027c06",
     "name": "vst_effects",
-    "prototype": "int vst_effects(int handle, int effect)",
+    "prototype": "int vst_effects(int handle, VDI_TEXT_EFFECT effects)",
     "raw_file": "reconstructed/raw/00027c06_vst_effects.json",
     "decompiled": true
   },

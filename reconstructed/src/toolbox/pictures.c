@@ -279,7 +279,7 @@ void load_gex_picture(Picture *pic,char *name)
   char fname [20];
   uint nread;
   
-  memptr = malloc(10000);
+  memptr = (char *)malloc(10000);
   if (memptr == 0) {
     form_alert(1,"[3][No mem allocated for Gem picture][OK]");
   }
@@ -309,7 +309,7 @@ void load_gex_picture(Picture *pic,char *name)
 short swap16(short w)
 
 {
-  return w * 256 + (w >> 8);
+  return (short)(w * 256 + (w >> 8));
 }
 
 /* Ghidra address 0x00011b68: swap_word_bytes */

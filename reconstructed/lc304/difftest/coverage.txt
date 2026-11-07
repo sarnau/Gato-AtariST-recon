@@ -1,11 +1,9 @@
-27 cases. 199 of 214 functions ran (85462 of 86104 bytes of the rebuild's game code).
+29 cases. 201 of 214 functions ran (85602 of 86116 bytes of the rebuild's game code).
 
 Never ran, largest first (name, original address, size in the original / the rebuild):
   READ_SHIP_SLOT                   0002282a   140 /   138
   READ_MISSION_HEADER              000225e6   106 /   104
   COPY_MFDB_RECTS                  00012e54   108 /   104
-  INSETRECT                        00010a64    64 /    64
-  RESTORE_PALETTE                  00012f78    64 /    64
   LINE                             00010da6    48 /    52
   SET_WRITE_MODE                   00010cbc    30 /    30
   SET_LINE_WIDTH                   00010cda    30 /    30
@@ -25,6 +23,7 @@ Ran, by number of cases:
   FSWRITE                           1
   HANDLE_CTRL_KEY                   1
   HANDLE_PERISCOPE_CONTROL_CLICK    1
+  INSETRECT                         1
   LAUNCH_TORPEDO                    1
   LAY_MINE                          1
   LEVEL_PASSTHROUGH_STUB            1
@@ -33,10 +32,10 @@ Ran, by number of cases:
   RADIO_FOR_HELP                    1
   RADIO_MESSAGE_BOX                 1
   REMOVE_MINE                       1
+  RESTORE_PALETTE                   1
   RESUPPLY_STEP_HOOK_STUB           1
   SAVE_GAME                         1
   SET_THROTTLE_FROM_CLICK           1
-  SHIP_HIT                          1
   SHIP_SETTINGS_DIALOG              1
   SHOW_CAPTAINS_LOG                 1
   SHOW_GROWLERS_FLAG                1
@@ -62,158 +61,159 @@ Ran, by number of cases:
   SAVE_LOAD_DIALOG                  2
   SETFPOS                           2
   SHIP_CLASS_FROM_NAME_INDEX        2
+  SHIP_HIT                          2
   SHIP_INIT                         2
   SONAR_REPORT                      2
   START_MISSION                     2
   XO_REPORT                         2
-  DRAW_TUBE_BUTTON                  3
   EXTRACT_BIT_FIELD                 3
   HANDLE_CONTENT_CLICK              3
   MORSE_CHAR                        3
   MORSE_DASH                        3
   MORSE_DOT                         3
   RADIO_MESSAGE                     3
+  DRAW_TUBE_BUTTON                  4
   SWAP_PERISCOPE_TARGET_STUB        5
   ALERT                             6
-  DAMAGE_SUBSYSTEM                  6
   DRAW_MINES_LEFT                   6
   HANDLE_GAME_KEY                   6
-  CLOSE_DIALOG                      8
-  CONFIRM_NEW_GAME                  8
+  DAMAGE_SUBSYSTEM                  7
   MENUSELECT                        8
-  SHOW_SUB_LOST                     8
+  CLOSE_DIALOG                      9
+  CONFIRM_NEW_GAME                  9
   HANDLE_MENU_COMMAND               9
   HILITEMENU                        9
-  OFFSETRECT                        9
   PULL_DOWN_MENU                    9
+  SHOW_SUB_LOST                     9
+  OFFSETRECT                       10
   FINDWINDOW                       11
-  DO_DIALOG                        12
-  OPEN_DIALOG                      12
-  INVERTRECT                       17
-  PLAY_SOUND                       18
+  DO_DIALOG                        13
+  OPEN_DIALOG                      13
+  INVERTRECT                       18
   TRACK_MENU_BAR                   19
-  COPY_RECT                        25
-  DRAWPICTURE                      26
-  DRAW_METAFILE                    26
-  ASK_DATE                         27
-  ATAN2_DEG                        27
-  ATAN_SECTOR                      27
-  CHECKITEM                        27
-  CLOSE_FILE_AND_FREE_BUFFER       27
-  COLLECT_VISIBLE_ISLANDS          27
-  COLLECT_VISIBLE_SHIPS            27
-  COPYBITS                         27
-  COPY_AND_MIRROR_PICTURE          27
-  COPY_MFDB                        27
-  COURSE_TO                        27
-  CREATE_AND_SET_PORT              27
-  DISABLEITEM                      27
-  DISTANCE                         27
-  DRAWCHAR                         27
-  DRAWMENUBAR                      27
-  DRAWNUMBER                       27
-  DRAWSTRING                       27
-  DRAW_CONTROL_PANEL               27
-  DRAW_CROSSHAIR                   27
-  DRAW_DAMAGE_PANEL                27
-  DRAW_DIAL_DIGITS                 27
-  DRAW_DIAL_NEEDLE                 27
-  DRAW_DIAL_VALUE                  27
-  DRAW_DOT                         27
-  DRAW_HELM_BUTTONS                27
-  DRAW_LEVEL_READOUT               27
-  DRAW_NEEDLE                      27
-  DRAW_OXYGEN_BAR                  27
-  DRAW_OXYGEN_GAUGE                27
-  DRAW_PERISCOPE_DIRECTION_INDICA  27
-  DRAW_PERISCOPE_LAMP              27
-  DRAW_PERISCOPE_MASK_LOWER_LEFT   27
-  DRAW_PERISCOPE_MASK_LOWER_RIGHT  27
-  DRAW_PERISCOPE_MASK_UPPER_LEFT   27
-  DRAW_PERISCOPE_MASK_UPPER_RIGHT  27
-  DRAW_PERISCOPE_VIEW              27
-  DRAW_POWER_BUTTONS               27
-  DRAW_QUADRANT_CHART              27
-  DRAW_ROUND_GAUGE                 27
-  DRAW_SEA                         27
-  DRAW_SKY                         27
-  DRAW_THROTTLE_KNOB               27
-  DRAW_TORPEDO_COUNT               27
-  DRAW_TUBE_PANEL                  27
-  DRAW_VIEW_BACKGROUND             27
-  ENABLEITEM                       27
-  ERASERECT                        27
-  FILLRECT                         27
-  FLASH_BUTTON                     27
-  FSCLOSE                          27
-  FSOPEN                           27
-  FSREAD                           27
-  GAME_TICK                        27
-  GENERATE_MIRRORED_SHIP_VIEWS     27
-  GETNEXTEVENT                     27
-  GETPEN                           27
-  GETPORT                          27
-  HANDLE_EVENT                     27
-  HIDECURSOR                       27
-  INITCURSOR                       27
-  INIT_DIALOG_STATES               27
-  INIT_GAME_UI_STATE               27
-  INIT_MENUS                       27
-  INIT_SHIP_AVOIDANCE_ISLAND_RECT  27
-  INIT_SIN_TABLE                   27
-  INIT_TENDER                      27
-  INIT_TOOLBOX                     27
-  ISIN                             27
-  ISLAND_AT                        27
-  ISQRT                            27
-  LINETO                           27
-  LOADOUT_DIALOG                   27
-  LOAD_GAME                        27
-  LOAD_GEX_PICTURE                 27
-  LOAD_NEO                         27
-  LOAD_NEO_TO_SCREEN               27
-  LOAD_RESOURCE_FILE               27
-  LOAD_SHIP_AND_ISLAND_PICTURES    27
-  MAIN                             27
-  METAFILE_BOUNDS                  27
-  MINES_UPDATE                     27
-  MIRROR_METAFILE_HORIZONTALLY     27
-  MISSION_TICK                     27
-  MOVETO                           27
-  NEWPORT                          27
-  OPEN_AND_READ_ALLOCATED_FILE     27
-  OPEN_VWORK                       27
-  PARSE_NUMBER                     27
-  PTINRECT                         27
-  RADAR_DRAW_SCOPE                 27
-  RADAR_UPDATE                     27
-  REDRAW_ALL                       27
-  REDRAW_PORT                      27
-  RESOLVE_SHIP_CONTACTS            27
-  REVERSE_STRING                   27
-  SAVE_PALETTE                     27
-  SETPORT                          27
-  SETPT                            27
-  SETRECT                          27
-  SET_FILL_COLOR                   27
-  SET_LINE_COLOR                   27
-  SET_PORT_CLIP                    27
-  SHIP_DETECT_SUB                  27
-  SHIP_MOVE                        27
-  SHOWCURSOR                       27
-  SORT_PERISCOPE_TARGETS_BY_DISTA  27
-  SUB_DEPTH                        27
-  SUB_MOVE_POSITION                27
-  SUB_OXYGEN                       27
-  SUB_POWER                        27
-  SUB_SPEED                        27
-  SUB_TURN                         27
-  SUB_UPDATE                       27
-  SWAP_WORD_BYTES                  27
-  TICKCOUNT                        27
-  TOGGLE_SHIFTER_REZ               27
-  TORPEDO_UPDATE                   27
-  UNPACK_PICTURE                   27
-  UPDATE_GAUGES                    27
-  UPDATE_LEVEL_READOUT             27
-  UPDATE_SHIP_RADAR_ECHO           27
+  PLAY_SOUND                       20
+  COPY_RECT                        27
+  DRAWPICTURE                      28
+  DRAW_METAFILE                    28
+  ASK_DATE                         29
+  ATAN2_DEG                        29
+  ATAN_SECTOR                      29
+  CHECKITEM                        29
+  CLOSE_FILE_AND_FREE_BUFFER       29
+  COLLECT_VISIBLE_ISLANDS          29
+  COLLECT_VISIBLE_SHIPS            29
+  COPYBITS                         29
+  COPY_AND_MIRROR_PICTURE          29
+  COPY_MFDB                        29
+  COURSE_TO                        29
+  CREATE_AND_SET_PORT              29
+  DISABLEITEM                      29
+  DISTANCE                         29
+  DRAWCHAR                         29
+  DRAWMENUBAR                      29
+  DRAWNUMBER                       29
+  DRAWSTRING                       29
+  DRAW_CONTROL_PANEL               29
+  DRAW_CROSSHAIR                   29
+  DRAW_DAMAGE_PANEL                29
+  DRAW_DIAL_DIGITS                 29
+  DRAW_DIAL_NEEDLE                 29
+  DRAW_DIAL_VALUE                  29
+  DRAW_DOT                         29
+  DRAW_HELM_BUTTONS                29
+  DRAW_LEVEL_READOUT               29
+  DRAW_NEEDLE                      29
+  DRAW_OXYGEN_BAR                  29
+  DRAW_OXYGEN_GAUGE                29
+  DRAW_PERISCOPE_DIRECTION_INDICA  29
+  DRAW_PERISCOPE_LAMP              29
+  DRAW_PERISCOPE_MASK_LOWER_LEFT   29
+  DRAW_PERISCOPE_MASK_LOWER_RIGHT  29
+  DRAW_PERISCOPE_MASK_UPPER_LEFT   29
+  DRAW_PERISCOPE_MASK_UPPER_RIGHT  29
+  DRAW_PERISCOPE_VIEW              29
+  DRAW_POWER_BUTTONS               29
+  DRAW_QUADRANT_CHART              29
+  DRAW_ROUND_GAUGE                 29
+  DRAW_SEA                         29
+  DRAW_SKY                         29
+  DRAW_THROTTLE_KNOB               29
+  DRAW_TORPEDO_COUNT               29
+  DRAW_TUBE_PANEL                  29
+  DRAW_VIEW_BACKGROUND             29
+  ENABLEITEM                       29
+  ERASERECT                        29
+  FILLRECT                         29
+  FLASH_BUTTON                     29
+  FSCLOSE                          29
+  FSOPEN                           29
+  FSREAD                           29
+  GAME_TICK                        29
+  GENERATE_MIRRORED_SHIP_VIEWS     29
+  GETNEXTEVENT                     29
+  GETPEN                           29
+  GETPORT                          29
+  HANDLE_EVENT                     29
+  HIDECURSOR                       29
+  INITCURSOR                       29
+  INIT_DIALOG_STATES               29
+  INIT_GAME_UI_STATE               29
+  INIT_MENUS                       29
+  INIT_SHIP_AVOIDANCE_ISLAND_RECT  29
+  INIT_SIN_TABLE                   29
+  INIT_TENDER                      29
+  INIT_TOOLBOX                     29
+  ISIN                             29
+  ISLAND_AT                        29
+  ISQRT                            29
+  LINETO                           29
+  LOADOUT_DIALOG                   29
+  LOAD_GAME                        29
+  LOAD_GEX_PICTURE                 29
+  LOAD_NEO                         29
+  LOAD_NEO_TO_SCREEN               29
+  LOAD_RESOURCE_FILE               29
+  LOAD_SHIP_AND_ISLAND_PICTURES    29
+  MAIN                             29
+  METAFILE_BOUNDS                  29
+  MINES_UPDATE                     29
+  MIRROR_METAFILE_HORIZONTALLY     29
+  MISSION_TICK                     29
+  MOVETO                           29
+  NEWPORT                          29
+  OPEN_AND_READ_ALLOCATED_FILE     29
+  OPEN_VWORK                       29
+  PARSE_NUMBER                     29
+  PTINRECT                         29
+  RADAR_DRAW_SCOPE                 29
+  RADAR_UPDATE                     29
+  REDRAW_ALL                       29
+  REDRAW_PORT                      29
+  RESOLVE_SHIP_CONTACTS            29
+  REVERSE_STRING                   29
+  SAVE_PALETTE                     29
+  SETPORT                          29
+  SETPT                            29
+  SETRECT                          29
+  SET_FILL_COLOR                   29
+  SET_LINE_COLOR                   29
+  SET_PORT_CLIP                    29
+  SHIP_DETECT_SUB                  29
+  SHIP_MOVE                        29
+  SHOWCURSOR                       29
+  SORT_PERISCOPE_TARGETS_BY_DISTA  29
+  SUB_DEPTH                        29
+  SUB_MOVE_POSITION                29
+  SUB_OXYGEN                       29
+  SUB_POWER                        29
+  SUB_SPEED                        29
+  SUB_TURN                         29
+  SUB_UPDATE                       29
+  SWAP_WORD_BYTES                  29
+  TICKCOUNT                        29
+  TOGGLE_SHIFTER_REZ               29
+  TORPEDO_UPDATE                   29
+  UNPACK_PICTURE                   29
+  UPDATE_GAUGES                    29
+  UPDATE_LEVEL_READOUT             29
+  UPDATE_SHIP_RADAR_ECHO           29

@@ -17,7 +17,8 @@ void about_dialog(void)
   Dialog *dlg_mem;
   
   dlg_mem = open_dialog(TREE_ABOUT);
-  do_dialog(dlg_mem,&exit_object);
+  /* The original passes a null pointer here (clr.l -(a7)); do_dialog does not read it */
+  do_dialog((Dialog *)0x0,&exit_object);
   close_dialog(dlg_mem);
 }
 
@@ -631,7 +632,7 @@ bool confirm_new_game(GameState *gs)
     DisableItem(menu_reports,4);
   }
   close_dialog(dlg_mem);
-  return exit_object == 1;
+  return (bool)(exit_object == 1);
 }
 
 /* Ghidra address 0x0001c2ae: show_sub_lost */
@@ -673,8 +674,7 @@ void show_sub_lost(GameState *gs)
   for (i = 199; -1 < i; i = i + -1) {
     MoveTo(0,i);
     LineTo(639,i);
-    for (j = 0; j < 2000; j = j + 1) {
-    }
+    DELAY_LOOP(j,2000);
   }
 }
 
@@ -690,6 +690,8 @@ void init_dialog_states(void)
   short x;
   OBJECT *tree;
   
+  /* x, y, w and h are never set, in the original too: with redraw 0, objc_change does not use its
+     clipping rectangle */
   rsrc_gaddr(R_TREE,1,&tree);
   objc_change(tree,2,0,x,y,w,h,1,0);
   rsrc_gaddr(R_TREE,10,&tree);

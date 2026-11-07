@@ -69,6 +69,7 @@ int MenuSelect(Point *where)
   
   menu_hit_menu = where->h;
   menu_hit_item = where->v;
+  /* result is never set, in the original too; handle_menu_command, which gets it, does not read it */
   return result;
 }
 

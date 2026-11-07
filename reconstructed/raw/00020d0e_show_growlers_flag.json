@@ -1,0 +1,18 @@
+{
+  "address": "0x20d0e",
+  "decompiled": "\n/* Reports > Growler's Flag: missions completed per type */\n\nvoid show_growlers_flag(void)\n\n{\n  int len;\n  char str [500];\n  char plural_text [255];\n  char summary_text [255];\n  char mine_text [255];\n  char rescue_text [255];\n  char destroy_text [255];\n  char total_text [255];\n  \n  DrawNumber(g_progress.destroy_done,destroy_text);\n  DrawNumber(g_progress.rescue_done,rescue_text);\n  DrawNumber(g_progress.mine_done,mine_text);\n  if (g_progress.mine_done + g_progress.rescue_done + g_progress.destroy_done < 1) {\n    strcpy(summary_text,\"No missions completed.\");\n  }\n  else {\n    strcpy(summary_text,\"You have completed \");\n    DrawNumber(g_progress.mine_done + g_progress.rescue_done + g_progress.destroy_done,total_text);\n    strcat(summary_text,total_text);\n    if (g_progress.mine_done + g_progress.rescue_done + g_progress.destroy_done < 2) {\n      strcpy(plural_text,\" mission\");\n    }\n    else {\n      strcpy(plural_text,\" missions\");\n    }\n    strcat(summary_text,plural_text);\n  }\n  strcpy(str,\"[0][    Growler\\'s Flag|\");\n  strcat(str,\"Destroy : \");\n  strcat(str,destroy_text);\n  len = strlen(rescue_text);\n  if (0 < len) {\n    strcat(str,\"|\");\n    strcat(str,\"Rescue  : \");\n    strcat(str,rescue_text);\n    len = strlen(mine_text);\n    if (0 < len) {\n      strcat(str,\"|\");\n      strcat(str,\"Mine    : \");\n      strcat(str,mine_text);\n      len = strlen(summary_text);\n      if (0 < len) {\n        strcat(str,\"|\");\n        strcat(str,summary_text);\n      }\n    }\n  }\n  strcat(str,\"][OK]\");\n  form_alert(1,str);\n  return;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "show_growlers_flag",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

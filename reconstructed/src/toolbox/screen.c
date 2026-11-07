@@ -58,8 +58,8 @@ void init_toolbox(void)
   cursor_state = CURSOR_ARROW;
   unused_toolbox_word = 0;
   mouse_latch = MOUSE_RELEASED;
-  qd = malloc(sizeof(QDGlobals));
-  screen_port = malloc(sizeof(GrafPort));
+  qd = (QDGlobals *)malloc(sizeof(QDGlobals));
+  screen_port = (GrafPort *)malloc(sizeof(GrafPort));
   qd->thePort = screen_port;
   SetRect(&r,0,0,640,200);
   screen_port->portRect = r;
@@ -91,8 +91,8 @@ void init_toolbox(void)
   menu_save_mfdb.fd_addr = malloc(32000);
   for (i = 0; i < 9; i = i + 1) {
     for (j = 0; j < 20; j = j + 1) {
-      menus[i].items[j].text = malloc(50);
-      menus[i].items[j].shortcut = malloc(2);
+      menus[i].items[j].text = (char *)malloc(50);
+      menus[i].items[j].shortcut = (char *)malloc(2);
       strcpy(menus[i].items[j].shortcut,"");
     }
   }

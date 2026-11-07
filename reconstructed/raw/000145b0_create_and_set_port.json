@@ -1,0 +1,18 @@
+{
+  "address": "0x145b0",
+  "decompiled": "\n/* Allocate a GrafPort, make it current, and return it */\n\nGrafPort * create_and_set_port(Rect *bounds,int id,int kind)\n\n{\n  GrafPort *port;\n  \n  port = NewPort(0,bounds);\n  SetPort(port);\n  return port;\n}\n\n",
+  "language_id": "68000:BE:32:default",
+  "name": "create_and_set_port",
+  "program": "GATO.PRG",
+  "status": "success",
+  "variant": "default",
+  "variant_ambiguous": true,
+  "variant_candidates": [
+    "default",
+    "Coldfire",
+    "CPU32",
+    "MC68020",
+    "MC68030"
+  ],
+  "variant_notice": "This processor offers 5 SLEIGH variants at this endian/size (default, Coldfire, CPU32, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'default' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+}

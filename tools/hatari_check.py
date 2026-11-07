@@ -102,6 +102,9 @@ class Hatari:
         self.tbase = None
         self.addresses = None
         self.always_turbo = False            # keep turbo on throughout; turbo(False) then does nothing
+        if os.environ.get("HATARI_TURBO"):  # HATARI_TURBO=1: the whole run at maximum emulation speed
+            self.always_turbo = True
+            self.turbo(True)
 
     def cmd(self, c):
         self.f.write((c + "\n").encode())
