@@ -18,6 +18,7 @@ Reach the island in **quadrant 10** and run onto its shallows (the shoal round t
 | Enemy ships | 5: 5 PT Boats |
 | Who attacks | 5: the PT boats and destroyers (Aggressive by default) |
 | Offered | by New Mission only at level 6 and above, or Extra Missions |
+| Macintosh version | mission 28, the same |
 
 ## The map
 

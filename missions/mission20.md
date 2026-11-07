@@ -4,7 +4,7 @@
 
 ## Orders
 
-> ENEMY VESSELS MOVING TO QUADRANT 19. PROBABLE ANTI-SUB  ACTIVITIES. SEEK AND DESTROY.
+> ENEMY VESSELS MOVING TO QUADRANT 19. PROBABLE ANTI-SUB ACTIVITIES. SEEK AND DESTROY.
 
 ## The goal
 
@@ -19,6 +19,7 @@ Sink **2** of the 8 enemy ships, by torpedo or mine. The game counts sunk ships 
 | Enemy ships | 8: 8 PT Boats |
 | Who attacks | 8: the PT boats and destroyers (Aggressive by default) |
 | Offered | by New Mission only at level 6 and above, or Extra Missions |
+| Macintosh version | mission 30 (there: 5 ships required) |
 
 ## The map
 

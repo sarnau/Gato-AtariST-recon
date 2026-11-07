@@ -42,6 +42,14 @@ TITLES = {
     9: "PT boat patrols", 10: "Secret cargo", 11: "Troop movement", 12: "Special services agent",
     13: "Spy force", 14: "Mine the shipping lane", 15: "Convoy at all costs", 16: "Fuel depot",
     17: "Bowfin's troop transports", 18: "Razorback", 19: "Enemy offensive", 20: "Vessels to quadrant 19"}
+# The ST's missions are the Macintosh version's 1-10 and 21-30 (formats/other-versions.md); its 11-20 were dropped.
+MAC_OF_ST = {n: n if n <= 10 else n + 10 for n in range(1, 21)}
+MAC_TITLES = {
+    11: "Lightly escorted convoy", 12: "Downed pilot, 60 minutes", 13: "SJ radar freighters",
+    14: "Indianapolis, second version", 15: "Protect the sub tender", 16: "Supply convoy from quadrant 5",
+    17: "Troop carriers from quadrant 11", 18: "Survivors in quadrant 18", 19: "Patrol boats",
+    20: "Top secret sonar"}
+MAC_SUB_START = (75000, 155000)                  # the Macintosh version's Game0
 
 
 def quadrant(x, y):
@@ -142,16 +150,20 @@ def load_missions(path):
     for n in range(len(d) // gato_dump.MISSION_REC):
         r = d[n * gato_dump.MISSION_REC:(n + 1) * gato_dump.MISSION_REC]
         h = gato_dump.header(r[:gato_dump.MISSION_HEADER])
-        ships = []
+        ships, empty = [], []
         for i in range(h["ships"]):
             s = r[gato_dump.MISSION_HEADER + i * gato_dump.SHIP_SLOT:][:gato_dump.SHIP_SLOT]
             count, loop = s[32], s[33]
+            if count == 0:                       # no route: ship_init still takes waypoint 1, junk here
+                x1, y1 = struct.unpack(">i", s[38:42])[0], struct.unpack(">i", s[122:126])[0]
+                empty.append((i + 1, gato_dump.slot(s)["class"], x1, y1))
+                continue
             xs = struct.unpack(">%di" % count, s[38:38 + 4 * count])
             ys = struct.unpack(">%di" % count, s[122:122 + 4 * count])
             pts = list(zip(xs, ys))
             ships.append(dict(slot=i + 1, cls=gato_dump.slot(s)["class"], route=pts, loop=loop,
                               path=samples(pts, loop)))
-        out.append(dict(n=n + 1, header=h, ships=ships))
+        out.append(dict(n=n + 1, header=h, ships=ships, empty=empty))
     return out
 
 
@@ -278,7 +290,9 @@ def where(p):
     return "(%s, %s), quadrant %d" % (fmt(p[0]), fmt(p[1]), q)
 
 
-def page(m, isl, all_missions):
+def page(m, isl, all_missions, title=None, up="..", mac_only=False, mac=None):
+    """One mission's page. mac_only: a Macintosh mission the ST dropped (its page lives in missions/mac/).
+    mac: for an ST mission, the Macintosh version's record of it, to list what the ST changed."""
     n, h, ships = m["n"], m["header"], m["ships"]
     cat, tq, hours, need = h["category"], h["quadrant"], h["hours"], h["required"]
     limit = hours >= 15
@@ -292,10 +306,16 @@ def page(m, isl, all_missions):
     to_target = dist(SUB_START, tcentre)
     tisl = [i for i in isl if i["quadrant"] == tq]
     L = []
-    L.append("# Mission %d: %s\n" % (n, TITLES[n]))
-    L.append("[All missions](README.md) · [Mechanics](../MECHANICS.md) · [Strategy](../STRATEGY.md)\n")
+    L.append("# %s %d: %s\n" % ("Macintosh mission" if mac_only else "Mission", n, title or TITLES[n]))
+    L.append("[All missions](%s) · [Mechanics](%s/MECHANICS.md) · [Strategy](%s/STRATEGY.md)\n" % (
+        "../README.md" if mac_only else "README.md", up, up))
+    if mac_only:
+        L.append("**Only in the Macintosh version.** The ST took 20 of the Mac's 30 missions and left this one out "
+                 "([formats/other-versions.md](%s/formats/other-versions.md#m-the-missions)). The record has the same "
+                 "layout as the ST's `M`, so it is described here with the ST's rules, map and timings; the sub "
+                 "starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.\n" % up)
     L.append("## Orders\n")
-    L.append("> %s\n" % h["orders"].strip())
+    L.append("> %s\n" % " ".join(h["orders"].split()))
     L.append("## The goal\n")
     if cat == "Destroy":
         goal = ("Sink **%d** of the %d enemy ships%s, by torpedo or mine." %
@@ -323,18 +343,29 @@ def page(m, isl, all_missions):
                                                                for k, c in counts.items())))
     L.append("| Who attacks | %s |" % ("%d: the PT boats and destroyers (Aggressive by default)" % len(armed)
                                       if armed else "nobody by default"))
-    L.append("| Offered | %s |" % ("by New Mission at every level" if n <= 15 else
-                                  "by New Mission only at level 6 and above, or Extra Missions"))
+    if mac_only:
+        L.append("| Offered | in the Macintosh version only |")
+    else:
+        L.append("| Offered | %s |" % ("by New Mission at every level" if n <= 15 else
+                                      "by New Mission only at level 6 and above, or Extra Missions"))
+    if mac is not None:
+        mh, changes = mac["header"], []
+        if mh["category"] != h["category"]:
+            changes.append("a %s mission" % mh["category"])
+        if mh["required"] != h["required"] and h["category"] != "Rescue":
+            changes.append("%d ships required" % mh["required"])
+        L.append("| Macintosh version | mission %d%s |" % (mac["n"], " (there: " + ", ".join(changes) + ")" if changes
+                                                           else ", the same"))
     if cat == "Mine":
         L.append("| Loadout | the dialog comes up when the mission starts: take 19:10 for the most mines |")
     L.append("")
     L.append("## The map\n")
     L.append("![Mission %d map](mission%02d.svg)\n" % (n, n))
-    L.append("North is up, as on the game's patrol area chart. The target quadrant is outlined in yellow and the "
-             "allied area is green. Islands are brown, with their shallows in pink. Each enemy route starts at the "
-             "numbered dot (the ship slot) and is drawn with arrows in the direction of travel; a thin dashed line is "
-             "the leg back to the waypoint the route loops to. The sub starts at the black triangle in quadrant 7, "
-             "and the green dashed loop is the sub tender's fixed circuit.\n")
+    L.append(("North is up, as on the game's patrol area chart. The target quadrant is outlined in yellow and the "
+              "allied area is green. Islands are brown, with their shallows in pink. Each enemy route starts at the "
+              "numbered dot (the ship slot) and is drawn with arrows in the direction of travel; a thin dashed line "
+              "is the leg back to the waypoint the route loops to. The sub starts at the black triangle in quadrant "
+              "%d, and the green dashed loop is the sub tender's fixed circuit.\n") % quadrant(*SUB_START))
     dirn = compass(tcentre[0] - SUB_START[0], tcentre[1] - SUB_START[1])
     o = []
     if tq in ALLIED:
@@ -374,6 +405,13 @@ def page(m, isl, all_missions):
             L.append("**Ship %d never gets under way.** Every waypoint of its route is within 2,000 map units of the "
                      "one before, which counts as arrived, so it keeps turning on the spot at %s until it hunts you "
                      "or flees from you.\n" % (s["slot"], where(s["route"][0])))
+    for slot, cls, x1, y1 in m.get("empty", []):
+        L.append("**Ship %d (%s) has no route.** Its waypoint count is 0, and `ship_init` places it at waypoint 1 "
+                 "anyway, which holds junk: (%s, %s), far outside the 250,000 × 200,000 map. It is left off the map "
+                 "above. Nothing can reach it there%s.\n" % (
+                     slot, cls, fmt(x1), fmt(y1),
+                     ", so with all %d ships required this mission can probably not be won" % h["ships"]
+                     if cat == "Destroy" and need >= h["ships"] else ""))
     threats = tender_threats(m)
     if threats:
         L.append("**The tender is in reach.** %s within %s map units of the tender's circuit: an enemy that close "
@@ -490,10 +528,14 @@ def page(m, isl, all_missions):
     for s in st:
         L.append("- " + s)
     L.append("\nGeneral advice for every mission, and the numbers behind it, is in [STRATEGY.md](../STRATEGY.md).\n")
-    return "\n".join(L)
+    out = "\n".join(L)
+    if up != "..":                               # a page one folder deeper: the fixed links in the text
+        for doc in ("MECHANICS.md", "STRATEGY.md"):
+            out = out.replace("](../%s" % doc, "](%s/%s" % (up, doc))
+    return out
 
 
-def index(ms):
+def index(ms, mac_extra=()):
     L = ["# Gato's 20 missions\n",
          "One page per mission in the game's mission file `M`: the orders, what the game checks for success, a map "
          "of the enemy routes and the islands, and a strategy that follows from the rules in "
@@ -511,6 +553,20 @@ def index(ms):
             "%d min" % h["hours"] if h["hours"] >= 15 else "none", len(m["ships"])))
     L.append("\nEvery mission ends the same way: once the task is done, bring the sub back to the allied area, "
              "quadrants 1, 2, 6 and 7 in the south-west, within the time limit if there is one.\n")
+    if mac_extra:
+        L += ["## The Macintosh version's other ten missions\n",
+              "The ST's 20 missions are the Macintosh version's missions 1–10 and 21–30 (the Mac numbers are in "
+              "each page's table). These ten are only in the Mac version; their pages use the ST's rules and map.\n",
+              "| Mac # | Mission | Category | Goal | Target | Time limit | Ships |",
+              "|---:|---|---|---|---:|---|---:|"]
+        for m in mac_extra:
+            h = m["header"]
+            goal = {"Destroy": "sink %d" % h["required"], "Mine": "lay %d mines" % h["required"],
+                    "Rescue": "reach the island"}[h["category"]]
+            L.append("| %d | [%s](mac/mission%02d.md) | %s | %s | %d | %s | %d |" % (
+                m["n"], MAC_TITLES[m["n"]], m["n"], h["category"], goal, h["quadrant"],
+                "%d min" % h["hours"] if h["hours"] >= 15 else "none", h["ships"]))
+        L.append("")
     return "\n".join(L)
 
 
@@ -521,13 +577,26 @@ def main():
     cells = terrain_map(os.path.join(src, "P.1"))
     isl = islands(cells)
     ms = load_missions(os.path.join(src, "M"))
+    mac_file = os.path.join(ROOT, "other-versions", "mac", "extracted", "Mission File.data")
+    mac = load_missions(mac_file) if os.path.exists(mac_file) else []
     for m in ms:
         with open(os.path.join(dst, "mission%02d.svg" % m["n"]), "w") as f:
             f.write(svg_map(m, cells, isl))
         with open(os.path.join(dst, "mission%02d.md" % m["n"]), "w") as f:
-            f.write(page(m, isl, ms))
+            f.write(page(m, isl, ms, mac=mac[MAC_OF_ST[m["n"]] - 1] if mac else None))
+    extra = [m for m in mac if m["n"] not in MAC_OF_ST.values()]
+    if extra:
+        global SUB_START
+        st_start, SUB_START = SUB_START, MAC_SUB_START
+        os.makedirs(os.path.join(dst, "mac"), exist_ok=True)
+        for m in extra:
+            with open(os.path.join(dst, "mac", "mission%02d.svg" % m["n"]), "w") as f:
+                f.write(svg_map(m, cells, isl))
+            with open(os.path.join(dst, "mac", "mission%02d.md" % m["n"]), "w") as f:
+                f.write(page(m, isl, mac, title=MAC_TITLES[m["n"]], up="../..", mac_only=True))
+        SUB_START = st_start
     with open(os.path.join(dst, "README.md"), "w") as f:
-        f.write(index(ms))
+        f.write(index(ms, extra))
     print("islands found in quadrants", sorted(i["quadrant"] for i in isl))
     print("wrote %d missions to %s" % (len(ms), dst))
 

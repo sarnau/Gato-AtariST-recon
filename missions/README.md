@@ -28,3 +28,20 @@ Mission › New Mission picks a mission at random from the frame counter: from m
 | 20 | [Vessels to quadrant 19](mission20.md) | Destroy | sink 2 | 19 | none | 8 |
 
 Every mission ends the same way: once the task is done, bring the sub back to the allied area, quadrants 1, 2, 6 and 7 in the south-west, within the time limit if there is one.
+
+## The Macintosh version's other ten missions
+
+The ST's 20 missions are the Macintosh version's missions 1–10 and 21–30 (the Mac numbers are in each page's table). These ten are only in the Mac version; their pages use the ST's rules and map.
+
+| Mac # | Mission | Category | Goal | Target | Time limit | Ships |
+|---:|---|---|---|---:|---|---:|
+| 11 | [Lightly escorted convoy](mac/mission11.md) | Destroy | sink 8 | 19 | none | 8 |
+| 12 | [Downed pilot, 60 minutes](mac/mission12.md) | Rescue | reach the island | 10 | 60 min | 6 |
+| 13 | [SJ radar freighters](mac/mission13.md) | Destroy | sink 4 | 19 | none | 4 |
+| 14 | [Indianapolis, second version](mac/mission14.md) | Destroy | sink 6 | 19 | none | 6 |
+| 15 | [Protect the sub tender](mac/mission15.md) | Destroy | sink 6 | 19 | none | 6 |
+| 16 | [Supply convoy from quadrant 5](mac/mission16.md) | Destroy | sink 7 | 19 | none | 7 |
+| 17 | [Troop carriers from quadrant 11](mac/mission17.md) | Destroy | sink 5 | 19 | none | 5 |
+| 18 | [Survivors in quadrant 18](mac/mission18.md) | Rescue | reach the island | 18 | none | 5 |
+| 19 | [Patrol boats](mac/mission19.md) | Destroy | sink 8 | 19 | none | 8 |
+| 20 | [Top secret sonar](mac/mission20.md) | Destroy | sink 5 | 19 | none | 5 |

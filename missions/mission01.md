@@ -19,6 +19,7 @@ Lay **8 mines in quadrant 20**. A mine counts once its fuse has run out and it i
 | Enemy ships | 7: 4 PT Boats, 3 Destroyers |
 | Who attacks | 7: the PT boats and destroyers (Aggressive by default) |
 | Offered | by New Mission at every level |
+| Macintosh version | mission 1, the same |
 | Loadout | the dialog comes up when the mission starts: take 19:10 for the most mines |
 
 ## The map

@@ -19,6 +19,7 @@ Sink **8** of the 8 enemy ships (all of them), by torpedo or mine. The game coun
 | Enemy ships | 8: 1 PT Boat, 1 Destroyer, 6 Troop Carriers |
 | Who attacks | 2: the PT boats and destroyers (Aggressive by default) |
 | Offered | by New Mission only at level 6 and above, or Extra Missions |
+| Macintosh version | mission 27, the same |
 
 ## The map
 

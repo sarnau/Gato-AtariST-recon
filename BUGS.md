@@ -2,6 +2,8 @@
 
 Every defect found in `GATO.PRG` 1.01 and its data files, each checked against the decompiled code in the Ghidra project. Offsets are into the program's text segment (Ghidra address − 0x10000). [MECHANICS.md](MECHANICS.md) describes the rules these bugs bend. Entries marked **Seen in Hatari** were also reproduced in the running game (Hatari, Atari ST with TOS 1.04).
 
+The ST version is a port of the Macintosh version. Some of these bugs were already in the Mac program (the torpedo hit radius, the resupply heading check, the ship zigzag, free reversing on the battery, oxygen stopping at zero, the name pools, the loadout forgetting mines); others are the ST's own (the Ship Settings and Submarine Settings dialog bugs, the unsorted periscope list, the square root, the delays, the Captain's Log dates, the map scales). The comparison is in [formats/other-versions.md](formats/other-versions.md#the-program-macintosh-code-against-st-code).
+
 ## Bugs you notice in play
 
 ### Torpedo hit radius reads the wrong ship
@@ -56,6 +58,8 @@ The Tanker row's three Battle Speed buttons (dialog cases 0x17–0x19) store int
 **Seen in Hatari:** after Tanker › Fast and OK, `battle_speed[0]` held 30 and `battle_speed[4]` was still 0.
 
 The visible effect is small, because Battle Speed never moves a ship (next entry): it only changes the speed the Radar Operator reports.
+
+The 0 in the tanker byte comes with the ST's saves, not from the bug: every Macintosh save holds 15 there, and every ST save 0 ([formats/other-versions.md](formats/other-versions.md#game0game5-saved-games)). The bug only keeps the dialog from ever changing it.
 
 ### Ship Settings › OK crashes the game on TOS 2.06
 
@@ -292,6 +296,7 @@ The function zeroes its other counters on entry but not `sunk_count` (stack slot
 
 ## Data
 
-- **Typos in `M`:** "DAMAGRF" and "CONSTRUCTIONON" appear in mission orders.
-- **Mission 4 asks for a rescue but is a Destroy mission.** Its orders report the *Indianapolis* damaged and ask for survivors to be rescued in quadrant 16, but the header says Destroy (6 ships required, quadrant 19). Going to quadrant 16 does nothing; the mission is won by sinking ships. Mission 8 (*Nerka*) also mentions survivors, but its orders do end with "sink tanker", so Destroy fits.
+- **Typos in `M`:** "DAMAGRF" and "CONSTRUCTIONON" appear in mission orders. Both are the ST's own: the Macintosh mission file, which `M` was made from, reads "DAMAGED" and "CONSTRUCTION ISLAND" ([formats/other-versions.md](formats/other-versions.md#m-the-missions)).
+- **Mission 4 asks for a rescue but is a Destroy mission.** Its orders report the *Indianapolis* damaged and ask for survivors to be rescued in quadrant 16, but the header says Destroy (6 ships required, quadrant 19). Going to quadrant 16 does nothing; the mission is won by sinking ships. Mission 8 (*Nerka*) also mentions survivors, but its orders do end with "sink tanker", so Destroy fits. In the Macintosh version, which has the same orders, mission 8 is a Rescue mission in quadrant 13; the ST changed it to Destroy. Mission 4 is a Destroy mission there too.
+- **Tankers are the softest targets only on the ST.** Every ST save gives tankers hull hardness 0 (the other classes 2), so a hit on a tanker does (9 − level) × 7 where it does × 5 on any other ship. The Macintosh saves give tankers 2, like the rest.
 - **Orders and header quadrants disagree:** mission 3's orders name quadrant 13, its header 19 (harmless, as only Rescue and Mine missions read the quadrant). Mission 13's orders say "quadrant 9, 13 or 14", but only 14, the header's, counts for the rescue.

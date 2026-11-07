@@ -19,6 +19,7 @@ Sink **4** of the 8 enemy ships, by torpedo or mine. The game counts sunk ships 
 | Enemy ships | 8: 5 PT Boats, 2 Destroyers, 1 Tanker |
 | Who attacks | 7: the PT boats and destroyers (Aggressive by default) |
 | Offered | by New Mission at every level |
+| Macintosh version | mission 8 (there: a Rescue mission) |
 
 ## The map
 

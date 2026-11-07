@@ -19,6 +19,7 @@ Sink **6** of the 6 enemy ships (all of them), by torpedo or mine. The game coun
 | Enemy ships | 6: 4 PT Boats, 2 Destroyers |
 | Who attacks | 6: the PT boats and destroyers (Aggressive by default) |
 | Offered | by New Mission at every level |
+| Macintosh version | mission 4, the same |
 
 ## The map
 

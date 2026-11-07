@@ -49,6 +49,10 @@ All are Python 3 with no extra packages (except the shell script `lcrun.sh`), ru
 | `tools/gato_mission_docs.py` | The mission pages in `missions/`: a Markdown page and a map with islands and shallows for each |
 | `tools/moof_extract.py` | Reads an Applesauce `.moof` image of a 400K Macintosh disk: sectors, then the MFS files with both forks (used for the Mac version in [formats/other-versions.md](formats/other-versions.md)) |
 | `tools/mac_artwork.py` | Renders the Mac version's PICT and ICON resources and its startup screen as PNGs, with a gallery page, in `other-versions/mac/artwork/` |
+| `tools/dos_graphics.py` | Draws the MS-DOS version's `DRAW`-string pictures and its ten missions on the map, in `other-versions/dos/artwork/` |
+| `tools/mac_code.py` | Disassembles the Mac version's `CODE` resources with Capstone, naming Toolbox traps and jump-table calls |
+| `tools/a2_extract.py` | Lists and extracts the files of the Apple II version's Apple Pascal disk |
+| `tools/c64_basic.py`, `c64_6502.py`, `c64_pcode.py`, `c64_speech.py`, `c64_gfx.py` | The C64 version: BASIC lister, 6502 disassembler, compiled-BASIC lister, speech to WAV, pictures to PNG |
 | `tools/gato_save.py` | Show a save game, or change named fields into a new file |
 | `tools/gato_mission.py` | List missions, export one as JSON, write an edited one into a copy of `M` |
 | `tools/rsc_dump.py` | List every dialog object in `GATORSC.RSC` (the menus are built in code, not in the resource) |

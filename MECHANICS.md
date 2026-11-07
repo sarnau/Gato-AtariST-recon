@@ -10,6 +10,7 @@ This describes the rules that `GATO.PRG` (Atari ST, 1986) enforces. It is based 
   > quadrant = (3 − ⌊Y ÷ 50,000⌋) × 5 + ⌊X ÷ 50,000⌋ + 1  *(mission_tick, 0x86D0)*
 
   The patrol area chart agrees: it draws quadrant 2's island in its bottom row and quadrant 16's in its top row *(draw_patrol_chart, draw_quadrant_chart)*.
+- Both oddities come from the MS-DOS original: its coordinates are the ST's ÷ 10, with Y running north, so its quadrant 1 is naturally the bottom-left one. The Macintosh version, which the ST was ported from, turned Y round and multiplied by 10 but kept the numbering, and the ST code still works in map units ÷ 10 for distances and courses ([formats/other-versions.md](formats/other-versions.md#the-map)).
 - **Allied waters are quadrants 1, 2, 6 and 7**, the bottom-left (south-west) corner. After a successful task you have to bring the sub back there to finish the mission *(0x87E4)*.
 - At startup the game loads `GAME0`, which puts the sub at (91,500, 114,000), in **quadrant 7**. Starting a new mission doesn't move the sub.
 - The on-screen map divides X by 727 (then adds 22) and Y by 1,590, so a medium-resolution pixel is much wider in map units than it is tall. Two routines use slightly different X factors (720 and 721); see [BUGS.md](BUGS.md#three-different-map-scales).
@@ -71,7 +72,7 @@ Every mission has 5–8 enemy ships, in ship slots 1–8. Each follows a fixed r
 The Ship Settings dialog *(ship_settings_dialog, 0x9F52)* has several bugs:
 
 - **The Tanker row's Battle Speed buttons write the PT Boat byte** *(handler 0xA1A6)*. Choosing a tanker battle speed changes the PT boats' value instead, and the tanker byte stays at its saved value of 0.
-- That matters less than it looks, because **the Battle Speed bytes (`g_ship_settings.battle_speed`) are never used for movement**. Their only reader is the Radar Operator's report, which gives the nearest contact's speed as level + battle speed once the sub is detected *(sonar_report, 0x11C5C)*. So the bug only makes tankers report a speed equal to the level.
+- That matters less than it looks, because **the Battle Speed bytes (`g_ship_settings.battle_speed`) are never used for movement**. Their only reader is the Radar Operator's report, which gives the nearest contact's speed as level + battle speed once the sub is detected *(sonar_report, 0x11C5C)*. So tankers report a speed equal to the level: their byte is 0 in the ST's saves (15 in the Macintosh version's), and the bug keeps the dialog from ever changing it.
 - **Turn Rate** (`g_ship_settings.turn_rate`) is stored and saved but never read.
 - **Cancel clears every Aggressive box:** the dialog zeroes all five `g_ship_settings.aggressive` flags before it looks at which button closed it, and only OK sets them again. After a Cancel, no ship attacks.
 
@@ -171,7 +172,7 @@ Each tick, every torpedo in flight is checked against each ship *(resolve_ship_c
 
    > (51 − distance, with the distance capped at 50) + (9 − level) × (7 − hull hardness)
 
-   hit points. Hull hardness (`g_ship_settings.hull_hardness`) is 2 for every class except tankers (0), and is not in any dialog.
+   hit points. Hull hardness (`g_ship_settings.hull_hardness`) is 2 for every class except tankers (0), and is not in any dialog. The tankers' 0 is in the ST's saves only; the Macintosh version's saves give them 2.
 3. **Sunk.** At 0 hit points or less the ship sinks (`HIT_SUNK`). With the defaults, a close hit at level 0 does 51 + 45 = 96, enough for any ship. At level 9 the second term is 0, so a hit does at most 51, which beats any ship's hit points only from very close.
 
 **Measured in Hatari** (`tools/hatari_play.py levels`): torpedoes fired from tube 1 with the game's own key at a PT boat or a destroyer 800 ahead and coming head-on (given 127 hit points so that every hit could be read off) did 46–95 at level 0, 22–69 at level 5 and 10–51 at level 9 over five runs. The spread is the 51 − distance term: the torpedo moves in steps, so where it is when the hit registers depends on timing; restored from the same saved state, a shot does the same damage every time. Only at level 0 does every hit sink every class (at least 46 against at most 45 hit points). From level 1 a hit can leave a destroyer afloat, and at level 9 most hits did 10–30, so a PT boat (37) or a destroyer (45) usually needs two. A stern chase is slow: a torpedo made about 8.5 map units a frame against a cruising destroyer's 4.4, so it closed on a destroyer steaming away from it at only about 4 a frame.
