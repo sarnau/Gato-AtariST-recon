@@ -31,6 +31,8 @@ One page per format:
 | `T.0`, `1.1`, `P.1` | NEOchrome pictures with a trailer: title, control room, map (also the terrain map) | [formats/NEOchrome-screens.md](formats/NEOchrome-screens.md) |
 | `GAME0`–`GAME5` | Saved games: seven memory blocks, 3,982 bytes | [formats/GAMEn.md](formats/GAMEn.md) |
 
+How these formats look in the MS-DOS, Macintosh, Commodore 64 and Atari 8-bit versions: [formats/other-versions.md](formats/other-versions.md). In short, the ST's data files are the Macintosh version's.
+
 ## Other files
 
 These are standard formats and are not documented here:
