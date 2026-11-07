@@ -2,7 +2,7 @@
 
 [All missions](../README.md) · [Mechanics](../../MECHANICS.md) · [Strategy](../../STRATEGY.md)
 
-**Only in the Macintosh version.** The ST took 20 of the Mac's 30 missions and left this one out ([formats/other-versions.md](../../formats/other-versions.md#m-the-missions)). The record has the same layout as the ST's `M`, so it is described here with the ST's rules, map and timings; the sub starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.
+**Only in the Macintosh version.** Records 11–20 of the Mac's `Mission File` are the player's own missions: Mission › Mission 1 opens this slot in the Mac's Mission Creator, and Mission › Play my mission… plays it as "my mission 1" ([the editor](../../other-versions/mac/editor-and-protection.md#the-mission-creator)). The disk ships with this one in the slot, built with the same editor as the built-in missions. The ST has no editor and took only the Mac's missions 1–10 and 21–30 ([formats/other-versions.md](../../formats/other-versions.md#m-the-missions)). The record has the same layout as the ST's `M`, so it is described here with the ST's rules, map and timings; the sub starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.
 
 ## Orders
 
@@ -20,7 +20,7 @@ Sink **8** of the 7 enemy ships (all of them), by torpedo or mine. The game coun
 | Time limit | none (the time byte is 1; only 15 or more is a limit) |
 | Enemy ships | 7: 3 Destroyers, 1 Freighter, 1 Troop Carrier, 2 PT Boats |
 | Who attacks | 5: the PT boats and destroyers (Aggressive by default) |
-| Offered | in the Macintosh version only |
+| Offered | in the Macintosh version only: Play my mission… 1, and Radio new at every level |
 
 ## The map
 
@@ -43,6 +43,8 @@ Quadrant 19 lies north-east of the start, about 164,012 map units (3.3 quadrants
 Hit points and speeds are what `ship_init` gives each class; the ship's name comes from the name list when the mission starts, and a class whose names are used up takes a name, and the class, from the next one ([MECHANICS.md](../../MECHANICS.md#enemy-ships)).
 
 **Ship 8 (PT Boat) has no route.** Its waypoint count is 0, and `ship_init` places it at waypoint 1 anyway, which holds junk: (1,014,890,496, 1,048,592), far outside the 250,000 × 200,000 map. It is left off the map above. Nothing can reach it there, so with all 8 ships required this mission can probably not be won.
+
+The Mac's Ship Editor explains how this happens: it writes a ship's slot only when the ship has at least one point, so a ship stepped past with Next Ship without a click on the chart keeps whatever the slot held before, here a waypoint count of 0 ([the editor](../../other-versions/mac/editor-and-protection.md#the-ship-editor)).
 
 **The tender is in reach.** Ship 1 (Destroyer) passes 405 from it within 20,000 map units of the tender's circuit: an enemy that close alerts the whole fleet to the tender, and one within 2,000 sinks it.
 

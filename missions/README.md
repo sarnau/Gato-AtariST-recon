@@ -31,7 +31,7 @@ Every mission ends the same way: once the task is done, bring the sub back to th
 
 ## The Macintosh version's other ten missions
 
-The ST's 20 missions are the Macintosh version's missions 1–10 and 21–30 (the Mac numbers are in each page's table). These ten are only in the Mac version; their pages use the ST's rules and map.
+The ST's 20 missions are the Macintosh version's missions 1–10 and 21–30 (the Mac numbers are in each page's table). The Mac's records 11–20 are the slots of its Mission Creator, which the ST doesn't have: the player edits them with Mission › Mission 1–10 and plays them with Play my mission…, and Radio new picks from them too. The disk ships with these ten in the slots, made with the same editor as the built-in missions ([the editor](../other-versions/mac/editor-and-protection.md)). Their pages use the ST's rules and map.
 
 | Mac # | Mission | Category | Goal | Target | Time limit | Ships |
 |---:|---|---|---|---:|---|---:|

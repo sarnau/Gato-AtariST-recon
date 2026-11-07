@@ -66,7 +66,7 @@ On the ST the date sunk lives in the saved game's name-used table, as the number
 
 The Mac pads its orders with spaces so that its lines break between words, and in places runs two words together where a line break falls; the ST, which wraps the text differently, mostly puts those spaces back.
 
-Every route, class, quadrant and time byte is the Mac's. The ST's missions are therefore easier than the Mac's (five need fewer ships), and the Mac's ten others (11–20: a second rescue in quadrant 10, a rescue in quadrant 18, variants of several Destroy missions) were dropped. They have pages of their own in [missions/](../missions/README.md#the-macintosh-versions-other-ten-missions). One of them, Mac mission 11, could hardly be kept: its eighth ship has a waypoint count of 0 and junk for waypoint 1, so it starts far off the map, yet the mission requires all 8 ships sunk.
+Every route, class, quadrant and time byte is the Mac's. The ST's missions are therefore easier than the Mac's (five need fewer ships), and the Mac's records 11–20 were left out. Those ten are not built-in missions but the player's slots for the Mac's Mission Creator (Mission › Mission 1–10 edits them, Play my mission… plays them, and Radio new can pick them too). The disk ships with ten missions in them: a second rescue in quadrant 10, a rescue in quadrant 18 and variants of several Destroy missions ([the editor](../other-versions/mac/editor-and-protection.md)). They have pages of their own in [missions/](../missions/README.md#the-macintosh-versions-other-ten-missions). One of them, Mac mission 11, could hardly have been kept: its eighth ship was never drawn in the Ship Editor, so it keeps a waypoint count of 0 and junk for waypoint 1 and starts far off the map, yet the mission requires all 8 ships sunk. All 30 records were made with that editor: every route point is on its grid of 909 map units.
 
 **MS-DOS.** Ten missions, each in two text files with CR LF lines and a closing ^Z; `ORDXX11`–`20` and `COURXX11`–`20` are copies of 1–10.
 - `ORDXXn`: the orders as a teletype page ("SECRET / TO: GROWLER / FROM: COMSUBPAC / …").
@@ -129,6 +129,8 @@ The ST's metafiles are little-endian, like a PC GEM file, but the DOS version it
 
 [other-versions/mac/code-comparison.md](../other-versions/mac/code-comparison.md) maps about 100 routines of the Mac application's 68000 code onto the ST's functions, with [`tools/mac_code.py`](../tools/mac_code.py) (a Capstone-based disassembler that names the Toolbox traps and resolves the jump table). `ship_move`, `resolve_ship_contacts`, `sub_update`, `sub_power`, `assign_ship_name`, `tender_resupply` and many others have the same statements in the same order, with the same constants and structure offsets.
 
+The Mac's mission editor and its copy protection, which the ST doesn't have, are described in [other-versions/mac/editor-and-protection.md](../other-versions/mac/editor-and-protection.md).
+
 | ST behaviour ([BUGS.md](../BUGS.md)) | In the Mac code |
 |---|---|
 | Torpedo hit radius reads the course of `ships[tube]` | **the same** (CODE1 0x4DEE–0x4E3E) |
@@ -142,7 +144,7 @@ The ST's metafiles are little-endian, like a PC GEM file, but the DOS version it
 | Delays depend on the CPU | not there: the Mac waits on `TickCount` |
 | Captain's Log dates, three map scales, dialogs not showing the settings | not there |
 
-The Mac also does things the ST doesn't: Battle Speed sets the speed of every ship at sea when the dialog is closed with OK, torpedoes stop on land (with a sign slip in the test), and it has a mission and route editor (`DLOG` 5010 and 5710) that writes `Mission File`. It reads raw disk data in `CODE` 2, probably a copy protection, and its collision rules use other distances and depths.
+The Mac also does things the ST doesn't: Battle Speed sets the speed of every ship at sea when the dialog is closed with OK, torpedoes stop on land (with a sign slip in the test), and it has a mission and route editor (`DLOG` 5010 and 5710) that writes `Mission File`. `CODE` 2 is a copy protection: it reads the original disk's specially written track 79 straight from the floppy hardware, and a failed check later freezes the game ([editor-and-protection.md](../other-versions/mac/editor-and-protection.md)). Its collision rules use other distances and depths.
 
 ## Apple II
 

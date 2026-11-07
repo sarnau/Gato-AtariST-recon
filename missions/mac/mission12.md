@@ -2,7 +2,7 @@
 
 [All missions](../README.md) · [Mechanics](../../MECHANICS.md) · [Strategy](../../STRATEGY.md)
 
-**Only in the Macintosh version.** The ST took 20 of the Mac's 30 missions and left this one out ([formats/other-versions.md](../../formats/other-versions.md#m-the-missions)). The record has the same layout as the ST's `M`, so it is described here with the ST's rules, map and timings; the sub starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.
+**Only in the Macintosh version.** Records 11–20 of the Mac's `Mission File` are the player's own missions: Mission › Mission 2 opens this slot in the Mac's Mission Creator, and Mission › Play my mission… plays it as "my mission 2" ([the editor](../../other-versions/mac/editor-and-protection.md#the-mission-creator)). The disk ships with this one in the slot, built with the same editor as the built-in missions. The ST has no editor and took only the Mac's missions 1–10 and 21–30 ([formats/other-versions.md](../../formats/other-versions.md#m-the-missions)). The record has the same layout as the ST's `M`, so it is described here with the ST's rules, map and timings; the sub starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.
 
 ## Orders
 
@@ -19,7 +19,7 @@ Reach the island in **quadrant 10** and run onto its shallows (the shoal round t
 | Time limit | 60 units of 3,600 frames: 60 minutes at 60 Hz, 72 at 50 Hz |
 | Enemy ships | 6: 6 PT Boats |
 | Who attacks | 6: the PT boats and destroyers (Aggressive by default) |
-| Offered | in the Macintosh version only |
+| Offered | in the Macintosh version only: Play my mission… 2, and Radio new at every level |
 
 ## The map
 

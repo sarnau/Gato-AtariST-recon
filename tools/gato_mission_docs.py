@@ -42,7 +42,8 @@ TITLES = {
     9: "PT boat patrols", 10: "Secret cargo", 11: "Troop movement", 12: "Special services agent",
     13: "Spy force", 14: "Mine the shipping lane", 15: "Convoy at all costs", 16: "Fuel depot",
     17: "Bowfin's troop transports", 18: "Razorback", 19: "Enemy offensive", 20: "Vessels to quadrant 19"}
-# The ST's missions are the Macintosh version's 1-10 and 21-30 (formats/other-versions.md); its 11-20 were dropped.
+# The ST's missions are the Macintosh version's 1-10 and 21-30 (formats/other-versions.md). The Mac's 11-20 are the
+# player's slots for its Mission Creator (other-versions/mac/editor-and-protection.md), shipped filled in.
 MAC_OF_ST = {n: n if n <= 10 else n + 10 for n in range(1, 21)}
 MAC_TITLES = {
     11: "Lightly escorted convoy", 12: "Downed pilot, 60 minutes", 13: "SJ radar freighters",
@@ -310,10 +311,14 @@ def page(m, isl, all_missions, title=None, up="..", mac_only=False, mac=None):
     L.append("[All missions](%s) · [Mechanics](%s/MECHANICS.md) · [Strategy](%s/STRATEGY.md)\n" % (
         "../README.md" if mac_only else "README.md", up, up))
     if mac_only:
-        L.append("**Only in the Macintosh version.** The ST took 20 of the Mac's 30 missions and left this one out "
+        L.append("**Only in the Macintosh version.** Records 11–20 of the Mac's `Mission File` are the player's "
+                 "own missions: Mission › Mission %d opens this slot in the Mac's Mission Creator, and Mission › Play "
+                 "my mission… plays it as \"my mission %d\" ([the editor](%s/other-versions/mac/editor-and-protection.md"
+                 "#the-mission-creator)). The disk ships with this one in the slot, built with the same editor as the "
+                 "built-in missions. The ST has no editor and took only the Mac's missions 1–10 and 21–30 "
                  "([formats/other-versions.md](%s/formats/other-versions.md#m-the-missions)). The record has the same "
                  "layout as the ST's `M`, so it is described here with the ST's rules, map and timings; the sub "
-                 "starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.\n" % up)
+                 "starts where the Mac's `Game0` puts it, at (75,000, 155,000) in quadrant 2.\n" % (n - 10, n - 10, up, up))
     L.append("## Orders\n")
     L.append("> %s\n" % " ".join(h["orders"].split()))
     L.append("## The goal\n")
@@ -344,7 +349,7 @@ def page(m, isl, all_missions, title=None, up="..", mac_only=False, mac=None):
     L.append("| Who attacks | %s |" % ("%d: the PT boats and destroyers (Aggressive by default)" % len(armed)
                                       if armed else "nobody by default"))
     if mac_only:
-        L.append("| Offered | in the Macintosh version only |")
+        L.append("| Offered | in the Macintosh version only: Play my mission… %d, and Radio new at every level |" % (n - 10))
     else:
         L.append("| Offered | %s |" % ("by New Mission at every level" if n <= 15 else
                                       "by New Mission only at level 6 and above, or Extra Missions"))
@@ -412,6 +417,11 @@ def page(m, isl, all_missions, title=None, up="..", mac_only=False, mac=None):
                      slot, cls, fmt(x1), fmt(y1),
                      ", so with all %d ships required this mission can probably not be won" % h["ships"]
                      if cat == "Destroy" and need >= h["ships"] else ""))
+        if mac_only:
+            L.append("The Mac's Ship Editor explains how this happens: it writes a ship's slot only when the ship has "
+                     "at least one point, so a ship stepped past with Next Ship without a click on the chart keeps "
+                     "whatever the slot held before, here a waypoint count of 0 "
+                     "([the editor](%s/other-versions/mac/editor-and-protection.md#the-ship-editor)).\n" % up)
     threats = tender_threats(m)
     if threats:
         L.append("**The tender is in reach.** %s within %s map units of the tender's circuit: an enemy that close "
@@ -556,7 +566,11 @@ def index(ms, mac_extra=()):
     if mac_extra:
         L += ["## The Macintosh version's other ten missions\n",
               "The ST's 20 missions are the Macintosh version's missions 1–10 and 21–30 (the Mac numbers are in "
-              "each page's table). These ten are only in the Mac version; their pages use the ST's rules and map.\n",
+              "each page's table). The Mac's records 11–20 are the slots of its Mission Creator, which the ST "
+              "doesn't have: the player edits them with Mission › Mission 1–10 and plays them with Play my "
+              "mission…, and Radio new picks from them too. The disk ships with these ten in the slots, made with "
+              "the same editor as the built-in missions ([the editor](../other-versions/mac/editor-and-protection.md)). "
+              "Their pages use the ST's rules and map.\n",
               "| Mac # | Mission | Category | Goal | Target | Time limit | Ships |",
               "|---:|---|---|---|---:|---|---:|"]
         for m in mac_extra:

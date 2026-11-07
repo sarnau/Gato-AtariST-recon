@@ -305,17 +305,15 @@ away) are the ST's.
 
 ## What the Mac does that the ST doesn't
 
-- **Editors.** Mission › Edit (`DLOG` 5010, `CODE9:05DE` with `CODE9:0C22`–`0CB6`) edits a mission's category,
-  quadrant, ships and orders, and "Edit Ships" (`DLOG` 5710, `CODE9:1250`–`15BC`) edits ship routes point by point
-  on the chart ("Loop back to here."). Both write back into `Mission File` (`CODE9:0D4E`, `0E42`, `11D0` use
-  `_Write`). There is also a "Morse code message:" dialog with a Send button (`DLOG` 2300, `CODE9:03F0`). The ST
-  has none of these.
-- **A copy-protection check.** `CODE2` reads raw data with `_Read` into a `_NewPtr` buffer and returns a status;
-  `main` calls it three times and, if it fails, sets `-$258(a5)` to 255. Two later tests act on that flag
-  against a counter at low-memory address $188 (set in `main`, 0x0544–0x0558): `handle_event` ignores all
-  events once it reaches 5283 (0x260C), and `ship_move` sets the mission's `ship_count` to 132 (−124 as a signed
-  byte, so every ship loop stops) once it passes 5025 (0x38FC–0x3924). This reading is an interpretation of the
-  code's effect; what $188 counts was not established.
+- **Editors.** The Mission menu's Mission 1–10 open a Mission Creator (`DLOG` 5010, `CODE9:05DE`) on the
+  player's slots, records 11–20 of `Mission File`, and its Edit Ships goes on to a Ship Editor (`DLOG` 5710,
+  `CODE9:1250`–`15BC`) that builds routes by clicks on the chart; Play my mission… plays a slot. There is also a
+  Morse code tutorial (`DLOG` 2300, `CODE9:03F0`). The ST has none of these. Details in
+  [editor-and-protection.md](editor-and-protection.md).
+- **A copy protection.** `CODE2` checks the original disk's specially written track 79 straight from the IWM
+  floppy controller, and sabotages debuggers. A failed check, or missing footprints of it in RAM, sets
+  `-$258(a5)`; later `handle_event` drops all events and `ship_move` stops every ship. Details in
+  [editor-and-protection.md](editor-and-protection.md#the-copy-protection).
 - **Torpedoes stopped by land**, with the sign slip described in 3c.
 - **Collisions** (`CODE1:4B62` 0x4CC0–0x4D2E): the Mac reacts at distance < 25 (units ÷ 10), not 100. With
   `depth.value` below 4,600 the sub is lost with "Running into ships can be hazardous to your health!" (the ST:
@@ -343,7 +341,7 @@ away) are the ST's.
 - **CODE4** 0x03CC (a full-screen picture until the button is pressed).
 - **CODE6** 0x052E (ejects the disks; the "Game " name helper).
 - **CODE7** 0x0000 (sets a dialog button with `_GetDItem`/`_SetCtlValue`; GEM has no counterpart).
-- **CODE9** 0x05A6, 0x0EA8, 0x0EE2 (Morse helpers), 0x0882 (button handling of the mission editor).
+- **CODE9** 0x05A6, 0x0EA8, 0x0EE2 (Morse helpers); the editor is described in [editor-and-protection.md](editor-and-protection.md).
 - **CODE13** 0x049C, 0x0702, 0x0960, 0x0ACE: the remaining panel click handlers (periscope control, rudder and
   planes, throttle), not told apart.
 - **CODE14** 0x0000: called from `mission_tick`, plays sounds and draws pictures 1111/1112 with delays; probably
