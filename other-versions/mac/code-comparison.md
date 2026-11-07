@@ -310,9 +310,10 @@ away) are the ST's.
   `CODE9:1250`–`15BC`) that builds routes by clicks on the chart; Play my mission… plays a slot. There is also a
   Morse code tutorial (`DLOG` 2300, `CODE9:03F0`). The ST has none of these. Details in
   [editor-and-protection.md](editor-and-protection.md).
-- **A copy protection.** `CODE2` checks the original disk's specially written track 79 straight from the IWM
-  floppy controller, and sabotages debuggers. A failed check, or missing footprints of it in RAM, sets
-  `-$258(a5)`; later `handle_event` drops all events and `ship_move` stops every ship. Details in
+- **A copy protection.** `CODE2` checks, straight from the IWM floppy controller, that the original disk's
+  sync-only track 79 has its one `$AA` at a fixed angle behind sector 0 of track 78, and sabotages debuggers. A
+  failed check, or missing footprints of it in RAM, sets `-$258(a5)`; after a key press `handle_event` may then
+  drop all events and `ship_move` stop every ship. Details in
   [editor-and-protection.md](editor-and-protection.md#the-copy-protection).
 - **Torpedoes stopped by land**, with the sign slip described in 3c.
 - **Collisions** (`CODE1:4B62` 0x4CC0–0x4D2E): the Mac reacts at distance < 25 (units ÷ 10), not 100. With

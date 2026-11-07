@@ -2,7 +2,7 @@
 
 [Other versions](../../formats/other-versions.md) · [Mac code against ST code](code-comparison.md)
 
-The Macintosh version (v1.3) has two things the ST port doesn't: a mission editor and a copy-protection check. Both were read from the disassembly that `tools/mac_code.py` writes (segment:offset references below are to its `CODE<n>.s` listings), from the `DLOG`/`DITL`/`MENU` resources in `other-versions/mac/extracted/Finder.rsrc` and, for the protection, from the bit stream of the original disk in `other-versions/mac/files/`. Nothing was run on a Macintosh or an emulator. Statements that come from reading the code alone are marked *(code)*; statements that the data also confirms are marked *(code + data)*.
+The Macintosh version (v1.3) has two things the ST port doesn't: a mission editor and a copy-protection check. Both were read from the disassembly that `tools/mac_code.py` writes (segment:offset references below are to its `CODE<n>.s` listings), from the `DLOG`/`DITL`/`MENU` resources in `other-versions/mac/extracted/Finder.rsrc` and, for the protection, from the bit stream of the original disk in `other-versions/mac/files/`. Nothing was run on a Macintosh or an emulator; the protection's ROM calls were looked up in Mac ROM images. Statements that come from reading the code alone are marked *(code)*; statements that the data also confirms are marked *(code + data)*.
 
 ## The Mission menu
 
@@ -58,22 +58,38 @@ Not an editor, but also Mac-only: Special › Morse code tutorial (`DLOG` 2300 "
 
 ## The copy protection
 
-`CODE2` is a hand-written assembly routine (no `LINK` frames) that talks to the floppy hardware directly. It checks for a **specially written track 79** on the original disk. On the disk image, track 79 holds no sectors at all: 5,208 self-sync `FF` bytes of 10 bits each and a single `$AA`, one per revolution.
+`CODE2` is a hand-written assembly routine (no `LINK` frames) that drives the floppy hardware itself. It checks that the original disk has a **specially written track 79 in a fixed position against track 78**. On the disk image, track 79 holds no sectors at all: 5,208 self-sync `FF` bytes of 10 bits each and a single `$AA`, once per revolution.
+
+The ROM routines it calls were identified in Mac 128K, 512K and Plus ROM images (version bytes $69 and $75, read from a local emulator checkout; they are not in this repository). The low-memory names come from that code: what the ROM stores there, and where it jumps through them.
+
+### Low-memory addresses it uses
+
+| Address | What it is | How it was identified |
+|---|---|---|
+| $22A | The Sony driver's **read-address** routine: finds an address mark (the bytes A2 points to), returns track, sector and side in D1, D2 and D3, or an error in D0 (−66 to −70) | the ROM's `.Sony` setup copies a 12-entry table to $222–$24E (64K ROM $401710, Plus $417DC6, 15 entries there) |
+| $252 | The Sony driver's **set drive address** routine: puts the 4 bits of D0 on the IWM's CA2, SEL, CA0 and CA1 lines | the Plus ROM's table entry 13 ($4185C4); for the 64K ROM, the disk's own `System` file sets $252 to the same routine there, $401B5C (data fork, offset 0xFAE) |
+| $29E | **Key1Trans**, the keyboard translation hook the keyboard interrupt calls | the ROM's keyboard handler jumps through it (64K ROM $401652) |
+| $186, $18A | **KeyTime** and **KeyRepTime**, longs set to `Ticks` on a key press (and KeyRepTime on every auto-repeat) | 64K ROM $401628–$40162E, Plus $402684 |
+
+Drive commands are sent as a set-address call followed by a pulse on the strobe line (`CODE2:01BE`), as the ROM's seek routine does. The ROM's seek ($401CAC) shows what the game's three commands mean: **0** sets the step direction towards higher tracks, **1** towards lower tracks, **4** steps one track.
 
 ### What the check does
 
-`CODE2:0000` wraps the check. For the duration of the check it points the low-memory vector at $29E at an `RTS`. It returns 0 for a pass and 15 for a fail, and `CODE2:02CA`, the entry the game calls, turns that into 0 or 25 *(code)*. The check itself (`CODE2:002C`) runs with interrupts masked:
+`CODE2:0000` wraps the check. For the duration of the check it points Key1Trans at an `RTS`, so a key pressed during the check goes untranslated. It returns 0 for a pass and 15 for a fail, and `CODE2:02CA`, the entry the game calls, turns that into 0 or 25 *(code)*. The check itself (`CODE2:002C`) runs with interrupts masked:
 
 1. **Debugger trap** (`CODE2:0282`, called three times). If the bus-error vector at $8 doesn't point into ROM (bit 6 of its high word clear, so not $40xxxx), a debugger has taken it over. The routine then overwrites the address-error, illegal-instruction, divide, CHK, TRAPV, trace and Line-F vectors and the level 4–7 interrupt autovectors (the NMI, the programmer's switch, included) with $31000A. The machine crashes on the next exception instead of breaking into the debugger *(code)*.
-2. **A ROM escape.** If the byte at $400009 (the low byte of the ROM version word) has its top bit set, the check passes without reading the disk. No ROM of the time had such a version number, so this was probably a way out for later machines *(code)*.
-3. **Seek.** A normal `_Read` of 512 bytes at byte 404,480 (block 790, on track 78) from driver −5 (`.Sony`) moves the head near the end of the disk. The data is thrown away *(code)*.
-4. **Step.** `CODE2:023A` steps the head one track at a time, up to 20 times, calling a ROM disk routine through the low-memory vector at $22A with the address-mark bytes `D5 AA 96` / `DE AA` until it returns 0. The routine itself is in ROM, so what its result means wasn't established. The two delays that follow use VIA timer 2: 9,360 ticks (12 ms) and 23,400 ticks (30 ms), at 1.28 µs a tick (`CODE2:01F6`) *(code)*.
-5. **Measure.** After one more step the routine reads the IWM's data register directly (`CODE2:01CC`, at $DFF9FF). It counts the disk bytes until the next `$AA`, three times in a row:
+2. **A ROM escape.** If the byte at $400009 (the low byte of the ROM version word) has its top bit set, the check passes without reading the disk. The 64K and Plus ROMs hold $69 and $75 there, so this was probably a way out for later machines *(code + ROM)*.
+3. **Seek.** A normal `_Read` of 512 bytes at byte 404,480 (block 790, on track 78) from driver −5 (`.Sony`) moves the head to track 78. The data is thrown away *(code)*.
+4. **Find sector 0** (`CODE2:023A`). It sets the step direction to lower tracks (no step) and reads address fields on track 78, up to 20, until one has sector number 0. This puts the program at a known point of the revolution: just past sector 0's address mark *(code + ROM)*.
+5. **Step to track 79.** Direction towards higher tracks, one step, then two waits on VIA timer 2: 9,360 and 23,400 ticks of 1.28 µs, 12 ms and 30 ms (`CODE2:01F6`) *(code)*.
+6. **Measure** (`CODE2:01CC`). It reads the IWM's data register directly (at $DFF9FF) and counts the disk bytes until the next `$AA`, three times in a row:
    - the first count must be 400–799;
    - the second and third must each be 4,900–5,299 *(code)*.
 
-   On an ordinary track `$AA` comes in every address and data mark, never more than 707 bytes apart on these tracks. On the original's track 79 it comes once per revolution, **5,214 bytes apart on the image**, which falls in the window *(code + data)*. The window also catches a copy that writes the sync bytes as plain 8-bit `FF`s: a revolution then holds about 6,250 bytes, too many. Why the first count has to be 400–799 is not clear. It may cover the head settling after the step.
-6. **Footprints.** Each count that passes writes a marker byte to RAM: `$FE` to $7FD00, `$FD` to $7FD02 and `$FC` to $7FD04. On a 512K Mac that is the start of the sound buffer, and a 128K Mac mirrors it there too. The check then steps the head once more, waits 12 ms and returns *(code)*.
+   The second and third counts are one revolution of track 79. On an ordinary track `$AA` comes in every address and data mark, never more than 707 bytes apart on these tracks. On the original's track 79 it comes once per revolution, **5,214 bytes apart on the image**. A copy that writes the sync bytes as plain 8-bit `FF`s gets about 6,250 bytes to a revolution, too many *(code + data)*.
+
+   The first count checks **where** the `$AA` sits: it has to come 400–799 bytes after the wait, so at a fixed angle behind sector 0 of track 78. With a revolution of about 100 ms on these tracks (50,035 bit cells of 2 µs) and the 42 ms of waits, that is 0.50–0.58 of a revolution after sector 0's address mark. On the image the `$AA` lies **0.535 of a revolution** after it. That would be a count of about 575, in the middle of the window, assuming the image keeps the two tracks' relative position *(code + data)*. A copier that writes each track on its own, without lining it up with the one before, fails this test even if it gets track 79 itself right.
+7. **Footprints.** Each count that passes writes a marker byte to RAM: `$FE` to $7FD00, `$FD` to $7FD02 and `$FC` to $7FD04. On a 512K Mac that is the start of the sound buffer, and a 128K Mac mirrors it there too. The check then sets the direction to lower tracks, steps back to track 78, waits 12 ms and returns *(code)*.
 
 ### What the game does with the result
 
@@ -86,12 +102,21 @@ Not an editor, but also Mac-only: Special › Morse code tutorial (`DLOG` 2300 "
 | `CODE1:05C6` | Third call. On a fail it sets the flag to 255 |
 | `CODE1:0702`–`073C` | **The footprint test.** If none of the three marker bytes is at $7FD00, $7FD02 or $7FD04, the flag becomes 255. A copy cracked by making `CODE2` return 0 without running it is still caught here |
 
-The flag stays silent at first; it acts later, through a long word read at low-memory $188 (a pointer, `-$254(a5)`, set to $160 + 40 at `CODE1:0544`–`0558`). The two tests are *(code)*:
+The flag acts later, through the long word at $188 (a pointer, `-$254(a5)`, set to $160 + 40 at `CODE1:0544`–`0558`). The two tests are *(code)*:
 
 - **`handle_event` stops taking events** (`CODE1:260C`). With the flag non-zero and the value at $188 at or above 5,283, every event from `_GetNextEvent` is dropped, so the game no longer reacts to the mouse or the keyboard.
 - **The enemy ships stop** (`CODE1:38FC`, in `ship_move`). With the flag exactly 255 and the value at $188 above 5,025, the mission's `ship_count` byte (GameState + 1,474) is set to 132. As a signed byte that is −124, so every loop over the ships ends at once.
 
-The penalties come into force some time into play rather than at start-up, so the copy seems to work at first. Which low-memory variable sits at $188 was not established. It is not `Ticks` ($16A). Inside Macintosh lists the keyboard globals in that area, but the address wasn't checked against a reference.
+**What $188 holds.** It lies in the middle of two keyboard variables: the long at $188 is the low half of KeyTime followed by the high half of KeyRepTime, that is (KeyTime mod 65,536) × 65,536 + KeyRepTime ÷ 65,536. Both comparisons are signed. The consequences:
+
+- **Before the first key press** since the Mac was switched on, both variables are 0, so the value is 0 and **nothing happens**. A copy works for as long as it is played with the mouse alone.
+- **After a key press**, the value is huge: positive if the press came while `Ticks` mod 65,536 was 1–32,767, negative if it was 32,768–65,535. `Ticks` counts 60ths of a second, so that is the first or the second 9.1 minutes of every 18.2 minutes since start-up.
+  - If the value is positive, **both penalties start at once**: the game ignores the mouse and keyboard, and the ships stop.
+  - If it is negative, nothing happens until a later key press lands in a positive half.
+
+  Gato takes keyboard shortcuts, so a copy freezes, at random, soon after the player starts typing.
+
+The two thresholds look like tick counts: 5,283 and 5,025 ticks are 88 and 84 seconds. They fit a counter like `Ticks` ($16A, 10 bytes after $160) better than the keyboard variables the code actually reads. This is a guess.
 
 ### What the ST has instead
 
