@@ -34,6 +34,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from hatari_check import HATARI, SCAN, TOS, Hatari, find_game_state, find_text_base  # noqa: E402
 
 OUT = ROOT / "reconstructed" / "lc304" / "difftest"
+# The rebuild under test: lc304/ unless GATO_BUILD names another directory with a GATO.PRG and GATO.MAP
+# (a build with GATO_TIMED_DELAYS, say).
+BUILD = Path(os.environ["GATO_BUILD"]).resolve() if os.environ.get("GATO_BUILD") else ROOT / "reconstructed" / "lc304"
 SEED_ADDR = 0x0EB0           # TOS 1.04 XBIOS Random seed (_rseed)
 CLOCK0 = 0x10000
 SEED = 0x12345678
@@ -59,7 +62,7 @@ def global_addresses() -> tuple[dict, dict]:
         for m in re.finditer(r"(?m)^  static [^;]*?\b(\w+)(?:\[[^\]]*\])*\s*(?:=[^;]*)?;\s*/\* ([0-9a-f]{8})", path.read_text()):
             orig[m.group(1)] = int(m.group(2), 16)
     mapped = {}
-    for line in open(ROOT / "reconstructed" / "lc304" / "GATO.MAP", errors="replace"):
+    for line in open(BUILD / "GATO.MAP", errors="replace"):
         m = re.match(r"^([0-9A-F]{8})\s+(\S+)\s+(TEXT|DATA|UDATA|BSS)\s", line)
         if m:
             mapped[m.group(2).upper()] = int(m.group(1), 16)
@@ -86,7 +89,7 @@ STATIC_OPERANDS = {
 
 def static_operand(function: str, opcode: int) -> int:
     """Text offset of the variable a function's first `opcode abs.l` instruction uses."""
-    text = (ROOT / "reconstructed" / "lc304" / "GATO.PRG").read_bytes()[0x1C:]
+    text = (BUILD / "GATO.PRG").read_bytes()[0x1C:]
     start = MAP[function]
     for off in range(start, start + 0x100, 2):
         if struct.unpack_from(">H", text, off)[0] == opcode:
@@ -122,13 +125,13 @@ def boot(label: str, work: Path, coverage: bool = False) -> tuple[Hatari, int]:
         if source.is_file():
             shutil.copy2(source, game_dir / source.name)
     if label == "rebuilt":
-        shutil.copy2(ROOT / "reconstructed" / "lc304" / "GATO.PRG", game_dir / "GATO.PRG")
+        shutil.copy2(BUILD / "GATO.PRG", game_dir / "GATO.PRG")
     (work / "empty.cfg").write_text("")
     h = Hatari(str(work), HATARI, TOS, extra=Hatari.FAST)
     if coverage:
         # One one-shot breakpoint per function entry, also checking the entry's first word so that
         # nothing at that address before the program is loaded counts. Whatever is left at the end never ran.
-        prg = (ROOT / "reconstructed" / "lc304" / "GATO.PRG").read_bytes()
+        prg = (BUILD / "GATO.PRG").read_bytes()
         for off in sorted(coverage_points()):
             word = struct.unpack_from(">H", prg, 0x1C + off)[0]
             h.cmd("debug b pc = $%x && ($%x).w = $%x :trace :quiet :once"
@@ -276,6 +279,8 @@ def run(label: str, start: Path, args) -> list[dict]:
             (work / "resync.txt").write_text("\n".join(resync) + "\n")
             mark = len(h.log())
             h.cmd("debug b pc = $%x :trace :quiet :once :file resync.txt" % (tbase + b["game_tick"] + 4))
+            if "last_step" in ctx:
+                ctx["last_step"]()
             if os.environ.get("TRACE_TICKS"):
                 # Diagnosis: log the stack at every TickCount call of the first ~3 passes after the resync
                 # (the return address shows the caller), to find where the two programs' passes part.
@@ -467,6 +472,12 @@ ECHO_TIMERS = [0x5C8 + 242 * k + 230 for k in range(9)]
 FREE_RUNNING = {"GameState": [(0x41C, 8)] + [(off, 2) for off in ECHO_TIMERS], "g_status": [(4, 4)], "g_progress": [(0, 4)],
                 "g_ship_dt": [(0, 4)], "g_dt": [(0, 4)], "g_last_tick": [(0, 4)], "g_dt_ticks": [(0, 4)],
                 "clock": [(0, 4)]}
+# Per action, also left out of the snapshot. New Mission is handled in whichever of game_tick's per-slot
+# handle_event calls sees the click, and the rest of that pass runs ship_move for the slots after it: with
+# time frozen nothing moves, but ship_move recomputes x10 and y10 from x and y, which M holds stale. So at
+# the resync more or fewer ships have them recomputed in one program than in the other; the resync's own
+# pass recomputes them all, and the lock-step compares them from there on.
+ACTION_MASKS = {"newmission": {"GameState": [(0x5C8 + 242 * k + 222, 4) for k in range(9)]}}
 CLOCK_DIAL = (8, 14, 116, 74)                 # x0, y0, x1, y1 in ST pixels: the dial showing real time
 # The mouse parked at (300, 120): whether its pointer is in screen memory depends on where the pass was
 PARKED_POINTER = (300, 120, 316, 136)
@@ -911,9 +922,47 @@ def act_mission(ctx):
     return out
 
 
+MISSION_HEADER = 0x4BC                       # GameState: (gs->sub).mission, the 264-byte header from M
+MISSION_CLOCK_OFFSET = 2                     # TickCount's value in New Mission, less the clock written
+
+
+def act_newmission(ctx):
+    """Mission > New Mission at level 6 or more, which picks one of all 20 missions with TickCount() % 20 + 1:
+    the clock is set for --mission, and the header in GameState checked against that record of M.
+
+    The last key (the space that closes the orders, or a mine mission's loadout OK) is left to run(), which
+    presses it once the resync breakpoint is armed: the first pass of the new mission is then the resync in
+    both programs. Otherwise a frame count decides how many passes run with time frozen before it, and the
+    rebuild, which is faster, runs more. In mission 17 that showed: ship 1 starts on its first waypoint and
+    its next_waypoint flips between 1 and 2 every pass until it moves, so the two programs met it one flip
+    apart."""
+    h, gs, n = ctx["h"], ctx["gs"], ctx["args"].mission
+    if h.mem(global_addr(ctx["label"], ctx["tbase"], "g_status") + 0x22, 1)[0] < 6:
+        raise RuntimeError("--action newmission needs level 6 or more (--set g_status+0x22:b=6)")
+    # Ahead of the frozen passes' clock, as in act_mission: 100000 % 20 == 0.
+    menu_with_clock(ctx, 370, 15, 100000 + (n - 1 - MISSION_CLOCK_OFFSET) % 20)
+    h.fast(6000)                              # the orders in Morse
+    missions = (ROOT / "extracted" / "GATO" / "M").read_bytes()
+    record = missions[(n - 1) * 2200:(n - 1) * 2200 + 264]
+    got = h.mem(gs + MISSION_HEADER, 264)
+    if got[:256] != record[:256]:
+        found = [k + 1 for k in range(20) if missions[k * 2200:k * 2200 + 256] == got[:256]]
+        raise RuntimeError("%s: New Mission loaded mission %s, not %d" % (ctx["label"], found or "?", n))
+    out = [grab(ctx, "newmission-%d" % n)]
+    if record[258] == 3:                      # a mine mission: the loadout dialog comes after the orders
+        h.type(" ")
+        h.wait(200)
+        h.park()
+        ctx["last_step"] = lambda: (h.click(267, 128, 2), h.park())
+    else:
+        ctx["last_step"] = lambda: h.type(" ")
+    return out
+
+
 ACTIONS = {"save": act_save, "load": act_load, "reports": act_reports, "radio": act_radio, "mines": act_mines,
            "periscope": act_periscope, "screens": act_screens, "settings": act_settings, "rapid": act_rapid,
-           "panel": act_panel, "ctrlkeys": act_ctrlkeys, "mission": act_mission}
+           "panel": act_panel, "ctrlkeys": act_ctrlkeys, "mission": act_mission,
+           "newmission": act_newmission}
 
 
 def place(edits: list, x: int, y: int, heading: int, depth: int) -> None:
@@ -1062,12 +1111,14 @@ def compare_action(action: str) -> bool:
     same = True
     for name in a["snapshot"]:
         x, y = bytearray(a["snapshot"][name]), bytearray(b["snapshot"][name])
-        for off, size in FREE_RUNNING.get(name, []):
+        for off, size in FREE_RUNNING.get(name, []) + ACTION_MASKS.get(action, {}).get(name, []):
             x[off:off + size] = y[off:off + size] = bytes(size)
         offs = [k for k in range(len(x)) if x[k] != y[k]]
         if offs:
             same = False
             print("  after %s: %s differs at %s" % (action, name, ", ".join("+0x%03x" % k for k in offs[:16])))
+            print("    original %s" % " ".join("%02x" % x[k] for k in offs[:16]))
+            print("    rebuilt  %s" % " ".join("%02x" % y[k] for k in offs[:16]))
     for pa, pb in zip(a["artifacts"], b["artifacts"]):
         da, db = pa.read_bytes(), pb.read_bytes()
         if pa.suffix == ".scr":
@@ -1123,6 +1174,8 @@ def main() -> None:
     p.add_argument("--answers", help="how to answer stalls, in order: ret or X:Y (a click), comma-separated")
     p.add_argument("--time-scale", type=int, help="after an action: 1, or 10 for Rapid Sub (default: start's)")
     p.add_argument("--max-alerts", type=int, default=20)
+    p.add_argument("--mission", type=int, default=1, choices=range(1, 21), metavar="1-20",
+                   help="with --action newmission: the mission New Mission is to pick")
     p.add_argument("--ship", type=int, default=1, help="ship slot for --near")
     p.add_argument("--coverage", metavar="NAME", help="also record which of the rebuild's functions ran, "
                                                       "in coverage/NAME.txt")

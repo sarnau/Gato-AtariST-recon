@@ -1,0 +1,240 @@
+### --action newmission --mission 1 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-1           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 204, rebuilt 205
+bytes that changed during the run (original): {'GameState': 108, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113940) -> (106213, 110431); heading 43 -> 15398; battery 996210 -> 823660; ship 1 x,y (151803, 5454) -> (152691, 29941)
+IDENTICAL: all 204 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114157, 1114157), (1114202, 1114202), (1114247, 1114247), (1114292, 1114292), (1114337, 1114337)]
+### --action newmission --mission 2 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-2           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 206
+bytes that changed during the run (original): {'GameState': 99, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (105638, 109339); heading 42 -> 14502; battery 996260 -> 834660; ship 1 x,y (150894, 108171) -> (174309, 107738)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
+### --action newmission --mission 3 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-3           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 206
+bytes that changed during the run (original): {'GameState': 100, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (105638, 109339); heading 42 -> 14502; battery 996260 -> 834660; ship 1 x,y (241794, 192708) -> (242941, 167328)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
+### --action newmission --mission 4 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-4           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 204, rebuilt 203
+bytes that changed during the run (original): {'GameState': 98, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (105638, 109339); heading 42 -> 14502; battery 996260 -> 834660; ship 1 x,y (10908, 7272) -> (7118, 29725)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
+### --action newmission --mission 5 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-5           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 206
+bytes that changed during the run (original): {'GameState': 92, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (105638, 109339); heading 42 -> 14502; battery 996260 -> 834660; ship 1 x,y (245430, 175437) -> (240582, 149985)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
+### --action newmission --mission 6 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-6           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 206
+bytes that changed during the run (original): {'GameState': 95, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113940) -> (106168, 110335); heading 43 -> 15321; battery 996210 -> 824510; ship 1 x,y (229977, 156348) -> (205535, 148066)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114157, 1114157), (1114202, 1114202), (1114247, 1114247), (1114292, 1114292), (1114337, 1114337)]
+### --action newmission --mission 7 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-7           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 204, rebuilt 204
+bytes that changed during the run (original): {'GameState': 90, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113942) -> (104764, 108390); heading 41 -> 13571; battery 996310 -> 844060; ship 1 x,y (31815, 57267) -> (56193, 66539)
+IDENTICAL: all 204 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114151, 1114151), (1114190, 1114190), (1114229, 1114229), (1114268, 1114268), (1114307, 1114307)]
+### --action newmission --mission 8 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-8           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 205
+bytes that changed during the run (original): {'GameState': 130, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (106573, 111393); heading 44 -> 16140; battery 996160 -> 814360; ship 1 x,y (44541, 28179) -> (40731, 5697)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
+### --action newmission --mission 9 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-9           identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 205
+bytes that changed during the run (original): {'GameState': 129, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (106573, 111393); heading 44 -> 16140; battery 996160 -> 814360; ship 1 x,y (115443, 19089) -> (109147, 31431)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
+### --action newmission --mission 10 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-10          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 203
+bytes that changed during the run (original): {'GameState': 113, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113940) -> (106168, 110335); heading 43 -> 15321; battery 996210 -> 824510; ship 1 x,y (167256, 59994) -> (189423, 63651)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114157, 1114157), (1114202, 1114202), (1114247, 1114247), (1114292, 1114292), (1114337, 1114337)]
+### --action newmission --mission 11 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-11          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 206
+bytes that changed during the run (original): {'GameState': 101, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (105638, 109339); heading 42 -> 14502; battery 996260 -> 834660; ship 1 x,y (14544, 14544) -> (23511, 35435)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
+### --action newmission --mission 12 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-12          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 205
+bytes that changed during the run (original): {'GameState': 122, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (106573, 111393); heading 44 -> 16140; battery 996160 -> 814360; ship 1 x,y (164529, 157257) -> (161169, 180782)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
+### --action newmission --mission 13 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-13          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 204, rebuilt 204
+bytes that changed during the run (original): {'GameState': 132, 'g_status': 21, 'g_condition': 1, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 4, 'view_bearing': 8, 'view_object': 2}
+sub x,y (91500, 113939) -> (106296, 110689); heading 44 -> 15611; battery 996160 -> 824260; ship 1 x,y (107262, 19998) -> (105648, 55630)
+IDENTICAL: all 204 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
+### --action newmission --mission 14 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-14          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 203
+bytes that changed during the run (original): {'GameState': 88, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113941) -> (105638, 109339); heading 42 -> 14502; battery 996260 -> 834660; ship 1 x,y (236340, 122715) -> (221832, 101335)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114154, 1114154), (1114196, 1114196), (1114238, 1114238), (1114280, 1114280), (1114322, 1114322)]
+### --action newmission --mission 15 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 7 stalls
+rebuilt: answered 7 stalls
+resource at $74472 in both
+  screen newmission-15          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 185, rebuilt 185
+bytes that changed during the run (original): {'GameState': 97, 'g_status': 21, 'g_condition': 1, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 3, 'view_bearing': 8, 'view_object': 2}
+sub x,y (91500, 113942) -> (99692, 106184); heading 41 -> 9417; battery 996310 -> 893660; ship 1 x,y (117261, 74538) -> (100262, 105326)
+IDENTICAL: all 185 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114151, 1114151), (1114190, 1114190), (1114229, 1114229), (1114268, 1114268), (1114307, 1114307)]
+### --action newmission --mission 16 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-16          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 204
+bytes that changed during the run (original): {'GameState': 88, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113942) -> (104697, 108323); heading 41 -> 13503; battery 996310 -> 844810; ship 1 x,y (231795, 164529) -> (207565, 155361)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114151, 1114151), (1114190, 1114190), (1114229, 1114229), (1114268, 1114268), (1114307, 1114307)]
+### --action newmission --mission 17 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-17          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 205
+bytes that changed during the run (original): {'GameState': 105, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (106573, 111393); heading 44 -> 16140; battery 996160 -> 814360; ship 1 x,y (99990, 28179) -> (103122, 27739)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
+### --action newmission --mission 18 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-18          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 204, rebuilt 205
+bytes that changed during the run (original): {'GameState': 96, 'g_status': 6, 'g_progress': 2, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113942) -> (104764, 108390); heading 41 -> 13571; battery 996310 -> 844060; ship 1 x,y (163620, 62721) -> (163721, 86968)
+IDENTICAL: all 204 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114151, 1114151), (1114190, 1114190), (1114229, 1114229), (1114268, 1114268), (1114307, 1114307)]
+### --action newmission --mission 19 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-19          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 205
+bytes that changed during the run (original): {'GameState': 116, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (106573, 111393); heading 44 -> 16140; battery 996160 -> 814360; ship 1 x,y (243612, 189072) -> (236085, 166572)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]
+### --action newmission --mission 20 --set g_status+0x22:b=6 --passes 200 --max-alerts 6
+original: answered 0 stalls
+rebuilt: answered 0 stalls
+resource at $74472 in both
+  screen newmission-20          identical
+  screen at-resync              identical
+action newmission: IDENTICAL snapshot, files and screens
+passes dumped: original 203, rebuilt 205
+bytes that changed during the run (original): {'GameState': 114, 'g_status': 6, 'g_last_tick': 2, 'clock': 2, 'view_distance': 2, 'view_bearing': 4, 'view_object': 1}
+sub x,y (91500, 113939) -> (106573, 111393); heading 44 -> 16140; battery 996160 -> 814360; ship 1 x,y (17271, 1818) -> (3300, 19938)
+IDENTICAL: all 203 passes match byte for byte
+clock at the first passes (original, rebuilt): [(1114160, 1114160), (1114208, 1114208), (1114256, 1114256), (1114304, 1114304), (1114352, 1114352)]

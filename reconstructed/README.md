@@ -48,6 +48,7 @@ order, so the grouping does not change the rebuilt `GATO.PRG` at all.
 - `build_sources.py` — deterministic JSON-to-module generator
 - `funcpairs.py` — pairs the original's and the rebuild's functions: sizes, calls
 - `measure_delays.py` — times `delay_loop` in a `GATO_TIMED_DELAYS` build
+- `build_lc304_timed.sh` — that build, into `lc304-timed/`, without changing `src/`
 - `coverage_report.py` — adds up which functions the lock-step suite ran
 
 Startup, the standard C runtime, and GEM bindings are intentionally not
@@ -236,6 +237,15 @@ for 6,000 passes (the loop: 10.19), 15.25 for 9,000 (15.28), 17.01 for 10,000
 (16.98), 30.54 for 18,000 (30.56) and 678.5 for the one call of 400,000
 (679.1).
 
+`build_lc304_timed.sh` makes that build in `lc304-timed/`. It puts the
+`#define` into the generated `lc304/HEADERS/GATO.H` instead of `src/gato.h`,
+lowers `_MNEED` by the 150 bytes `delay_loop` adds so that `GATORSC.RSC` still
+loads at $74472, and then builds `lc304/` again as it was. With
+`GATO_BUILD=lc304-timed`, `difftest.py` runs that build instead of
+`lc304/GATO.PRG`. The whole suite on it, on 7 November, matched in all 29
+cases (`lc304-timed/suite.log`): the waits take a different number of
+instructions, but the game's state after every pass is the same.
+
 ## Lock-step comparison with the original
 
 `difftest.py` runs the original `GATO.PRG` and the rebuild side by side under
@@ -408,6 +418,31 @@ frames, and its checks at 3,663 and 3,946 both fell inside the long pass.
 | `--action mission`, level 8 | the same at level 8, where the orders go through `level_passthrough_stub` | 303 | identical, 6 screens too |
 | `--start torp --scenario plume` | a ship at 127 hit points just ahead of torpedo 1: damaged, not sunk; its water plume in the periscope view | 302 | identical |
 | `--scenario charges`, new game cancelled | sub lost to depth charges, "Start a New Game?" › Cancel: the game quits | 259 | identical up to the exit |
+
+Every mission in `M`, on 7 November (`lc304/difftest/missions.sh`, log in
+`lc304/difftest/missions.log`): at level 6 or more, New Mission picks one of
+all 20 with `TickCount() % 20 + 1`, so `--action newmission --mission N` sets
+the clock for mission N and checks that the header in `GameState` (+0x4BC) is
+record N of `M`. All 20 matched byte for byte, 185 to 204 passes each,
+including the three mine missions (1, 14, 16) with their loadout dialog; in
+mission 15 a convoy ship finds the sub and attacks, and both programs answer
+the same 7 alerts. Each case loads its ships, names them and runs the first
+200 passes of their routes.
+
+Two harness effects showed up on the way:
+- The first run differed in mission 17. Its ship 1 starts on its first
+  waypoint, and `next_waypoint` flips between 1 and 2 every pass until the
+  ship moves. The action waited a number of frames after the orders, and the
+  rebuild, being faster, ran one more frozen pass in them. Now the last key
+  (the space that closes the orders, or the loadout OK) is pressed only once
+  the resync breakpoint is armed, so the first pass of the new mission is the
+  resync in both programs.
+- The snapshot at the resync then differed in the ships' `x10` and `y10`. The
+  menu click is handled by whichever of `game_tick`'s per-slot `handle_event`
+  calls sees it, and the rest of that pass runs `ship_move` for the later
+  slots, which recomputes `x10` and `y10` from the position (`M` holds stale
+  values). The resync's pass recomputes all of them, so that comparison
+  leaves them out (`ACTION_MASKS`).
 
 Both programs call `TickCount` the same number of times per pass (42 in the
 cruise), so they also take the same paths through the time-dependent code.

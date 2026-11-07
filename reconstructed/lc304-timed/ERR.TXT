@@ -1,0 +1,48 @@
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=00002FC0 D=00000121 U=0000001C
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=000037F4 D=0000022D U=00000001
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=00002CAC D=0000003B U=00000001
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+GAME03.c 695 Warning 94: uninitialized auto variable "x"
+GAME03.c 695 Warning 94: uninitialized auto variable "y"
+GAME03.c 695 Warning 94: uninitialized auto variable "w"
+GAME03.c 695 Warning 94: uninitialized auto variable "h"
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=00003722 D=0000028E U=00000008
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+GAME04.c 449 Warning 94: uninitialized auto variable "sunk_count"
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=000032E2 D=00000471 U=00000000
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=00002376 D=00000000 U=00000000
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+TOOLBOX.c 156 Warning 94: uninitialized auto variable "result"
+TOOLBOX.c 1287 Warning 94: uninitialized auto variable "mx"
+TOOLBOX.c 1288 Warning 94: uninitialized auto variable "my"
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=00002F1C D=00000070 U=000000C2
+Lattice 68000 C Compiler (Phase 1) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Lattice 68000 C Compiler (Phase 2) V3.04
+Copyright (C) 1984 Lattice, Inc.
+Module size P=00000000 D=00000062 U=00001F40
