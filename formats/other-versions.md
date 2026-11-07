@@ -25,7 +25,7 @@ All from the Internet Archive; they are copies of the commercial game, kept in `
 | Version | Program | Data files |
 |---|---|---|
 | Atari ST | `GATO.PRG`, C (Lattice) | `M`, `SHIPLIST`, `GAME0`–`5`, `SHIPS.GEP`, `C1.GEX`, `C2.GEX`, `T.0`, `1.1`, `P.1`, `GATORSC.RSC`, `H` |
-| Macintosh | the application, named `Finder` so that the disk boots straight into it: 17 `CODE` resources (the jump table, 15 code segments, 286 bytes of data) and 118 `PICT`, 26 `DLOG`, 8 `MENU` resources | `Mission File` (66,000), `Ship List` (3,382), `Game0`–`Game5` (3,996 each), `StartupScreen` (21,888) |
+| Macintosh | the application, written in Consulair Mac C (About box), named `Finder` so that the disk boots straight into it: 17 `CODE` resources (the jump table, 15 code segments, 286 bytes of data) and 118 `PICT`, 26 `DLOG`, 8 `MENU` resources | `Mission File` (66,000), `Ship List` (3,382), `Game0`–`Game5` (3,996 each), `StartupScreen` (21,888) |
 | MS-DOS | `Gato.exe` and `Gato1.exe`, compiled IBM BASIC (the runtime's "RETURN without GOSUB" and "Out of DATA" messages are in it); `DEMO.EXE`, `History.exe` | `ORDXX1`–`20`, `COURXX1`–`20`, `LOG`, `Log1`, `MXP`, `OBX1`, `OBX3`–`OBX8`, `History`, `DEMORD` |
 | Apple II | `SYSTEM.STARTUP`, Apple Pascal p-code ("v 032685"), with units in `SYSTEM.LIBRARY` | `SHIPNAME.DATA`, `SHIPTON.DATA`, `ORD0`–`9.DATA`, `COUR0`–`9.DATA`, `ALLCOUR.DATA`, `LOG1`–`4.DATA`, `SHIP0`–`5.DATA`, `INTRO.DATA`, `MISC.DATA`, `QUAD.DATA`, `HISTORY.TEXT`, `GATO.CHARSET` |
 | Commodore 64 | `MSNS`, Commodore BASIC, writes the mission; `DP6`, BASIC compiled to P-code ("BASIC 64 V1.03"), is the game | `LOG` (submarine name, missions completed, ships sunk, tonnage: `GATO`, 1, 3, 8648); `SP1`–`SP8`, digitised speech; pictures `T`, `SCREEN5` |

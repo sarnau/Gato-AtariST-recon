@@ -24,7 +24,7 @@ one-short square root and the Captain's Log dates are the ST's own: the Mac code
   `jumptable.txt` and `routines.txt` (one line per routine: traps, calls, constants, strings). The listings are
   not kept in the repository. Offsets below are segment offsets as the jump table counts them (add 4 for the
   offset into the `CODE` resource).
-- **The compiler.** Every C routine starts `clr.l -(a7)` / `link.w a6,#n` and ends `unlk a6` / `addq.l #4,a7` /
+- **The compiler** is **Consulair Mac C**: the About box (`DITL` 257) says "Written in Consulair C ..." and thanks Bill Duvall, Consulair's author. Every C routine starts `clr.l -(a7)` / `link.w a6,#n` and ends `unlk a6` / `addq.l #4,a7` /
   `rts`; the first arguments travel in D0–D3 and are stored to the frame at once; every variable lives in memory;
   `for` loops are compiled with `jmp` back and forth. Long multiplication and division are runtime calls
   (`CODE1:0138` multiply, `CODE1:0178` signed divide leaving the quotient in D1 and the remainder in D0). String
