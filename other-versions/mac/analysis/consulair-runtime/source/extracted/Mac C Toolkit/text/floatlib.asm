@@ -1,0 +1,636 @@
+; FLOATLIB.ASM
+; CONTAINS SUPPORT ROUTINES FOR MAC C FLOATING POINT
+; © COPYRIGHT 1985 CONSULAIR CORP, ALL RIGHTS RESERVED
+
+  INCLUDE MACTRAPS.D
+  INCLUDE MACDEFS.TXT
+  INCLUDE SANEMACS.TXT
+
+; FLOAT -> INTEGER TYPE CONVERSIONS
+
+  ; IN ALL CASES:
+  ; D0 = INPUT OR OUTPUT INTEGER VALUE
+  ; A0 = SOURCE/DEST ADDRESS
+  ; PRESERVES ALL REGISTERS EXCEPT D0/D7
+
+  XDEF _CP2L,_F2L,_D2L,_X2L
+  XDEF _CP2I,_F2I,_D2I,_X2I
+  XDEF _CP2C,_F2C,_D2C,_X2C
+  XDEF _CP2U,_F2U,_D2U,_X2U
+  
+  module '_FloatToSigned'
+  ; SIGNED CONVERSIONS
+    _CP2C:
+      MOVE #FFCOMP+FOZ2X,D7	; FC2X
+      BRA.S X2CM
+      
+    _CP2I:
+      MOVE #FFCOMP+FOZ2X,D7	; FC2X
+      BRA.S X2IM
+      
+    X2CM:
+      MOVE.L #$7F,-(SP)
+      BRA.S X2L_COMMON
+      
+      
+    X2IM:
+      MOVE.L #$7FFF,-(SP)
+      BRA.S X2L_COMMON
+      
+    _CP2L:	; COMP TO INT
+    
+      ; A0 = ADDRESS OF COMP
+      ; D0 <- RESULT
+      
+      MOVE #FFCOMP+FOZ2X,D7	; FC2X
+      
+      X2LM:
+        CLR.L -(SP)		; MASK
+      
+      X2L_COMMON:
+	LINK A6,#-14		; SPACE FOR TEMP AND RESULT
+	MOVE.L A0,-(SP)		; SOURCE
+	PEA 4(SP)		; ADDRESS OF TEMP
+	MOVE D7,-(SP)		; DISPATCH CODE
+	JSRFP			; DO IT: TEMP _ RESULT
+	PEA (SP)		; ADDRESS OF TEMP
+      X2L_X:
+        MOVE.L (SP),-(SP)	; ANOTHER COPY OF TEMP ADDRESS
+	FTINTX			; TRUNCATE IT
+	PEA -4(A6)		; ADDRESS OF RESULT
+	FX2L
+	MOVE.L -4(A6),D0	; RESULT
+	UNLK A6
+	MOVE.L (SP)+,D7		; VALUE FOR OVERFLOW
+	  BEQ.S @3
+	CMP.L D7,D0		; CHECK FOR OVERFLOW
+	  BGT.S @2
+	NOT.L D7
+	CMP.L D7,D0
+	  BLT.S @1
+      @3:
+	RTS
+      @1: ; OVERFLOW OR UNDERFLOW
+	NOT.L D7
+      @2:
+	ADD #1,D7
+	MOVE.L D7,D0
+	MOVE #$100,-(SP)		; INVALID
+	PEA (SP)
+	FSETENV
+	ADDQ.L #2,SP
+	RTS
+    _F2C:	; SINGLE (FLOAT) TO CHAR
+      
+      ; A0 = ADDRESS OF FLOAT
+      ; D0 <- RESULT
+       
+      MOVE #FFSGL+FOZ2X,D7	; FI2X
+      BRA.S X2CM
+    _F2I:	; SINGLE (FLOAT) TO INT
+      
+      ; A0 = ADDRESS OF FLOAT
+      ; D0 <- RESULT
+       
+      MOVE #FFSGL+FOZ2X,D7	; FI2X
+      BRA.S X2IM
+    _F2L:	; SINGLE (FLOAT) TO LONG
+      
+      ; A0 = ADDRESS OF FLOAT
+      ; D0 <- RESULT
+       
+      MOVE #FFSGL+FOZ2X,D7	; FI2X
+      BRA.S X2LM
+    
+    _D2C:	; DOUBLE TO CHAR
+      
+      ; A0 = ADDRESS OF DOUBLE
+      ; D0 <- RESULT
+       
+      MOVE #FFDBL+FOZ2X,D7	; FI2X
+      BRA X2CM
+    
+    _D2I:	; DOUBLE TO INT
+      
+      ; A0 = ADDRESS OF DOUBLE
+      ; D0 <- RESULT
+       
+      MOVE #FFDBL+FOZ2X,D7	; FI2X
+      BRA X2IM
+    
+    _D2L:	; DOUBLE TO LONG
+      
+      ; A0 = ADDRESS OF DOUBLE
+      ; D0 <- RESULT
+       
+      MOVE #FFDBL+FOZ2X,D7	; FI2X
+      BRA X2LM
+    
+    _X2C:	; EXT TO CHAR
+      
+      ; A0 = ADDRESS OF EXT
+      ; D0 <- RESULT
+       
+      MOVE #FFEXT+FOZ2X,D7	; FI2X
+      BRA X2CM
+    _X2I:	; EXT TO INT
+      
+      ; A0 = ADDRESS OF EXT
+      ; D0 <- RESULT
+       
+      MOVE #FFEXT+FOZ2X,D7	; FI2X
+      BRA X2IM
+      
+    _X2L:	; EXT TO LONG
+      
+      ; A0 = ADDRESS OF EXT
+      ; D0 <- RESULT
+       
+      MOVE #FFEXT+FOZ2X,D7	; FI2X
+      BRA X2LM
+    
+  
+  ; UNSIGNED CONVERSIONS
+    
+    module '_FloatToUnSigned'
+    
+    FLOAT232:	DC.L	$4F800000	; 2^32 IN FLOAT
+    _CP2U:	; COMP TO UNSIGNED
+    
+      ; A0 = ADDRESS OF COMP
+      ; D0 <- RESULT
+      
+      MOVE #FFCOMP+FOZ2X,D7	; FC2X
+      
+      X2U_COMMON:
+	
+	LINK A6,#-14			; TEMP
+	
+	; CONVERT INPUT TO TEMP EXTENDED
+	  
+	  MOVE.L A0,-(SP)		; SOURCE
+	  PEA 4(SP)			; ADDRESS OF TEMP
+	  MOVE D7,-(SP)		; DISPATCH CODE
+	  JSRFP			; DO IT: TEMP _ RESULT
+	
+      X2U_X:
+	; NOW ROUND EXTENDED REPRESENTATION TO INTEGER
+	  
+	  PEA (SP)			; ADDRESS OF TEMP
+	  FTINTX
+	
+	; NOW GET TEMP MOD 2^32
+	  
+	  PEA FLOAT232
+	  PEA 4(SP)			; ADDRESS OF TEMP
+	  FREMS
+	
+	; AND CHECK FOR OVERFLOW
+	  CMP #$401E,(SP)
+	    BNE.S @1
+	  BSET #7,(SP)		; SET TO -2^31
+	
+      @1: ; FINALLY CONVERT TO INT
+	
+	  PEA (SP)			; ADDRESS OF TEMP
+	  PEA -4(A6)		; ADDRESS OF RESULT
+	  FX2L
+	  MOVE.L -4(A6),D0		; RESULT
+	  UNLK A6
+	  RTS
+      
+    _F2U:	; SINGLE (FLOAT) TO INT
+      
+      ; A0 = ADDRESS OF FLOAT
+      ; D0 <- RESULT
+       
+      MOVE #FFSGL+FOZ2X,D7	; FI2X
+      BRA.S X2U_COMMON
+    
+    _D2U:	; DOUBLE TO INT
+      
+      ; A0 = ADDRESS OF DOUBLE
+      ; D0 <- RESULT
+       
+      MOVE #FFDBL+FOZ2X,D7	; FI2X
+      BRA.S X2U_COMMON
+    
+    _X2U:	; EXT TO INT
+      
+      ; A0 = ADDRESS OF EXT
+      ; D0 <- RESULT
+       
+      LINK A6,#-4			; DUMMY
+      
+      ; MOVE COPY OF SOURCE ONTO STACK
+	
+	MOVE 8(A0),-(SP)
+	MOVE.L 4(A0),-(SP)
+	MOVE.L (A0),-(SP)
+      
+      BRA.S X2U_X
+    
+  
+
+; FLOAT -> BOOLEAN TYPE CONVERSIONS
+
+  ; IN ALL CASES:
+  ; A0 = SOURCE ADDRESS
+  ; FLAGS REFLECT STATUS OF OPERAND COMPARED TO 0
+  ; PRESERVES ALL REGISTERS EXCEPT D0/D7
+  
+  module '_FloatToBool'
+  XDEF _CP2B,_F2B,_D2B,_X2B
+  
+  ; BOOLEAN CONVERSIONS
+    
+    FLOAT_ZERO: DC.W 0,0,0,0,0
+    
+    _CP2B:	; COMP TO BOOLEAN
+    
+      ; A0 = ADDRESS OF COMP
+      
+      MOVE #FFCOMP+FOCMP,D7	; FCMPC
+      
+      X2B_COMMON:
+	MOVE.L A0,-(SP)	; SOURCE
+	PEA FLOAT_ZERO		; ADDRESS OF ZERO
+	MOVE D7,-(SP)		; DISPATCH CODE
+	JSRFP			; DO IT: TEMP _ RESULT
+	RTS
+      
+    _F2B:	; SINGLE (FLOAT) TO BOOLEAN
+      
+      ; A0 = ADDRESS OF FLOAT
+       
+      MOVE #FFSGL+FOCMP,D7	; FCMPS
+      BRA.S X2B_COMMON
+    
+    _D2B:	; DOUBLE TO BOOLEAN
+      
+      ; A0 = ADDRESS OF DOUBLE
+       
+      MOVE #FFDBL+FOCMP,D7	; FCMPD
+      BRA.S X2B_COMMON
+    
+    _X2B:	; EXT TO BOOLEAN
+      
+      ; A0 = ADDRESS OF EXT
+       
+      MOVE #FFEXT+FOCMP,D7	; FCMPX
+      BRA.S X2B_COMMON
+  
+
+; INTEGER -> FLOAT TYPE CONVERSIONS
+
+  ; IN ALL CASES:
+  ; D0 = INPUT OR OUTPUT INTEGER VALUE
+  ; A0 = SOURCE/DEST ADDRESS
+  ; PRESERVES ALL REGISTERS EXCEPT D0/D7
+  
+  XDEF _C2CP,_I2CP,_L2CP
+  XDEF _C2F,_I2F,_L2F
+  XDEF _C2D,_I2D,_L2D
+  XDEF _C2X,_I2X,_L2X
+  
+  XDEF _UC2CP,_UI2CP,_UL2CP
+  XDEF _UC2F,_UI2F,_UL2F
+  XDEF _UC2D,_UI2D,_UL2D
+  XDEF _UC2X,_UI2X,_UL2X
+  
+  module '_SignedToFloat'
+  ; SIGNED CONVERSIONS
+    
+    
+    ; Z -> COMP
+      
+      
+      ; Z -> COMP
+	
+	; D0 VALUE
+	; A0 = ADDRESS FOR RESULT
+	
+	_C2CP:
+	  EXT D0
+	_I2CP:
+	  EXT.L D0
+	_L2CP:
+	  
+	  MOVE #FFCOMP+FOX2Z,D7
+	
+      _2Z_COMMON:	; LONG TO ?
+	
+	; D0 VALUE
+	; D7 = CONVERSION OPERATION CODE
+	; A0 = ADDRESS FOR RESULT
+      
+	; CONVERT TO EXT
+	  LINK A6,#-14		; SPACE FOR TEMP AND VALUE
+	  MOVE.L D0,-4(A6)	; SOURCE = &VALUE
+	  PEA -4(A6)		; ADDRESS OF VALUE
+	  PEA 4(SP)		; ADDRESS OF TEMP
+	  FL2X
+	
+      __2Z_COMMON:
+	; TEMP = VALUE
+	; A0 = ADDRESS FOR RESULT
+	; D7 = CONVERSION OPERATION CODE
+	; NOW CONVERT TO FINAL TYPE
+	  
+	  PEA (SP)		; ADDRESS OF TEMP
+	  MOVE.L A0,-(SP)	; ADDRESS OF RESULT
+	  MOVE D7,-(SP)		; DISPATCH CODE
+	  JSRFP			; DO IT: TEMP _ RESULT
+	
+	UNLK A6
+	RTS
+      
+    ; Z -> SINGLE (FLOAT)
+    
+      _C2F:
+	EXT D0
+      _I2F:
+	EXT.L D0
+      _L2F:
+	
+	MOVE #FFSGL+FOX2Z,D7
+	BRA _2Z_COMMON
+    ; Z -> DOUBLE
+    
+      _C2D:
+	EXT D0
+      _I2D:
+	EXT.L D0
+      _L2D:
+	
+	MOVE #FFDBL+FOX2Z,D7
+	BRA _2Z_COMMON
+    
+    ; Z -> EXT
+    
+      _C2X:
+	EXT D0
+      _I2X:
+	EXT.L D0
+      _L2X:
+	
+	MOVE.L D0,-(SP)		; VALUE
+	PEA (SP)			; ADDRESS OF VALUE
+	MOVE.L A0,-(SP)		; ADDRESS OF RESULT
+	FL2X				; CONVERT IT
+	ADDQ.L #4,SP
+	RTS
+  
+  ; UNSIGNED CONVERSIONS
+    
+    module '_UnSignedToFloat'
+    ; Z -> COMP
+      
+      
+      ; Z -> COMP
+	
+	; D0 VALUE
+	; A0 = ADDRESS FOR RESULT
+	
+	_UC2CP:
+	  AND #$FF,D0
+	_UI2CP:
+	  AND.L #$FFFF,D0
+	_UL2CP:
+	  
+	  CLR.L (A0)
+	  MOVE.L D0,4(A0)
+	  RTS
+	
+      
+    ; Z -> SINGLE (FLOAT)
+    
+      _UC2F:
+	AND #$FF,D0
+      _UI2F:
+	AND.L #$FFFF,D0
+      _UL2F:
+	
+	MOVE #FFSGL+FOX2Z,D7
+	
+	_U2Z_COMMON:	; UNSIGNED D0 TO ?
+	  
+	  ; D0 VALUE
+	  ; D7 = CONVERSION OPERATION CODE
+	  ; A0 = ADDRESS FOR RESULT
+	  
+	  LINK A6,#-18
+	  CLR.L -8(A6)			; HIGH ORDER 32 BITS OF COMP
+	  MOVE.L D0,-4(A6)		; LOW ORDER 32 BITS OF COMP
+	  PEA -8(A6)			; ADDRESS OF COMP
+	  PEA 4(SP)			; ADDRESS OF TEMP
+	  FC2X				; CONVERT COMP TO EXTENDED
+	; TEMP = VALUE
+	; A0 = ADDRESS FOR RESULT
+	; D7 = CONVERSION OPERATION CODE
+	; NOW CONVERT TO FINAL TYPE
+	  
+	  PEA (SP)		; ADDRESS OF TEMP
+	  MOVE.L A0,-(SP)	; ADDRESS OF RESULT
+	  MOVE D7,-(SP)		; DISPATCH CODE
+	  JSRFP			; DO IT: TEMP _ RESULT
+	
+	UNLK A6
+	RTS
+    
+    ; Z -> DOUBLE
+    
+      _UC2D:
+	AND #$FF,D0
+      _UI2D:
+	AND.L #$FFFF,D0
+      _UL2D:
+	
+	MOVE #FFDBL+FOX2Z,D7
+	BRA _U2Z_COMMON
+    
+    ; Z -> EXT
+    
+      _UC2X:
+	AND #$FF,D0
+      _UI2X:
+	AND.L #$FFFF,D0
+      _UL2X:
+	
+	LINK A6,#-8
+	CLR.L -8(A6)			; HIGH ORDER 32 BITS OF COMP
+	MOVE.L D0,-4(A6)		; LOW ORDER 32 BITS OF COMP
+	PEA -8(A6)			; ADDRESS OF COMP
+	MOVE.L A0,-(SP)		; RESULT
+	FC2X				; CONVERT COMP TO EXTENDED
+	UNLK A6
+	RTS
+  
+  
+
+; FLOAT -> FLOAT TYPE CONVERSIONS
+
+  ; IN ALL CASES:
+  ; A0 = SOURCE ADDRESS
+  ; A1 = DEST ADDRESS
+  ; PRESERVES ALL REGISTERS EXCEPT D0/D7
+  ; INCLUDES NEGX
+  
+  XDEF _CP2F,_CP2D,_CP2X
+  XDEF _F2CP,_F2D,_F2X
+  XDEF _D2CP,_D2F,_D2X
+  XDEF _X2CP,_X2D,_X2F
+  
+  
+    ; COMP -> Z
+    Module '_FloatToFloat'
+      
+      ; D0 VALUE
+      ; A0 = ADDRESS FOR RESULT
+      
+      _CP2F:
+	MOVE.L #(FFCOMP+FOZ2X)+((FFSGL+FOX2Z) << 16),D7
+      
+      _FC_COMMON:	; LONG TO ?
+	
+	; D7 = CONVERSION OPERATION CODES
+	; A0 = ADDRESS FOR SOURCE
+	; A1 = ADDRESS FOR DEST
+	
+	; CONVERT TO EXT
+	  LINK A6,#-10		; SPACE FOR TEMP
+	  MOVE.L A0,-(SP)	; ADDRESS OF SOURCE
+	  PEA 4(SP)		; ADDRESS OF TEMP
+	  MOVE D7,-(SP)	; DISPATCH CODE
+	  JSRFP		; DO IT: TEMP _ RESULT
+	
+	; A1 = ADDRESS FOR RESULT
+	; D7.HI = CONVERSION OPERATION CODE
+	; NOW CONVERT TO FINAL TYPE
+	  
+	  PEA (SP)		; ADDRESS OF TEMP
+	  MOVE.L A1,-(SP)	; ADDRESS OF RESULT
+	  SWAP D7
+	  MOVE D7,-(SP)	; DISPATCH CODE
+	  JSRFP		; DO IT: TEMP _ RESULT
+	
+	UNLK A6
+	RTS
+      
+      _CP2D:
+	MOVE.L #(FFCOMP+FOZ2X)+((FFDBL+FOX2Z) << 16),D7
+	BRA _FC_COMMON
+      
+      _CP2X:
+	MOVE.L #FFCOMP+FOZ2X,D7
+      
+      _FX_COMMON:
+	; D7 = DISPATCH CODE
+	MOVE.L A0,-(SP)	; SOURCE
+	MOVE.L A1,-(SP)	; ADDRESS OF RESULT
+	MOVE D7,-(SP)	; DISPATCH CODE
+	JSRFP		; DO IT: TEMP _ RESULT
+	RTS
+      
+    ; SGL -> Z
+      
+      ; D0 VALUE
+      ; A0 = ADDRESS FOR RESULT
+      
+      _F2CP:
+	MOVE.L #(FFSGL+FOZ2X)+((FFCOMP+FOX2Z) << 16),D7
+	BRA _FC_COMMON
+      
+      _F2D:
+	MOVE.L #(FFSGL+FOZ2X)+((FFDBL+FOX2Z) << 16),D7
+	BRA _FC_COMMON
+      
+      _F2X:
+	MOVE.L #FFSGL+FOZ2X,D7
+	BRA _FX_COMMON
+      
+    ; DBL -> Z
+      
+      ; D0 VALUE
+      ; A0 = ADDRESS FOR RESULT
+      
+      _D2CP:
+	MOVE.L #(FFDBL+FOZ2X)+((FFCOMP+FOX2Z) << 16),D7
+	BRA _FC_COMMON
+      
+      _D2F:
+	MOVE.L #(FFDBL+FOZ2X)+((FFSGL+FOX2Z) << 16),D7
+	BRA _FC_COMMON
+      
+      _D2X:
+	MOVE.L #FFDBL+FOZ2X,D7
+	BRA _FX_COMMON
+      
+    ; EXT -> Z
+      
+      ; D0 VALUE
+      ; A0 = ADDRESS FOR RESULT
+      
+      _X2CP:
+	MOVE #FFCOMP+FOX2Z,D7
+	BRA _FX_COMMON
+      
+      _X2F:
+	MOVE #FFSGL+FOX2Z,D7
+	BRA _FX_COMMON
+	
+      _X2D:
+	MOVE #FFDBL+FOX2Z,D7
+	BRA _FX_COMMON
+      
+  
+  
+  
+
+; FLOAT -> -EXT
+    Module '_FloatToNeg'
+
+  ; IN ALL CASES:
+  ; A0 = SOURCE ADDRESS
+  ; A1 = DEST ADDRESS
+  
+  XDEF _NEGCP,_NEGD,_NEGF,_NEGX
+  
+    ; COMP -> -EXT
+      
+      ; A0 = ADDRESS FOR RESULT
+      
+      _NEGCP:
+        
+	MOVE #(FFCOMP+FOZ2X),D7
+      
+      _NEG_COMMON:	; NEGATE
+	
+	; D7 = CONVERSION OPERATION CODE
+	; A0 = ADDRESS FOR SOURCE
+	; A1 = ADDRESS FOR DEST
+	
+	; CONVERT SOURCE TO DEST
+		
+	MOVE.L A0,-(SP)	; ADDRESS OF SOURCE
+	MOVE.L A1,-(SP)	; ADDRESS OF DEST
+	MOVE D7,-(SP)	; DISPATCH CODE
+	JSRFP		; DO IT: TEMP _ RESULT
+	BCHG #7,(A1)	; NEGATE SIGN
+	RTS
+      
+      _NEGD:
+	MOVE #(FFDBL+FOZ2X),D7
+	BRA _NEG_COMMON
+      
+      _NEGF:
+	MOVE #(FFSGL+FOZ2X),D7
+	BRA _NEG_COMMON
+      
+      _NEGX:
+	MOVE #(FFEXT+FOZ2X),D7
+	BRA _NEG_COMMON
+      
+  
+  
+  

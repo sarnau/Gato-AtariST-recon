@@ -1,0 +1,24 @@
+/Library Standard Library
+/Create
+Stdlib
+QStartLib
+commonLib
+FloatLib
+FloatConv
+str2dec
+dec2str
+SaneLib
+MathLib
+MacCSioLib
+MacCTTY
+MacCmem
+MacCstrings
+MacCstringutil
+MacCutil
+MacCio
+MacCiosupp
+MacCioprim
+MacCFileio
+stdfile
+$
+

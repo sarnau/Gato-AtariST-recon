@@ -1,0 +1,271 @@
+{
+  "function_index": [
+    {
+      "address": "00010000",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "sub_settings_dialog",
+      "tags": [],
+      "xref_count": 0
+    },
+    {
+      "address": "000101e0",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "ship_settings_dialog",
+      "tags": [],
+      "xref_count": 0
+    },
+    {
+      "address": "00010602",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "update_ship_settings_controls",
+      "tags": [],
+      "xref_count": 2
+    }
+  ],
+  "functions": [
+    {
+      "address": "00010000",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nbool sub_settings_dialog(void)\n\n{\n  int *piVar1;\n  int aiStack_38 [4];\n  undefined2 uStack_28;\n  undefined4 uStack_26;\n  int iStack_22;\n  byte abStack_1e [12];\n  short sStack_12;\n  undefined4 uStack_10;\n  \n  for (iStack_22 = 0; iStack_22 < 0xb; iStack_22 = iStack_22 + 1) {\n                    // A5 global: sub_settings_acceleration\n    abStack_1e[iStack_22] = a5_globals_model.chart_quadrant_available[iStack_22 + 0x15];\n  }\n  uStack_26 = 0;\n  uStack_28 = 0x13f6;\n  piVar1 = aiStack_38 + 3;\n  aiStack_38[3] = 0;\n  __m68k_trap(0xa97c);\n  uStack_10 = 0xffffffff;\n  for (iStack_22 = 0; iStack_22 < 0xb; iStack_22 = iStack_22 + 1) {\n    (*pcRam0100198a)();\n  }\n  do {\n    *(undefined4 *)((int)piVar1 + -4) = 0;\n    *(short **)((int)piVar1 + -8) = &sStack_12;\n    __m68k_trap(0xa991);\n    if (sStack_12 / 3 == 0) {\n      if (sStack_12 % 3 == 1) {\n        for (iStack_22 = 0; iStack_22 < 0xb; iStack_22 = iStack_22 + 1) {\n          a5_globals_model.chart_quadrant_available[iStack_22 + 0x15] = abStack_1e[iStack_22];\n        }\n        *(undefined4 *)((int)piVar1 + -0xc) = uStack_10;\n        __m68k_trap(0xa983);\n        return true;\n      }\n      if (sStack_12 % 3 == 2) {\n        *(undefined4 *)((int)piVar1 + -0xc) = uStack_10;\n        __m68k_trap(0xa983);\n        return false;\n      }\n    }\n    else {\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10154;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10172;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10190;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x101a4;\n      (*pcRam0100198a)();\n      abStack_1e[(short)(sStack_12 / 3 + -1)] = (char)((int)sStack_12 % 3) + 1;\n    }\n    piVar1 = (int *)((int)piVar1 + -8);\n  } while( true );\n}\n\n",
+      "entry_point": "00010000",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "sub_settings_dialog",
+      "revision": {
+        "decompiled": true,
+        "epoch": "97562798",
+        "modification_number": 3,
+        "saved_time": 1794270845076,
+        "token": "1794270845076:97562798:3",
+        "unsaved_changes": false
+      },
+      "signature": "bool sub_settings_dialog(void)",
+      "size": 76,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000101e0",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nbool ship_settings_dialog(GameState *game)\n\n{\n  int extraout_D1;\n  char *extraout_A0;\n  int extraout_A1;\n  int *piVar1;\n  int aiStack_5a [4];\n  undefined2 uStack_4a;\n  undefined2 uStack_48;\n  undefined2 uStack_46;\n  undefined2 uStack_44;\n  undefined4 uStack_42;\n  undefined4 uStack_3e;\n  undefined4 uStack_3a;\n  undefined2 uStack_36;\n  undefined4 uStack_34;\n  int iStack_30;\n  int iStack_2c;\n  ShipSettings SStack_28;\n  short sStack_16;\n  void *pvStack_14;\n  GameState *pGStack_10;\n  \n  iStack_30 = 0;\n                    // A5 global: ship_settings\n  __m68k_trap(0xa02e);\n  uStack_34 = 0;\n  uStack_36 = 0x145a;\n  uStack_3a = 0;\n  __m68k_trap(0xa97c);\n  pvStack_14 = (void *)0xffffffff;\n  uStack_3e = 0xffffffff;\n  __m68k_trap(0xa873);\n  uStack_42 = 0x1000128;\n  __m68k_trap(0xa89d);\n  uStack_44 = 10;\n  uStack_46 = 0x56;\n  __m68k_trap(0xa893);\n  uStack_48 = 0x1a4;\n  uStack_4a = 0x56;\n  __m68k_trap(0xa891);\n  aiStack_5a[3] = 0x1000120;\n  __m68k_trap(0xa89d);\n  pGStack_10 = game;\n  (*pcRam0100198a)();\n  (*pcRam0100198a)();\n  update_ship_settings_controls(pvStack_14,3,&SStack_28);\n  piVar1 = aiStack_5a + 3;\n  while( true ) {\n    *(undefined4 *)((int)piVar1 + -4) = 0;\n    *(short **)((int)piVar1 + -8) = &sStack_16;\n    __m68k_trap(0xa991);\n    if (sStack_16 == 1) {\n      __m68k_trap(0xa02e);\n      for (iStack_2c = 1; iStack_2c <= (short)(char)(pGStack_10->sub).mission.ship_count;\n          iStack_2c = iStack_2c + 1) {\n        *(undefined4 *)((int)piVar1 + -0xc) = 0x102e2;\n        (*pcRam010016e2)();\n        *(undefined4 *)((int)piVar1 + -0xc) = 0x1030a;\n        (*pcRam010016e2)();\n        *(int *)(extraout_D1 + extraout_A1 + 0x6b6) = (int)(short)*extraout_A0;\n      }\n      *(void **)((int)piVar1 + -0xc) = pvStack_14;\n      __m68k_trap(0xa983);\n      return true;\n    }\n    if (sStack_16 == 2) break;\n    if ((((sStack_16 == 3) || (sStack_16 == 4)) || (sStack_16 == 5)) ||\n       ((sStack_16 == 6 || (sStack_16 == 7)))) {\n      iStack_30 = (int)(short)(sStack_16 + -3);\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10358;\n      update_ship_settings_controls(pvStack_14,sStack_16,&SStack_28);\n    }\n    else if (((sStack_16 == 8) || (sStack_16 == 9)) || (sStack_16 == 10)) {\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x1036c;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x1037c;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x1038c;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x103a0;\n      (*pcRam0100198a)();\n      SStack_28.cruise_speed = ((char)sStack_16 + -7) * '\\b';\n    }\n    else if (((sStack_16 == 0xb) || (sStack_16 == 0xc)) || (sStack_16 == 0xd)) {\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x103c0;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x103d0;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x103e0;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x103f4;\n      (*pcRam0100198a)();\n      SStack_28.turn_rate = (char)sStack_16 + -10;\n    }\n    else if (((sStack_16 == 0xe) || (sStack_16 == 0xf)) ||\n            (((sStack_16 == 0x10 || ((sStack_16 == 0x11 || (sStack_16 == 0x12)))) ||\n             (sStack_16 == 0x13)))) {\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10414;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10424;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10434;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10444;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10454;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10464;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10478;\n      (*pcRam0100198a)();\n      SStack_28.battle_speed[iStack_30] = ((char)sStack_16 + -0xb) * '\\x05';\n    }\n    else if (sStack_16 == 0x14) {\n      if (SStack_28.aggressive[iStack_30] == 0) {\n        SStack_28.aggressive[iStack_30] = 0xff;\n        *(undefined1 **)((int)piVar1 + -0xc) = &LAB_000104de;\n        (*pcRam0100198a)();\n      }\n      else {\n        SStack_28.aggressive[iStack_30] = 0;\n        *(undefined4 *)((int)piVar1 + -0xc) = 0x104ba;\n        (*pcRam0100198a)();\n      }\n    }\n    else if (((sStack_16 == 0x15) || (sStack_16 == 0x16)) || (sStack_16 == 0x17)) {\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x104f2;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10502;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10512;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x10526;\n      (*pcRam0100198a)();\n      SStack_28.hull_hardness[iStack_30] = (char)sStack_16 - 0x14;\n    }\n    piVar1 = (int *)((int)piVar1 + -8);\n  }\n  *(void **)((int)piVar1 + -0xc) = pvStack_14;\n  __m68k_trap(0xa983);\n  return false;\n}\n\n",
+      "entry_point": "000101e0",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "ship_settings_dialog",
+      "revision": {
+        "decompiled": true,
+        "epoch": "97562798",
+        "modification_number": 3,
+        "saved_time": 1794270845076,
+        "token": "1794270845076:97562798:3",
+        "unsaved_changes": false
+      },
+      "signature": "bool ship_settings_dialog(GameState * game)",
+      "size": 28,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010602",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid update_ship_settings_controls(void *dialog,short selected_ship,ShipSettings *settings)\n\n{\n  short sVar1;\n  \n  for (sVar1 = 3; sVar1 < 8; sVar1 = sVar1 + 1) {\n    (*pcRam0100198a)();\n  }\n  for (sVar1 = 0xe; sVar1 < 0x18; sVar1 = sVar1 + 1) {\n    (*pcRam0100198a)();\n  }\n  (*pcRam0100198a)(sVar1,dialog);\n  (*pcRam0100198a)();\n  if (settings->aggressive[(short)(selected_ship + -3)] == 0) {\n    (*pcRam0100198a)();\n  }\n  else {\n    (*pcRam0100198a)();\n  }\n  (*pcRam0100198a)();\n  return;\n}\n\n",
+      "entry_point": "00010602",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "update_ship_settings_controls",
+      "revision": {
+        "decompiled": true,
+        "epoch": "97562798",
+        "modification_number": 3,
+        "saved_time": 1794270845076,
+        "token": "1794270845076:97562798:3",
+        "unsaved_changes": false
+      },
+      "signature": "void update_ship_settings_controls(void * dialog, short selected_ship, ShipSettings * settings)",
+      "size": 296,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    }
+  ],
+  "language": {
+    "address_spaces": [
+      {
+        "id": 48,
+        "max_offset": "7fffffffffffffff",
+        "min_offset": "8000000000000000",
+        "name": "const",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 0
+      },
+      {
+        "id": 291,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "unique",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 3
+      },
+      {
+        "id": 417,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "ram",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 1
+      },
+      {
+        "id": 548,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "register",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 4
+      },
+      {
+        "id": 183,
+        "max_offset": "ffffffffffffffff",
+        "min_offset": "0",
+        "name": "OTHER",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 7
+      },
+      {
+        "id": 42,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "EXTERNAL",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 10
+      },
+      {
+        "id": 37,
+        "max_offset": "7fffffff",
+        "min_offset": "ffffffff80000000",
+        "name": "stack",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 5
+      },
+      {
+        "id": 126,
+        "max_offset": "fffffffffffffff",
+        "min_offset": "0",
+        "name": "HASH",
+        "pointer_size": 8,
+        "size": 60,
+        "type": 14
+      }
+    ],
+    "available_variants": [
+      {
+        "decoder": "68040.sla",
+        "description": "Motorola 32-bit 68040",
+        "language_id": "68000:BE:32:default",
+        "loaded": false,
+        "variant": "default"
+      },
+      {
+        "decoder": "coldfire.sla",
+        "description": "Motorola 32-bit Coldfire",
+        "language_id": "68000:BE:32:Coldfire",
+        "loaded": false,
+        "variant": "Coldfire"
+      },
+      {
+        "decoder": "CPU32.sla",
+        "description": "Motorola 32-bit CPU32 (MC68340)",
+        "language_id": "68000:BE:32:CPU32",
+        "loaded": false,
+        "variant": "CPU32"
+      },
+      {
+        "decoder": "mac68000.sla",
+        "description": "Motorola 68000 with classic Macintosh A-line traps",
+        "language_id": "68000:BE:32:Macintosh",
+        "loaded": true,
+        "variant": "Macintosh"
+      },
+      {
+        "decoder": "68020.sla",
+        "description": "Motorola 32-bit 68020",
+        "language_id": "68000:BE:32:MC68020",
+        "loaded": false,
+        "variant": "MC68020"
+      },
+      {
+        "decoder": "68030.sla",
+        "description": "Motorola 32-bit 68030",
+        "language_id": "68000:BE:32:MC68030",
+        "loaded": false,
+        "variant": "MC68030"
+      }
+    ],
+    "default_data_space": "ram",
+    "default_space": "ram",
+    "endian": "big",
+    "language_id": "68000:BE:32:Macintosh",
+    "processor": "68000",
+    "program": "CODE5.bin",
+    "program_counter": "PC",
+    "size": 32,
+    "variant": "Macintosh",
+    "variant_ambiguous": true,
+    "variant_enumeration_failed": false
+  },
+  "metadata": {
+    "address_size_bits": 32,
+    "architecture": "68000",
+    "base_address": "00010000",
+    "compiler": "align2_int32",
+    "endian": "big",
+    "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE5.bin",
+    "function_count": 3,
+    "language": "68000:BE:32:Macintosh",
+    "memory_blocks": 2,
+    "program_name": "CODE5.bin",
+    "symbol_count": 8,
+    "total_memory_size": 16784682
+  }
+}

@@ -1,0 +1,17 @@
+/Library Standard Toolkit
+/Create
+QStartLib
+commonLib
+MacCSioLib
+MacCTTY
+MacCmem
+MacCstrings
+MacCstringutil
+MacCutil
+MacCio
+MacCiosupp
+MacCioprim
+MacCFileio
+stdfile
+$
+

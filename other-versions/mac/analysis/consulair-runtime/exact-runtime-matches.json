@@ -1,0 +1,370 @@
+[
+  {
+    "program": "CODE1",
+    "address": "0001002e",
+    "name": "__GetGlobals",
+    "size": 228,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 354
+  },
+  {
+    "program": "CODE1",
+    "address": "00010112",
+    "name": "CatchSignal",
+    "size": 16,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 582
+  },
+  {
+    "program": "CODE1",
+    "address": "00010122",
+    "name": "Signal",
+    "size": 22,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 598
+  },
+  {
+    "program": "CODE1",
+    "address": "00010138",
+    "name": "LMULS",
+    "size": 38,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 620
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Consulair Utilities/SuperMake.rsrc",
+    "source_offset": 22808
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Consulair Utilities/diff.rsrc",
+    "source_offset": 328
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Consulair Utilities/grep.rsrc",
+    "source_offset": 328
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Consulair Utilities/mpa.rsrc",
+    "source_offset": 9004
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 658
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/C.bin",
+    "source_offset": 14966
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/C.rsrc",
+    "source_offset": 3062
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/Edit.bin",
+    "source_offset": 2822
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/Exec.bin",
+    "source_offset": 1700
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/Link.bin",
+    "source_offset": 2152
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/Path Manager.bin",
+    "source_offset": 6294
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C/RMaker.bin",
+    "source_offset": 18000
+  },
+  {
+    "program": "CODE1",
+    "address": "0001015e",
+    "name": "LMULU",
+    "size": 26,
+    "source": "consulair/files/Mac C Auxiliary/RMaker.rsrc",
+    "source_offset": 17872
+  },
+  {
+    "program": "CODE1",
+    "address": "00010178",
+    "name": "LDIVS",
+    "size": 40,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 684
+  },
+  {
+    "program": "CODE1",
+    "address": "000101a0",
+    "name": "LDIVU",
+    "size": 78,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 724
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Consulair Utilities/SuperMake.rsrc",
+    "source_offset": 22946
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 802
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/C.bin",
+    "source_offset": 23862
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/C.rsrc",
+    "source_offset": 11958
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/Edit.bin",
+    "source_offset": 2960
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/Exec.bin",
+    "source_offset": 1838
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/Link.bin",
+    "source_offset": 2290
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/Path Manager.bin",
+    "source_offset": 6432
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C/RMaker.bin",
+    "source_offset": 18138
+  },
+  {
+    "program": "CODE1",
+    "address": "000101ee",
+    "name": "CtoPStr",
+    "size": 28,
+    "source": "consulair/files/Mac C Auxiliary/RMaker.rsrc",
+    "source_offset": 18010
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Consulair Utilities/SuperMake.rsrc",
+    "source_offset": 22974
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 830
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/C.bin",
+    "source_offset": 23890
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/C.rsrc",
+    "source_offset": 11986
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/Edit.bin",
+    "source_offset": 2988
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/Exec.bin",
+    "source_offset": 1866
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/Link.bin",
+    "source_offset": 2318
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/Path Manager.bin",
+    "source_offset": 6460
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C/RMaker.bin",
+    "source_offset": 18166
+  },
+  {
+    "program": "CODE1",
+    "address": "0001020a",
+    "name": "PtoCStr",
+    "size": 24,
+    "source": "consulair/files/Mac C Auxiliary/RMaker.rsrc",
+    "source_offset": 18038
+  },
+  {
+    "program": "CODE1",
+    "address": "00010222",
+    "name": "pbCall",
+    "size": 20,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 854
+  },
+  {
+    "program": "CODE1",
+    "address": "00015f48",
+    "name": "_SWAP",
+    "size": 12,
+    "source": "consulair/files/Consulair Utilities/SuperMake.rsrc",
+    "source_offset": 17658
+  },
+  {
+    "program": "CODE1",
+    "address": "00015f48",
+    "name": "_SWAP",
+    "size": 12,
+    "source": "consulair/files/Examples I/DeskMaker.rsrc",
+    "source_offset": 1550
+  },
+  {
+    "program": "CODE1",
+    "address": "00015f48",
+    "name": "_SWAP",
+    "size": 12,
+    "source": "consulair/files/Mac C/Exec.bin",
+    "source_offset": 1144
+  },
+  {
+    "program": "CODE1",
+    "address": "00015f48",
+    "name": "_SWAP",
+    "size": 12,
+    "source": "consulair/files/Mac C/Path Manager.bin",
+    "source_offset": 1144
+  },
+  {
+    "program": "CODE1",
+    "address": "00015f48",
+    "name": "_SWAP",
+    "size": 12,
+    "source": "consulair/files/Mac C/RMaker.bin",
+    "source_offset": 17444
+  },
+  {
+    "program": "CODE1",
+    "address": "00015f48",
+    "name": "_SWAP",
+    "size": 12,
+    "source": "consulair/files/Mac C Auxiliary/RMaker.rsrc",
+    "source_offset": 17316
+  }
+]

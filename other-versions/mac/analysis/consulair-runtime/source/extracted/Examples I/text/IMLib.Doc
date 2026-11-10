@@ -1,0 +1,345 @@
+The IMLib Utility Routines, Andrew Shebanow - HyperSoft
+
+IMLib is a collection of routines intended for use with
+Consulair's Mac C compiler (version 4.0 or greater). IMLib
+emulates a large number of the [Pascal Only] routines described
+in "Inside Macintosh" and/or the "Apple  Macintosh Software
+Supplement".  IMLib is provided as part of the Consulair Mac
+C 5.0 system with permission of the authors.  All of the code
+has been copyrighted by its author(s). You may use this code in
+your program without royalty, license fee, or copyright
+message. The library code may be placed on bulletin boards,
+distributed by non-profit users groups, or distributed in any
+other way, as long as the distributor does not profit from the
+distribution. If you sell source for your program, you may not
+include the source for IMLib.  Most of the code was written by
+myself, but Russ Wetton, Dave Burnard, and Gijs Mos also
+contributed some code.
+
+There is some printer linkage code which interfaces Apple's
+PrintCalls.REL to Mac C. Do NOT try to recompile/relink the
+library if you do not have the PrintCalls.REL file (it can be found
+in the PrintSample Folder, NOTE that this file superceeds the old 
+PrLink.REL from Apple).  All of the printing interfaces were modified 
+to use the pascal function directive added to Mac C, Version 5.0.  
+These can be found in "Print.h".  
+
+Similarly, the AppleTalk interface code requires the presence 
+of the 'atpl' resource distributed with the software supplement. 
+The AppleTalk code is only partially tested, see the source for
+additional details.  Additional AppleTalk interface code is
+available on the Consulair Examples II disk.
+
+Disclaimer: some of these routines are untested. Many are used
+in several widely available programs, and the rest should work
+correctly as well. However, there is no guarantee that any
+particular routine, or the library as a whole, will work the way
+you think it does. The authors as a group and as individuals
+deny any liability for damages incurred through the use of these
+routines.
+
+The library is supplied as source files and as one big library file
+for use with the Consulair Linker. The big file is called
+IMLIB.REL, and you will want to use this file when you
+need to access library code. Be aware that MacC's toolkit/unix
+library has name conflicts with the routines in FileMgr.Asm. The
+names of the routines here did not change, since they are
+defined in Inside Mac. Many of these routines are also available as
+Consulair "PB" calls, as defined by "PBdefs.h".  For example "Open"
+can be used as "PBOpen".  What you can do is to make a smaller version
+of "Standard Library.REL", which contains only the necessary
+modules from the Standard Library. Here is the link file to
+create the library (requires Consulair Linker). You must have
+the REL files created from your Mac C Toolkit disk on your disk first.
+
+/Library MacCLib.REL
+/Create
+QStartLib
+CommonLib
+FloatLib
+SaneLib
+MathLib
+FloatConv
+Stdfile
+/End
+
+Note that you must place a '/Start QuickStart' directive in your
+link file to use this library.
+
+Attached to this document is a complete list of the routines
+documented in Inside Macintosh as [Pascal Only], with information
+on which routines are supported and which routines are not.
+
+To get the latest version of IMLib, send $5.00 (check or money
+order) and a Mac disk to:
+
+	HyperSoft
+	2124 Kittredge Street #174
+	Berkeley CA 94704
+
+This is the list of routines defined by Apple in their
+documentation. The routines that are currently implemented by
+IMLib are listed first.
+
+Routine Name	IM Section		In Lib?	Author	Comments
+--------------	------------------	-------	------	--------
+ATPAddRsp	AppleTalk Manager	Y	GM
+ATPCloseSocket	AppleTalk Manager	Y	GM
+ATPGetRequest	AppleTalk Manager	Y	GM
+ATPLoad		AppleTalk Manager	Y	GM
+ATPOpenSocket	AppleTalk Manager	Y	GM
+ATPReqCancel	AppleTalk Manager	Y	GM
+ATPRequest	AppleTalk Manager	Y	GM
+ATPResponse	AppleTalk Manager	Y	GM
+ATPRspCancel	AppleTalk Manager	Y	GM
+ATPSndRequest	AppleTalk Manager	Y	GM
+ATPSndRsp	AppleTalk Manager	Y	GM
+ATPUnload	AppleTalk Manager	Y	GM
+DDPCloseSocket	AppleTalk Manager	Y	GM
+DDPOpenSocket	AppleTalk Manager	Y	GM
+DDPRdCancel	AppleTalk Manager	Y	GM
+DDPRead		AppleTalk Manager	Y	GM
+DDPWrite	AppleTalk Manager	Y	GM
+GetNodeAddress	AppleTalk Manager	Y	GM
+IsATPOpen	AppleTalk Manager	Y	GM
+IsMPPOpen	AppleTalk Manager	Y	GM
+LAPCloseProtocol AppleTalk Manager	Y	GM
+LAPOpenProtocol	AppleTalk Manager	Y	GM
+LAPRdCancel	AppleTalk Manager	Y	GM
+LAPRead		AppleTalk Manager	Y	GM
+LAPWrite	AppleTalk Manager	Y	GM
+MPPClose	AppleTalk Manager	Y	GM
+MPPOpen		AppleTalk Manager	Y	GM
+NBPConfirm	AppleTalk Manager	Y	GM
+NBPExtract	AppleTalk Manager	Y	GM
+NBPLoad		AppleTalk Manager	Y	GM
+NBPLookup	AppleTalk Manager	Y	GM
+NBPRegister	AppleTalk Manager	Y	GM
+NBPRemove	AppleTalk Manager	Y	GM
+NBPUnload	AppleTalk Manager	Y	GM
+DlgCopy 	Dialog Manager		Y	DJB
+DlgCut 		Dialog Manager		Y	DJB
+DlgDelete	Dialog Manager		Y	DJB
+DlgKey		Dialog Manager		Y	DJB
+DlgPaste 	Dialog Manager		Y	DJB
+GetAlertStage 	Dialog Manager		Y 	AGS
+ResetAlertStage Dialog Manager		Y 	AGS
+SetDAFont	Dialog Manager		Y 	AGS
+GetEVQHdr 	Event Manager/OS	Y	AGS
+SetEventMask	Event Manager/OS	Y	AGS
+GetCaretTime 	Event Manager/Tool	Y	AGS
+GetDblTime	Event Manager/Tool	Y	AGS
+Allocate 	File/Device Manager	Y	RW
+CloseDriver 	File/Device Manager	Y	AGS
+Control		File/Device Manager	Y	AGS
+Create 		File/Device Manager	Y	RW
+Eject 		File/Device Manager	Y	RW
+FlushVol 	File/Device Manager	Y	RW
+FSClose 	File/Device Manager	Y	RW
+FSDelete 	File/Device Manager	Y	RW
+FSOpen 		File/Device Manager	Y	RW
+FSRead 		File/Device Manager	Y	RW
+FSWrite 	File/Device Manager	Y	RW
+GetDCtlEntry	File/Device Manager	Y	AGS	
+GetDrvQHdr 	File/Device Manager	Y	AGS
+GetEOF 		File/Device Manager	Y	RW
+GetFInfo 	File/Device Manager	Y	RW
+GetFPos 	File/Device Manager	Y	RW
+GetFSQHdr	File/Device Manager	Y	AGS
+GetVCBQHdr 	File/Device Manager	Y	AGS
+GetVInfo	File/Device Manager	Y	RW
+GetVol 		File/Device Manager	Y	RW
+GetVRefNum	File/Device Manager	Y	AGS
+KillIO		File/Device Manager	Y	AGS
+OpenDriver	File/Device Manager	Y	AGS
+OpenRF		File/Device Manager	Y	RW
+Rename 		File/Device Manager	Y	RW
+RstFLock 	File/Device Manager	Y	RW
+SetEOF 		File/Device Manager	Y	RW
+SetFInfo 	File/Device Manager	Y	RW
+SetFLock 	File/Device Manager	Y	RW
+SetFPos 	File/Device Manager	Y	RW
+SetVol 		File/Device Manager	Y	RW
+Status		File/Device Manager	Y	AGS
+UnmountVol 	File/Device Manager	Y	RW
+ApplicZone 	Memory Manager		Y	AGS
+GZCritical 	Memory Manager		Y	AGS
+GZSaveHnd 	Memory Manager		Y	AGS
+MemError	Memory Manager		Y	AGS
+SystemZone	Memory Manager		Y	AGS
+TopMem 		Memory Manager		Y	AGS
+Environs	OS Utilities		Y	AGS
+GetDateTime	OS Utilities		Y	AGS
+GetSysPPtr	OS Utilities		Y	AGS
+GetTime		OS Utilities		Y	AGS
+Restart		OS Utilities		Y	AGS
+RestoreA5	OS Utilities		Y	AGS
+SetTime		OS Utilities		Y	AGS
+SetUpA5		OS Utilities		Y	AGS
+DIBadMount 	Package Manager		Y	AGS
+DIFormat 	Package Manager		Y	AGS
+DILoad 		Package Manager		Y	AGS
+DIUnload 	Package Manager		Y	AGS
+DIVerify	Package Manager		Y	AGS
+DIZero 		Package Manager		Y	AGS
+IUCompString 	Package Manager		Y	AGS
+IUDatePString 	Package Manager		Y	AGS
+IUDateString	Package Manager		Y	AGS
+IUEqualString 	Package Manager		Y	AGS
+IUGetIntl 	Package Manager		Y	AGS
+IUMagIDString 	Package Manager		Y	AGS
+IUMagString 	Package Manager		Y	AGS
+IUMetric 	Package Manager		Y	AGS
+IUSetIntl 	Package Manager		Y	AGS
+IUTimePString 	Package Manager		Y	AGS
+IUTimeString 	Package Manager		Y	AGS
+NumToString 	Package Manager		Y	AGS
+SFGetFile 	Package Manager		N		Included in Mac C
+SFPGetFile 	Package Manager		N		Version 5.0 
+SFPPutFile 	Package Manager		N		Standard Library
+SFPutFile 	Package Manager		N		
+StringToNum 	Package Manager		Y	AGS	
+PrClose		Print Manager		Y	 	Note that these are
+PrCloseDoc	Print Manager		Y	 	now directly called 
+PrCtlCall 	Print Manager		Y	 	pascal functions
+PrDrvrClose 	Print Manager		Y	 	using the pascal
+PrDrvrOpen 	Print Manager		Y	 	directive from
+PrError		Print Manager		Y	 	Mac C Version 5.0.
+PrintDefault 	Print Manager		Y	 	The function  
+PrJobDialog 	Print Manager		Y	 	definitions may be 
+PrJobMerge 	Print Manager		Y	 	found in "Print.h".
+PrOpen		Print Manager		Y	 
+PrOpenDoc	Print Manager		Y	 
+PrOpenPage	Print Manager		Y	 
+PrPicFile	Print Manager		Y	 
+PrSetError 	Print Manager		Y	 
+PrStlDialog 	Print Manager		Y	 
+PrValidate 	Print Manager		Y	 
+ClrAppFiles 	Segment Loader		Y	AGS
+CountAppFiles	Segment Loader		Y	AGS
+GetAppFiles 	Segment Loader		Y	AGS
+RAMSDClose	Serial Driver		Y	GM
+RAMSDOpen	Serial Driver		Y	GM
+SerClrBrk	Serial Driver		Y	GM
+SerGetBuf	Serial Driver		Y	GM
+SerHShake	Serial Driver		Y	GM
+SerReset	Serial Driver		Y	GM
+SerSetBrk	Serial Driver		Y	GM
+SerSetBuf	Serial Driver		Y	GM
+SerStatus	Serial Driver		Y	GM
+TEFromScrap	TextEdit		Y	DJB	
+TEGetScrapLen 	TextEdit		Y	DJB	
+TEScrapHandle 	TextEdit		Y	DJB	
+TeSetScrapLen 	TextEdit		Y	DJB	
+TEToScrap 	TextEdit		Y	DJB	
+GetIndPattern 	Toolbox Utilities	Y	AGS
+GetIndString	Toolbox Utilities	Y	AGS
+ScreenRes	Toolbox Utilities	Y	AGS
+GetVBLQHdr	Vertical Retrace	Y	AGS
+DiskEject	Disk Driver		N
+DriveStatus	Disk Driver		N
+SetTagBuffer	Disk Driver		N
+GetApplLimit	Memory Manager		N
+MoveHHi		Memory Manager		N		In new 128K ROMs
+SetClikLoop	TextEdit		N
+SetWordBreak	TextEdit		N
+
+Other Sections Unimplemented:
+
+	Graf3D Routines		These are available on the Consulair 
+	MacinTalk Routines	Examples II disk.
+	Sound Driver Routines
+	List Manager		Included on Examples I Diskette
+
+The Authors were:	
+			
+	AGS	Andrew Shebanow
+	DJB	Dave Burnard
+	RW	Russ Wetmore
+	GM	Gijs Mos
+
+In addition to the calls defined in Inside Mac, the library also
+contains several routines which make it easier to manipulate
+Finder Application Parameters and Pascal Strings.
+
+void ZeroAppFiles()
+
+Removes all currently defined application parameters
+& sets the application message to appOpen.
+
+
+void GetAppName(appName)
+	StringPtr appName;
+
+Return the name of the currently executing application
+in 'appName'. The returned string will be 31 characters
+long or less.
+
+
+void GetFndrName(fndrName)
+	StringPtr fndrName;
+void SetFndrName(fndrName)
+	StringPtr fndrName;
+
+These functions get and set the name of the current
+Finder (shell). The application specified by this name
+will be executed when the _ExitToShell trap is called.
+The finder name must be 15 characters or less in
+length.
+
+
+void StrUpper(str)
+	StringPtr str;
+
+Convert the passed string to upper case. Does not take
+international parameters into account. Permenantly
+alters the contents of the string, so beware.
+
+
+void AppendStr(str1,str2)
+	StringPtr str1;
+	StringPtr str2;
+
+Append str1 to str2. Permanently alters str2.
+
+
+void CopyStr(srcStr,dstStr)
+	StringPtr srcStr;
+	StringPtr dstStr;
+
+Copy source string to dest string. Wipes out contents
+of destination string.
+
+
+void GetSuffix(fileName,suffix)
+	StringPtr fileName;
+	StringPtr suffix;
+
+Searches 'fileName' for a suffix string. If it finds the
+suffix, it copies it into the 'suffix' string. Suffixes are
+defined to be the characters at the end of the fileName
+which follow a period '.'. If no suffix is found, the
+'suffix' string is set to a 0 length string. Examples:
+suffix of 'xxx.c' is '.c', suffix of 'xx.yy.asm' is '.asm',
+suffix of 'xxx' is empty string.
+
+
+void ChangeSuffix(srcStr,dstStr,suffix)
+	StringPtr srcStr;
+	StringPtr dstStr;
+	StringPtr suffix;
+
+Searches 'srcStr' for a suffix using the rules defined
+above, then replaces the suffix  of srcStr with the
+suffix string defined by 'suffix', and then copies the
+result into 'dstStr'. 'srcStr' and 'suffix' are both
+unchanged.
+
+
+In addition to these routines some of the old ROM/new ROM
+Memory Manager compatibility routines are provided as
+example routines in source form only.  The routines can be
+found in the file OldMemoryMgr.asm
+
+
+

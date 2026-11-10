@@ -1,0 +1,231 @@
+{
+  "function_index": [
+    {
+      "address": "00010000",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "show_sub_lost",
+      "tags": [],
+      "xref_count": 0
+    },
+    {
+      "address": "000103e6",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "ship_hit",
+      "tags": [],
+      "xref_count": 0
+    }
+  ],
+  "functions": [
+    {
+      "address": "00010000",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid show_sub_lost(GameState *game)\n\n{\n  int iVar1;\n  undefined4 *puVar2;\n  undefined4 *puVar3;\n  int *piVar4;\n  int *piVar5;\n  undefined1 *puVar6;\n  undefined1 *puVar7;\n  undefined2 *puVar8;\n  undefined1 *puVar9;\n  undefined2 *puVar10;\n  undefined1 *puVar11;\n  undefined4 uStack_2c;\n  long lStack_28;\n  long lStack_24;\n  long local_20;\n  undefined4 uStack_1c;\n  undefined1 auStack_18 [8];\n  GameState *local_10;\n  \n  puVar3 = &uStack_1c;\n                    // A5 global: map_mode\n  local_10 = game;\n  if (a5_globals_model.map_mode == true) {\n                    // A5 global: map_mode\n    a5_globals_model.map_mode = false;\n                    // A5 global: periscope_mode\n    a5_globals_model.periscope_mode = true;\n                    // A5 global: periscope_port\n    local_20 = a5_globals_model.periscope_port;\n    __m68k_trap(0xa91f);\n    lStack_24 = a5_globals_model.mini_chart_port;\n    __m68k_trap(0xa91f);\n    lStack_28 = a5_globals_model.damage_port;\n    __m68k_trap(0xa91f);\n    uStack_2c = 0x1003c;\n    (*pcRam010019f2)();\n    uStack_2c = 0x10048;\n    (*pcRam010019f2)();\n    uStack_2c = 0x10054;\n    (*pcRam010019f2)();\n    puVar3 = &uStack_2c;\n    uStack_2c = 0x10019f2;\n    __m68k_trap(0xa9f1);\n  }\n                    // A5 global: periscope_mode\n  if (a5_globals_model.periscope_mode == false) {\n                    // A5 global: map_mode\n    a5_globals_model.map_mode = false;\n                    // A5 global: periscope_mode\n    a5_globals_model.periscope_mode = true;\n                    // A5 global: periscope_port\n    *(long *)((int)puVar3 + -4) = a5_globals_model.periscope_port;\n    __m68k_trap(0xa91f);\n    *(undefined4 *)((int)puVar3 + -8) = 0x1007e;\n    (*pcRam010019f2)();\n    puVar2 = (undefined4 *)((int)puVar3 + -8);\n    puVar3 = (undefined4 *)((int)puVar3 + -8);\n    *puVar2 = 0x10019f2;\n    __m68k_trap(0xa9f1);\n  }\n  *(undefined4 *)((int)puVar3 + -4) = 0x10094;\n  (*pcRam010016ca)();\n                    // A5 global: periscope_port\n  *(long *)((int)puVar3 + -4) = a5_globals_model.periscope_port;\n  __m68k_trap(0xa873);\n  *(undefined1 **)((int)puVar3 + -8) = auStack_18;\n  *(undefined2 *)((int)puVar3 + -10) = 1;\n  *(undefined2 *)((int)puVar3 + -0xc) = 1;\n  *(undefined2 *)((int)puVar3 + -0xe) = 0x1fe;\n  *(undefined2 *)((int)puVar3 + -0x10) = 0x6d;\n  __m68k_trap(0xa8a7);\n  *(undefined4 *)((int)puVar3 + -0x14) = 0;\n  *(undefined2 *)((int)puVar3 + -0x16) = 0x458;\n  __m68k_trap(0xa9bc);\n  *(undefined4 *)((int)puVar3 + -0x16) = *(undefined4 *)((int)puVar3 + -0x16);\n  *(undefined1 **)((int)puVar3 + -0x1a) = auStack_18;\n  __m68k_trap(0xa8f6);\n  puVar6 = (undefined1 *)((int)puVar3 + -0x1e);\n  *(long *)((int)puVar3 + -0x1e) = a5_globals_model.gauge_port;\n  __m68k_trap(0xa873);\n  if (a5_globals_model.game_status.damaged_systems[3] == SYSTEM_INTACT) {\n    *(undefined4 *)((int)puVar3 + -0x22) = 0x100e0;\n    (*pcRam010016ca)();\n    *(undefined1 **)((int)puVar3 + -0x22) = auStack_18;\n    *(undefined2 *)((int)puVar3 + -0x24) = 0x54;\n    *(undefined2 *)((int)puVar3 + -0x26) = 0x10;\n    *(undefined2 *)((int)puVar3 + -0x28) = 0x94;\n    *(undefined2 *)((int)puVar3 + -0x2a) = 0x50;\n    __m68k_trap(0xa8a7);\n    *(undefined4 *)((int)puVar3 + -0x2e) = 0;\n    *(undefined2 *)((int)puVar3 + -0x30) = 0x457;\n    __m68k_trap(0xa9bc);\n    *(undefined4 *)((int)puVar3 + -0x30) = *(undefined4 *)((int)puVar3 + -0x30);\n    puVar6 = (undefined1 *)((int)puVar3 + -0x34);\n    *(undefined1 **)((int)puVar3 + -0x34) = auStack_18;\n    __m68k_trap(0xa8f6);\n  }\n  if (a5_globals_model.game_status.damaged_systems[5] == SYSTEM_INTACT) {\n    *(undefined4 *)(puVar6 + -4) = 0x10120;\n    (*pcRam010016ca)();\n    *(undefined1 **)(puVar6 + -4) = auStack_18;\n    *(undefined2 *)(puVar6 + -6) = 0x9d;\n    *(undefined2 *)(puVar6 + -8) = 0x10;\n    *(undefined2 *)(puVar6 + -10) = 0xdd;\n    *(undefined2 *)(puVar6 + -0xc) = 0x50;\n    __m68k_trap(0xa8a7);\n    *(undefined4 *)(puVar6 + -0x10) = 0;\n    *(undefined2 *)(puVar6 + -0x12) = 0x457;\n    __m68k_trap(0xa9bc);\n    *(undefined4 *)(puVar6 + -0x12) = *(undefined4 *)(puVar6 + -0x12);\n    piVar4 = (int *)(puVar6 + -0x16);\n    puVar6 = puVar6 + -0x16;\n    *piVar4 = (int)auStack_18;\n    __m68k_trap(0xa8f6);\n  }\n  if (a5_globals_model.game_status.damaged_systems[4] == SYSTEM_INTACT) {\n    *(undefined4 *)(puVar6 + -4) = 0x10160;\n    (*pcRam010016ca)();\n    *(undefined1 **)(puVar6 + -4) = auStack_18;\n    *(undefined2 *)(puVar6 + -6) = 0xb;\n    *(undefined2 *)(puVar6 + -8) = 0x10;\n    *(undefined2 *)(puVar6 + -10) = 0x4b;\n    *(undefined2 *)(puVar6 + -0xc) = 0x50;\n    __m68k_trap(0xa8a7);\n    *(undefined4 *)(puVar6 + -0x10) = 0;\n    *(undefined2 *)(puVar6 + -0x12) = 0x457;\n    __m68k_trap(0xa9bc);\n    *(undefined4 *)(puVar6 + -0x12) = *(undefined4 *)(puVar6 + -0x12);\n    piVar5 = (int *)(puVar6 + -0x16);\n    puVar6 = puVar6 + -0x16;\n    *piVar5 = (int)auStack_18;\n    __m68k_trap(0xa8f6);\n  }\n  *(undefined2 *)(puVar6 + -2) = 8;\n  __m68k_trap(0xa89c);\n  puVar7 = puVar6 + -6;\n  *(undefined4 *)(puVar6 + -6) = 0x1000128;\n  __m68k_trap(0xa89d);\n  for (uStack_1c = 0x62; -1 < uStack_1c; uStack_1c = uStack_1c + -1) {\n    *(undefined4 *)(puVar7 + -4) = 0x101c4;\n    iVar1 = (*pcRam010017c2)();\n    if (iVar1 == 0) {\n      *(undefined4 *)(puVar7 + -4) = 0x101dc;\n      (*pcRam010016ca)();\n      *(undefined4 *)(puVar7 + -4) = 0x101e6;\n      (*pcRam010017da)();\n      *(undefined1 **)(puVar7 + -4) = &LAB_000101f6;\n      (*pcRam010016ca)();\n    }\n    *(undefined2 *)(puVar7 + -2) = 0;\n    *(undefined2 *)(puVar7 + -4) = uStack_1c._2_2_;\n    __m68k_trap(0xa893);\n    *(undefined2 *)(puVar7 + -6) = 0x1ff;\n    puVar8 = (undefined2 *)(puVar7 + -8);\n    puVar7 = puVar7 + -8;\n    *puVar8 = uStack_1c._2_2_;\n    __m68k_trap(0xa891);\n  }\n  *(undefined2 *)(puVar7 + -2) = 10;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar7 + -6) = 0x1000120;\n  __m68k_trap(0xa89d);\n  *(long *)(puVar7 + -10) = a5_globals_model.periscope_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar7 + -0xc) = 8;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar7 + -0x10) = 0x1000128;\n  __m68k_trap(0xa89d);\n  puVar9 = puVar7 + -0x14;\n  *(undefined4 *)(puVar7 + -0x14) = 0x1000020;\n  __m68k_trap(0xa87b);\n  for (uStack_1c = 0x6f; -1 < uStack_1c; uStack_1c = uStack_1c + -1) {\n    *(undefined4 *)(puVar9 + -4) = 0x10260;\n    iVar1 = (*pcRam010017c2)();\n    if (iVar1 == 0) {\n      *(undefined4 *)(puVar9 + -4) = 0x10278;\n      (*pcRam010016ca)();\n      *(undefined4 *)(puVar9 + -4) = 0x10282;\n      (*pcRam010017da)();\n      *(undefined1 **)(puVar9 + -4) = &LAB_00010292;\n      (*pcRam010016ca)();\n    }\n    *(undefined2 *)(puVar9 + -2) = 0;\n    *(undefined2 *)(puVar9 + -4) = uStack_1c._2_2_;\n    __m68k_trap(0xa893);\n    *(undefined2 *)(puVar9 + -6) = 0x1ff;\n    puVar10 = (undefined2 *)(puVar9 + -8);\n    puVar9 = puVar9 + -8;\n    *puVar10 = uStack_1c._2_2_;\n    __m68k_trap(0xa891);\n  }\n  *(undefined2 *)(puVar9 + -2) = 10;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar9 + -6) = 0x1000120;\n  __m68k_trap(0xa89d);\n  *(long *)(puVar9 + -10) = a5_globals_model.gauge_text_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar9 + -0xc) = 8;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar9 + -0x10) = 0x1000128;\n  __m68k_trap(0xa89d);\n  *(long *)(puVar9 + -0x14) = a5_globals_model.mini_chart_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar9 + -0x16) = 8;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar9 + -0x1a) = 0x1000128;\n  __m68k_trap(0xa89d);\n  *(long *)(puVar9 + -0x1e) = a5_globals_model.damage_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar9 + -0x20) = 8;\n  __m68k_trap(0xa89c);\n  puVar11 = puVar9 + -0x24;\n  *(undefined4 *)(puVar9 + -0x24) = 0x1000128;\n  __m68k_trap(0xa89d);\n  for (uStack_1c = 0x6c; -1 < uStack_1c; uStack_1c = uStack_1c + -1) {\n    *(long *)(puVar11 + -4) = a5_globals_model.gauge_text_port;\n    __m68k_trap(0xa873);\n    *(undefined2 *)(puVar11 + -6) = 0;\n    *(undefined2 *)(puVar11 + -8) = uStack_1c._2_2_;\n    __m68k_trap(0xa893);\n    *(undefined2 *)(puVar11 + -10) = 0xc3;\n    *(undefined2 *)(puVar11 + -0xc) = uStack_1c._2_2_;\n    __m68k_trap(0xa891);\n    *(long *)(puVar11 + -0x10) = a5_globals_model.mini_chart_port;\n    __m68k_trap(0xa873);\n    *(undefined2 *)(puVar11 + -0x12) = 0;\n    *(undefined2 *)(puVar11 + -0x14) = uStack_1c._2_2_;\n    __m68k_trap(0xa893);\n    *(undefined2 *)(puVar11 + -0x16) = 0x6c;\n    *(undefined2 *)(puVar11 + -0x18) = uStack_1c._2_2_;\n    __m68k_trap(0xa891);\n    *(long *)(puVar11 + -0x1c) = a5_globals_model.damage_port;\n    __m68k_trap(0xa873);\n    *(undefined2 *)(puVar11 + -0x1e) = 0;\n    *(undefined2 *)(puVar11 + -0x20) = uStack_1c._2_2_;\n    __m68k_trap(0xa893);\n    *(undefined2 *)(puVar11 + -0x22) = 200;\n    *(undefined2 *)(puVar11 + -0x24) = uStack_1c._2_2_;\n    __m68k_trap(0xa891);\n    *(undefined4 *)(puVar11 + -0x28) = 0x10362;\n    iVar1 = (*pcRam010017c2)();\n    if (iVar1 == 0) {\n      *(undefined4 *)(puVar11 + -0x28) = 0x1037a;\n      (*pcRam010016ca)();\n      *(undefined4 *)(puVar11 + -0x28) = 0x10384;\n      (*pcRam010017da)();\n      *(undefined1 **)(puVar11 + -0x28) = &LAB_00010394;\n      (*pcRam010016ca)();\n    }\n    puVar11 = puVar11 + -0x24;\n  }\n  *(long *)(puVar11 + -4) = a5_globals_model.gauge_text_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar11 + -6) = 10;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar11 + -10) = 0x1000120;\n  __m68k_trap(0xa89d);\n  *(long *)(puVar11 + -0xe) = a5_globals_model.mini_chart_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar11 + -0x10) = 10;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar11 + -0x14) = 0x1000120;\n  __m68k_trap(0xa89d);\n  *(long *)(puVar11 + -0x18) = a5_globals_model.damage_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)(puVar11 + -0x1a) = 10;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)(puVar11 + -0x1e) = 0x1000120;\n  __m68k_trap(0xa89d);\n  return;\n}\n\n",
+      "entry_point": "00010000",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "show_sub_lost",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7c2dd26e",
+        "modification_number": 3,
+        "saved_time": 1794270850182,
+        "token": "1794270850182:7c2dd26e:3",
+        "unsaved_changes": false
+      },
+      "signature": "void show_sub_lost(GameState * game)",
+      "size": 76,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000103e6",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid ship_hit(ShipSlot *ship,MissionHeader *mission,GameState *game,HitResult kind)\n\n{\n  ShipClass SVar1;\n  short sVar3;\n  int iVar2;\n  int extraout_D1;\n  int extraout_D1_00;\n  undefined4 extraout_D1_01;\n  undefined2 extraout_D1w;\n  undefined2 extraout_D1w_00;\n  short extraout_D1w_01;\n  int extraout_D1_02;\n  short extraout_D1w_02;\n  short extraout_D1w_03;\n  short extraout_D1w_04;\n  short extraout_D1w_05;\n  short extraout_D1w_06;\n  short extraout_D1w_07;\n  int extraout_A0;\n  undefined1 *puVar4;\n  long *plVar5;\n  undefined2 *puVar6;\n  long *plVar7;\n  undefined1 *puVar8;\n  long *plVar9;\n  undefined1 *puVar10;\n  long *plVar11;\n  bool bVar12;\n  bool bVar13;\n  undefined2 uStack_9a;\n  long lStack_98;\n  undefined2 uStack_94;\n  long lStack_92;\n  undefined2 uStack_8e;\n  long lStack_8c;\n  undefined2 local_88;\n  long local_86;\n  undefined1 auStack_82 [2];\n  short sStack_80;\n  short sStack_7e;\n  long lStack_74;\n  undefined4 uStack_70;\n  undefined4 local_68;\n  int iStack_64;\n  int iStack_60;\n  int iStack_5c;\n  int iStack_58;\n  int iStack_54;\n  int iStack_50;\n  int iStack_4c;\n  int iStack_48;\n  int iStack_44;\n  undefined4 local_40;\n  int local_3c;\n  int local_38;\n  int local_34;\n  int local_30;\n  undefined4 uStack_2c;\n  short sStack_24;\n  short sStack_22;\n  short sStack_20;\n  short sStack_1e;\n  ShipSlot *local_1c;\n  MissionHeader *local_18;\n  \n  local_30 = 0;\n  puVar6 = (undefined2 *)auStack_82;\n  local_1c = ship;\n  local_18 = mission;\n  if (kind == HIT_SUNK) {\n    ship->hit_points = 99;\n    local_86 = 0x10416;\n    (*pcRam01001722)();\n    local_1c->hit_points = 0;\n    puVar6 = (undefined2 *)auStack_82;\n    if (local_1c->ship_class != SUB_TENDER) {\n      __m68k_trap(0xa039);\n      __m68k_trap(0xa9c6);\n      a5_globals_model.ship_name_usage[local_1c->name_index] = sStack_7e + sStack_80 * 0x100;\n      for (uStack_2c = 1; uStack_2c <= (short)(char)(game->sub).mission.ship_count;\n          uStack_2c = uStack_2c + 1) {\n        local_86 = 0x10498;\n        (*pcRam010016e2)();\n        if (*(char *)(extraout_D1 + extraout_A0 + 0x5e7) < '\\x01') {\n          local_30 = local_30 + 1;\n        }\n      }\n      puVar6 = (undefined2 *)auStack_82;\n      if ((short)(char)(game->sub).mission.ship_count <= local_30) {\n        local_86 = a5_globals_model.menus[7];\n        local_88 = 1;\n        __m68k_trap(0xa939);\n        lStack_8c = a5_globals_model.menus[5];\n        uStack_8e = 1;\n        __m68k_trap(0xa939);\n        lStack_92 = a5_globals_model.menus[6];\n        uStack_94 = 1;\n        __m68k_trap(0xa939);\n        lStack_98 = a5_globals_model.menus[6];\n        puVar6 = &uStack_9a;\n        uStack_9a = 0xf;\n        __m68k_trap(0xa939);\n      }\n    }\n  }\n                    // A5 global: map_mode\n  if (a5_globals_model.map_mode == false) {\n    if (((game->sub).periscope.up == PERISCOPE_DOWN) || (0x13ec < (game->sub).depth.value)) {\n      bVar13 = false;\n    }\n    else {\n      bVar13 = true;\n    }\n                    // A5 global: game_status_damaged_systems\n    if ((bVar13) && (a5_globals_model.game_status.damaged_systems[0] == SYSTEM_INTACT)) {\n      bVar13 = true;\n    }\n    else {\n      bVar13 = false;\n    }\n                    // A5 global: periscope_mode\n    if ((bVar13) || (a5_globals_model.periscope_mode == false)) {\n      bVar13 = true;\n    }\n    else {\n      bVar13 = false;\n    }\n    if (bVar13) {\n      *(undefined4 *)((int)puVar6 + -4) = 0x1056a;\n      local_34 = (*pcRam01001712)();\n      if (local_34 < 0xc4e) {\n        *(undefined4 *)((int)puVar6 + -4) = 0x105a6;\n        sVar3 = (*pcRam0100176a)();\n        local_38 = (int)sVar3;\n        *(undefined4 *)((int)puVar6 + -4) = 0x105be;\n        (*pcRam010017d2)();\n        *(undefined4 *)((int)puVar6 + -4) = 0x105ec;\n        local_3c = (*pcRam010017c2)();\n        if ((local_3c < 0x10f) || (0x167 < local_3c)) {\n          bVar13 = false;\n        }\n        else {\n          bVar13 = true;\n        }\n        bVar12 = false;\n        if (!bVar13) {\n          if ((local_3c < 0) || (0x59 < local_3c)) {\n            bVar12 = false;\n          }\n          else {\n            bVar12 = true;\n          }\n          bVar12 = !bVar12;\n        }\n        if (!bVar12) {\n          SVar1 = local_1c->ship_class;\n          *(undefined4 *)((int)puVar6 + -4) = 0x10674;\n          (*pcRam010017c2)();\n          *(undefined4 *)((int)puVar6 + -4) = 0x10684;\n          (*pcRam010017d2)();\n          local_68 = extraout_D1_00 + (short)(char)SVar1 * 100 + 2000;\n          *(undefined4 *)((int)puVar6 + -4) = 0x106a2;\n          (*pcRam010017c2)();\n          *(undefined4 *)((int)puVar6 + -4) = 0x106ac;\n          (*pcRam010016e2)();\n          *(undefined4 *)((int)puVar6 + -4) = 0x106ba;\n          (*pcRam010017d2)();\n          *(undefined4 *)((int)puVar6 + -4) = 0;\n          *(undefined2 *)((int)puVar6 + -6) = local_68._2_2_;\n          __m68k_trap(0xa9bc);\n          uStack_70 = *(undefined4 *)((int)puVar6 + -6);\n          *(undefined4 *)((int)puVar6 + -6) = 0x106e2;\n          local_40 = extraout_D1_01;\n          (*pcRam01001672)();\n          *(short **)((int)puVar6 + -6) = &sStack_24;\n          *(undefined4 *)((int)puVar6 + -10) = 0x106fe;\n          (*pcRam010016e2)();\n          *(undefined4 *)((int)puVar6 + -10) = 0x1070c;\n          (*pcRam010017d2)();\n          *(undefined2 *)((int)puVar6 + -8) = extraout_D1w;\n          *(undefined4 *)((int)puVar6 + -0xc) = 0x10728;\n          (*pcRam010016e2)();\n          *(undefined4 *)((int)puVar6 + -0xc) = 0x10736;\n          (*pcRam010017d2)();\n          *(undefined2 *)((int)puVar6 + -10) = extraout_D1w_00;\n          __m68k_trap(0xa8a9);\n          *(short **)((int)puVar6 + -0xe) = &sStack_24;\n          *(short *)((int)puVar6 + -0x10) =\n               (short)local_40 - ((short)(sStack_22 + sStack_1e + -0xe) >> 1);\n          sVar3 = (short)a5_globals_model.game_status.horizon_y - sStack_20;\n          *(undefined4 *)((int)puVar6 + -0x14) = 0x1077a;\n          (*pcRam010016e2)();\n          *(undefined4 *)((int)puVar6 + -0x14) = 0x1078c;\n          (*pcRam010017d2)();\n          *(short *)((int)puVar6 + -0x12) = extraout_D1w_01 + 2 + sVar3;\n          __m68k_trap(0xa8a8);\n          if (a5_globals_model.periscope_mode == false) {\n            lStack_74 = a5_globals_model.view_port;\n          }\n          else {\n            lStack_74 = a5_globals_model.periscope_port;\n          }\n          *(long *)((int)puVar6 + -0x16) = lStack_74;\n          __m68k_trap(0xa873);\n          *(undefined2 *)((int)puVar6 + -0x18) = 8;\n          __m68k_trap(0xa89c);\n          puVar4 = (undefined1 *)((int)puVar6 + -0x1c);\n          *(undefined4 *)((int)puVar6 + -0x1c) = 0x1000128;\n          __m68k_trap(0xa89d);\n          if (kind == HIT_DAMAGED) {\n            *(short **)((int)puVar6 + -0x20) = &sStack_24;\n            *(short *)((int)puVar6 + -0x22) = (short)(sStack_1e - sStack_22) >> 2;\n            puVar4 = (undefined1 *)((int)puVar6 + -0x24);\n            *(short *)((int)puVar6 + -0x24) = (short)(sStack_20 - sStack_24) >> 2;\n            __m68k_trap(0xa8a9);\n          }\n          iStack_4c = a5_globals_model.game_status.horizon_y -\n                      ((a5_globals_model.game_status.horizon_y - sStack_24) * 3 >> 2);\n          iStack_64 = (int)((short)(sStack_22 + sStack_1e + -0xe) >> 1);\n          iStack_50 = iStack_64 - (short)(sStack_1e - sStack_22) / 0xc;\n          iStack_54 = (short)(sStack_1e - sStack_22) / 0xc + iStack_64;\n          iStack_58 = iStack_54 - iStack_50;\n          iStack_5c = a5_globals_model.game_status.horizon_y - sStack_24;\n          *(undefined4 *)(puVar4 + -4) = 0x10876;\n          (*pcRam010017d2)();\n          iStack_60 = extraout_D1_02 << 2;\n          iStack_48 = 0;\n          iStack_44 = 0;\n          for (uStack_2c = a5_globals_model.game_status.horizon_y; iStack_4c <= uStack_2c;\n              uStack_2c = uStack_2c + -1) {\n            if (iStack_48 == iStack_60) {\n              iStack_44 = iStack_44 + 1;\n              iStack_48 = 0;\n            }\n            *(short *)(puVar4 + -2) = (short)iStack_44 + (short)iStack_50;\n            *(undefined2 *)(puVar4 + -4) = uStack_2c._2_2_;\n            __m68k_trap(0xa893);\n            *(short *)(puVar4 + -6) = (short)iStack_54 - (short)iStack_44;\n            *(undefined2 *)(puVar4 + -8) = uStack_2c._2_2_;\n            __m68k_trap(0xa891);\n            *(long *)(puVar4 + -0xc) = a5_globals_model.gauge_text_port;\n            __m68k_trap(0xa873);\n            *(undefined4 *)(puVar4 + -0x10) = 0x108fa;\n            (*pcRam0100163a)();\n            plVar5 = (long *)(puVar4 + -0x10);\n            puVar4 = puVar4 + -0x10;\n            *plVar5 = lStack_74;\n            __m68k_trap(0xa873);\n            iStack_48 = iStack_48 + 1;\n          }\n          if (a5_globals_model.game_status.daytime == 0) {\n            *(undefined4 *)(puVar4 + -4) = 0x1000120;\n            __m68k_trap(0xa89d);\n          }\n          else {\n            *(undefined4 *)(puVar4 + -4) = 0x1000130;\n            __m68k_trap(0xa89d);\n          }\n          puVar6 = (undefined2 *)(puVar4 + -4);\n          iStack_48 = iStack_60;\n          iStack_44 = iStack_44 + -1;\n          for (uStack_2c = iStack_4c; uStack_2c < a5_globals_model.game_status.horizon_y;\n              uStack_2c = uStack_2c + 1) {\n            if (iStack_48 == iStack_60) {\n              iStack_44 = iStack_44 + -1;\n              iStack_48 = 0;\n            }\n            *(short *)((int)puVar6 + -2) = (short)iStack_44 + (short)iStack_50;\n            *(undefined2 *)((int)puVar6 + -4) = uStack_2c._2_2_;\n            __m68k_trap(0xa893);\n            *(short *)((int)puVar6 + -6) = (short)iStack_54 - (short)iStack_44;\n            *(undefined2 *)((int)puVar6 + -8) = uStack_2c._2_2_;\n            __m68k_trap(0xa891);\n            *(long *)((int)puVar6 + -0xc) = a5_globals_model.gauge_text_port;\n            __m68k_trap(0xa873);\n            *(undefined4 *)((int)puVar6 + -0x10) = 0x109a2;\n            (*pcRam0100163a)();\n            plVar7 = (long *)((int)puVar6 + -0x10);\n            puVar6 = (undefined2 *)((int)puVar6 + -0x10);\n            *plVar7 = lStack_74;\n            __m68k_trap(0xa873);\n            iStack_48 = iStack_48 + 1;\n          }\n          if (kind == HIT_SUNK) {\n            *(undefined4 *)((int)puVar6 + -4) = 0x109c6;\n            (*pcRam010016ca)();\n            puVar8 = (undefined1 *)((int)puVar6 + -2);\n            *(undefined2 *)((int)puVar6 + -2) = 8;\n            __m68k_trap(0xa89c);\n            for (uStack_2c = 0; uStack_2c < 0x46; uStack_2c = uStack_2c + 1) {\n              *(undefined2 *)(puVar8 + -2) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar8 + -4) = 0x109fa;\n              iVar2 = (*pcRam01001732)();\n              if (iVar2 < 0x4098) {\n                *(undefined4 *)(puVar8 + -4) = 0x1000130;\n                __m68k_trap(0xa89d);\n              }\n              else {\n                *(undefined4 *)(puVar8 + -4) = 0x1000120;\n                __m68k_trap(0xa89d);\n              }\n              *(undefined2 *)(puVar8 + -6) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar8 + -8) = 0x10a20;\n              (*pcRam01001732)();\n              *(undefined4 *)(puVar8 + -8) = 0x10a2e;\n              (*pcRam010016e2)();\n              *(undefined4 *)(puVar8 + -8) = 0x10a3c;\n              (*pcRam010017d2)();\n              *(short *)(puVar8 + -6) = (short)iStack_50 + extraout_D1w_02;\n              *(undefined2 *)(puVar8 + -8) = a5_globals_model.game_status.horizon_y._2_2_;\n              __m68k_trap(0xa893);\n              *(undefined2 *)(puVar8 + -10) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar8 + -0xc) = 0x10a56;\n              (*pcRam01001732)();\n              *(undefined4 *)(puVar8 + -0xc) = 0x10a64;\n              (*pcRam010016e2)();\n              *(undefined4 *)(puVar8 + -0xc) = 0x10a72;\n              (*pcRam010017d2)();\n              *(short *)(puVar8 + -10) = sStack_22 + extraout_D1w_03;\n              *(undefined2 *)(puVar8 + -0xc) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar8 + -0xe) = 0x10a8a;\n              (*pcRam01001732)();\n              *(undefined4 *)(puVar8 + -0xe) = 0x10a92;\n              (*pcRam010016e2)();\n              *(undefined4 *)(puVar8 + -0xe) = 0x10aa2;\n              (*pcRam010017d2)();\n              *(short *)(puVar8 + -0xc) = (sStack_24 + extraout_D1w_04) - (short)(iStack_5c >> 2);\n              __m68k_trap(0xa891);\n              *(long *)(puVar8 + -0x10) = a5_globals_model.gauge_text_port;\n              __m68k_trap(0xa873);\n              *(undefined4 *)(puVar8 + -0x14) = 0x10ac6;\n              (*pcRam0100163a)();\n              plVar9 = (long *)(puVar8 + -0x14);\n              puVar8 = puVar8 + -0x14;\n              *plVar9 = lStack_74;\n              __m68k_trap(0xa873);\n            }\n            puVar10 = puVar8 + -2;\n            *(undefined2 *)(puVar8 + -2) = 8;\n            __m68k_trap(0xa89c);\n            for (uStack_2c = 0; uStack_2c < 0x46; uStack_2c = uStack_2c + 1) {\n              *(undefined2 *)(puVar10 + -2) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar10 + -4) = 0x10b04;\n              iVar2 = (*pcRam01001732)();\n              if (iVar2 < 0x4098) {\n                *(undefined4 *)(puVar10 + -4) = 0x1000130;\n                __m68k_trap(0xa89d);\n              }\n              else {\n                *(undefined4 *)(puVar10 + -4) = 0x1000120;\n                __m68k_trap(0xa89d);\n              }\n              *(undefined2 *)(puVar10 + -6) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar10 + -8) = 0x10b2a;\n              (*pcRam01001732)();\n              *(undefined4 *)(puVar10 + -8) = 0x10b38;\n              (*pcRam010016e2)();\n              *(undefined4 *)(puVar10 + -8) = 0x10b46;\n              (*pcRam010017d2)();\n              *(short *)(puVar10 + -6) = (short)iStack_50 + extraout_D1w_05;\n              *(undefined2 *)(puVar10 + -8) = a5_globals_model.game_status.horizon_y._2_2_;\n              __m68k_trap(0xa893);\n              *(undefined2 *)(puVar10 + -10) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar10 + -0xc) = 0x10b60;\n              (*pcRam01001732)();\n              *(undefined4 *)(puVar10 + -0xc) = 0x10b6e;\n              (*pcRam010016e2)();\n              *(undefined4 *)(puVar10 + -0xc) = 0x10b7c;\n              (*pcRam010017d2)();\n              *(short *)(puVar10 + -10) = sStack_22 + extraout_D1w_06;\n              *(undefined2 *)(puVar10 + -0xc) = 0;\n              __m68k_trap(0xa861);\n              *(undefined4 *)(puVar10 + -0xe) = 0x10b94;\n              (*pcRam01001732)();\n              *(undefined4 *)(puVar10 + -0xe) = 0x10b9c;\n              (*pcRam010016e2)();\n              *(undefined4 *)(puVar10 + -0xe) = 0x10bac;\n              (*pcRam010017d2)();\n              *(short *)(puVar10 + -0xc) = (sStack_24 + extraout_D1w_07) - (short)(iStack_5c >> 2);\n              __m68k_trap(0xa891);\n              *(long *)(puVar10 + -0x10) = a5_globals_model.gauge_text_port;\n              __m68k_trap(0xa873);\n              *(undefined4 *)(puVar10 + -0x14) = 0x10bd0;\n              (*pcRam0100163a)();\n              plVar11 = (long *)(puVar10 + -0x14);\n              puVar10 = puVar10 + -0x14;\n              *plVar11 = lStack_74;\n              __m68k_trap(0xa873);\n            }\n            puVar6 = (undefined2 *)(puVar10 + -4);\n            *(undefined4 *)(puVar10 + -4) = 0x1000120;\n            __m68k_trap(0xa89d);\n          }\n        }\n      }\n    }\n  }\n  else {\n    *(undefined4 *)((int)puVar6 + -4) = 0x10bf4;\n    (*pcRam010016ca)();\n  }\n  if (local_1c->ship_class == SUB_TENDER && kind == HIT_SUNK) {\n    *(undefined4 *)((int)puVar6 + -4) = 0x10c14;\n    (*pcRam0100177a)();\n  }\n  if ((local_1c->ship_class == SUB_TENDER) || (kind != HIT_SUNK)) {\n    bVar13 = false;\n  }\n  else {\n    bVar13 = true;\n  }\n                    // A5 global: mission_progress_task_done\n  if ((bVar13) &&\n     (local_18->category == MISSION_DESTROY &&\n      a5_globals_model.mission_progress.task_done == TASK_IN_PROGRESS)) {\n                    // A5 global: mission_progress_mission_count\n    a5_globals_model.mission_progress.mission_count =\n         a5_globals_model.mission_progress.mission_count + 1;\n                    // A5 global: mission_progress_mission_count\n                    // A5 global: mission_progress_mission_count\n                    // A5 global: mission_progress_mission_count\n    if (((short)(char)local_18->required == a5_globals_model.mission_progress.mission_count) ||\n       ((short)(char)local_18->ship_count <= a5_globals_model.mission_progress.mission_count)) {\n      bVar13 = true;\n    }\n    else {\n      bVar13 = false;\n    }\n    bVar13 = !bVar13;\n    if (!bVar13) {\n                    // A5 global: mission_progress_mission_clock\n      if (((char)local_18->hours < '\\x0f') ||\n         (a5_globals_model.mission_progress.mission_clock < (short)(char)local_18->hours * 0xe10)) {\n        bVar13 = true;\n      }\n      else {\n        bVar13 = false;\n      }\n      bVar13 = !bVar13;\n    }\n    if (!bVar13) {\n      *(undefined4 *)((int)puVar6 + -4) = 0x10cbc;\n      (*pcRam0100177a)();\n                    // A5 global: mission_progress_task_done\n      a5_globals_model.mission_progress.task_done = TASK_DONE;\n    }\n  }\n                    // A5 global: gauge_text_port\n  *(long *)((int)puVar6 + -4) = a5_globals_model.gauge_text_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)((int)puVar6 + -6) = 8;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)((int)puVar6 + -10) = 0x1000120;\n  __m68k_trap(0xa89d);\n  *(undefined4 *)((int)puVar6 + -0xe) = 0x10cec;\n  (*pcRam01001652)();\n  *(undefined2 *)((int)puVar6 + -0xc) = 10;\n  __m68k_trap(0xa89c);\n  *(long *)((int)puVar6 + -0x10) = a5_globals_model.periscope_port;\n  __m68k_trap(0xa873);\n  *(undefined2 *)((int)puVar6 + -0x12) = 10;\n  __m68k_trap(0xa89c);\n  *(undefined4 *)((int)puVar6 + -0x16) = 0x1000120;\n  __m68k_trap(0xa89d);\n  if (kind == HIT_SUNK) {\n    if (a5_globals_model.periscope_mode != false) {\n      *(undefined1 **)((int)puVar6 + -0x1a) = &LAB_00010d1e;\n      (*pcRam0100172a)();\n    }\n    if (a5_globals_model.periscope_mode == false && a5_globals_model.map_mode == false) {\n      *(short **)((int)puVar6 + -0x1a) = &sStack_24;\n      *(undefined2 *)((int)puVar6 + -0x1c) = 0;\n      *(undefined2 *)((int)puVar6 + -0x1e) = 0;\n      *(undefined2 *)((int)puVar6 + -0x20) = 0x1fe;\n      *(undefined2 *)((int)puVar6 + -0x22) = 0x45;\n      __m68k_trap(0xa8a7);\n      *(short **)((int)puVar6 + -0x26) = &sStack_24;\n      *(undefined4 *)((int)puVar6 + -0x2a) = 0x1000130;\n      __m68k_trap(0xa8a5);\n    }\n  }\n  else {\n    *(undefined1 **)((int)puVar6 + -0x1a) = &LAB_00010d54;\n    (*pcRam01001722)();\n  }\n  return;\n}\n\n",
+      "entry_point": "000103e6",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "ship_hit",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7c2dd26e",
+        "modification_number": 3,
+        "saved_time": 1794270850182,
+        "token": "1794270850182:7c2dd26e:3",
+        "unsaved_changes": false
+      },
+      "signature": "void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * game, HitResult kind)",
+      "size": 778,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    }
+  ],
+  "language": {
+    "address_spaces": [
+      {
+        "id": 48,
+        "max_offset": "7fffffffffffffff",
+        "min_offset": "8000000000000000",
+        "name": "const",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 0
+      },
+      {
+        "id": 291,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "unique",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 3
+      },
+      {
+        "id": 417,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "ram",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 1
+      },
+      {
+        "id": 548,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "register",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 4
+      },
+      {
+        "id": 183,
+        "max_offset": "ffffffffffffffff",
+        "min_offset": "0",
+        "name": "OTHER",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 7
+      },
+      {
+        "id": 42,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "EXTERNAL",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 10
+      },
+      {
+        "id": 37,
+        "max_offset": "7fffffff",
+        "min_offset": "ffffffff80000000",
+        "name": "stack",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 5
+      },
+      {
+        "id": 126,
+        "max_offset": "fffffffffffffff",
+        "min_offset": "0",
+        "name": "HASH",
+        "pointer_size": 8,
+        "size": 60,
+        "type": 14
+      }
+    ],
+    "available_variants": [
+      {
+        "decoder": "68040.sla",
+        "description": "Motorola 32-bit 68040",
+        "language_id": "68000:BE:32:default",
+        "loaded": false,
+        "variant": "default"
+      },
+      {
+        "decoder": "coldfire.sla",
+        "description": "Motorola 32-bit Coldfire",
+        "language_id": "68000:BE:32:Coldfire",
+        "loaded": false,
+        "variant": "Coldfire"
+      },
+      {
+        "decoder": "CPU32.sla",
+        "description": "Motorola 32-bit CPU32 (MC68340)",
+        "language_id": "68000:BE:32:CPU32",
+        "loaded": false,
+        "variant": "CPU32"
+      },
+      {
+        "decoder": "mac68000.sla",
+        "description": "Motorola 68000 with classic Macintosh A-line traps",
+        "language_id": "68000:BE:32:Macintosh",
+        "loaded": true,
+        "variant": "Macintosh"
+      },
+      {
+        "decoder": "68020.sla",
+        "description": "Motorola 32-bit 68020",
+        "language_id": "68000:BE:32:MC68020",
+        "loaded": false,
+        "variant": "MC68020"
+      },
+      {
+        "decoder": "68030.sla",
+        "description": "Motorola 32-bit 68030",
+        "language_id": "68000:BE:32:MC68030",
+        "loaded": false,
+        "variant": "MC68030"
+      }
+    ],
+    "default_data_space": "ram",
+    "default_space": "ram",
+    "endian": "big",
+    "language_id": "68000:BE:32:Macintosh",
+    "processor": "68000",
+    "program": "CODE14.bin",
+    "program_counter": "PC",
+    "size": 32,
+    "variant": "Macintosh",
+    "variant_ambiguous": true,
+    "variant_enumeration_failed": false
+  },
+  "metadata": {
+    "address_size_bits": 32,
+    "architecture": "68000",
+    "base_address": "00010000",
+    "compiler": "align2_int32",
+    "endian": "big",
+    "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE14.bin",
+    "function_count": 2,
+    "language": "68000:BE:32:Macintosh",
+    "memory_blocks": 2,
+    "program_name": "CODE14.bin",
+    "symbol_count": 28,
+    "total_memory_size": 16786944
+  }
+}

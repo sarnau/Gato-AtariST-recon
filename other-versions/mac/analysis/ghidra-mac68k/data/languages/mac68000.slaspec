@@ -1,0 +1,9 @@
+# Motorola 68000 with classic Macintosh A-line OS and Toolbox traps.
+#
+# Keep the upstream Ghidra model intact, then add Macintosh-specific
+# constructors.  Exact traps observed in Gato are preferred over the generic
+# fallback so the listing retains useful Toolbox names.
+
+@include "68000.sinc"
+@include "mac_traps.sinc"
+

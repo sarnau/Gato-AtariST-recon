@@ -1,0 +1,25 @@
+File Cube
+
+Map Cube.Map
+
+Name "Cube"
+
+Open Open
+
+Close Close
+
+Control Control
+
+Status Status
+
+Prime Prime
+
+EventMask 362
+
++ Control
++ Goodbye
+
+DeskID 17
+
++ Test
+

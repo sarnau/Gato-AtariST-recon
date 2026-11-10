@@ -1,0 +1,13 @@
+/Start QuickStart
+/Output Demo
+/Noanimate
+
+Standard Library
+DemoCursor
+DemoMusic
+DemoWindow
+DemoMenu
+Demo
+
+/Include Demo.rsrc
+/End

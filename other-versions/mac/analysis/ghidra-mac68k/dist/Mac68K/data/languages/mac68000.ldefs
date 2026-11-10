@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<language_definitions>
+  <language processor="68000"
+            endian="big"
+            size="32"
+            variant="Macintosh"
+            version="1.0"
+            slafile="mac68000.sla"
+            processorspec="68000.pspec"
+            manualindexfile=""
+            id="68000:BE:32:Macintosh">
+    <description>Motorola 68000 with classic Macintosh A-line traps</description>
+    <compiler name="Consulair Mac C (32-bit int)"
+              spec="68000_align2_int32.cspec"
+              id="default"/>
+    <compiler name="Consulair Mac C (32-bit int, legacy ID)"
+              spec="68000_align2_int32.cspec"
+              id="align2_int32"/>
+    <compiler name="Classic Macintosh C (16-bit int)"
+              spec="68000_align2_int16.cspec"
+              id="int16"/>
+    <compiler name="Generic 68000"
+              spec="68000.cspec"
+              id="generic"/>
+    <external_name tool="gnu" name="m68k"/>
+  </language>
+</language_definitions>
+

@@ -1,0 +1,198 @@
+2026-11-10 00:18:32 INFO  (LoggingInitialization) Using log config file: jar:file:/Applications/ghidra_12.0.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-10 00:18:32 INFO  (LoggingInitialization) Using log file: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/headless-consulair-migration.log  
+2026-11-10 00:18:32 INFO  (Preferences) Loading user preferences: /Users/sarnau/Library/ghidra/ghidra_12.0.4_PUBLIC/preferences  
+2026-11-10 00:18:32 INFO  (Preferences) Loading previous preferences: /Users/sarnau/Library/ghidra/ghidra_11.4.2_PUBLIC/preferences  
+2026-11-10 00:18:32 INFO  (ClassSearcher) Searching for classes...  
+2026-11-10 00:18:33 INFO  (ClassSearcher) Class search complete (478 ms)  
+2026-11-10 00:18:33 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-10 00:18:33 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-10 00:18:33 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-10 00:18:33 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-11-10 00:18:52 INFO  (LoggingInitialization) Using log config file: jar:file:/Applications/ghidra_12.0.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-10 00:18:52 INFO  (LoggingInitialization) Using log file: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/headless-consulair-migration.log  
+2026-11-10 00:18:52 INFO  (Preferences) Loading user preferences: /Users/sarnau/Library/ghidra/ghidra_12.0.4_PUBLIC/preferences  
+2026-11-10 00:18:52 INFO  (Preferences) Loading previous preferences: /Users/sarnau/Library/ghidra/ghidra_11.4.2_PUBLIC/preferences  
+2026-11-10 00:18:52 INFO  (ClassSearcher) Searching for classes...  
+2026-11-10 00:18:52 INFO  (ClassSearcher) Class search complete (477 ms)  
+2026-11-10 00:18:52 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-10 00:18:52 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-10 00:18:52 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-10 00:18:52 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-11-10 00:18:52 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/sarnau-ghidra/fscache2  
+2026-11-10 00:18:52 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-11-10 00:18:52 INFO  (AnalyzeHeadless) Headless startup complete (940 ms)  
+2026-11-10 00:18:52 INFO  (ClassSearcher) Class searcher loaded 59 extension points (18 false positives)  
+2026-11-10 00:18:52 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/Jython/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /Users/sarnau/ghidra_scripts
+    /Applications/ghidra_12.0.4_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts  
+2026-11-10 00:18:52 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-10 00:18:52 INFO  (HeadlessAnalyzer) Opening existing project: /Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac  
+2026-11-10 00:18:52 INFO  (HeadlessProject) Opening project: /Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE9.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE10.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE1.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE7.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE14.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE5.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE12.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE3.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE255.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE8.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE15.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE6.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE0.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE11.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE2.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE13.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:18:52 ERROR (HeadlessAnalyzer) /CODE4.bin: this file was created with a newer version of Ghidra, and can not be processed.  
+2026-11-10 00:19:13 INFO  (LoggingInitialization) Using log config file: jar:file:/Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-10 00:19:13 INFO  (LoggingInitialization) Using log file: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/headless-consulair-migration.log  
+2026-11-10 00:19:13 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-10 00:19:13 INFO  (Preferences) Loading user preferences: /Users/sarnau/Library/ghidra/ghidra_12.3_DEV/preferences  
+2026-11-10 00:19:13 INFO  (ClassSearcher) Searching for classes...  
+2026-11-10 00:19:13 INFO  (ClassSearcher) Class search complete (532 ms)  
+2026-11-10 00:19:13 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-10 00:19:13 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-10 00:19:13 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-10 00:19:13 INFO  (DefaultTrustManagerFactory) Loaded 5 trusted CA certificates from the OS trust store.  
+2026-11-10 00:19:13 INFO  (DefaultTrustManagerFactory) Loaded 109 trusted CA certificates from the Java default trust store.  
+2026-11-10 00:19:13 INFO  (AnalyzeHeadless) Headless startup complete (1038 ms)  
+2026-11-10 00:19:13 INFO  (ClassSearcher) Class searcher loaded 61 extension points (19 false positives)  
+2026-11-10 00:19:14 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts
+    /Users/sarnau/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts  
+2026-11-10 00:19:14 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-10 00:19:14 INFO  (HeadlessAnalyzer) Opening existing project: /Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac  
+2026-11-10 00:19:14 INFO  (HeadlessProject) Opening project: /Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac  
+2026-11-10 00:19:14 DEBUG (SleighLanguage) Took 40ms (12ms inside lock) to initialize language /Users/sarnau/Library/ghidra/ghidra_12.3_DEV/Extensions/Mac68K/data/languages/mac68000.slaspec -> /Users/sarnau/Library/ghidra/ghidra_12.3_DEV/Extensions/Mac68K/data/languages/mac68000.sla  
+2026-11-10 00:19:14 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE9.bin  
+2026-11-10 00:19:14 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE9.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE9.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE10.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE10.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE10.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE1.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (ProgramDB) Setting compiler spec for Program CODE1.bin: default -> align2_int32  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE1.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE1.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE7.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE7.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE7.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE14.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE14.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE14.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE5.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE5.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE5.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE12.bin  
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:15 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:15 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE12.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE12.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE3.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:16 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE3.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE3.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE255.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:16 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE255.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE255.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE8.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:16 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE8.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE8.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE15.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:16 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE15.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE15.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE6.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:16 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE6.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE6.bin  
+2026-11-10 00:19:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE0.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:17 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE0.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE0.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE11.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:17 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE11.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE11.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE2.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:17 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE2.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE2.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE13.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:17 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE13.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE13.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE4.bin  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Execute script: SetConsulairCompilerSpec.java   
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/SetConsulairCompilerSpec.java  
+2026-11-10 00:19:17 INFO  (GhidraScript) SetConsulairCompilerSpec.java> CONSULAIR_COMPILER	CODE4.bin	align2_int32	int=4	PASS  
+2026-11-10 00:19:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE4.bin  

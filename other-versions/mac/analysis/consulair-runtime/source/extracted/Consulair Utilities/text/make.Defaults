@@ -1,0 +1,13 @@
+..LINK=
+	Link	{$(Match)}	Exec	Edit
+.REL.C=
+	C	{$(Match)}	Exec	Edit
+.REL.ASM=
+	C	{$(Match)}	Exec	Edit
+.REL.R=
+	RMAKER	{$(:Match)}	Exec	Edit
+.RSRC.R=
+	RMAKER	{$(:Match)}	Exec	Edit
+..C=
+	C	{$(Root)}.C	Exec	Edit
+	Link	{$(Root)}.Link	Exec	Edit

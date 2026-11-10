@@ -1,0 +1,271 @@
+{
+  "function_index": [
+    {
+      "address": "00010000",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "show_captains_log",
+      "tags": [],
+      "xref_count": 0
+    },
+    {
+      "address": "000102b4",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "draw_log_frame",
+      "tags": [],
+      "xref_count": 2
+    },
+    {
+      "address": "00010378",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "show_growlers_flag",
+      "tags": [],
+      "xref_count": 0
+    }
+  ],
+  "functions": [
+    {
+      "address": "00010000",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid show_captains_log(uchar *captains_log)\n\n{\n  bool bVar1;\n  undefined4 extraout_D1;\n  short extraout_D1w;\n  short extraout_D1w_00;\n  short extraout_D1w_01;\n  undefined2 *puVar2;\n  undefined2 uStack_74;\n  undefined2 uStack_72;\n  undefined4 uStack_70;\n  undefined4 uStack_6c;\n  undefined2 uStack_68;\n  undefined4 uStack_66;\n  int iStack_4e;\n  int iStack_26;\n  int iStack_22;\n  int iStack_1e;\n  int iStack_1a;\n  int iStack_16;\n  undefined1 auStack_12 [2];\n  undefined4 uStack_10;\n  \n  iStack_1a = 0;\n  iStack_1e = 0;\n  iStack_22 = 0;\n  uStack_66 = 0x10030;\n  (*pcRam01001792)();\n  uStack_66 = 0;\n  uStack_68 = 0x7d1;\n  uStack_6c = 0;\n  __m68k_trap(0xa97c);\n  uStack_10 = 0xffffffff;\n  uStack_70 = 0xffffffff;\n  __m68k_trap(0xa873);\n  uStack_72 = 2;\n  __m68k_trap(0xa887);\n  uStack_74 = 0xc;\n  __m68k_trap(0xa88a);\n  draw_log_frame();\n  puVar2 = &uStack_74;\n  for (iStack_16 = 0; iStack_16 < 0x59; iStack_16 = iStack_16 + 1) {\n    if (0 < a5_globals_model.ship_name_usage[iStack_16]) {\n      iStack_26 = iStack_26 + 1;\n    }\n  }\n  for (iStack_16 = 0; iStack_16 < 0x59; iStack_16 = iStack_16 + 1) {\n    if ((iStack_1a == 10) && (iStack_22 < iStack_26 + 1)) {\n      bVar1 = true;\n    }\n    else {\n      bVar1 = false;\n    }\n    if (bVar1) {\n      *(undefined4 *)((int)puVar2 + -4) = 0;\n      *(undefined1 **)((int)puVar2 + -8) = auStack_12;\n      __m68k_trap(0xa991);\n      iStack_1a = 0;\n      *(undefined1 **)((int)puVar2 + -0xc) = &LAB_000100f4;\n      draw_log_frame();\n      puVar2 = (undefined2 *)((int)puVar2 + -8);\n    }\n    if (0 < a5_globals_model.ship_name_usage[iStack_16]) {\n      iStack_1a = iStack_1a + 1;\n      iStack_22 = iStack_22 + 1;\n      *(undefined4 *)((int)puVar2 + -4) = 0x1012a;\n      (*pcRam010016e2)();\n      *(undefined4 *)((int)puVar2 + -4) = extraout_D1;\n      *(undefined4 *)((int)puVar2 + -4) = 0x10144;\n      (*pcRam01001782)();\n      *(undefined4 *)((int)puVar2 + -4) = 0x1015a;\n      (*pcRam0100165a)();\n      *(undefined2 *)((int)puVar2 + -2) = 10;\n      *(undefined4 *)((int)puVar2 + -6) = 0x1016c;\n      (*pcRam010016e2)();\n      *(short *)((int)puVar2 + -4) = extraout_D1w + 0x14;\n      __m68k_trap(0xa893);\n      *(undefined4 *)((int)puVar2 + -8) = 0x10180;\n      (*pcRam0100175a)();\n      *(undefined2 *)((int)puVar2 + -6) = 200;\n      *(undefined4 *)((int)puVar2 + -10) = 0x10192;\n      (*pcRam010016e2)();\n      *(short *)((int)puVar2 + -8) = extraout_D1w_00 + 0x14;\n      __m68k_trap(0xa893);\n      *(undefined4 *)((int)puVar2 + -0xc) = 0x101aa;\n      (*pcRam0100167a)();\n      iStack_1e = iStack_4e + iStack_1e;\n      *(undefined4 *)((int)puVar2 + -0xc) = 0x101bc;\n      (*pcRam0100175a)();\n      *(undefined2 *)((int)puVar2 + -10) = 0x15e;\n      *(undefined4 *)((int)puVar2 + -0xe) = 0x101ce;\n      (*pcRam010016e2)();\n      *(short *)((int)puVar2 + -0xc) = extraout_D1w_01 + 0x14;\n      __m68k_trap(0xa893);\n      *(undefined4 *)((int)puVar2 + -0x10) = 0x101f4;\n      (*pcRam0100167a)();\n      *(undefined4 *)((int)puVar2 + -0x10) = 0x101fe;\n      (*pcRam0100175a)();\n      *(undefined4 *)((int)puVar2 + -0x10) = 0x10208;\n      (*pcRam0100175a)();\n      *(undefined4 *)((int)puVar2 + -0x10) = 0x10226;\n      (*pcRam0100167a)();\n      *(undefined4 *)((int)puVar2 + -0x10) = 0x10230;\n      (*pcRam0100175a)();\n      *(undefined1 **)((int)puVar2 + -0x10) = &LAB_0001023a;\n      (*pcRam0100175a)();\n      puVar2 = (undefined2 *)((int)puVar2 + -0xc);\n    }\n  }\n  *(undefined2 *)((int)puVar2 + -2) = 10;\n  *(undefined2 *)((int)puVar2 + -4) = 200;\n  __m68k_trap(0xa893);\n  *(undefined4 *)((int)puVar2 + -8) = 0x10252;\n  (*pcRam0100175a)();\n  *(undefined4 *)((int)puVar2 + -8) = 0x10260;\n  (*pcRam0100167a)();\n  *(undefined4 *)((int)puVar2 + -8) = 0x1026a;\n  (*pcRam0100175a)();\n  *(undefined2 *)((int)puVar2 + -6) = 300;\n  *(undefined2 *)((int)puVar2 + -8) = 200;\n  __m68k_trap(0xa893);\n  *(undefined4 *)((int)puVar2 + -0xc) = 0x1027e;\n  (*pcRam0100175a)();\n  *(undefined4 *)((int)puVar2 + -0xc) = 0x1028c;\n  (*pcRam0100167a)();\n  *(undefined4 *)((int)puVar2 + -0xc) = 0x10296;\n  (*pcRam0100175a)();\n  *(undefined4 *)((int)puVar2 + -0xc) = 0;\n  *(undefined1 **)((int)puVar2 + -0x10) = auStack_12;\n  __m68k_trap(0xa991);\n  *(undefined4 *)((int)puVar2 + -0x14) = uStack_10;\n  __m68k_trap(0xa983);\n  *(undefined4 *)((int)puVar2 + -0x18) = 0x102ae;\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "entry_point": "00010000",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "show_captains_log",
+      "revision": {
+        "decompiled": true,
+        "epoch": "bdb1882e",
+        "modification_number": 3,
+        "saved_time": 1794270850157,
+        "token": "1794270850157:bdb1882e:3",
+        "unsaved_changes": false
+      },
+      "signature": "void show_captains_log(uchar * captains_log)",
+      "size": 62,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000102b4",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid draw_log_frame(void)\n\n{\n  undefined1 auStack_14 [12];\n  \n  __m68k_trap(0xa89c);\n  __m68k_trap(0xa89d);\n  __m68k_trap(0xa8a7);\n  __m68k_trap(0xa8a3);\n  __m68k_trap(0xa893);\n  (*pcRam0100175a)(0xc,10,auStack_14,0xd7,0x200,0,0,auStack_14,0x1000128,8);\n  __m68k_trap(0xa893);\n  (*pcRam0100175a)(0xc,200);\n  __m68k_trap(0xa893);\n  (*pcRam0100175a)(0xc,0x15e);\n  __m68k_trap(0xa893);\n  __m68k_trap(0xa891);\n  __m68k_trap(0xa893);\n  __m68k_trap(0xa891);\n  __m68k_trap(0xa893);\n  __m68k_trap(0xa891);\n  __m68k_trap(0xa893);\n  __m68k_trap(0xa891);\n  __m68k_trap(0xa89d);\n  __m68k_trap(0xa89c);\n  return;\n}\n\n",
+      "entry_point": "000102b4",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "draw_log_frame",
+      "revision": {
+        "decompiled": true,
+        "epoch": "bdb1882e",
+        "modification_number": 3,
+        "saved_time": 1794270850157,
+        "token": "1794270850157:bdb1882e:3",
+        "unsaved_changes": false
+      },
+      "signature": "void draw_log_frame(void)",
+      "size": 10,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010378",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid show_growlers_flag(void)\n\n{\n  undefined4 extraout_A0;\n  undefined4 extraout_A0_00;\n  undefined4 extraout_A0_01;\n  undefined4 extraout_A0_02;\n  \n  __m68k_trap(0xa97c);\n  (*pcRam0100167a)(0,0x1522,0);\n  (*pcRam0100167a)();\n  (*pcRam0100167a)();\n  if (a5_globals_model.mission_progress.mine_done +\n      a5_globals_model.mission_progress.rescue_done + a5_globals_model.mission_progress.destroy_done\n      < 1) {\n    (*pcRam0100178a)();\n  }\n  else {\n    (*pcRam0100178a)();\n    (*pcRam0100167a)();\n    (*pcRam01001662)();\n    if (a5_globals_model.mission_progress.mine_done +\n        a5_globals_model.mission_progress.rescue_done +\n        a5_globals_model.mission_progress.destroy_done < 2) {\n      (*pcRam0100178a)();\n    }\n    else {\n      (*pcRam0100178a)();\n    }\n    (*pcRam01001662)();\n  }\n  (*pcRam010016a2)();\n  (*pcRam010016a2)(extraout_A0);\n  (*pcRam010016a2)(extraout_A0_00);\n  (*pcRam010016a2)(extraout_A0_01);\n  __m68k_trap(0xa98b);\n  (*pcRam01001632)(extraout_A0_02);\n  (*pcRam01001632)();\n  (*pcRam01001632)();\n  (*pcRam01001632)();\n  __m68k_trap(0xa991);\n  __m68k_trap(0xa98b);\n  __m68k_trap(0xa983);\n  return;\n}\n\n",
+      "entry_point": "00010378",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "show_growlers_flag",
+      "revision": {
+        "decompiled": true,
+        "epoch": "bdb1882e",
+        "modification_number": 3,
+        "saved_time": 1794270850157,
+        "token": "1794270850157:bdb1882e:3",
+        "unsaved_changes": false
+      },
+      "signature": "void show_growlers_flag(void)",
+      "size": 24,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    }
+  ],
+  "language": {
+    "address_spaces": [
+      {
+        "id": 48,
+        "max_offset": "7fffffffffffffff",
+        "min_offset": "8000000000000000",
+        "name": "const",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 0
+      },
+      {
+        "id": 291,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "unique",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 3
+      },
+      {
+        "id": 417,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "ram",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 1
+      },
+      {
+        "id": 548,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "register",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 4
+      },
+      {
+        "id": 183,
+        "max_offset": "ffffffffffffffff",
+        "min_offset": "0",
+        "name": "OTHER",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 7
+      },
+      {
+        "id": 42,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "EXTERNAL",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 10
+      },
+      {
+        "id": 37,
+        "max_offset": "7fffffff",
+        "min_offset": "ffffffff80000000",
+        "name": "stack",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 5
+      },
+      {
+        "id": 126,
+        "max_offset": "fffffffffffffff",
+        "min_offset": "0",
+        "name": "HASH",
+        "pointer_size": 8,
+        "size": 60,
+        "type": 14
+      }
+    ],
+    "available_variants": [
+      {
+        "decoder": "68040.sla",
+        "description": "Motorola 32-bit 68040",
+        "language_id": "68000:BE:32:default",
+        "loaded": false,
+        "variant": "default"
+      },
+      {
+        "decoder": "coldfire.sla",
+        "description": "Motorola 32-bit Coldfire",
+        "language_id": "68000:BE:32:Coldfire",
+        "loaded": false,
+        "variant": "Coldfire"
+      },
+      {
+        "decoder": "CPU32.sla",
+        "description": "Motorola 32-bit CPU32 (MC68340)",
+        "language_id": "68000:BE:32:CPU32",
+        "loaded": false,
+        "variant": "CPU32"
+      },
+      {
+        "decoder": "mac68000.sla",
+        "description": "Motorola 68000 with classic Macintosh A-line traps",
+        "language_id": "68000:BE:32:Macintosh",
+        "loaded": true,
+        "variant": "Macintosh"
+      },
+      {
+        "decoder": "68020.sla",
+        "description": "Motorola 32-bit 68020",
+        "language_id": "68000:BE:32:MC68020",
+        "loaded": false,
+        "variant": "MC68020"
+      },
+      {
+        "decoder": "68030.sla",
+        "description": "Motorola 32-bit 68030",
+        "language_id": "68000:BE:32:MC68030",
+        "loaded": false,
+        "variant": "MC68030"
+      }
+    ],
+    "default_data_space": "ram",
+    "default_space": "ram",
+    "endian": "big",
+    "language_id": "68000:BE:32:Macintosh",
+    "processor": "68000",
+    "program": "CODE11.bin",
+    "program_counter": "PC",
+    "size": 32,
+    "variant": "Macintosh",
+    "variant_ambiguous": true,
+    "variant_enumeration_failed": false
+  },
+  "metadata": {
+    "address_size_bits": 32,
+    "architecture": "68000",
+    "base_address": "00010000",
+    "compiler": "align2_int32",
+    "endian": "big",
+    "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE11.bin",
+    "function_count": 3,
+    "language": "68000:BE:32:Macintosh",
+    "memory_blocks": 2,
+    "program_name": "CODE11.bin",
+    "symbol_count": 5,
+    "total_memory_size": 16784256
+  }
+}

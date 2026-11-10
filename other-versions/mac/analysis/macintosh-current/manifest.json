@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-11-10T00:35:12.370091+00:00",
+  "programs": [
+    {
+      "base_address": "00000000",
+      "function_count": 0,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE0.bin",
+      "size": 1104,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 89,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE1.bin",
+      "size": 16807900,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 10,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE2.bin",
+      "size": 16787710,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 11,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE3.bin",
+      "size": 16785992,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 6,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE4.bin",
+      "size": 16784226,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 3,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE5.bin",
+      "size": 16784682,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 6,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE6.bin",
+      "size": 16784252,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 2,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE7.bin",
+      "size": 16784594,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 2,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE8.bin",
+      "size": 16785598,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 29,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE9.bin",
+      "size": 16789808,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 4,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE10.bin",
+      "size": 16784688,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 3,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE11.bin",
+      "size": 16784256,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 2,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE12.bin",
+      "size": 16783706,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 8,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE13.bin",
+      "size": 16786282,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 2,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE14.bin",
+      "size": 16786944,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00010000",
+      "function_count": 2,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE15.bin",
+      "size": 16785104,
+      "variant": "Macintosh"
+    },
+    {
+      "base_address": "00000000",
+      "function_count": 0,
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "CODE255.bin",
+      "size": 286,
+      "variant": "Macintosh"
+    }
+  ],
+  "server": {
+    "endpoint_count": 205,
+    "pid": 13862,
+    "programs": [
+      {
+        "name": "CODE9.bin",
+        "open": true,
+        "path": "/CODE9.bin"
+      },
+      {
+        "name": "CODE10.bin",
+        "open": true,
+        "path": "/CODE10.bin"
+      },
+      {
+        "name": "CODE1.bin",
+        "open": false,
+        "path": "/CODE1.bin"
+      },
+      {
+        "name": "CODE7.bin",
+        "open": false,
+        "path": "/CODE7.bin"
+      },
+      {
+        "name": "CODE14.bin",
+        "open": true,
+        "path": "/CODE14.bin"
+      },
+      {
+        "name": "CODE5.bin",
+        "open": false,
+        "path": "/CODE5.bin"
+      },
+      {
+        "name": "CODE12.bin",
+        "open": true,
+        "path": "/CODE12.bin"
+      },
+      {
+        "name": "CODE3.bin",
+        "open": false,
+        "path": "/CODE3.bin"
+      },
+      {
+        "name": "CODE255.bin",
+        "open": false,
+        "path": "/CODE255.bin"
+      },
+      {
+        "name": "CODE8.bin",
+        "open": true,
+        "path": "/CODE8.bin"
+      },
+      {
+        "name": "CODE15.bin",
+        "open": true,
+        "path": "/CODE15.bin"
+      },
+      {
+        "name": "CODE6.bin",
+        "open": false,
+        "path": "/CODE6.bin"
+      },
+      {
+        "name": "CODE0.bin",
+        "open": false,
+        "path": "/CODE0.bin"
+      },
+      {
+        "name": "CODE11.bin",
+        "open": true,
+        "path": "/CODE11.bin"
+      },
+      {
+        "name": "CODE2.bin",
+        "open": true,
+        "path": "/CODE2.bin"
+      },
+      {
+        "name": "CODE13.bin",
+        "open": true,
+        "path": "/CODE13.bin"
+      },
+      {
+        "name": "CODE4.bin",
+        "open": false,
+        "path": "/CODE4.bin"
+      }
+    ],
+    "project": "Gato_mac",
+    "project_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac",
+    "server_kind": "gui",
+    "tcp_port": 8089,
+    "tools": 2,
+    "version": "7.0.0"
+  }
+}

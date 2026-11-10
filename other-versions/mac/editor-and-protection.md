@@ -2,7 +2,17 @@
 
 [Other versions](../../formats/other-versions.md) · [Mac code against ST code](code-comparison.md)
 
-The Macintosh version (v1.3) has two things the ST port doesn't: a mission editor and a copy-protection check. Both were read from the disassembly that `tools/mac_code.py` writes (segment:offset references below are to its `CODE<n>.s` listings), from the `DLOG`/`DITL`/`MENU` resources in `other-versions/mac/extracted/Finder.rsrc` and, for the protection, from the bit stream of the original disk in `other-versions/mac/files/`. Nothing was run on a Macintosh or an emulator; the protection's ROM calls were looked up in Mac ROM images. Statements that come from reading the code alone are marked *(code)*; statements that the data also confirms are marked *(code + data)*.
+The Macintosh version (v1.3) has two things the ST port doesn't: a mission
+editor and a copy-protection check. The original behavior was established from
+the current Ghidra analysis and the retained
+[`analysis/disassembly/`](analysis/disassembly/) listings, the readable Rez
+sources under [`reconstructed/rsrc/`](reconstructed/rsrc/), and, for the
+protection, the bit stream of the original disk under `files/`. The clean editor
+and protection model are now compiled and exercised by the reconstruction's
+host-side tests; the original application itself has not been run in an
+emulator. The protection's ROM calls were identified from Macintosh ROM images.
+Statements that come from code alone are marked *(code)*; statements also
+confirmed by resources or disk data are marked *(code + data)*.
 
 ## The Mission menu
 
@@ -21,7 +31,15 @@ So records 1–10 and 21–30 of `Mission File` are the built-in missions (the S
 
 ## The Mission Creator
 
-`DLOG`/`DITL` 5010, titled "Mission Creator" (`CODE9:05DE`, button handling `CODE9:0882`). It reads the slot's 264-byte header (`CODE9:0CE8`: offset (n − 1) × 2,200 in `Mission File`), shows it and writes it back on OK or Edit Ships (`CODE9:0E42`). Each control sets one header field of the [`M` record layout](../../formats/M.md#mission-header-264-bytes-missionheader) *(code)*:
+`DLOG`/`DITL` 5010, titled "Mission Creator" (`CODE9:05DE`, button handling
+`CODE9:0882`). The clean implementation is `edit_mission_dialog`, with
+`update_mission_editor_controls` and the typed dialog text/control helpers in
+[`mission_editor_dialog.c`](reconstructed/src/game/mission_editor_dialog.c).
+It reads the slot's 264-byte header (`CODE9:0CE8`: offset (n − 1) × 2,200 in
+`Mission File`), shows it and writes it back on OK or Edit Ships
+(`CODE9:0E42`). Each control sets one header field of the
+[`M` record layout](../../formats/M.md#mission-header-264-bytes-missionheader)
+*(code)*:
 
 | Control | Choices | Header field |
 |---|---|---|
@@ -41,9 +59,17 @@ Two details:
 
 ## The Ship Editor
 
-`DLOG`/`DITL` 5710, "Ship Editor" (`CODE9:1250`, chart clicks `CODE9:1418`, dialog items `CODE9:15BC`). It is a small modeless window ("Now Editing…", the current ship and point, a "Loop back to here." check box, the five class buttons and Next Ship) beside the patrol-area chart. The ships are edited in order, 1 to the number of ships, and each starts as a PT boat with no points *(code)*.
+`DLOG`/`DITL` 5710, "Ship Editor" (`CODE9:1250`, chart clicks `CODE9:1418`,
+dialog items `CODE9:15BC`). These boundaries are reconstructed as
+`edit_mission_ships`, `handle_ship_route_click`, and
+`handle_ship_editor_dialog_event` in
+[`ship_route_editor.c`](reconstructed/src/game/ship_route_editor.c). It is a
+small modeless window ("Now Editing…", the current ship and point, a "Loop back
+to here." check box, the five class buttons and Next Ship) beside the
+patrol-area chart. The ships are edited in order, 1 to the number of ships, and
+each starts as a PT boat with no points *(code)*.
 
-- **A click on the chart adds a waypoint** and draws the leg to it. The click's local position (h, v) becomes X = (h − 18) × 909 and Y = v × 909 map units. A click left of h = 18 or right of h = 291 beeps, and so does a 21st point: a route holds at most 20 waypoints, the same as the ST's 21-entry arrays with entry 0 unused.
+- **A click on the chart adds a waypoint** and draws the leg to it. The click's local position (h, v) becomes X = (h − 18) × 909 and Y = v × 909 map units. A click inside the land region is ignored. A click left of h = 18 or right of h = 291 beeps, and so does a 21st point: a route holds at most 20 waypoints, the same as the ST's 21-entry arrays with entry 0 unused.
 - **Loop back to here.** sets the ship's `loop_waypoint` to the point just added, the waypoint the ship returns to after its last one.
 - **PT Boat, Destroyer, Freighter, Troop Carrier, Tanker** set `ship_class` (0–4).
 - **Next Ship** writes the ship's 242-byte slot to `Mission File` (`CODE9:11D0`: (n − 1) × 2,200 + 264 + (ship − 1) × 242), **but only if the ship has at least one point**. It then starts the next ship, or closes the editor after the last one.
@@ -60,14 +86,28 @@ Not an editor, but also Mac-only: Special › Morse code tutorial (`DLOG` 2300 "
 
 `CODE2` is a hand-written assembly routine (no `LINK` frames) that drives the floppy hardware itself. It checks that the original disk has a **specially written track 79 in a fixed position against track 78**. On the disk image, track 79 holds no sectors at all: 5,208 self-sync `FF` bytes of 10 bits each and a single `$AA`, once per revolution.
 
-The ROM routines it calls were identified in Mac 128K, 512K and Plus ROM images (version bytes $69 and $75, read from a local emulator checkout; they are not in this repository). The low-memory names come from that code: what the ROM stores there, and where it jumps through them.
+The complete segment is reconstructed as Motorola 68000 source in
+[`copy_protection.s`](reconstructed/src/mac/copy_protection.s). It uses real
+instructions for the three A-line traps and for all length-sensitive address
+operations; opcodes are not hidden in `dc.w` directives. Assembling it with
+vasm optimization disabled reproduces all 766 bytes of the original `CODE2`
+resource exactly. A separate host-only model under `reconstructed/tests/`
+keeps the hardware command and acceptance-window tests runnable off-target.
+
+The ROM routines it calls were identified in Mac 128K, 512K and Plus ROM images
+(version bytes $69 and $75, read from a local emulator checkout; they are not
+in this repository). Apple's recovered `SysEqu.Txt` supplies the public system
+global names, and the Sony driver hook table supplies `JRdAddr` and `JAdrDisk`.
+All 18 referenced low-memory locations are now typed and named in Ghidra; the
+complete table and evidence are in
+[`code2-low-memory.md`](analysis/macintosh-current/code2-low-memory.md).
 
 ### Low-memory addresses it uses
 
 | Address | What it is | How it was identified |
 |---|---|---|
-| $22A | The Sony driver's **read-address** routine: finds an address mark (the bytes A2 points to), returns track, sector and side in D1, D2 and D3, or an error in D0 (−66 to −70) | the ROM's `.Sony` setup copies a 12-entry table to $222–$24E (64K ROM $401710, Plus $417DC6, 15 entries there) |
-| $252 | The Sony driver's **set drive address** routine: puts the 4 bits of D0 on the IWM's CA2, SEL, CA0 and CA1 lines | the Plus ROM's table entry 13 ($4185C4); for the 64K ROM, the disk's own `System` file sets $252 to the same routine there, $401B5C (data fork, offset 0xFAE) |
+| $22A | `JRdAddr`, the Sony driver's **read-address** routine: finds an address mark (the bytes A2 points to), returns track, sector and side in D1, D2 and D3, or an error in D0 (−66 to −70) | the Sony driver low-memory hook table begins at $222; `JRdAddr` is its third pointer |
+| $252 | `JAdrDisk`, the Sony driver's **address disk** routine: puts the 4 bits of D0 on the IWM's CA2, SEL, CA0 and CA1 lines | the Sony driver low-memory hook table; the Plus ROM's entry is at $4185C4, and the 64K System patch points it at $401B5C |
 | $29E | **Key1Trans**, the keyboard translation hook the keyboard interrupt calls | the ROM's keyboard handler jumps through it (64K ROM $401652) |
 | $186, $18A | **KeyTime** and **KeyRepTime**, longs set to `Ticks` on a key press (and KeyRepTime on every auto-repeat) | 64K ROM $401628–$40162E, Plus $402684 |
 
@@ -82,7 +122,8 @@ Drive commands are sent as a set-address call followed by a pulse on the strobe 
 3. **Seek.** A normal `_Read` of 512 bytes at byte 404,480 (block 790, on track 78) from driver −5 (`.Sony`) moves the head to track 78. The data is thrown away *(code)*.
 4. **Find sector 0** (`CODE2:023A`). It sets the step direction to lower tracks (no step) and reads address fields on track 78, up to 20, until one has sector number 0. This puts the program at a known point of the revolution: just past sector 0's address mark *(code + ROM)*.
 5. **Step to track 79.** Direction towards higher tracks, one step, then two waits on VIA timer 2: 9,360 and 23,400 ticks of 1.28 µs, 12 ms and 30 ms (`CODE2:01F6`) *(code)*.
-6. **Measure** (`CODE2:01CC`). It reads the IWM's data register directly (at $DFF9FF) and counts the disk bytes until the next `$AA`, three times in a row:
+6. **Measure** (`CODE2:01CC`). It reads the IWM's `q6L` data register directly
+   (at $DFF9FF) and counts the disk bytes until the next `$AA`, three times in a row:
    - the first count must be 400–799;
    - the second and third must each be 4,900–5,299 *(code)*.
 
@@ -93,13 +134,14 @@ Drive commands are sent as a set-address call followed by a pulse on the strobe 
 
 ### What the game does with the result
 
-`main` (`CODE1:053E`) acts on the check four times *(code)*:
+`main` (`CODE1:053E`) calls the check twice, unloads its segment after the
+first call, and later validates its three RAM footprints *(code)*:
 
 | Where | What |
 |---|---|
-| `CODE1:0560` | First call. The result goes, as 0 or 255, to two start-up routines (`CODE3:0000` and `CODE3:00E6`). They copy it into the top byte of the global flag `-$258(a5)` |
-| `CODE1:0572` | A second call whose result is passed to `_UnloadSeg`, which looks like a slip for unloading `CODE2` |
-| `CODE1:05C6` | Third call. On a fail it sets the flag to 255 |
+| `CODE1:0560` | First call. The result becomes a Boolean passed to the window and intro initialization (`CODE3:0000` and `CODE3:00E6`), which store it in the global flag at `-$258(a5)` |
+| `CODE1:0572` | `_UnloadSeg` receives the protection entry-point address. This unloads `CODE2`; it is not another protection call |
+| `CODE1:05C6` | Second call. On a failure it sets the global flag to 255 |
 | `CODE1:0702`–`073C` | **The footprint test.** If none of the three marker bytes is at $7FD00, $7FD02 or $7FD04, the flag becomes 255. A copy cracked by making `CODE2` return 0 without running it is still caught here |
 
 The flag acts later, through the long word at $188 (a pointer, `-$254(a5)`, set to $160 + 40 at `CODE1:0544`–`0558`). The two tests are *(code)*:
@@ -121,3 +163,23 @@ The two thresholds look like tick counts: 5,283 and 5,025 ticks are 88 and 84 se
 ### What the ST has instead
 
 Nothing. The ST program has no counterpart to `CODE2` ([code-comparison.md](code-comparison.md)). The reconstructed source names the XBIOS `Floprd` and the BIOS `Rwabs` calls in `gato.h` but never uses them, and it reads its files only through GEMDOS.
+
+## Reconstructed-source verification
+
+The editor and protection conclusions are no longer based only on decompiler
+output:
+
+- `test_mission_editor_dialog.c` checks DLOG 5010 field selection, control
+  state, save, cancel and Edit Ships behavior.
+- `test_ship_route_editor.c` checks the 909-unit coordinate conversion,
+  waypoint limit, class selection, looping, slot writes and completion path.
+- `test_copy_protection.c` checks pass/fail boundaries, drive commands, VIA
+  delays and all three footprint bytes.
+- `verify_code2_assembly.py` assembles `copy_protection.s` and compares every
+  byte with the extracted original segment.
+- `test_main_startup.c`, `test_event.c`, and `test_ship_move.c` check the
+  start-up calls, footprint fallback and the two delayed failure penalties.
+- `reconstructed/rsrc/verify_resources.sh` rebuilds and compares all 190
+  non-code `MENU`, `DLOG`, `DITL`, `ICON`, and `PICT` resources.
+
+All of these are run by [`reconstructed/test.sh`](reconstructed/test.sh).

@@ -1,0 +1,619 @@
+{
+  "function_index": [
+    {
+      "address": "00010000",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "copy_protection_entry",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "0001002c",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "verify_original_disk",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "0001014c",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "finish_disk_access",
+      "tags": [],
+      "xref_count": 2
+    },
+    {
+      "address": "000101b8",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "push_address_disk_entry",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "000101be",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "drive_command",
+      "tags": [],
+      "xref_count": 6
+    },
+    {
+      "address": "000101cc",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "measure_bytes_to_sync",
+      "tags": [],
+      "xref_count": 3
+    },
+    {
+      "address": "000101f6",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "delay_via_ticks",
+      "tags": [],
+      "xref_count": 3
+    },
+    {
+      "address": "0001023a",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "seek_protection_track",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "00010282",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "disable_debugger",
+      "tags": [],
+      "xref_count": 3
+    },
+    {
+      "address": "000102ca",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "run_copy_protection_check",
+      "tags": [],
+      "xref_count": 0
+    }
+  ],
+  "functions": [
+    {
+      "address": "00010000",
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "0001002c",
+          "name": "verify_original_disk"
+        }
+      ],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "000102ca",
+          "name": "run_copy_protection_check"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nshort copy_protection_entry(void)\n\n{\n  short sVar1;\n  \n  PTR_00010028 = Key1Trans;\n  Key1Trans = (undefined *)0x10026;\n  sVar1 = verify_original_disk();\n  if (sVar1 == 34) {\n    sVar1 = 0;\n  }\n  Key1Trans = PTR_00010028;\n  return sVar1;\n}\n\n",
+      "entry_point": "00010000",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "copy_protection_entry",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "short copy_protection_entry(void)",
+      "size": 40,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "0001002c",
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "00010282",
+          "name": "disable_debugger"
+        }
+      ],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "00010000",
+          "name": "copy_protection_entry"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nshort verify_original_disk(void)\n\n{\n  undefined *puVar1;\n  short sVar2;\n  int extraout_A0;\n  \n  disable_debugger();\n  if (cRam00400009 < '\\0') {\nLAB_00010140:\n    sVar2 = 34;\n  }\n  else {\n    __m68k_trap(0xa11e);\n    DAT_000101b4 = extraout_A0;\n    if (extraout_A0 != 0) {\n      disable_debugger();\n      DAT_0001018c = 0xfffb;\n      DAT_00010194 = DAT_000101b4;\n      DAT_00010198 = 0x200;\n      DAT_000101a2 = 0x62c00;\n      DAT_000101a0 = 1;\n      puVar1 = SonyVars;\n      DAT_0001018a = *(undefined2 *)(puVar1 + 0x12);\n      __m68k_trap(0xa002);\n      __m68k_trap(0xa01f);\n      disable_debugger();\n      seek_protection_track();\n      drive_command(0);\n      drive_command(4);\n      delay_via_ticks(0x2490);\n      delay_via_ticks(0x5b68);\n      drive_command(1);\n      sVar2 = measure_bytes_to_sync();\n      if ((-1 < (short)(sVar2 + -400)) && ((short)(sVar2 + -800) < 0)) {\n        DAT_0007fd00 = 0xfe;\n        sVar2 = measure_bytes_to_sync();\n        if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {\n          DAT_0007fd02 = 0xfd;\n          sVar2 = measure_bytes_to_sync();\n          if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {\n            DAT_0007fd04 = 0xfc;\n            finish_disk_access();\n            goto LAB_00010140;\n          }\n        }\n      }\n      finish_disk_access();\n    }\n    sVar2 = 0xf;\n  }\n  return sVar2;\n}\n\n",
+      "entry_point": "0001002c",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "verify_original_disk",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "short verify_original_disk(void)",
+      "size": 50,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "0001014c",
+      "callee_count": 2,
+      "callees": [
+        {
+          "address": "000101f6",
+          "name": "delay_via_ticks"
+        },
+        {
+          "address": "000101be",
+          "name": "drive_command"
+        }
+      ],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid finish_disk_access(void)\n\n{\n  drive_command(1);\n  drive_command(4);\n  delay_via_ticks(0x2490);\n  return;\n}\n\n",
+      "entry_point": "0001014c",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "finish_disk_access",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "void finish_disk_access(void)",
+      "size": 26,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000101b8",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "000101be",
+          "name": "drive_command"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Return-stack trampoline: pushes the low-memory .Sony driver entry, then RTS enters it; the driver\n// returns to the original caller.\n\nvoid push_address_disk_entry(void)\n\n{\n  undefined *puVar1;\n  \n  puVar1 = JAdrDisk;\n  return;\n}\n\n",
+      "entry_point": "000101b8",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "push_address_disk_entry",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "void push_address_disk_entry(void)",
+      "size": 6,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000101be",
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "000101b8",
+          "name": "push_address_disk_entry"
+        }
+      ],
+      "caller_count": 2,
+      "callers": [
+        {
+          "address": "0001014c",
+          "name": "finish_disk_access"
+        },
+        {
+          "address": "0001023a",
+          "name": "seek_protection_track"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid drive_command(short command)\n\n{\n  push_address_disk_entry();\n  return;\n}\n\n",
+      "entry_point": "000101be",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "drive_command",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "void drive_command(short command)",
+      "size": 14,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000101cc",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Counts IWM bytes in D2.w until the $AA sync byte or 12000 reads.\n\nshort measure_bytes_to_sync(void)\n\n{\n  short sVar1;\n  short sVar2;\n  \n  sVar2 = 0;\n  sVar1 = 11999;\n  while( true ) {\n    do {\n    } while (-1 < DAT_00dff9ff);\n    if (DAT_00dff9ff == -0x56) break;\n    sVar2 = sVar2 + 1;\n    sVar1 = sVar1 + -1;\n    if (sVar1 == -1) {\n      return sVar2;\n    }\n  }\n  return sVar2;\n}\n\n",
+      "entry_point": "000101cc",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "measure_bytes_to_sync",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "short measure_bytes_to_sync(void)",
+      "size": 8,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000101f6",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "0001014c",
+          "name": "finish_disk_access"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid delay_via_ticks(ushort ticks)\n\n{\n  byte bVar1;\n  undefined *puVar2;\n  \n  puVar2 = VIA;\n  bVar1 = puVar2[0x1c00];\n  puVar2[0x1c00] = 0x20;\n  puVar2[0x1000] = (char)ticks;\n  puVar2[0x1200] = (char)(ticks >> 8);\n  do {\n  } while ((puVar2[0x1a00] & 0x20) == 0);\n  puVar2[0x1000] = 4;\n  puVar2[0x1200] = 0;\n  puVar2[0x1c00] = bVar1 | 0x80;\n  return;\n}\n\n",
+      "entry_point": "000101f6",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "delay_via_ticks",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "void delay_via_ticks(ushort ticks)",
+      "size": 68,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "0001023a",
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "000101be",
+          "name": "drive_command"
+        }
+      ],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid seek_protection_track(void)\n\n{\n  short sVar1;\n  short unaff_D2w;\n  \n  sRam00010262 = 0;\n  do {\n    drive_command(1);\n    func_0x00010264();\n    if (unaff_D2w == 0) {\n      return;\n    }\n    unaff_D2w = sRam00010262 + 1;\n    sVar1 = sRam00010262 + -0x13;\n    sRam00010262 = unaff_D2w;\n  } while (sVar1 < 0);\n  return;\n}\n\n",
+      "entry_point": "0001023a",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "seek_protection_track",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "void seek_protection_track(void)",
+      "size": 40,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010282",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "0001002c",
+          "name": "verify_original_disk"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid disable_debugger(void)\n\n{\n  ushort uVar1;\n  \n  uVar1 = BusErrVct._0_2_;\n  if ((uVar1 & 0x40) == 0) {\n    Line1111 = (undefined *)0x31000a;\n    AutoInt4 = (undefined *)0x31000a;\n    AutoInt5 = (undefined *)0x31000a;\n    AutoInt6 = (undefined *)0x31000a;\n    AutoInt7 = (undefined *)0x31000a;\n    AddrErrVct = (undefined *)0x31000a;\n    IllInstVct = (undefined *)0x31000a;\n    ZeroDivVct = (undefined *)0x31000a;\n    ChkVct = (undefined *)0x31000a;\n    TrapVVct = (undefined *)0x31000a;\n    TraceVct = (undefined *)0x31000a;\n  }\n  return;\n}\n\n",
+      "entry_point": "00010282",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "disable_debugger",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "void disable_debugger(void)",
+      "size": 72,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000102ca",
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "00010000",
+          "name": "copy_protection_entry"
+        }
+      ],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nlong run_copy_protection_check(void)\n\n{\n  short sStack_e;\n  \n  sStack_e = copy_protection_entry();\n  if (sStack_e != 0) {\n    sStack_e = sStack_e + 10;\n  }\n  return (int)sStack_e;\n}\n\n",
+      "entry_point": "000102ca",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "run_copy_protection_check",
+      "revision": {
+        "decompiled": true,
+        "epoch": "7645fbff",
+        "modification_number": 2115,
+        "saved_time": 1794270841657,
+        "token": "1794270841657:7645fbff:2115",
+        "unsaved_changes": true
+      },
+      "signature": "long run_copy_protection_check(void)",
+      "size": 52,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    }
+  ],
+  "language": {
+    "address_spaces": [
+      {
+        "id": 48,
+        "max_offset": "7fffffffffffffff",
+        "min_offset": "8000000000000000",
+        "name": "const",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 0
+      },
+      {
+        "id": 291,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "unique",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 3
+      },
+      {
+        "id": 417,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "ram",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 1
+      },
+      {
+        "id": 548,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "register",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 4
+      },
+      {
+        "id": 183,
+        "max_offset": "ffffffffffffffff",
+        "min_offset": "0",
+        "name": "OTHER",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 7
+      },
+      {
+        "id": 42,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "EXTERNAL",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 10
+      },
+      {
+        "id": 37,
+        "max_offset": "7fffffff",
+        "min_offset": "ffffffff80000000",
+        "name": "stack",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 5
+      },
+      {
+        "id": 126,
+        "max_offset": "fffffffffffffff",
+        "min_offset": "0",
+        "name": "HASH",
+        "pointer_size": 8,
+        "size": 60,
+        "type": 14
+      }
+    ],
+    "available_variants": [
+      {
+        "decoder": "68040.sla",
+        "description": "Motorola 32-bit 68040",
+        "language_id": "68000:BE:32:default",
+        "loaded": false,
+        "variant": "default"
+      },
+      {
+        "decoder": "coldfire.sla",
+        "description": "Motorola 32-bit Coldfire",
+        "language_id": "68000:BE:32:Coldfire",
+        "loaded": false,
+        "variant": "Coldfire"
+      },
+      {
+        "decoder": "CPU32.sla",
+        "description": "Motorola 32-bit CPU32 (MC68340)",
+        "language_id": "68000:BE:32:CPU32",
+        "loaded": false,
+        "variant": "CPU32"
+      },
+      {
+        "decoder": "mac68000.sla",
+        "description": "Motorola 68000 with classic Macintosh A-line traps",
+        "language_id": "68000:BE:32:Macintosh",
+        "loaded": true,
+        "variant": "Macintosh"
+      },
+      {
+        "decoder": "68020.sla",
+        "description": "Motorola 32-bit 68020",
+        "language_id": "68000:BE:32:MC68020",
+        "loaded": false,
+        "variant": "MC68020"
+      },
+      {
+        "decoder": "68030.sla",
+        "description": "Motorola 32-bit 68030",
+        "language_id": "68000:BE:32:MC68030",
+        "loaded": false,
+        "variant": "MC68030"
+      }
+    ],
+    "default_data_space": "ram",
+    "default_space": "ram",
+    "endian": "big",
+    "language_id": "68000:BE:32:Macintosh",
+    "processor": "68000",
+    "program": "CODE2.bin",
+    "program_counter": "PC",
+    "size": 32,
+    "variant": "Macintosh",
+    "variant_ambiguous": true,
+    "variant_enumeration_failed": false
+  },
+  "metadata": {
+    "address_size_bits": 32,
+    "architecture": "68000",
+    "base_address": "00010000",
+    "compiler": "align2_int32",
+    "endian": "big",
+    "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE2.bin",
+    "function_count": 10,
+    "language": "68000:BE:32:Macintosh",
+    "memory_blocks": 3,
+    "program_name": "CODE2.bin",
+    "symbol_count": 33,
+    "total_memory_size": 16787710
+  }
+}

@@ -1,0 +1,9 @@
+line 1 - The MC68020 is the first full 32-bit implementation
+line 2 - of the M68000 Family of microprocessors from Motorola.
+line 2.1 - Motorola has significantly advanced the 68000 Family
+line 2.2 - with the introduction of the MC68020. 
+line 3 - Using VLSI technology, the MC68020 is implemented with
+line 4 changed - 32-bit registers and data paths, 32-bit addresses, 
+line 5 changed - and versatile addressing modes.
+line 6 - The MC68020 is object code compatible with earlier
+line 10 - coprocessor interface with full IEEE floating-point support.

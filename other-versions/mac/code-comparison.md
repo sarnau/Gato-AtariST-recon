@@ -4,6 +4,12 @@ This page maps the 68000 code of the Macintosh version of Gato (v1.3, the copy d
 [formats/other-versions.md](../../formats/other-versions.md)) onto the ST's functions in `reconstructed/src/`, and
 checks which of the ST's quirks in [BUGS.md](../../BUGS.md) were already in the Mac program.
 
+The comparison is now backed by the clean Macintosh reconstruction in
+[`reconstructed/`](reconstructed/): 160 application functions are expressed as
+tested C89, while the remaining 19 Ghidra boundaries are nine compiler/runtime
+entries and the ten hand-written `CODE2` protection routines rather than
+missing application code.
+
 **In short:** the ST program is a line-by-line port of the Mac program's game logic. `ship_move`,
 `resolve_ship_contacts`, `sub_update`, `sub_power`, `sub_oxygen`, `assign_ship_name`, `tender_resupply` and many
 others have the same statements in the same order, with the same constants and the same structure offsets. The
@@ -13,31 +19,43 @@ one-short square root and the Captain's Log dates are the ST's own: the Mac code
 
 ## Method
 
-- **Extraction.** `tools/moof_extract.py` had already written the application's resource fork to
+- **Extraction.** `tools/moof_extract.py` wrote the application's resource fork to
   `other-versions/mac/extracted/Finder.rsrc`. It holds `CODE` 0 (the jump table), `CODE` 1–15 (code) and
-  `CODE` 255 (286 bytes of initialised data, not code). The task brief mentions 16 code segments; there are 15.
-- **Disassembly.** [`tools/mac_code.py`](../../tools/mac_code.py) disassembles each segment with Capstone
-  (68000 mode) and annotates it: A-line words get their trap names, `jsr n(a5)` calls are resolved through the
-  jump table to `CODEseg:offset`, PC-relative operands show the C string they point at, and routines are split
-  at `link a6` and at call targets. Run it as
-  `python3 -I tools/mac_code.py other-versions/mac/extracted/Finder.rsrc OUT_DIR`; it writes `CODE<n>.s`,
-  `jumptable.txt` and `routines.txt` (one line per routine: traps, calls, constants, strings). The listings are
-  not kept in the repository. Offsets below are segment offsets as the jump table counts them (add 4 for the
-  offset into the `CODE` resource).
+  `CODE` 255 (286 bytes of initialised data, not code). There are 15 application code segments.
+- **Disassembly and Ghidra.** The annotated listings are retained in
+  [`analysis/disassembly/`](analysis/disassembly/). The authoritative restart
+  uses the original segment payloads, image base `$10000`, and the custom
+  `68000:BE:32:Macintosh` language; its exports and 179-function inventory are
+  in [`analysis/macintosh-current/`](analysis/macintosh-current/). The language
+  recognizes Macintosh A-line traps directly, so the older NOP-patched files
+  are no longer analysis inputs. Offsets below are offsets within each `CODE`
+  payload.
 - **The compiler** is **Consulair Mac C**: the About box (`DITL` 257) says "Written in Consulair C ..." and thanks Bill Duvall, Consulair's author. The runtime pins down the release: Gato's `CODE1` 0x2A–0x236 (524 bytes: the long multiply and divide and the C/Pascal string helpers) is byte for byte the runtime in Consulair's DeskMaker, dated November 1984, from the Mac C package on archive.org (Macintosh Garden, `consulair.sit`). The package's own Mac C 5.02 (September 1986) and the tools built with it already differ 23 bytes into the multiply. So Gato 1.3 was built with a Mac C from before 5.0, a 1984–85 release; the 5.02 compiler mentions a version 4.0 of 6 August 1985. Every C routine starts `clr.l -(a7)` / `link.w a6,#n` and ends `unlk a6` / `addq.l #4,a7` /
-  `rts`; the first arguments travel in D0–D3 and are stored to the frame at once; every variable lives in memory;
+  `rts`; arguments travel in D0–D6 in source order and are stored to the frame at once; every variable lives in memory;
   `for` loops are compiled with `jmp` back and forth. Long multiplication and division are runtime calls
   (`CODE1:0138` multiply, `CODE1:0178` signed divide leaving the quotient in D1 and the remainder in D0). String
   literals are NUL-terminated C strings, packed unaligned after the routine that uses them; `CODE1:01EE` and
   `CODE1:020A` convert them to and from Pascal strings around Toolbox calls. A few routines are hand-written
   assembly without a frame: `isqrt` (`CODE1:41AA`), a long-word swap (`CODE1:5F48`), an 8-byte copy
   (`CODE1:51B0`). Globals are A5-relative; the ST's `g_ship_settings` is `-$13EA(a5)` (18 bytes),
-  `g_sub_settings` `-$223(a5)` (11 bytes), the level `-$1424(a5)`, the ship time step `g_ship_dt` `-$250(a5)`,
-  the sub's time step `-$24C(a5)`, the name-used table `-$1B6(a5)`.
-- **The jump table.** `CODE` 0 has 136 entries. 92 are real routine entries; 44 hold offsets of 0xEA00–0xFEFC,
-  past the end of their segment. Read as signed words these are A5 offsets of globals (entry 67, "CODE3:EA60",
-  is `-$15A0(a5)`, which `CODE3:0000` uses), so the linker evidently lists data symbols there too. No code calls
-  them.
+  `g_sub_settings` `-$223(a5)` (11 bytes), the level `-$1424(a5)`, the mission-loop time step
+  `-$250(a5)`, the sub's scaled time step `-$24C(a5)`, the shared unscaled/radar step
+  `-$244(a5)`, and the name-used table `-$1B6(a5)`.
+  The programmer's guide confirms the 32-bit, two-byte-aligned standard `int`
+  model and register ABI. The preserved compiler distribution is now retained
+  in [`analysis/consulair-runtime/`](analysis/consulair-runtime/); its official
+  `Math.asm` assembles to exactly the 182 Gato bytes at CODE1 `$0138-$01ed`,
+  and its sources identify CODE1 `$0222-$0235` as the 20-byte `pbCall` routine.
+- **The jump table.** `CODE` 0 is now decoded completely and losslessly. Its
+  16-byte header describes `$460` bytes above A5, `$1600` bytes of globals, a
+  `$440`-byte table at A5+`$20`, followed by 136 standard eight-byte unloaded
+  slots. Ninety-two are routine entries and 44 contain signed A5 offsets for
+  external data symbols; all 136 now have verified names. See
+  [`analysis/macintosh-current/code-resource-audit.md`](analysis/macintosh-current/code-resource-audit.md).
+- **Initialized globals.** `CODE` 255 is a six-byte Mac C header and 35 typed
+  initializer records. It sets 34 rectangle words and the byte
+  `periscope_mode = $ff`; `__GetGlobals` zeroes the rest of the `$1500`-byte
+  application-global range. The readable JSON rebuilds all 286 bytes exactly.
 - **Matching.** The `GameState` layout is the ST's: the sub at +0xF2 (`adda.l #242` at the top of most game
   routines), `sub.depth.value` at sub+690, the heading at sub+766, ships at GameState+1480 with a stride of 242,
   `ShipSlot.course` at +0xDA, `ship_class` at +0xE8, `speed` at +0xEE, the mission's `ship_count` at
@@ -49,6 +67,14 @@ one-short square root and the Captain's Log dates are the ST's own: the Mac code
   sides.
 - **Confidence.** *High*: same statements and constants, read side by side. *Medium*: same role, callers and
   most constants, not compared statement by statement. *Low*: plausible from traps or resources only.
+- **Closed confidence audit.** The former 24 medium-confidence rows were subsequently
+  checked statement-by-statement against the Mac and promoted to high confidence;
+  the evidence and corresponding tests are recorded in
+  [`analysis/macintosh-current/medium-confidence-audit.md`](analysis/macintosh-current/medium-confidence-audit.md).
+- **Clean-source check.** Every promoted function has a definition under
+  [`reconstructed/src/`](reconstructed/src/). Packed layouts, register-derived
+  prototypes, subsystem behavior, editor flows, protection thresholds, and all
+  190 non-code resources are covered by `reconstructed/test.sh`.
 
 ## Matched routines
 
@@ -72,12 +98,12 @@ Addresses are the ST's Ghidra addresses (text offset + 0x10000).
 | CODE1:1B74 | `launch_torpedo` | 0x1465A | high | torpedo byte × 1350, 18000, 36000 |
 | CODE1:2020 | `isin` | 0x14E00 | high | 360/180/90 folding; called where the ST calls `isin` |
 | CODE1:20DE | `radar_update` | 0x14EB4 | high | TickCount, 4600, 360 |
-| CODE1:22B2 | `radar_draw_scope` | 0x1504A | medium | called by `radar_update` and `redraw_port` |
+| CODE1:22B2 | `radar_draw_scope` | 0x1504A | high | called by `radar_update` and `redraw_port` |
 | CODE1:23EC | `update_ship_radar_echo` | 0x15128 | high | 3500, 360, 270, 90, 180 |
 | CODE1:25F0 | `handle_event` | 0x1530A | high | GetNextEvent, MenuKey, FindWindow, MenuSelect, update events |
 | CODE1:27B4 | `mission_tick` | 0x185BE | high | 3600, "Your time to complete this mission has expired…", "Rescue successful…", shoal test, `mission_complete` |
 | CODE1:312C | `distance` | 0x16B06 | high | dx²+dy² then `isqrt` |
-| CODE1:36D0 | `ship_init` | 0x15F10 | medium | called per ship by `start_mission`, calls `course_to` |
+| CODE1:36D0 | `ship_init` | 0x15F10 | high | called per ship by `start_mission`, calls `course_to` |
 | CODE1:3882 | `ship_move` | 0x1603E | high | cruise speed +3 / −3, `speed`+8, (level + cruise) × 3500 + 5000, tender doubling, shoal steering with the same island table, 36000/18000 turning |
 | CODE1:4158 | `course_to` | 0x16A4C | high | same role; the Mac uses `_FixRatio` + `_AngleFromSlope`, the ST its own `atan2_deg`/`atan_sector` |
 | CODE1:41AA | `isqrt` | 0x16A90 | high | bisection; different algorithm (see 3f) |
@@ -101,47 +127,47 @@ Addresses are the ST's Ghidra addresses (text offset + 0x10000).
 
 | Mac | ST function | ST address | Conf. | Evidence |
 |---|---|---|---|---|
-| CODE1:1064 / 10D6 | `draw_oxygen_gauge` / `draw_oxygen_bar` | 0x13C68 / 0x13CEA | medium | 2857, 100000, rect 486–494 |
-| CODE1:1A84 | `create_and_set_port` | 0x145B0 | medium | NewWindow, SetPort, TextMode, PenMode, TextSize |
+| CODE1:1064 / 10D6 | `draw_oxygen_gauge` / `draw_oxygen_bar` | 0x13C68 / 0x13CEA | high | 2857, 100000, rect 486–494 |
+| CODE1:1A84 | `create_and_set_port` | 0x145B0 | high | NewWindow, SetPort, TextMode, PenMode, TextSize |
 | CODE1:1AF0 | `draw_round_gauge` | 0x145FA | high | 360, 270, calls `draw_needle` |
-| CODE1:1C68 | `draw_torpedo_count` | 0x14774 | medium | number at a fixed spot, called after loadout |
-| CODE1:1ECC | `flash_button` | 0x14C40 | medium | two InverRects; called with `&sub.power_flash` (sub+950) |
-| CODE1:1F42 | `draw_power_buttons` | 0x14CEA | medium | called with `&sub.power` (sub+916) |
+| CODE1:1C68 | `draw_torpedo_count` | 0x14774 | high | number at a fixed spot, called after loadout |
+| CODE1:1ECC | `flash_button` | 0x14C40 | high | two InverRects; called with `&sub.power_flash` (sub+950) |
+| CODE1:1F42 | `draw_power_buttons` | 0x14CEA | high | called with `&sub.power` (sub+916) |
 | CODE1:1FB4 | `draw_needle` | 0x14D62 | high | MoveTo/LineTo, `isin`, 10000 |
 | CODE1:2B3A | `update_gauges` | 0x189D2 | high | calls dial needle, dial value, level readouts, oxygen gauge |
-| CODE1:2BF2 | `draw_dial_value` | 0x18A80 | medium | |
+| CODE1:2BF2 | `draw_dial_value` | 0x18A80 | high | |
 | CODE1:2C5A | `draw_dial_needle` | 0x18AE6 | high | 360, 270, `draw_needle` |
 | CODE1:2D1E / 2DD2 | `update_level_readout` / `draw_level_readout` | 0x18BB8 / 0x1748C | high | 1000, EraseRect, number + string |
-| CODE1:2E5A | `reverse_string` | 0x17532 | medium | uses `strlen` |
-| CODE1:2ED8 | number to text (inside the ST's `DrawNumber`) | 0x17576 | medium | |
+| CODE1:2E5A | `reverse_string` | 0x17532 | high | uses `strlen` |
+| CODE1:2ED8 | number to text (inside the ST's `DrawNumber`) | 0x17576 | high | |
 | CODE1:300E | `draw_control_panel` | 0x17A08 | high | calls the gauges, readouts, power buttons, flash, lamp, tube panel, oxygen bar |
-| CODE1:354C | `draw_mines_left` | 0x180C8 | medium | |
-| CODE1:4652 | `DrawString` (C string) | 0x119FE | medium | DrawChar loop |
-| CODE1:481A | `draw_damage_panel` | 0x15B0E | medium | called for each of the 14 systems by `tender_resupply` |
-| CODE1:51B0 | `copy_rect` | 0x16CCC | medium | assembly, copies 8 bytes |
-| CODE1:5CAC | `draw_crosshair` | 0x17290 | low | eight MoveTo/LineTo pairs |
+| CODE1:354C | `draw_mines_left` | 0x180C8 | high | |
+| CODE1:4652 | `DrawString` (C string) | 0x119FE | high | DrawChar loop |
+| CODE1:481A | `draw_damage_panel` | 0x15B0E | high | called for each of the 14 systems by `tender_resupply` |
+| CODE1:51B0 | `copy_rect` | 0x16CCC | high | assembly, copies 8 bytes |
+| CODE1:5CAC | `draw_crosshair` | 0x17290 | high | all eight endpoint pairs and all 16 alternating MoveTo/LineTo traps checked directly |
 | CODE10:035E | `redraw_all` | 0x1B7E4 | high | GetPort, `redraw_port` per window, SetPort |
 | CODE10:0414 | `redraw_port` | 0x1B8BC | high | per-window switch calling the chart, panel, damage panel and radar routines |
-| CODE10:0000, 016A | `draw_patrol_chart`, `draw_quadrant_chart` | 0x1A662, 0x1B01E | low | chart drawing with ClipRect; which is which was not checked |
+| CODE10:0000, 016A | `draw_patrol_chart`, `draw_quadrant_chart` | 0x1A662, 0x1B01E | high | both routines are now independently reconstructed: the first draws all 12 patrol-chart islands and grid, the second selects and scales the current quadrant |
 | CODE15:0778 | `plot_sub_on_chart` | 0x205E8 | high | 909, 50000, FrameOval |
-| CODE3:04F8 | `init_ship_avoidance_island_rects` | 0x1D004 | high | the same twelve `SetRect` calls with the same 48 numbers into the table at `-$1570(a5)` |
-| CODE3:0474 (+0494) | `init_menus` | 0x1DC4E | medium | InitDialogs, InitMenus, TEInit, GetRMenu/InsertMenu, `AddResMenu('DRVR')` |
+| CODE3:04F8 | `init_island_geometry` | 0x1D004 | high | the same twelve `SetRect` calls with the same 48 numbers into the table at `-$1570(a5)`; also establishes picture IDs, available quadrants and proximity rectangles |
+| CODE3:0474 (+0494) | `init_menus` | 0x1DC4E | high | InitDialogs, InitMenus, TEInit, GetRMenu/InsertMenu, `AddResMenu('DRVR')` |
 
 ### Input, dialogs, reports, files
 
 | Mac | ST function | ST address | Conf. | Evidence |
 |---|---|---|---|---|
 | CODE7:0032 | `handle_menu_command` | 0x20F1C | high | menu switch: New Mission picks `TickCount % 25 + 1` (level < 6) or `% 30 + 1` (the ST: % 15 / % 20), View Current, settings, save/load |
-| CODE13:0000 | `handle_content_click` | 0x1EF70 | medium | SelectWindow per window, calls `sonar_report`, `xo_report`, 1500 |
-| CODE13:0124 | `click_control_panel` | 0x1F1DC | medium | GlobalToLocal, PtInRect zones, dispatch to the panel handlers |
-| CODE13:0234 | `handle_torpedo_panel_click` | 0x1F2B0 | medium | InvertOval, 6000 |
-| CODE13:05B4 | `click_power_buttons` | 0x1F670 | medium | 1000, 100, 1000000, 950, 916 |
+| CODE13:0000 | `handle_content_click` | 0x1EF70 | high | SelectWindow per window, calls `sonar_report`, `xo_report`, 1500 |
+| CODE13:0124 | `click_control_panel` | 0x1F1DC | high | GlobalToLocal, PtInRect zones, dispatch to the panel handlers |
+| CODE13:0234 | `handle_torpedo_panel_click` | 0x1F2B0 | high | InvertOval, 6000 |
+| CODE13:05B4 | `click_power_buttons` | 0x1F670 | high | 1000, 100, 1000000, 950, 916 |
 | CODE15:0000 | `handle_game_key` | 0x1FCDA | high | 20 shared constants (click points the keys simulate) |
 | CODE5:0000 | `sub_settings_dialog` | 0x19B54 | high | `DLOG` 5110 "Sub Settings", see 3b |
 | CODE5:01E0 | `ship_settings_dialog` | 0x19F52 | high | `DLOG` 5210 "Ship Settings", see 3a |
 | CODE12:0236 | `loadout_dialog` | 0x1A366 | high | `DLOG` 5510 "Torpedo to Mine ratio", 24:0 … 19:10 |
-| CODE4:0000 | `about_dialog` | 0x18C22 | medium | `DLOG` 257 |
-| CODE4:003C | `level_dialog` | 0x18C5C | medium | `DLOG` 301 "Level: 0–9", writes the level |
+| CODE4:0000 | `about_dialog` | 0x18C22 | high | `DLOG` 257 |
+| CODE4:003C | `level_dialog` | 0x18C5C | high | `DLOG` 301 "Level: 0–9", writes the level |
 | CODE4:0156 | `show_target_book` | 0x18EEE | high | the six class names and their pictures |
 | CODE4:0332 | `show_history` | 0x19346 | high | `DLOG` 2020–2026, "The GATO Class formed the…" |
 | CODE4:044C | `mission_time_alert` | 0x1945E | high | `DLOG` 5310 "Mission Time", 3600 |
@@ -154,16 +180,16 @@ Addresses are the ST's Ghidra addresses (text offset + 0x10000).
 | CODE9:01A2 | `radio_message` | 0x22188 | high | text drawn character by character, Morse, Button wait |
 | CODE9:0246 | `radio_message_page` | 0x22244 | high | " TO: GROWLER", "FROM: COMSUBPAC" |
 | CODE9:0346 | `radio_message_box` | 0x223BE | high | MoveTo(3,20), TextFont 4, TextSize 12, flags as on the ST (see 3f) |
-| CODE9:048E | `morse_char` | 0x224AE | medium | dot/dash calls, sound |
+| CODE9:048E | `morse_char` | 0x224AE | high | dot/dash calls, sound |
 | CODE9:0CE8 / 0DC8 | `read_mission_header` / `load_mission` | 0x225E6 / 0x22650 | high | "Mission File", records of 2200 bytes, header 264 |
 | CODE9:1150 | `read_ship_slot` | 0x2282A | high | 2200 × mission + 264 + 242 × slot |
-| CODE9:1784 | `extra_missions_dialog` | 0x21F4C | medium | `DLOG` 5610 "Select a mission to play: 1–10" |
+| CODE9:1784 | `extra_missions_dialog` | 0x21F4C | high | `DLOG` 5610 "Select a mission to play: 1–10" |
 | CODE11:0000 | `show_captains_log` | 0x20774 | high | "Ship List", "Ship Name", "Tonnage", "Date Sunk", "-1943" |
 | CODE11:02B4 | `draw_log_frame` | 0x20C20 | high | |
 | CODE11:0378 | `show_growlers_flag` | 0x20D0E | high | `DLOG` 5410 "Growler's Flag" |
 | CODE1:5D58 | `alert` | 0x1829A | high | `DLOG` 7000 "^0" with ParamText |
 | CODE1:5E70, 5EB4, 5EE0, 5F08, 5F20 | `FSOpen`, `FSRead`, `FSWrite`, `FSClose`, `SetFPos` | 0x122E4, 0x12304, 0x12322, 0x12340, 0x12354 | high | one File Manager trap each (`_Open`, `_Read`, `_Write`, `_Close`, `_SetFPos`) |
-| CODE1:026A | `play_sound` | 0x22A86 | medium | called with a sound record at the ST's `play_sound` call sites (gunfire, pump) |
+| CODE1:026A | `play_sound` | 0x22A86 | high | called with a sound record at the ST's `play_sound` call sites (gunfire, pump) |
 
 ## 3a. Ship Settings dialog
 
@@ -296,10 +322,10 @@ away) are the ST's.
 | Oxygen that runs out exactly at zero never runs out | **Yes** | `sub_oxygen` 0x0FDA–0x1022: uses oxygen only while it is > 0, and the crew dies only when it goes below 0. |
 | A pool that runs out of names changes the ship's class | **Yes** | `assign_ship_name` `CODE9:0F6A` and `ship_class_from_name_index` `CODE9:1092` are the ST's statement for statement. |
 | The loadout dialog forgets the mines in the tubes | **Yes** | `CODE12:0236` sets the mine store to `(item − 4) × 2` and the torpedoes to `28 − item` outright (0x0286–0x02A8). |
-| Ships on a shoal steer by another map's islands | **Inherited table, Mac scale** | The table (`CODE3:04F8`, identical numbers) is in the Mac's chart coordinates: the Mac converts map units to chart pixels with x/909 + 18, y/909 everywhere (ship shoal test 0x3974, sub dot, mines, `plot_sub_on_chart`), and the steering point `((l+r−38)·46, (t+b)·46)` is within about 1–2 % of that inverse. On the ST, whose chart uses 727/1590, the same table is far off. Whether the table fits the Mac's own island drawings was not checked. |
+| Ships on a shoal steer by another map's islands | **Inherited table, Mac scale** | The table (`CODE3:04F8`, identical numbers) is in the Mac's chart coordinates: the Mac converts map units to chart pixels with x/909 + 18, y/909 everywhere (ship shoal test 0x3974, sub dot, mines, `plot_sub_on_chart`), and the steering point `((l+r−38)·46, (t+b)·46)` is within about 1–2 % of that inverse. The reconstruction confirms that the same 12 rectangles position the patrol-chart `PICT`s and build the /6 shoal, /3 land and 2-pixel-inset island regions. On the ST, whose chart uses 727/1590, the unchanged table is far off. |
 | Three different map scales (721, 720, 72) | **No** | The Mac uses one square scale, 909 map units (91 units ÷ 10) per chart pixel, with an offset of 18 pixels, in `ship_move`, `sub_move_position`, `mines_update`, the periscope routine and `plot_sub_on_chart`. The ST's 727/1590 and its 721 and 720 slips came with converting this to the ST's charts. |
 | The periscope list can overrun | **Yes, milder** | See 3d. |
-| The bottom row of the throttle gives double reverse | **Not checked** | The cause is the ST's own `PtInRect`; the Mac uses the Toolbox `_PtInRect`, which excludes the bottom edge. The Mac's throttle click code was not traced. |
+| The bottom row of the throttle gives double reverse | **No** | `CODE13:0ACE`, now reconstructed as `set_throttle_from_click`, computes `4 - (v - 21) / 9`; the enclosing Toolbox `_PtInRect` excludes the lower edge of the throttle zone. The ST's inclusive point test admits the extra row. |
 | Ship Settings: Battle Speed does nothing | **No** | See 3a: the Mac's OK applies it to the ships at sea. |
 | Long alert texts are cut off; TOS 2.06 crash; `dcreat`; `conterm`; nine ports | not applicable | GEM, TOS and Lattice library matters. The Mac's `alert` is a `DLOG` with `ParamText`. |
 
@@ -328,26 +354,27 @@ away) are the ST's.
 - **`course_to` uses the Toolbox** (`_FixRatio`, `_AngleFromSlope`); the ST has its own arctangent.
 - **30 missions**: New Mission picks from 1–25 below level 6 and 1–30 from level 6 (the ST: 15 and 20).
 
-## Not matched
+## Reconstruction outcome
 
-- **CODE1** 0x0000–0x0300 (start-up glue, runtime, string conversion), 0x0300 (window/port set-up with
-  `_OpenPort`, not traced), and the drawing helpers 0x1B50, 0x1CC6, 0x1D10, 0x1E86, 0x2F72, 0x3168
-  (sixteen `_FillRgn`), 0x32AC, 0x3302, 0x3332, 0x3464, 0x35A0, 0x3690: panel drawing (tube panel, throttle,
-  helm, lamp, dial digits). They correspond to the ST's `draw_tube_panel`, `draw_throttle_knob`,
-  `draw_helm_buttons`, `draw_periscope_lamp`, `draw_dial_digits`, `draw_tube_button` and similar, but which is
-  which was not settled. 0x462C is a two-point line helper, 0x5DA6/5DDA/5E0E are `strlen`/`strcpy`/`strcat`.
-  The sine table after 0x5F54 and the string pool after 0x600A are data.
-- **CODE3** 0x0000 (creates the windows through `CODE1:1A84`), 0x00E6 (start-up screen), 0x01FC–0x03CE
-  (picture and line drawing at start-up), 0x066C (region building), 0x0BDA (update events).
-- **CODE4** 0x03CC (a full-screen picture until the button is pressed).
-- **CODE6** 0x052E (ejects the disks; the "Game " name helper).
-- **CODE7** 0x0000 (sets a dialog button with `_GetDItem`/`_SetCtlValue`; GEM has no counterpart).
-- **CODE9** 0x05A6, 0x0EA8, 0x0EE2 (Morse helpers); the editor is described in [editor-and-protection.md](editor-and-protection.md).
-- **CODE13** 0x049C, 0x0702, 0x0960, 0x0ACE: the remaining panel click handlers (periscope control, rudder and
-  planes, throttle), not told apart.
-- **CODE14** 0x0000: called from `mission_tick`, plays sounds and draws pictures 1111/1112 with delays; probably
-  `show_sub_lost` (0x1C2AE), not compared.
-- **ST functions with no Mac counterpart**: the GEM/VDI/XBIOS wrappers and the picture loaders
+The former “Not matched” application list is resolved. The window and port
+setup, every panel renderer, the start-up animation, region construction,
+window updates, dialogs, file/eject helpers, Morse helpers, all eight CODE13
+click handlers, `show_sub_lost`, and the complete `ship_hit` animation now have
+named, typed C implementations. `CODE1:51BA` remains one Mac
+`draw_periscope_view` function, rather than being forced into the ST's four
+function boundaries. `CODE14:0F4C` and four other former candidates were
+confirmed as data, leaving 178 initial Ghidra functions. Explicitly splitting
+the documented internal `Signal` entry at CODE1 `$0122` produces the current
+179-function model.
+
+Of those 179 boundaries, 160 are application functions reconstructed as C
+under [`reconstructed/src/`](reconstructed/src/), and all ten hand-written
+`CODE2` boundaries are reconstructed as byte-exact 68000 assembly in
+`reconstructed/src/mac/copy_protection.s`. The remaining nine boundaries are
+Consulair startup and arithmetic runtime support; official runtime behavior is
+declared or called rather than duplicated as speculative C.
+
+**ST functions with no Mac counterpart** remain the GEM/VDI/XBIOS wrappers and the picture loaders
   (`load_neo`, `load_gex_picture`, `draw_metafile`, `unpack_picture`, the periscope masks), `ask_date`,
   `init_sin_table` (the Mac's sine table is constant data in `CODE1`), `level_passthrough_stub`,
   `island_at`, and the Lattice C library.

@@ -1,0 +1,173 @@
+{
+  "graphics": {
+    "pictures": 118,
+    "icons": 10,
+    "startup_screen": true
+  },
+  "sounds": [
+    {
+      "name": "snd_torpedo_door",
+      "source": "src/game/code13_sound_data.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE13",
+          "offset": "0xc4e"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_torpedo_launch",
+      "source": "src/game/code13_sound_data.c",
+      "bytes": 264,
+      "matches": [
+        {
+          "segment": "CODE13",
+          "offset": "0xc60"
+        }
+      ],
+      "kind": "sampled",
+      "rate_word": 2441,
+      "sample_bytes": 256
+    },
+    {
+      "name": "snd_sub_lost",
+      "source": "src/game/code14_sound_data.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE14",
+          "offset": "0x3d4"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_ship_explosion",
+      "source": "src/game/code14_sound_data.c",
+      "bytes": 520,
+      "matches": [
+        {
+          "segment": "CODE14",
+          "offset": "0xd5a"
+        }
+      ],
+      "kind": "sampled",
+      "rate_word": 1510,
+      "sample_bytes": 512
+    },
+    {
+      "name": "snd_depth_charge",
+      "source": "src/game/code1_attack_sound_data.c",
+      "bytes": 264,
+      "matches": [
+        {
+          "segment": "CODE1",
+          "offset": "0x32a"
+        }
+      ],
+      "kind": "sampled",
+      "rate_word": 883,
+      "sample_bytes": 256
+    },
+    {
+      "name": "snd_gunfire",
+      "source": "src/game/code1_attack_sound_data.c",
+      "bytes": 264,
+      "matches": [
+        {
+          "segment": "CODE1",
+          "offset": "0x434"
+        }
+      ],
+      "kind": "sampled",
+      "rate_word": 3300,
+      "sample_bytes": 256
+    },
+    {
+      "name": "snd_alarm",
+      "source": "src/game/code1_detection_sound_data.c",
+      "bytes": 22,
+      "matches": [
+        {
+          "segment": "CODE1",
+          "offset": "0x2e8"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_pump",
+      "source": "src/game/tender_resupply.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE12",
+          "offset": "0x224"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_damage",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE1",
+          "offset": "0x519e"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_radar_echo",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE1",
+          "offset": "0x2d6"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_morse_dash",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE9",
+          "offset": "0xf46"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_morse_dot",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "matches": [
+        {
+          "segment": "CODE9",
+          "offset": "0xf58"
+        }
+      ],
+      "kind": "command"
+    },
+    {
+      "name": "snd_dive_warning",
+      "source": "src/globals.c",
+      "bytes": 226,
+      "matches": [
+        {
+          "segment": "CODE13",
+          "offset": "0xb6a"
+        }
+      ],
+      "kind": "command"
+    }
+  ]
+}

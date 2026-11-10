@@ -1,0 +1,231 @@
+{
+  "function_index": [
+    {
+      "address": "00010000",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "set_dialog_control_value",
+      "tags": [],
+      "xref_count": 0
+    },
+    {
+      "address": "00010032",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "handle_menu_command",
+      "tags": [],
+      "xref_count": 0
+    }
+  ],
+  "functions": [
+    {
+      "address": "00010000",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid set_dialog_control_value(void *dialog,short item,short value)\n\n{\n  __m68k_trap(0xa98d);\n  __m68k_trap(0xa963);\n  return;\n}\n\n",
+      "entry_point": "00010000",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "set_dialog_control_value",
+      "revision": {
+        "decompiled": true,
+        "epoch": "ca285540",
+        "modification_number": 3,
+        "saved_time": 1794270848469,
+        "token": "1794270848469:ca285540:3",
+        "unsaved_changes": false
+      },
+      "signature": "void set_dialog_control_value(void * dialog, short item, short value)",
+      "size": 32,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010032",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid handle_menu_command(int menu_hit,GameState *game)\n\n{\n  char cVar1;\n  long *plVar2;\n  undefined4 uStack_56;\n  undefined4 uStack_52;\n  undefined4 uStack_4e;\n  long lStack_4a;\n  long lStack_46;\n  long lStack_42;\n  long lStack_3e;\n  long lStack_3a;\n  undefined4 uStack_36;\n  undefined2 uStack_32;\n  undefined2 uStack_30;\n  undefined1 uStack_2e;\n  undefined1 uStack_2d;\n  undefined2 uStack_2c;\n  undefined4 uStack_2a;\n  undefined1 auStack_26 [8];\n  int iStack_1e;\n  undefined2 uStack_1a;\n  short sStack_18;\n  short sStack_16;\n  undefined4 uStack_14;\n  GameState *pGStack_10;\n  \n  uStack_1a = 0;\n  __m68k_trap(0xa86a);\n  iStack_1e._0_2_ = (short)((uint)menu_hit >> 0x10);\n  sStack_16 = iStack_1e._0_2_;\n  uStack_14._2_2_ = (short)menu_hit;\n  sStack_18 = uStack_14._2_2_;\n  iStack_1e = menu_hit;\n  uStack_14 = menu_hit;\n  pGStack_10 = game;\n  if (iStack_1e._0_2_ == 200) {\n    if (uStack_14._2_2_ == 1) {\n      uStack_2a = (undefined1 *)0x1006c;\n      (*pcRam0100191a)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else {\n      __m68k_trap(0xa14d);\n      __m68k_trap(0xa04c);\n      __m68k_trap(0xa946);\n      __m68k_trap(0xa9b6);\n      __m68k_trap(0xa937);\n      plVar2 = (long *)((int)&uStack_36 + 2);\n    }\n  }\n  else if (iStack_1e._0_2_ == 0xc9) {\n    if (uStack_14._2_2_ == 1) {\n      uStack_2a = (undefined1 *)0x100bc;\n      cVar1 = (*pcRam01001962)();\n      uStack_1a = CONCAT11(cVar1,(undefined1)uStack_1a);\n      uStack_2a = (undefined1 *)0x1001962;\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n      if (cVar1 != '\\0') {\n        __m68k_trap(0xa14d);\n        __m68k_trap(0xa04c);\n        uStack_2e = 0;\n        uStack_2d = 1;\n        uStack_2c = 0xe6;\n        (*pcRam010019ea)();\n        uStack_2e = 1;\n        uStack_2d = 0;\n        uStack_2c = 0x19ea;\n        __m68k_trap(0xa9f1);\n        uStack_32 = 1;\n        uStack_30 = 0xf4;\n        (*pcRam01001a12)();\n        uStack_32 = 0x100;\n        uStack_30 = 0x1a12;\n        __m68k_trap(0xa9f1);\n        uStack_36 = (undefined1 *)0x1010a;\n        (*pcRam01001642)();\n        uStack_36 = &LAB_0001011a;\n        (*pcRam0100168a)();\n        plVar2 = (long *)&uStack_32;\n      }\n    }\n    else if ((((uStack_14._2_2_ == 3) || (uStack_14._2_2_ == 4)) || (uStack_14._2_2_ == 5)) ||\n            ((uStack_14._2_2_ == 6 || (uStack_14._2_2_ == 7)))) {\n      uStack_2a = (undefined1 *)0x1012e;\n      cVar1 = (*pcRam0100197a)();\n      uStack_1a = CONCAT11(cVar1,(undefined1)uStack_1a);\n      uStack_2a = (undefined1 *)0x100197a;\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n      if (cVar1 != '\\0') {\n        uStack_2e = 0;\n        uStack_2d = 1;\n        uStack_2c = 0x148;\n        (*pcRam010019ea)();\n        __m68k_trap(0xa9f1);\n        plVar2 = (long *)&uStack_2e;\n      }\n    }\n    else {\n      plVar2 = (long *)auStack_26;\n      if (uStack_14._2_2_ == 9) {\n        uStack_2a = (undefined1 *)0x10156;\n        (*pcRam0100196a)();\n        __m68k_trap(0xa9f1);\n        plVar2 = &uStack_2a;\n      }\n    }\n  }\n  else if (iStack_1e._0_2_ == 0xca) {\n    __m68k_trap(0xa9c2);\n    plVar2 = (long *)((int)&uStack_2a + 2);\n  }\n  else if (iStack_1e._0_2_ == 0xcb) {\n    if (uStack_14._2_2_ == 1) {\n      a5_globals_model.game_status.suspended = 0xff;\n      __m68k_trap(0xa93a);\n      __m68k_trap(0xa939);\n      plVar2 = (long *)&uStack_32;\n    }\n    else {\n      plVar2 = (long *)auStack_26;\n      if (uStack_14._2_2_ == 2) {\n        __m68k_trap(0xa93a);\n        __m68k_trap(0xa939);\n        a5_globals_model.game_status.suspended = 0;\n        plVar2 = (long *)&uStack_32;\n      }\n    }\n  }\n  else if (iStack_1e._0_2_ == 0xcc) {\n    if (uStack_14._2_2_ == 1) {\n      uStack_2a = (undefined1 *)0x10210;\n      (*pcRam01001992)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else if (uStack_14._2_2_ == 2) {\n      uStack_2a = (undefined1 *)0x10222;\n      (*pcRam0100199a)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else if (uStack_14._2_2_ == 3) {\n      uStack_2a = (undefined1 *)0x10230;\n      (*pcRam0100193a)();\n      __m68k_trap(0xa9f1);\n      __m68k_trap(0xa14d);\n      __m68k_trap(0xa04c);\n      plVar2 = &uStack_2a;\n    }\n    else if (uStack_14._2_2_ == 4) {\n      uStack_2a = (undefined1 *)0x10252;\n      (*pcRam01001932)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else if (uStack_14._2_2_ == 6) {\n      uStack_2a = (undefined1 *)0x1026c;\n      (*pcRam010019fa)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else {\n      plVar2 = (long *)auStack_26;\n      if (uStack_14._2_2_ == 7) {\n        uStack_2a = (undefined1 *)0x1027a;\n        (*pcRam01001a02)();\n        __m68k_trap(0xa9f1);\n        plVar2 = &uStack_2a;\n      }\n    }\n  }\n  else if (iStack_1e._0_2_ == 0xcd) {\n    if (uStack_14._2_2_ == 1) {\n      uStack_2a = (undefined1 *)0x102c2;\n      (*pcRam01001922)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else if (uStack_14._2_2_ == 2) {\n      a5_globals_model.game_status.sound_on = -(a5_globals_model.game_status.sound_on == 0);\n      __m68k_trap(0xa945);\n      plVar2 = (long *)&uStack_2e;\n    }\n    else {\n      uStack_2d = (undefined1)a5_globals_model.menus[5];\n      uStack_2e = (undefined1)((uint)a5_globals_model.menus[5] >> 8);\n      uStack_30 = (undefined2)((uint)a5_globals_model.menus[5] >> 0x10);\n      if (uStack_14._2_2_ == 4) {\n        a5_globals_model.game_status.daytime = 0xff;\n        uStack_2a = (undefined1 *)a5_globals_model.menus[5];\n        uStack_2c = 4;\n        __m68k_trap(0xa93a);\n        uStack_32 = 5;\n        __m68k_trap(0xa939);\n        if (a5_globals_model.periscope_mode) {\n          uStack_36 = &LAB_00010312;\n          (*pcRam0100172a)();\n        }\n        plVar2 = (long *)&uStack_32;\n        if (a5_globals_model.periscope_mode == false && a5_globals_model.map_mode == false) {\n          __m68k_trap(0xa873);\n          __m68k_trap(0xa8a7);\n          __m68k_trap(0xa8a5);\n          plVar2 = &lStack_4a;\n        }\n      }\n      else if (uStack_14._2_2_ == 5) {\n        a5_globals_model.game_status.daytime = 0;\n        uStack_2a = (undefined1 *)a5_globals_model.menus[5];\n        uStack_2c = 5;\n        __m68k_trap(0xa93a);\n        uStack_32 = 4;\n        __m68k_trap(0xa939);\n        uStack_36 = (undefined1 *)0x10366;\n        (*pcRam0100172a)();\n        if (a5_globals_model.periscope_mode != false) {\n          uStack_36 = &LAB_00010376;\n          (*pcRam0100172a)();\n        }\n        plVar2 = (long *)&uStack_32;\n        if (a5_globals_model.periscope_mode == false && a5_globals_model.map_mode == false) {\n          __m68k_trap(0xa873);\n          __m68k_trap(0xa8a7);\n          __m68k_trap(0xa8a5);\n          plVar2 = &lStack_4a;\n        }\n      }\n      else if (uStack_14._2_2_ == 7) {\n        uStack_2a = (undefined1 *)0x103ae;\n        (*pcRam0100194a)();\n        __m68k_trap(0xa9f1);\n        plVar2 = &uStack_2a;\n      }\n      else {\n        plVar2 = (long *)auStack_26;\n        if (uStack_14._2_2_ == 8) {\n          uStack_2a = (undefined1 *)0x103c0;\n          (*pcRam01001952)();\n          __m68k_trap(0xa9f1);\n          plVar2 = &uStack_2a;\n        }\n      }\n    }\n  }\n  else if (iStack_1e._0_2_ == 0xce) {\n    if (uStack_14._2_2_ == 1) {\n      if ((char)a5_globals_model.game_status.level < '\\x06') {\n        __m68k_trap(0xa975);\n        uStack_2a = (undefined1 *)0x10444;\n        (*pcRam010017c2)();\n        uStack_2a = &LAB_00010450;\n        (*pcRam010019d2)();\n      }\n      else {\n        __m68k_trap(0xa975);\n        uStack_2a = (undefined1 *)0x10422;\n        (*pcRam010017c2)();\n        uStack_2a = (undefined1 *)0x1042e;\n        (*pcRam010019d2)();\n      }\n      __m68k_trap(0xa9f1);\n      __m68k_trap(0xa14d);\n      __m68k_trap(0xa04c);\n      plVar2 = &uStack_2a;\n    }\n    else if (uStack_14._2_2_ == 2) {\n      uStack_2a = (undefined1 *)0x10482;\n      (*pcRam010019a2)();\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n    }\n    else if (((((uStack_14._2_2_ == 4) || (uStack_14._2_2_ == 5)) ||\n              ((uStack_14._2_2_ == 6 ||\n               ((((uStack_14._2_2_ == 7 || (uStack_14._2_2_ == 8)) || (uStack_14._2_2_ == 9)) ||\n                ((uStack_14._2_2_ == 10 || (uStack_14._2_2_ == 0xb)))))))) ||\n             (uStack_14._2_2_ == 0xc)) || (uStack_14._2_2_ == 0xd)) {\n      uStack_2a = (undefined1 *)0x1049c;\n      cVar1 = (*pcRam010019aa)();\n      uStack_1a = CONCAT11(cVar1,(undefined1)uStack_1a);\n      uStack_2a = (undefined1 *)0x10019aa;\n      __m68k_trap(0xa9f1);\n      plVar2 = &uStack_2a;\n      if ('\\0' < cVar1) {\n        __m68k_trap(0xa14d);\n        __m68k_trap(0xa04c);\n        uStack_2e = (undefined1)((uint)a5_globals_model.chart_port >> 0x18);\n        uStack_2d = (undefined1)((uint)a5_globals_model.chart_port >> 0x10);\n        uStack_2c = (undefined2)a5_globals_model.chart_port;\n        __m68k_trap(0xa91f);\n        uStack_32 = (undefined2)((uint)a5_globals_model.panel_port >> 0x10);\n        uStack_30 = (undefined2)a5_globals_model.panel_port;\n        __m68k_trap(0xa91f);\n        uStack_36 = (undefined1 *)a5_globals_model.chart_port;\n        __m68k_trap(0xa922);\n        lStack_3a = 0x104dc;\n        (*pcRam010019f2)();\n        lStack_3a = a5_globals_model.chart_port;\n        __m68k_trap(0xa923);\n        lStack_3e = 0x104ee;\n        (*pcRam010019f2)();\n        lStack_3e = a5_globals_model.gauge_text_port;\n        __m68k_trap(0xa922);\n        lStack_42 = 0x10500;\n        (*pcRam010019f2)();\n        lStack_42 = a5_globals_model.gauge_text_port;\n        __m68k_trap(0xa923);\n        lStack_46 = a5_globals_model.gauge_port;\n        __m68k_trap(0xa922);\n        lStack_4a = 0x10518;\n        (*pcRam010019f2)();\n        lStack_4a = a5_globals_model.gauge_port;\n        __m68k_trap(0xa923);\n        uStack_4e = 0x10019f2;\n        __m68k_trap(0xa9f1);\n        a5_globals_model.map_mode = true;\n        a5_globals_model.periscope_mode = false;\n        __m68k_trap(0xa14d);\n        __m68k_trap(0xa04c);\n        uStack_52 = 0x10556;\n        (*pcRam010019ca)();\n        uStack_52 = 0x10019ca;\n        __m68k_trap(0xa9f1);\n        uStack_56 = 0x10564;\n        (*pcRam010019f2)();\n        __m68k_trap(0xa9f1);\n        plVar2 = &uStack_56;\n      }\n    }\n    else {\n      plVar2 = (long *)auStack_26;\n      if (uStack_14._2_2_ == 0xf) {\n        uStack_2a = (undefined1 *)0x10576;\n        (*pcRam010019ba)();\n        __m68k_trap(0xa9f1);\n        plVar2 = &uStack_2a;\n      }\n    }\n  }\n  else {\n    plVar2 = (long *)auStack_26;\n    if (iStack_1e._0_2_ == 0xcf) {\n      if (uStack_14._2_2_ == 1) {\n        a5_globals_model.game_status.time_scale = 0xb - a5_globals_model.game_status.time_scale;\n        a5_globals_model.game_status.rapid_sub = -(a5_globals_model.game_status.rapid_sub == 0);\n        plVar2 = (long *)&uStack_2e;\n        __m68k_trap(0xa945);\n      }\n      else if (uStack_14._2_2_ == 2) {\n        uStack_2a = (undefined1 *)0x10622;\n        (*pcRam0100192a)();\n        plVar2 = &uStack_2a;\n        __m68k_trap(0xa9f1);\n      }\n      else if (uStack_14._2_2_ == 3) {\n        uStack_2a = (undefined1 *)0x10630;\n        (*pcRam01001942)();\n        plVar2 = &uStack_2a;\n        __m68k_trap(0xa9f1);\n      }\n      else if (uStack_14._2_2_ == 4) {\n        uStack_2a = (undefined1 *)0x1063e;\n        (*pcRam010019da)();\n        plVar2 = &uStack_2a;\n        __m68k_trap(0xa9f1);\n      }\n      else {\n        plVar2 = (long *)auStack_26;\n        if (uStack_14._2_2_ == 5) {\n          uStack_2a = (undefined1 *)0x10650;\n          (*pcRam010019c2)();\n          plVar2 = &uStack_2a;\n          __m68k_trap(0xa9f1);\n        }\n      }\n    }\n  }\n  *(undefined2 *)((int)plVar2 + -2) = 0;\n  __m68k_trap(0xa938);\n  return;\n}\n\n",
+      "entry_point": "00010032",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "handle_menu_command",
+      "revision": {
+        "decompiled": true,
+        "epoch": "ca285540",
+        "modification_number": 3,
+        "saved_time": 1794270848469,
+        "token": "1794270848469:ca285540:3",
+        "unsaved_changes": false
+      },
+      "signature": "void handle_menu_command(int menu_hit, GameState * game)",
+      "size": 18,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    }
+  ],
+  "language": {
+    "address_spaces": [
+      {
+        "id": 48,
+        "max_offset": "7fffffffffffffff",
+        "min_offset": "8000000000000000",
+        "name": "const",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 0
+      },
+      {
+        "id": 291,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "unique",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 3
+      },
+      {
+        "id": 417,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "ram",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 1
+      },
+      {
+        "id": 548,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "register",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 4
+      },
+      {
+        "id": 183,
+        "max_offset": "ffffffffffffffff",
+        "min_offset": "0",
+        "name": "OTHER",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 7
+      },
+      {
+        "id": 42,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "EXTERNAL",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 10
+      },
+      {
+        "id": 37,
+        "max_offset": "7fffffff",
+        "min_offset": "ffffffff80000000",
+        "name": "stack",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 5
+      },
+      {
+        "id": 126,
+        "max_offset": "fffffffffffffff",
+        "min_offset": "0",
+        "name": "HASH",
+        "pointer_size": 8,
+        "size": 60,
+        "type": 14
+      }
+    ],
+    "available_variants": [
+      {
+        "decoder": "68040.sla",
+        "description": "Motorola 32-bit 68040",
+        "language_id": "68000:BE:32:default",
+        "loaded": false,
+        "variant": "default"
+      },
+      {
+        "decoder": "coldfire.sla",
+        "description": "Motorola 32-bit Coldfire",
+        "language_id": "68000:BE:32:Coldfire",
+        "loaded": false,
+        "variant": "Coldfire"
+      },
+      {
+        "decoder": "CPU32.sla",
+        "description": "Motorola 32-bit CPU32 (MC68340)",
+        "language_id": "68000:BE:32:CPU32",
+        "loaded": false,
+        "variant": "CPU32"
+      },
+      {
+        "decoder": "mac68000.sla",
+        "description": "Motorola 68000 with classic Macintosh A-line traps",
+        "language_id": "68000:BE:32:Macintosh",
+        "loaded": true,
+        "variant": "Macintosh"
+      },
+      {
+        "decoder": "68020.sla",
+        "description": "Motorola 32-bit 68020",
+        "language_id": "68000:BE:32:MC68020",
+        "loaded": false,
+        "variant": "MC68020"
+      },
+      {
+        "decoder": "68030.sla",
+        "description": "Motorola 32-bit 68030",
+        "language_id": "68000:BE:32:MC68030",
+        "loaded": false,
+        "variant": "MC68030"
+      }
+    ],
+    "default_data_space": "ram",
+    "default_space": "ram",
+    "endian": "big",
+    "language_id": "68000:BE:32:Macintosh",
+    "processor": "68000",
+    "program": "CODE7.bin",
+    "program_counter": "PC",
+    "size": 32,
+    "variant": "Macintosh",
+    "variant_ambiguous": true,
+    "variant_enumeration_failed": false
+  },
+  "metadata": {
+    "address_size_bits": 32,
+    "architecture": "68000",
+    "base_address": "00010000",
+    "compiler": "align2_int32",
+    "endian": "big",
+    "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE7.bin",
+    "function_count": 2,
+    "language": "68000:BE:32:Macintosh",
+    "memory_blocks": 2,
+    "program_name": "CODE7.bin",
+    "symbol_count": 8,
+    "total_memory_size": 16784594
+  }
+}

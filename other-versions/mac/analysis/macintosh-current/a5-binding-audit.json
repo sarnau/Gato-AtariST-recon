@@ -1,0 +1,81 @@
+{
+  "programs": [
+    {
+      "program": "CODE1.bin",
+      "instructions": 414,
+      "references": 415
+    },
+    {
+      "program": "CODE2.bin",
+      "instructions": 0,
+      "references": 0
+    },
+    {
+      "program": "CODE3.bin",
+      "instructions": 109,
+      "references": 109
+    },
+    {
+      "program": "CODE4.bin",
+      "instructions": 4,
+      "references": 4
+    },
+    {
+      "program": "CODE5.bin",
+      "instructions": 8,
+      "references": 8
+    },
+    {
+      "program": "CODE6.bin",
+      "instructions": 49,
+      "references": 49
+    },
+    {
+      "program": "CODE7.bin",
+      "instructions": 49,
+      "references": 49
+    },
+    {
+      "program": "CODE8.bin",
+      "instructions": 23,
+      "references": 23
+    },
+    {
+      "program": "CODE9.bin",
+      "instructions": 36,
+      "references": 36
+    },
+    {
+      "program": "CODE10.bin",
+      "instructions": 47,
+      "references": 47
+    },
+    {
+      "program": "CODE11.bin",
+      "instructions": 18,
+      "references": 18
+    },
+    {
+      "program": "CODE12.bin",
+      "instructions": 5,
+      "references": 5
+    },
+    {
+      "program": "CODE13.bin",
+      "instructions": 46,
+      "references": 46
+    },
+    {
+      "program": "CODE14.bin",
+      "instructions": 87,
+      "references": 87
+    },
+    {
+      "program": "CODE15.bin",
+      "instructions": 18,
+      "references": 18
+    }
+  ],
+  "instructions": 913,
+  "references": 914
+}

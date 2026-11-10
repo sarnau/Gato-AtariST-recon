@@ -1,0 +1,1 @@
+File deskSampleMap deskAccDemo.mapName "Sample Accessory"Open mainClose closeControl controlStatus statusPrime primeEventMask 362Delay 1+ Periodic+ Control+ StatusDeskID 21+ Test

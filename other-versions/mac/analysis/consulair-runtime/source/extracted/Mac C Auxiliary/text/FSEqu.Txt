@@ -1,0 +1,114 @@
+; File: FSEqu.Txt  (9 Feb 85)
+; File System Equates -- This file contains all file system equates.
+; Copyright 1984, Apple Computer, Inc.
+
+;  General system equates:
+
+btsPrBlk     EQU    12	        ; twelve bits per block in the volume map.
+strtDir	     EQU    2	        ; directory master block is block 2
+bufSiz	     EQU    512	        ; standard file system buffer size in bytes
+hdrSiz	     EQU    10	        ; size of header prefixed to buffer
+bufModBit    EQU    7	        ; dirty bit in high byte of buf tag word
+bufFNum	     EQU    -10	        ; offset from buf start to file number longword
+bufFlags     EQU    -6	        ; offset from buf start to file flags word
+bufFBlk	     EQU    -4	        ; offset from buf start to file block word
+bufTag	     EQU    -2	        ; offset from buf start to tag word
+
+sigWord	     EQU    $D2D7       ; signature bytes expected on start block
+
+; fixed location labels: (equivalent of zero page)
+
+NewMount     EQU    $34A        ; (1) used by MountVol to flag new mounts
+
+DrMstrBlk    EQU    $34C        ; master directory block in a volume
+FCBSPtr	     EQU    $34E        ; ptr to FCBs
+DefVCBPtr    EQU    $352        ; pointer to default VCB
+VCBQHdr	     EQU    $356        ; VCB queue header
+
+FSQHdr	     EQU    $360        ; file system queue header (10 bytes)
+FSBusy	     EQU    $360        ; non-zero when the file system is busy
+FSQHead	     EQU    $362        ; ptr to 1st queued cmd: 0 when queue empty
+FSQTail	     EQU    $366        ; ptr to last queue element
+
+ErCode	     EQU    $3A2        ; use this loc to report errors during async
+                                ;  routines
+
+FSQueueHook  EQU    $3E2        ; hook to capture all FS calls
+ExtFSHook    EQU    $3E6        ; command done hook
+DskSwtchHook  EQU   $3EA        ; hook for disk-switch dialog
+ReqstVol     EQU    $3EE        ; ptr to VCB of off-line or ext fs volume
+ToExtFS	     EQU    $3F2        ; hook for external file systems
+
+fsVarEnd     EQU    $3F6        ; end of file system variables
+fsVarLth     EQU    $B6
+fsClrWDLen   EQU    $A2	        ;length to clear in boot blocks
+
+
+; Volume Control Block equates: (prefix: vcb)
+
+vcbDirty     EQU    15	        ; flags dirty bit (tst.w tests,clr.b clears)
+vcbWrProt    EQU    7	        ; attrib write-protected bit (tst.b ATRB+1 tests)
+vcbFlags     EQU    6	        ; flags word is first word after header
+
+; first 66 bytes of VCB come directly from the directory master block
+
+vcbDInfoSt   EQU    8	        ; leave room for 6-byte queue header
+vcbDILen     EQU    64	        ; len of VCB data from master directory
+
+vcbSigWord   EQU    8	        ; signature word
+vcbCrDate    EQU    10	        ; Creation date.
+vcbLsBkUp    EQU    14	        ; last backup date
+vcbAtrb	     EQU    18	        ; volume attributes. bit 15 = vol lock (1=locked)
+                                ;		     bit 7 = wr protect
+                                ;		     bit 6 = busy (1=busy)
+                                ;		     bits 0-2 = consistency prob
+vcbNmFls     EQU    20	        ; number files in dir  (low byte)
+vcbDirSt     EQU    22	        ; start dir (512-byte) block on diskette
+vcbBlLn	     EQU    24	        ; length of dir in (512-byte) blocks
+vcbNmBlks    EQU    26	        ; number of blocks (of alloc size) this device
+vcbNmAlBlks  EQU    26	        ; (alternate label for a while)
+vcbAlBlkSiz  EQU    28	        ; num of bytes in an allocation block
+vcbClpSiz    EQU    32	        ; num of bytes to try to alloc as a clump
+vcbAlBlSt    EQU    36	        ; starting diskette (512-byte) block in block map
+vcbNxtFNum   EQU    38	        ; next free file number
+vcbFreeBks   EQU    42	        ; number of free blocks on this volume
+vcbVN	     EQU    44	        ; volume name (including name length byte)
+vcbMaxNam    EQU    27	        ; 27 byte max name length
+
+; next 6 fields should be kept together
+
+vcbDrvNum    EQU    72	        ; drive number for this VCB
+vcbDRefNum   EQU    74	        ; driver refnum for this VCB
+vcbFSID	     EQU    76	        ; ID of file system handling this volume
+vcbVRefNum   EQU    78	        ; unique refnum for this VCB
+vcbMAdr	     EQU    80	        ; volume map address
+vcbBufAdr    EQU    84	        ; volume buffer address
+vcbMLen	     EQU    88	        ; length of volume map
+
+vcbDirIndex  EQU    90	        ; directory index, block number used for
+vcbDirBlk    EQU    92	        ;  GetFileInfo searches by index
+
+
+; File Control Block equates: (prefix: fcb)
+
+fcbModBit    EQU    7	        ; dirty bit for FCB entry in FCBMdRByt
+fcbRscBit    EQU    1	        ; 1 if this is resource part (in FCBMdRByt)
+fcbFlgRBit   EQU    9	        ; resource bit in FCBFlags (word)
+fcbFlgWBit   EQU    8	        ; write permissions bit in FCBFlags (word)
+fcbWrtBit    EQU    0	        ; write permissions bit in FCBTypByt (1 if ok)
+wrRsMask     EQU    $0300       ; rsrc/reg, write permissions mask
+
+fcbFlNm	     EQU    0	        ; FCB file number. Non-zero marks FCB used.
+fcbFlags     EQU    4	        ; FCB flags
+fcbMdRByt    EQU    4	        ;  mod, write permissions, resource byte
+fcbTypByt    EQU    5	        ;  type byte
+
+fcbSBlk	     EQU    6	        ; File start block (in alloc size blks)
+fcbEOF	     EQU    8	        ; logical length or EOF in bytes
+fcbPLen	     EQU    12	        ; Physical file length in bytes
+fcbCrPs	     EQU    16	        ; current position within file.
+fcbVPtr	     EQU    20	        ; Absolute pointer to the corresponding VCB
+fcbBfAdr     EQU    24	        ; file's buffer address.
+fcbFlPos     EQU    28	        ; directory block this file is in
+
+

@@ -1,0 +1,36 @@
+; File MacDefs.Txt
+; DEFINITIONS TO ASSEMBLE PASCAL ASM FORMAT FILES
+  
+  .MACRO .PROC
+    XDEF %1
+    %1:
+    .ENDM
+  .MACRO .FUNC 
+    .PROC %1
+    .ENDM
+  
+  MACRO .END = END|
+  
+  MACRO .ASCII = DC.B|
+  MACRO .BYTE = DC.B|
+  MACRO .BLOCK = DCB.B|
+  MACRO .WORD = DC.W|		; Note: unlike .WORD and .LONG, DC.W
+  MACRO .LONG = DC.L|		; and DC.L are always aligned.
+  MACRO .ORG = ;|
+  MACRO .EQU = EQU|
+  
+  MACRO .IF = IF|
+  MACRO .ELSE = ELSE|
+  MACRO .ENDC = ENDIF|
+  
+  MACRO .DEF = XDEF|
+  MACRO .REF = XREF|
+  
+  MACRO .LIST = .ListToFile;|
+  MACRO .PAGE = .EJECT;|
+  MACRO .TITLE = ;|
+  
+  MACRO .INCLUDE = INCLUDE|
+  
+
+

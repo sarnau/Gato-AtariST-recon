@@ -1,0 +1,50 @@
+2026-11-10 00:19:37 INFO  (LoggingInitialization) Using log config file: jar:file:/Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-10 00:19:37 INFO  (LoggingInitialization) Using log file: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/headless-code255-retype.log  
+2026-11-10 00:19:37 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-10 00:19:37 INFO  (Preferences) Loading user preferences: /Users/sarnau/Library/ghidra/ghidra_12.3_DEV/preferences  
+2026-11-10 00:19:37 INFO  (ClassSearcher) Searching for classes...  
+2026-11-10 00:19:38 INFO  (ClassSearcher) Class search complete (515 ms)  
+2026-11-10 00:19:38 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-10 00:19:38 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-10 00:19:38 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-10 00:19:38 INFO  (DefaultTrustManagerFactory) Loaded 5 trusted CA certificates from the OS trust store.  
+2026-11-10 00:19:38 INFO  (DefaultTrustManagerFactory) Loaded 109 trusted CA certificates from the Java default trust store.  
+2026-11-10 00:19:38 INFO  (AnalyzeHeadless) Headless startup complete (1070 ms)  
+2026-11-10 00:19:38 INFO  (ClassSearcher) Class searcher loaded 61 extension points (19 false positives)  
+2026-11-10 00:19:38 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts
+    /Users/sarnau/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /Applications/Ghidra.app/Contents/Resources/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts  
+2026-11-10 00:19:38 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-10 00:19:38 INFO  (HeadlessAnalyzer) Opening existing project: /Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac  
+2026-11-10 00:19:38 INFO  (HeadlessProject) Opening project: /Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac  
+2026-11-10 00:19:38 DEBUG (SleighLanguage) Took 43ms (11ms inside lock) to initialize language /Users/sarnau/Library/ghidra/ghidra_12.3_DEV/Extensions/Mac68K/data/languages/mac68000.slaspec -> /Users/sarnau/Library/ghidra/ghidra_12.3_DEV/Extensions/Mac68K/data/languages/mac68000.sla  
+2026-11-10 00:19:39 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /CODE255.bin  
+2026-11-10 00:19:39 INFO  (HeadlessAnalyzer) REPORT: Execute script: TypeCodeResource.java '/Users/sarnau/Downloads/Gato/other-versions/mac/reconstructed/data/code-resources'   
+2026-11-10 00:19:39 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/TypeCodeResource.java  
+2026-11-10 00:19:39 INFO  (GhidraScript) TypeCodeResource.java> Typed CODE255 header and 35 initializer records  
+2026-11-10 00:19:39 INFO  (HeadlessAnalyzer) REPORT: Execute script: AuditCodeResourceTypes.java   
+2026-11-10 00:19:39 INFO  (HeadlessAnalyzer) SCRIPT: /Users/sarnau/Downloads/Gato/other-versions/mac/analysis/macintosh-current/ghidra_scripts/AuditCodeResourceTypes.java  
+2026-11-10 00:19:39 INFO  (GhidraScript) AuditCodeResourceTypes.java> CODE_RESOURCE_AUDIT	CODE255.bin	Code255Header	labels=37	PASS  
+2026-11-10 00:19:39 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /CODE255.bin  

@@ -1,0 +1,23 @@
+{
+  "count": 2,
+  "overrides": [
+    {
+      "program": "CODE1.bin",
+      "address": "0001014e",
+      "override": "CALL_RETURN",
+      "instruction": "bra.b 0x0001015e",
+      "default_targets": [
+        "0001015e"
+      ]
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001018e",
+      "override": "CALL_RETURN",
+      "instruction": "bra.b 0x000101a0",
+      "default_targets": [
+        "000101a0"
+      ]
+    }
+  ]
+}

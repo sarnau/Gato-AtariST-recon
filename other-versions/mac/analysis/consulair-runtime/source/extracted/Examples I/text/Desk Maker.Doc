@@ -1,0 +1,128 @@
+
+NOTE:  THE FILES ON THIS DISK REPLACE THEIR COUNTERPARTS ON THE STANDARD
+MAC C TOOLKIT DISK, EXCEPT FOR OSIO.H.
+
+		Notes on the Desk Accessory Maker
+
+
+The Desk Accessory Maker (DeskMaker) is a small program which simplifies 
+and de-mystifies writing desk accessories.  Before writing a desk 
+accessory, you should read the Desk Manager and Device Manager sections of 
+Inside Mactintosh.  Pay attention to the routines which you need to 
+provide (open, close, and control) for any desk accessory.
+
+In your Mac C source file, you need to provide three functions which will 
+serve as the open, close, and control routines.  Write them as normal C 
+functions with 2 arguments, a pointer to the CntrlParam data structure, 
+and a pointer to the DeviceControl data structure.  These are defined in 
+osio.h and osmisc.h respectively.  See the deskAccDemo.c file for an 
+example of what this looks like.  Prime and status functions are optional.
+
+Include an "#Options R=4" line at the start of your source file, which 
+will tell the compiler to use A4 as the index register for global data.  
+Do not initialize any static data to addresses of functions, variables, or 
+strings (since desk accessories may move).
+
+Link the application as a single segment.  The main desk accessory file 
+(the one with the #Options = 4 in it) should be linked as the last file in 
+the link control file.  Link the program with MacCLib, and you needn't 
+specify a start label.  You probably want to set the type of the linker 
+output as "RSRC", to indicate that it will be a resource file, not an 
+application.  See deskAccDemo.link for an example.
+
+Now you need to write a contol file for DeskMaker.  It has a really simple 
+syntax.  The easiest way to think of it is as lines.  A line may either 
+name one of the Desk Accessory Functions, name a file or accessory, 
+Specify a value for one of the desk accessory control values, or set or 
+reset a flag.  
+  
+  Reserved words are:
+    
+    For Specifying Names
+      
+      File
+      Name
+      Map
+      
+    For Specifying Routines
+      
+      Open
+      Prime
+      Control (Also used in Flags)
+      Status (Also used in Flags)
+      Close
+    
+    For Specifying Values
+      
+      EventMask
+      MenuID
+      Delay
+      DeskID
+    
+    For Specifying Flags
+      
+      Periodic
+      Lock
+      Read
+      Write
+      Control
+      Status
+      GoodBye
+      
+    
+    For Testing the Accessory:
+    
+      Test
+  
+  All reserved words are case sensitive.
+  
+  Statements can appear in any order, and are as follows:
+  
+    For Specifying Names and Routines:
+    
+      <Reserved Word> <NameID>
+      
+      Where <NameID> is a valid C identifier or an arbitrary string 
+      enclosed in Quotes, and is separated from Reserved Word by white 
+      space (Not CR).
+    
+    For Specifying Values
+    
+      <Reserved Word> <Decimal Number>
+      
+      Where <Decimal Number> is an unsigned number, and is separated from 
+      Reserved Word by white space (Not CR).
+    
+    For Specifying Flags:
+    
+      + <Reserved Word> or - <Reserved Word>
+      
+      + Sets the flag and - clears it.
+  
+  Default Values
+  
+    all flags and values are initialized to 0 except the following:
+      
+      MenuID:			19
+      EventMask:		298 (update, activate, mousedown, keydown)	
+
+Now that you have your control file (extension ".Desk" -- deskSample.desk
+is an example), you need to run DeskMaker.
+
+It will start up in Standard File, and let you select your 
+control file.  The menu bar will be dimmed.  Select your control file and 
+click open.  THe cursor will turn into a watch, and DeskMaker will run.  
+If there are any errors, a TTY window will be opened, and an error message 
+will be printed.  I apologize in advance for the inadequacy of the error 
+reporting.  It'll get better in a future version.  After an error, strike 
+a key on the keyboard and the system will return to the finder.  It stops 
+after a single error, and your application file is NOT changed.
+
+After DeskMaker has successfully run, it will return to the finder unless 
+you have included a "+Test" line, in which case it will enable the menu 
+bar, and wait for a menu selection.  Your newly created accessory will be 
+in the Desk Accessory menu as the first item.  Select it to try it out.
+
+DeskMaker does NOT install the accessory in the system file.  In order to 
+do this you can use Rmover or the FreeWare desk accessory installer.  Set
+the resource ID at the time you install it into the System File.

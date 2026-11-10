@@ -1,0 +1,149 @@
+{
+  "count": 16,
+  "data_units": [
+    {
+      "program": "CODE1.bin",
+      "address": "000102d6",
+      "symbol": "snd_radar_echo",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "000102d6",
+      "instruction": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000102e8",
+      "symbol": "snd_alarm",
+      "data_type": "byte[22]",
+      "length": 22,
+      "containing_address": "000102e8",
+      "instruction": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001032a",
+      "symbol": "snd_depth_charge",
+      "data_type": "byte[264]",
+      "length": 264,
+      "containing_address": "0001032a",
+      "instruction": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010434",
+      "symbol": "snd_gunfire",
+      "data_type": "byte[264]",
+      "length": 264,
+      "containing_address": "00010434",
+      "instruction": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001519e",
+      "symbol": "snd_damage",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "0001519e",
+      "instruction": ""
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010f46",
+      "symbol": "snd_morse_dash",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "00010f46",
+      "instruction": ""
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010f58",
+      "symbol": "snd_morse_dot",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "00010f58",
+      "instruction": ""
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000119da",
+      "symbol": "morse_table",
+      "data_type": "byte[43]",
+      "length": 43,
+      "containing_address": "000119da",
+      "instruction": ""
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010224",
+      "symbol": "snd_pump",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "00010224",
+      "instruction": ""
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010b6a",
+      "symbol": "snd_dive_warning",
+      "data_type": "byte[226]",
+      "length": 226,
+      "containing_address": "00010b6a",
+      "instruction": ""
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010c4e",
+      "symbol": "snd_torpedo_door",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "00010c4e",
+      "instruction": ""
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010c60",
+      "symbol": "snd_torpedo_launch",
+      "data_type": "byte[264]",
+      "length": 264,
+      "containing_address": "00010c60",
+      "instruction": ""
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103d4",
+      "symbol": "snd_sub_lost",
+      "data_type": "byte[16]",
+      "length": 16,
+      "containing_address": "000103d4",
+      "instruction": ""
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010d5a",
+      "symbol": "snd_ship_explosion",
+      "data_type": "byte[520]",
+      "length": 520,
+      "containing_address": "00010d5a",
+      "instruction": ""
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010f64",
+      "symbol": "msg_required_ships_sunk",
+      "data_type": "TerminatedCString",
+      "length": 103,
+      "containing_address": "00010f64",
+      "instruction": ""
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010fcb",
+      "symbol": "msg_sub_tender_hit",
+      "data_type": "string",
+      "length": 53,
+      "containing_address": "00010fcb",
+      "instruction": ""
+    }
+  ]
+}

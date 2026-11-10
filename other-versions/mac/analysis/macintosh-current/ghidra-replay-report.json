@@ -1,0 +1,2614 @@
+{
+  "server": {
+    "pid": 13862,
+    "server_kind": "gui",
+    "version": "7.0.0",
+    "endpoint_count": 205,
+    "project": "Gato_mac",
+    "project_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/Gato_mac",
+    "programs": [
+      {
+        "name": "CODE9.bin",
+        "path": "/CODE9.bin",
+        "open": true
+      },
+      {
+        "name": "CODE10.bin",
+        "path": "/CODE10.bin",
+        "open": true
+      },
+      {
+        "name": "CODE1.bin",
+        "path": "/CODE1.bin",
+        "open": false
+      },
+      {
+        "name": "CODE7.bin",
+        "path": "/CODE7.bin",
+        "open": false
+      },
+      {
+        "name": "CODE14.bin",
+        "path": "/CODE14.bin",
+        "open": true
+      },
+      {
+        "name": "CODE5.bin",
+        "path": "/CODE5.bin",
+        "open": false
+      },
+      {
+        "name": "CODE12.bin",
+        "path": "/CODE12.bin",
+        "open": true
+      },
+      {
+        "name": "CODE3.bin",
+        "path": "/CODE3.bin",
+        "open": false
+      },
+      {
+        "name": "CODE255.bin",
+        "path": "/CODE255.bin",
+        "open": false
+      },
+      {
+        "name": "CODE8.bin",
+        "path": "/CODE8.bin",
+        "open": true
+      },
+      {
+        "name": "CODE15.bin",
+        "path": "/CODE15.bin",
+        "open": true
+      },
+      {
+        "name": "CODE6.bin",
+        "path": "/CODE6.bin",
+        "open": false
+      },
+      {
+        "name": "CODE0.bin",
+        "path": "/CODE0.bin",
+        "open": false
+      },
+      {
+        "name": "CODE11.bin",
+        "path": "/CODE11.bin",
+        "open": true
+      },
+      {
+        "name": "CODE2.bin",
+        "path": "/CODE2.bin",
+        "open": true
+      },
+      {
+        "name": "CODE13.bin",
+        "path": "/CODE13.bin",
+        "open": true
+      },
+      {
+        "name": "CODE4.bin",
+        "path": "/CODE4.bin",
+        "open": false
+      }
+    ],
+    "tools": 2,
+    "tcp_port": 8089
+  },
+  "renamed_count": 179,
+  "prototype_count": 179,
+  "verified_names": [
+    {
+      "program": "CODE1.bin",
+      "offset": "0000",
+      "name": "START",
+      "evidence": "Official MacCLib START entry; initializes globals and QuickDraw, catches signals, calls main, then exits to Finder"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "002E",
+      "name": "__GetGlobals",
+      "evidence": "Byte-identical official __GETGLOBALS implementation; loads CODE 255, clears the A5 global area, and applies its typed initialization records"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0112",
+      "name": "CatchSignal",
+      "evidence": "Mac C documented signal catcher; saves the caller context and initially returns zero in D0 and A0"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0122",
+      "name": "Signal",
+      "evidence": "Mac C documented void/no-return non-local transfer; walks A6 frames to the CatchSignal continuation with the signal value in D0/A0"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0138",
+      "name": "LMULS",
+      "evidence": "Byte-identical official signed-long multiply entry"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "015E",
+      "name": "LMULU",
+      "evidence": "Byte-identical official unsigned-long multiply entry returning the product in D1"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0178",
+      "name": "LDIVS",
+      "evidence": "Byte-identical official signed-long divide/modulo entry"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "01A0",
+      "name": "LDIVU",
+      "evidence": "Byte-identical official unsigned-long divide/modulo entry"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "01EE",
+      "name": "CtoPStr",
+      "evidence": "Byte-identical official in-place C-to-Pascal string conversion"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "020A",
+      "name": "PtoCStr",
+      "evidence": "Byte-identical official in-place Pascal-to-C string conversion"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0222",
+      "name": "pbCall",
+      "evidence": "Official MacCLib self-modifying parameter-block trap bridge: D2 opcode, D1 asynchronous bit, D0 parameter block"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "026A",
+      "name": "play_sound",
+      "evidence": "Mac sound records at gameplay call sites"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0300",
+      "name": "invert_gauge_panel",
+      "evidence": "Mac gauge port selection and 512 by 200 inversion rectangle"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "053E",
+      "name": "main",
+      "evidence": "Mac startup sequence and main-loop initialization"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0776",
+      "name": "game_tick",
+      "evidence": "Mac per-ship update call order and 14400 threshold"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0890",
+      "name": "sub_update",
+      "evidence": "Mac tick delta and complete subsystem call order"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0AB4",
+      "name": "sub_speed",
+      "evidence": "Mac throttle, acceleration global, and 495 scale"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0CAE",
+      "name": "sub_move_position",
+      "evidence": "Mac x/y offsets, isin calls, and chart scale"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0F5C",
+      "name": "sub_turn",
+      "evidence": "Mac rudder byte, turn rate, and modulo 36000"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "0FD0",
+      "name": "sub_oxygen",
+      "evidence": "Mac oxygen offsets, constants, and expiry alert"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1064",
+      "name": "draw_oxygen_gauge",
+      "evidence": "Mac oxygen value comparison, erase, and bar redraw"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "10D6",
+      "name": "draw_oxygen_bar",
+      "evidence": "Mac oxygen scale, lamp threshold, and oval drawing"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "116E",
+      "name": "sub_power",
+      "evidence": "Mac battery/fuel offsets and propulsion rules"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "132C",
+      "name": "sub_depth",
+      "evidence": "Mac depth/dive offsets and six characteristic constants"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "15A8",
+      "name": "torpedo_update",
+      "evidence": "Mac torpedo stride, isin, 10000, and 90"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "171E",
+      "name": "mines_update",
+      "evidence": "Mac mine stride, timer 3600, and success message"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1B74",
+      "name": "launch_torpedo",
+      "evidence": "Mac tube offsets and 1350/18000/36000 constants"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1AF0",
+      "name": "draw_round_gauge",
+      "evidence": "Mac gauge geometry and draw-needle call"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1B50",
+      "name": "clear_screen",
+      "evidence": "Mac helper erases the full 512 by 342 current port"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1A84",
+      "name": "create_and_set_port",
+      "evidence": "Mac NewWindow, SetPort, TextMode, PenMode, and TextSize sequence"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1C68",
+      "name": "draw_torpedo_count",
+      "evidence": "Mac TubePanel count offset and fixed panel text position"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1CC6",
+      "name": "draw_periscope_direction_indicator",
+      "evidence": "Mac direction picture copied into the panel indicator rectangle"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1D10",
+      "name": "draw_tube_panel",
+      "evidence": "Mac eleven tube records, door states, and torpedo count call"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1E86",
+      "name": "draw_periscope_lamp",
+      "evidence": "Mac periscope state selects one of two lamp pictures"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1ECC",
+      "name": "flash_button",
+      "evidence": "Mac Flash kind/count bytes and conditional InverRect"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1F42",
+      "name": "draw_power_buttons",
+      "evidence": "Mac three power rectangles and propulsion-mode selection"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "1FB4",
+      "name": "draw_needle",
+      "evidence": "Mac MoveTo/LineTo geometry and isin"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2020",
+      "name": "isin",
+      "evidence": "Mac degree folding and simulation call sites"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "20DE",
+      "name": "radar_update",
+      "evidence": "Mac TickCount and 4600/360 constants"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "22B2",
+      "name": "radar_draw_scope",
+      "evidence": "Mac radar state, ship stride, and three dial marker paths"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "23EC",
+      "name": "update_ship_radar_echo",
+      "evidence": "Mac radar echo offsets and angle constants"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "25F0",
+      "name": "handle_event",
+      "evidence": "Mac Event Manager/Menu/Window traps"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "27B4",
+      "name": "mission_tick",
+      "evidence": "Mac mission timer, rescue, shoal, and completion paths"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2B3A",
+      "name": "update_gauges",
+      "evidence": "Mac gauge-update call graph"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2B32",
+      "name": "long_abs",
+      "evidence": "Four-instruction D0 signed absolute-value helper"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2BF2",
+      "name": "draw_dial_value",
+      "evidence": "Mac displayed/value comparison and readout erase/redraw"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2C5A",
+      "name": "draw_dial_needle",
+      "evidence": "Mac dial offsets and needle geometry"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2D1E",
+      "name": "update_level_readout",
+      "evidence": "Mac level comparison and readout call"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2DD2",
+      "name": "draw_level_readout",
+      "evidence": "Mac erase/text rendering and 1000 scale"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2D82",
+      "name": "draw_dial_digits",
+      "evidence": "Mac Dial text coordinates and value divided by 100"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2E5A",
+      "name": "reverse_string",
+      "evidence": "Mac in-place byte swap from both ends of a NUL-terminated string"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2ED8",
+      "name": "integer_to_string",
+      "evidence": "Mac signed decimal conversion followed by string reversal"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "2F72",
+      "name": "draw_view_background",
+      "evidence": "Mac view-mode state, view fill, and crosshair call"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "300E",
+      "name": "draw_control_panel",
+      "evidence": "Mac panel subrenderer call sequence"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "312C",
+      "name": "distance",
+      "evidence": "Mac dx squared plus dy squared then integer square root"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "3168",
+      "name": "draw_helm_buttons",
+      "evidence": "Mac dive-plane/rudder bytes select the five button images"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "32AC",
+      "name": "draw_throttle_knob",
+      "evidence": "Mac throttle redraw call sites and knob picture rectangle"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "3302",
+      "name": "draw_water_region",
+      "evidence": "Mac view port fill from the horizon coordinate to the bottom of the periscope view"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "3332",
+      "name": "lay_mine",
+      "evidence": "Mac mine timer 3000, twelve-byte slot update, and tube state"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "3464",
+      "name": "draw_tube_button",
+      "evidence": "Mac tube stride, number/M rendering, and tube-ten adjustment"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "354C",
+      "name": "draw_mines_left",
+      "evidence": "Mac Sub mines byte and mine-control counter rendering"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "35A0",
+      "name": "draw_mine_control_panel",
+      "evidence": "Mac mine-control tube states followed by mine and door readouts"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "3690",
+      "name": "draw_panel_number",
+      "evidence": "Mac helper erases a supplied rectangle and draws a D2 value at a supplied Point"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "36D0",
+      "name": "ship_init",
+      "evidence": "Mac ShipSlot initialization, class defaults, and initial course calculation"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "3882",
+      "name": "ship_move",
+      "evidence": "Mac ShipSlot offsets and full movement/avoidance logic"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "4158",
+      "name": "course_to",
+      "evidence": "Mac FixRatio/AngleFromSlope course calculation"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "41AA",
+      "name": "isqrt",
+      "evidence": "Mac hand-written bisection square root"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "41F2",
+      "name": "ship_detect_sub",
+      "evidence": "Mac detection offsets and ten matching thresholds"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "4652",
+      "name": "draw_string",
+      "evidence": "Mac DrawChar loop over a C string"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "462C",
+      "name": "draw_dot",
+      "evidence": "Mac two-point MoveTo/LineTo marker helper"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "4668",
+      "name": "damage_subsystem",
+      "evidence": "Mac damage table writes and collision call sites"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "481A",
+      "name": "draw_damage_panel",
+      "evidence": "Mac fourteen damage-system lamp and broken-gauge rendering paths"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "4B62",
+      "name": "resolve_ship_contacts",
+      "evidence": "Mac collision/torpedo/tender logic read directly"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5164",
+      "name": "delay_ticks",
+      "evidence": "Mac TickCount wait; unlike Atari empty hook"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "51B0",
+      "name": "copy_rect",
+      "evidence": "Mac hand-written eight-byte copy"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "51BA",
+      "name": "draw_periscope_view",
+      "evidence": "Mac collection, sort, and rendering are one routine"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5BD4",
+      "name": "remove_mine",
+      "evidence": "Mac 12-byte record shift and count decrement"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5D58",
+      "name": "alert",
+      "evidence": "Mac DLOG 7000 and ParamText"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5CAC",
+      "name": "draw_crosshair",
+      "evidence": "Mac eight directly verified MoveTo/LineTo pairs"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5DA6",
+      "name": "strlen",
+      "evidence": "Mac NUL-terminated byte count returning D0"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5DDA",
+      "name": "strcpy",
+      "evidence": "Mac byte copy through and including the terminating NUL"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5E0E",
+      "name": "strcat",
+      "evidence": "Mac destination scan followed by source copy through NUL"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5E70",
+      "name": "fs_open",
+      "evidence": "Mac File Manager Open trap"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5EB4",
+      "name": "fs_read",
+      "evidence": "Mac File Manager Read trap"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5EE0",
+      "name": "fs_write",
+      "evidence": "Mac File Manager Write trap"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5F08",
+      "name": "fs_close",
+      "evidence": "Mac File Manager Close trap"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5F20",
+      "name": "set_file_position",
+      "evidence": "Mac File Manager SetFPos trap"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "5F48",
+      "name": "_SWAP",
+      "evidence": "Byte-identical official standard-library helper swapping two pointed-to 32-bit values"
+    },
+    {
+      "program": "CODE1.bin",
+      "offset": "600A",
+      "name": "sound_hardware_unavailable",
+      "evidence": "Mac byte test at hardware status address 0x400009"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "0000",
+      "name": "copy_protection_entry",
+      "evidence": "Mac CODE2 temporarily replaces the Key1Trans hook and maps internal result 0x22 to zero"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "002C",
+      "name": "verify_original_disk",
+      "evidence": "Mac CODE2 physical-disk verification body and footprint writes"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "014C",
+      "name": "finish_disk_access",
+      "evidence": "Mac CODE2 drive deselect, motor command, and VIA delay sequence"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "01B8",
+      "name": "push_address_disk_entry",
+      "evidence": "Mac CODE2 return-stack trampoline through the .Sony JAdrDisk hook"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "01BE",
+      "name": "drive_command",
+      "evidence": "Mac CODE2 D0 drive command dispatched through the .Sony JAdrDisk hook"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "01CC",
+      "name": "measure_bytes_to_sync",
+      "evidence": "Mac CODE2 IWM byte loop returns its count in D2"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "01F6",
+      "name": "delay_via_ticks",
+      "evidence": "Mac CODE2 VIA timer delay with D0 tick count"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "023A",
+      "name": "seek_protection_track",
+      "evidence": "Mac CODE2 bounded track-step and read-address loop"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "0282",
+      "name": "disable_debugger",
+      "evidence": "Mac CODE2 low-memory debugger-vector guard"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "02CA",
+      "name": "run_copy_protection_check",
+      "evidence": "Mac CODE2 Consulair public wrapper returns zero or 25"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "0000",
+      "name": "create_game_windows",
+      "evidence": "Mac eight create_and_set_port calls with IDs 8 through 1"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "00E6",
+      "name": "show_startup_intro",
+      "evidence": "Mac temporary window, pattern setup, three title cards, and exact delays"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "0474",
+      "name": "init_menus",
+      "evidence": "Mac menu/dialog initialization and resource traps"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "01FC",
+      "name": "animate_intro_wipe",
+      "evidence": "Mac pen animation between the Spectrum HoloByte and Presents cards"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "034E",
+      "name": "draw_spectrum_holobyte_logo",
+      "evidence": "Mac PICT 20 is the Spectrum HoloByte logo"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "038E",
+      "name": "draw_presents_card",
+      "evidence": "Mac PICT 21 is the Presents card"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "03CE",
+      "name": "scroll_gato_title",
+      "evidence": "Mac PICT 22 GATO title followed by 264 one-pixel ScrollRect steps"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "0494",
+      "name": "init_menu_resources",
+      "evidence": "Mac eight MENU resources 200 through 207 and DRVR resource menu"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "04F8",
+      "name": "init_island_geometry",
+      "evidence": "Mac twelve SetRect calls and island quadrant table"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "066C",
+      "name": "init_hit_regions",
+      "evidence": "Mac region construction for periscope, control, chart, and island hit testing"
+    },
+    {
+      "program": "CODE3.bin",
+      "offset": "0BDA",
+      "name": "validate_game_windows",
+      "evidence": "Mac BeginUpdate/EndUpdate sequence over all eight game windows"
+    },
+    {
+      "program": "CODE4.bin",
+      "offset": "0156",
+      "name": "show_target_book",
+      "evidence": "Mac six class names and pictures"
+    },
+    {
+      "program": "CODE4.bin",
+      "offset": "0000",
+      "name": "about_dialog",
+      "evidence": "Mac DLOG 257 and modal-dialog lifecycle"
+    },
+    {
+      "program": "CODE4.bin",
+      "offset": "003C",
+      "name": "level_dialog",
+      "evidence": "Mac DLOG 301 and level control handling"
+    },
+    {
+      "program": "CODE4.bin",
+      "offset": "0332",
+      "name": "show_history",
+      "evidence": "Mac history dialog resources and text"
+    },
+    {
+      "program": "CODE4.bin",
+      "offset": "03CC",
+      "name": "show_shortcuts",
+      "evidence": "Mac PICT 1113 is the shortcuts card"
+    },
+    {
+      "program": "CODE4.bin",
+      "offset": "044C",
+      "name": "mission_time_alert",
+      "evidence": "Mac DLOG 5310 and 3600 conversion"
+    },
+    {
+      "program": "CODE5.bin",
+      "offset": "0000",
+      "name": "sub_settings_dialog",
+      "evidence": "Mac DLOG 5110 and eleven radio rows"
+    },
+    {
+      "program": "CODE5.bin",
+      "offset": "01E0",
+      "name": "ship_settings_dialog",
+      "evidence": "Mac DLOG 5210 and per-class settings"
+    },
+    {
+      "program": "CODE5.bin",
+      "offset": "0602",
+      "name": "update_ship_settings_controls",
+      "evidence": "Mac selected class drives seven dialog controls"
+    },
+    {
+      "program": "CODE6.bin",
+      "offset": "0000",
+      "name": "save_load_dialog",
+      "evidence": "Mac DLOG 5000"
+    },
+    {
+      "program": "CODE6.bin",
+      "offset": "00AE",
+      "name": "quit_dialog",
+      "evidence": "Mac DLOG 5003"
+    },
+    {
+      "program": "CODE6.bin",
+      "offset": "0104",
+      "name": "confirm_new_game",
+      "evidence": "Mac DLOG 5001"
+    },
+    {
+      "program": "CODE6.bin",
+      "offset": "0180",
+      "name": "save_game",
+      "evidence": "Mac file layout and Game name construction"
+    },
+    {
+      "program": "CODE6.bin",
+      "offset": "025C",
+      "name": "load_game",
+      "evidence": "Mac file layout and Game name construction"
+    },
+    {
+      "program": "CODE6.bin",
+      "offset": "052E",
+      "name": "eject_game_disks",
+      "evidence": "Mac constructs Game name and issues two Eject traps"
+    },
+    {
+      "program": "CODE7.bin",
+      "offset": "0000",
+      "name": "set_dialog_control_value",
+      "evidence": "Mac GetDItem followed by SetCtlValue"
+    },
+    {
+      "program": "CODE7.bin",
+      "offset": "0032",
+      "name": "handle_menu_command",
+      "evidence": "Mac menu switch and resource actions"
+    },
+    {
+      "program": "CODE8.bin",
+      "offset": "0000",
+      "name": "sonar_report",
+      "evidence": "Mac radar operator dialog and report strings"
+    },
+    {
+      "program": "CODE8.bin",
+      "offset": "03F0",
+      "name": "xo_report",
+      "evidence": "Mac executive report dialog and status strings"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0000",
+      "name": "start_mission",
+      "evidence": "Mac mission loading/name assignment/init call sequence"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "01A2",
+      "name": "radio_message",
+      "evidence": "Mac character drawing, Morse, and button wait"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0246",
+      "name": "radio_message_page",
+      "evidence": "Mac COMSUBPAC/GROWLER page framing"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0346",
+      "name": "radio_message_box",
+      "evidence": "Mac text geometry/font and flags"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "03F0",
+      "name": "send_radio_message_dialog",
+      "evidence": "Mac DLOG 2300 text entry followed by radio_message"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "048E",
+      "name": "morse_char",
+      "evidence": "Mac Morse table bit extraction and dot/dash sound calls"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "05A6",
+      "name": "extract_bit_field",
+      "evidence": "Mac shift-and-mask helper used to read Morse code fields"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "05DE",
+      "name": "edit_mission_dialog",
+      "evidence": "Mac DLOG 5010 mission-header editor and exact modal item ranges"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0882",
+      "name": "update_mission_editor_controls",
+      "evidence": "Mac mission category drives exact control values and HiliteControl states"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0C22",
+      "name": "set_dialog_text",
+      "evidence": "Mac GetDItem and SetIText helper with C/Pascal conversion"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0C62",
+      "name": "get_dialog_text",
+      "evidence": "Mac GetDItem and GetIText helper with C/Pascal conversion and string copy"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0CB6",
+      "name": "set_dialog_control_hilite",
+      "evidence": "Mac GetDItem followed by HiliteControl"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0CE8",
+      "name": "read_mission_header",
+      "evidence": "Mac Mission File record offset and 264-byte header"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0D4E",
+      "name": "write_mission",
+      "evidence": "Mac 2200-byte mission record write"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0DC8",
+      "name": "load_mission",
+      "evidence": "Mac 2200-byte mission records"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0E42",
+      "name": "write_mission_header",
+      "evidence": "Mac Mission File record offset and 264-byte header write"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0F6A",
+      "name": "assign_ship_name",
+      "evidence": "Mac class ranges and 89-entry wraparound"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "103E",
+      "name": "release_names",
+      "evidence": "Mac 89-entry name-use table clearing"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "1092",
+      "name": "ship_class_from_name_index",
+      "evidence": "Mac 25/35/45/65 class bounds"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "1150",
+      "name": "read_ship_slot",
+      "evidence": "Mac 2200 + 264 + slot*242 record offset"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "11D0",
+      "name": "write_ship_slot",
+      "evidence": "Mac 2200 + 264 + slot*242 write offset"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "1250",
+      "name": "edit_mission_ships",
+      "evidence": "Mac DLOG 5710 event loop for graphical ship route entry"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "1418",
+      "name": "handle_ship_route_click",
+      "evidence": "Mac chart click validation and 909-scale waypoint storage"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "15BC",
+      "name": "handle_ship_editor_dialog_event",
+      "evidence": "Mac DialogSelect item dispatch, ship writes, route loop, and class controls"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0EA8",
+      "name": "to_upper_ascii",
+      "evidence": "Mac lowercase ASCII range conversion"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "0EE2",
+      "name": "is_ascii_alphanumeric",
+      "evidence": "Mac explicit digit, lowercase, and uppercase range checks"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "193E",
+      "name": "mission_complete",
+      "evidence": "Mac completion message and state writes"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "18EA",
+      "name": "radio_for_help",
+      "evidence": "Mac MAYDAY text and 1800 constant"
+    },
+    {
+      "program": "CODE9.bin",
+      "offset": "1784",
+      "name": "extra_missions_dialog",
+      "evidence": "Mac DLOG 5610 and mission selection 1 through 10"
+    },
+    {
+      "program": "CODE10.bin",
+      "offset": "0000",
+      "name": "draw_patrol_chart",
+      "evidence": "Mac 12-island table, 55-pixel grid, and chart border drawing"
+    },
+    {
+      "program": "CODE10.bin",
+      "offset": "016A",
+      "name": "draw_quadrant_chart",
+      "evidence": "Mac quadrant calculation, island table lookup, and scaled oval"
+    },
+    {
+      "program": "CODE10.bin",
+      "offset": "035E",
+      "name": "redraw_all",
+      "evidence": "Mac saved port and per-window redraw loop"
+    },
+    {
+      "program": "CODE10.bin",
+      "offset": "0414",
+      "name": "redraw_port",
+      "evidence": "Mac window-specific rendering switch"
+    },
+    {
+      "program": "CODE11.bin",
+      "offset": "0000",
+      "name": "show_captains_log",
+      "evidence": "Mac Ship List columns and date strings"
+    },
+    {
+      "program": "CODE11.bin",
+      "offset": "02B4",
+      "name": "draw_log_frame",
+      "evidence": "Mac Captain's Log frame call site and drawing"
+    },
+    {
+      "program": "CODE11.bin",
+      "offset": "0378",
+      "name": "show_growlers_flag",
+      "evidence": "Mac DLOG 5410"
+    },
+    {
+      "program": "CODE12.bin",
+      "offset": "0000",
+      "name": "tender_resupply",
+      "evidence": "Mac tender thresholds, repairs, and refill sequence"
+    },
+    {
+      "program": "CODE12.bin",
+      "offset": "0236",
+      "name": "loadout_dialog",
+      "evidence": "Mac DLOG 5510 and torpedo/mine ratios"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "0000",
+      "name": "handle_content_click",
+      "evidence": "Mac window selection and report/control dispatch"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "0124",
+      "name": "click_control_panel",
+      "evidence": "Mac GlobalToLocal and five panel-zone PtInRect dispatches"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "0234",
+      "name": "handle_torpedo_panel_click",
+      "evidence": "Mac tube, door, and fire-region click handling"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "049C",
+      "name": "handle_periscope_control_click",
+      "evidence": "Mac periscope button/direction hit testing"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "05B4",
+      "name": "click_power_buttons",
+      "evidence": "Mac propulsion rows and battery/fuel/damage conditions"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "0702",
+      "name": "handle_mine_panel_click",
+      "evidence": "Mac five-control mine panel: tube/delay adjustment and load toggling"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "0960",
+      "name": "click_rudder_planes",
+      "evidence": "Mac rudder/dive-plane regions and Helm byte updates"
+    },
+    {
+      "program": "CODE13.bin",
+      "offset": "0ACE",
+      "name": "set_throttle_from_click",
+      "evidence": "Mac click row converted to throttle setting and knob redraw"
+    },
+    {
+      "program": "CODE14.bin",
+      "offset": "0000",
+      "name": "show_sub_lost",
+      "evidence": "Mac lost-submarine window/audio sequence before restart handling"
+    },
+    {
+      "program": "CODE14.bin",
+      "offset": "03E6",
+      "name": "ship_hit",
+      "evidence": "Mac hit/sink logic and ship-name date table"
+    },
+    {
+      "program": "CODE15.bin",
+      "offset": "0000",
+      "name": "handle_game_key",
+      "evidence": "Mac key-to-click dispatch constants"
+    },
+    {
+      "program": "CODE15.bin",
+      "offset": "0778",
+      "name": "plot_sub_on_chart",
+      "evidence": "Mac chart scale 909 and FrameOval"
+    }
+  ],
+  "verified_prototypes": [
+    {
+      "program": "CODE1.bin",
+      "address": "00010000",
+      "name": "START",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001002e",
+      "name": "__GetGlobals",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010112",
+      "name": "CatchSignal",
+      "custom_storage": true,
+      "result": "long@D0:4",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010122",
+      "name": "Signal",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "signal:long@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010138",
+      "name": "LMULS",
+      "custom_storage": true,
+      "result": "long@D1:4",
+      "parameters": "left:long@D0:4;right:long@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001015e",
+      "name": "LMULU",
+      "custom_storage": true,
+      "result": "ulong@D1:4",
+      "parameters": "left:ulong@D0:4;right:ulong@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010178",
+      "name": "LDIVS",
+      "custom_storage": true,
+      "result": "long@D1:4",
+      "parameters": "divisor:long@D0:4;dividend:long@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000101a0",
+      "name": "LDIVU",
+      "custom_storage": true,
+      "result": "ulong@D1:4",
+      "parameters": "divisor:ulong@D0:4;dividend:ulong@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000101ee",
+      "name": "CtoPStr",
+      "custom_storage": true,
+      "result": "char *@A0:4",
+      "parameters": "text:char *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001020a",
+      "name": "PtoCStr",
+      "custom_storage": true,
+      "result": "char *@A0:4",
+      "parameters": "text:char *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010222",
+      "name": "pbCall",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "parameter_block:void *@D0:4;asynchronous:bool@D1b:1;trap_word:ushort@D2w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001026a",
+      "name": "play_sound",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sound_record:void *@D0:4;asynchronous:bool@D1b:1"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010300",
+      "name": "invert_gauge_panel",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001053e",
+      "name": "main",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010776",
+      "name": "game_tick",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010890",
+      "name": "sub_update",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010ab4",
+      "name": "sub_speed",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010cae",
+      "name": "sub_move_position",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010f5c",
+      "name": "sub_turn",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010fd0",
+      "name": "sub_oxygen",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011064",
+      "name": "draw_oxygen_gauge",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "oxygen:OxygenGauge *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110d6",
+      "name": "draw_oxygen_bar",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "oxygen:OxygenGauge *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001116e",
+      "name": "sub_power",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001132c",
+      "name": "sub_depth",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000115a8",
+      "name": "torpedo_update",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "tube_panel:TubePanel *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001171e",
+      "name": "mines_update",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;mission:MissionHeader *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b74",
+      "name": "launch_torpedo",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;tube:short@D1w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011af0",
+      "name": "draw_round_gauge",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dial:Dial *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b50",
+      "name": "clear_screen",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011a84",
+      "name": "create_and_set_port",
+      "custom_storage": true,
+      "result": "void *@A0:4",
+      "parameters": "bounds:Rect *@D0:4;id:short@D1w:2;kind:short@D2w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011c68",
+      "name": "draw_torpedo_count",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "tube_panel:TubePanel *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cc6",
+      "name": "draw_periscope_direction_indicator",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "periscope:Periscope *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011d10",
+      "name": "draw_tube_panel",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "tube_panel:TubePanel *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e86",
+      "name": "draw_periscope_lamp",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "periscope:Periscope *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ecc",
+      "name": "flash_button",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "flash:Flash *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011f42",
+      "name": "draw_power_buttons",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "power:PowerPanel *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011fb4",
+      "name": "draw_needle",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "x:short@D0w:2;y:short@D1w:2;length:short@D2w:2;degrees:short@D3w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012020",
+      "name": "isin",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "degrees:short@D0w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000120de",
+      "name": "radar_update",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000122b2",
+      "name": "radar_draw_scope",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000123ec",
+      "name": "update_ship_radar_echo",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;sub:Sub *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000125f0",
+      "name": "handle_event",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000127b4",
+      "name": "mission_tick",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012b3a",
+      "name": "update_gauges",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012b32",
+      "name": "long_abs",
+      "custom_storage": true,
+      "result": "long@D0:4",
+      "parameters": "value:long@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012bf2",
+      "name": "draw_dial_value",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dial:Dial *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012c5a",
+      "name": "draw_dial_needle",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dial:Dial *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d1e",
+      "name": "update_level_readout",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "gauge:LevelGauge *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012dd2",
+      "name": "draw_level_readout",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "gauge:LevelGauge *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d82",
+      "name": "draw_dial_digits",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dial:Dial *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012e5a",
+      "name": "reverse_string",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "text:char *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ed8",
+      "name": "integer_to_string",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "value:int@D0:4;buffer:char *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012f72",
+      "name": "draw_view_background",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001300e",
+      "name": "draw_control_panel",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001312c",
+      "name": "distance",
+      "custom_storage": true,
+      "result": "int@D0:4",
+      "parameters": "x1:short@D0w:2;y1:short@D1w:2;x2:short@D2w:2;y2:short@D3w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013168",
+      "name": "draw_helm_buttons",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "helm:Helm *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132ac",
+      "name": "draw_throttle_knob",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "throttle:Throttle *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013302",
+      "name": "draw_water_region",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013332",
+      "name": "lay_mine",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "tube:TubeSlot *@D0:4;sub:Sub *@D1:4;x10:int@D2:4;y10:int@D3:4;tube_number:int@D4:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013464",
+      "name": "draw_tube_button",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "tube_panel:TubePanel *@D0:4;tube:short@D1w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001354c",
+      "name": "draw_mines_left",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000135a0",
+      "name": "draw_mine_control_panel",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013690",
+      "name": "draw_panel_number",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "rect:Rect *@D0:4;position:Point *@D1:4;value:int@D2:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000136d0",
+      "name": "ship_init",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013882",
+      "name": "ship_move",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;game:GameState *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014158",
+      "name": "course_to",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "x1:short@D0w:2;y1:short@D1w:2;x2:short@D2w:2;y2:short@D3w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141aa",
+      "name": "isqrt",
+      "custom_storage": true,
+      "result": "int@D0:4",
+      "parameters": "value:int@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141f2",
+      "name": "ship_detect_sub",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;sub:Sub *@D1:4;game:GameState *@D2:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014652",
+      "name": "draw_string",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "text:char *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001462c",
+      "name": "draw_dot",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "h:short@D0w:2;v:short@D1w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014668",
+      "name": "damage_subsystem",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;system:DamageSystem@D1b:1"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001481a",
+      "name": "draw_damage_panel",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;system:DamageSystem@D1b:1"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014b62",
+      "name": "resolve_ship_contacts",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;game:GameState *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015164",
+      "name": "delay_ticks",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ticks:long@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000151b0",
+      "name": "copy_rect",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "source:Rect *@D0:4;destination:Rect *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000151ba",
+      "name": "draw_periscope_view",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015bd4",
+      "name": "remove_mine",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;index:short@D1w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d58",
+      "name": "alert",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "text:char *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cac",
+      "name": "draw_crosshair",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015da6",
+      "name": "strlen",
+      "custom_storage": true,
+      "result": "int@D0:4",
+      "parameters": "text:char *@D0:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015dda",
+      "name": "strcpy",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "destination:char *@D0:4;source:char *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e0e",
+      "name": "strcat",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "destination:char *@D0:4;source:char *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e70",
+      "name": "fs_open",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "name:char *@D0:4;volume_ref:short@D1w:2;file_ref:short *@D2:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015eb4",
+      "name": "fs_read",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "file_ref:short@D0w:2;count:ulong@D1:4;buffer:void *@D2:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ee0",
+      "name": "fs_write",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "file_ref:short@D0w:2;count:ulong@D1:4;buffer:void *@D2:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f08",
+      "name": "fs_close",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "file_ref:short@D0w:2"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f20",
+      "name": "set_file_position",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": "file_ref:short@D0w:2;position_mode:short@D1w:2;offset:long@D2:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f48",
+      "name": "_SWAP",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "left:long *@D0:4;right:long *@D1:4"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001600a",
+      "name": "sound_hardware_unavailable",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010000",
+      "name": "copy_protection_entry",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001002c",
+      "name": "verify_original_disk",
+      "custom_storage": true,
+      "result": "short@D0w:2",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001014c",
+      "name": "finish_disk_access",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101b8",
+      "name": "push_address_disk_entry",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101be",
+      "name": "drive_command",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "command:short@D0w:2"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101cc",
+      "name": "measure_bytes_to_sync",
+      "custom_storage": true,
+      "result": "short@D2w:2",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101f6",
+      "name": "delay_via_ticks",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ticks:ushort@D0w:2"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001023a",
+      "name": "seek_protection_track",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010282",
+      "name": "disable_debugger",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000102ca",
+      "name": "run_copy_protection_check",
+      "custom_storage": true,
+      "result": "long@D0:4",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010000",
+      "name": "create_game_windows",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "protection_failed:bool@D0b:1"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000100e6",
+      "name": "show_startup_intro",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "protection_failed:bool@D0b:1"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010474",
+      "name": "init_menus",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000101fc",
+      "name": "animate_intro_wipe",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001034e",
+      "name": "draw_spectrum_holobyte_logo",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001038e",
+      "name": "draw_presents_card",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103ce",
+      "name": "scroll_gato_title",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010494",
+      "name": "init_menu_resources",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000104f8",
+      "name": "init_island_geometry",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001066c",
+      "name": "init_hit_regions",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bda",
+      "name": "validate_game_windows",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010156",
+      "name": "show_target_book",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010000",
+      "name": "about_dialog",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001003c",
+      "name": "level_dialog",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": ""
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010332",
+      "name": "show_history",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103cc",
+      "name": "show_shortcuts",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001044c",
+      "name": "mission_time_alert",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010000",
+      "name": "sub_settings_dialog",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": ""
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000101e0",
+      "name": "ship_settings_dialog",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010602",
+      "name": "update_ship_settings_controls",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dialog:void *@D0:4;selected_ship:short@D1w:2;settings:ShipSettings *@D2:4"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010000",
+      "name": "save_load_dialog",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "game:GameState *@D0:4;slot:short@D1w:2"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100ae",
+      "name": "quit_dialog",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010104",
+      "name": "confirm_new_game",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010180",
+      "name": "save_game",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;slot:short@D1w:2"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001025c",
+      "name": "load_game",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;slot:short@D1w:2"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001052e",
+      "name": "eject_game_disks",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010000",
+      "name": "set_dialog_control_value",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dialog:void *@D0:4;item:short@D1w:2;value:short@D2w:2"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010032",
+      "name": "handle_menu_command",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "menu_hit:int@D0:4;game:GameState *@D1:4"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010000",
+      "name": "sonar_report",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103f0",
+      "name": "xo_report",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010000",
+      "name": "start_mission",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;mission_number:short@D1w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000101a2",
+      "name": "radio_message",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "text:char *@D0:4;wrap:bool@D1b:1;send_morse:bool@D2b:1"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010246",
+      "name": "radio_message_page",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "text:char *@D0:4;wrap:bool@D1b:1;send_morse:bool@D2b:1"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010346",
+      "name": "radio_message_box",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "text:char *@D0:4;send_morse:bool@D1b:1"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103f0",
+      "name": "send_radio_message_dialog",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001048e",
+      "name": "morse_char",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "character:char@D0b:1"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105a6",
+      "name": "extract_bit_field",
+      "custom_storage": true,
+      "result": "uint@D0:4",
+      "parameters": "value:uchar@D0b:1;end_bit:int@D1:4;width:int@D2:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105de",
+      "name": "edit_mission_dialog",
+      "custom_storage": true,
+      "result": "schar@D0b:1",
+      "parameters": "game:GameState *@D0:4;mission_number:short@D1w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010882",
+      "name": "update_mission_editor_controls",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "mission:MissionHeader *@D0:4;dialog:void *@D1:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c22",
+      "name": "set_dialog_text",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dialog:void *@D0:4;item:short@D1w:2;text:char *@D2:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c62",
+      "name": "get_dialog_text",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dialog:void *@D0:4;item:short@D1w:2;text:char *@D2:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010cb6",
+      "name": "set_dialog_control_hilite",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "dialog:void *@D0:4;item:short@D1w:2;hilite_state:short@D2w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ce8",
+      "name": "read_mission_header",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "header:MissionHeader *@D0:4;mission_number:short@D1w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010d4e",
+      "name": "write_mission",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "header:MissionHeader *@D0:4;ships:ShipSlot *@D1:4;mission_number:short@D2w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010dc8",
+      "name": "load_mission",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "header:MissionHeader *@D0:4;ships:ShipSlot *@D1:4;mission_number:short@D2w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010e42",
+      "name": "write_mission_header",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "header:MissionHeader *@D0:4;mission_number:short@D1w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010f6a",
+      "name": "assign_ship_name",
+      "custom_storage": true,
+      "result": "int@D0:4",
+      "parameters": "ship:ShipSlot *@D0:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001103e",
+      "name": "release_names",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011092",
+      "name": "ship_class_from_name_index",
+      "custom_storage": true,
+      "result": "ShipClass@D0b:1",
+      "parameters": "name_index:int@D0:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011150",
+      "name": "read_ship_slot",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;mission_number:short@D1w:2;slot:short@D2w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000111d0",
+      "name": "write_ship_slot",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;mission_number:short@D1w:2;slot:short@D2w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011250",
+      "name": "edit_mission_ships",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;ship_count:schar@D1b:1;mission_number:short@D2w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011418",
+      "name": "handle_ship_route_click",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;event:EventRecord *@D1:4;current_ship:schar *@D2:4;dialog:void *@D3:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000115bc",
+      "name": "handle_ship_editor_dialog_event",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "ship:ShipSlot *@D0:4;event:EventRecord *@D1:4;current_ship:schar *@D2:4;dialog:void *@D3:4;ship_count:schar@D4b:1;mission_number:short@D5w:2"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ea8",
+      "name": "to_upper_ascii",
+      "custom_storage": true,
+      "result": "char@D0b:1",
+      "parameters": "character:char@D0b:1"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ee2",
+      "name": "is_ascii_alphanumeric",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "character:char@D0b:1"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001193e",
+      "name": "mission_complete",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000118ea",
+      "name": "radio_for_help",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011784",
+      "name": "extra_missions_dialog",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010000",
+      "name": "draw_patrol_chart",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001016a",
+      "name": "draw_quadrant_chart",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "quadrant:int@D0:4"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001035e",
+      "name": "redraw_all",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010414",
+      "name": "redraw_port",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "port:void *@D0:4;game:GameState *@D1:4"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010000",
+      "name": "show_captains_log",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "captains_log:uchar *@D0:4"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102b4",
+      "name": "draw_log_frame",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010378",
+      "name": "show_growlers_flag",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010000",
+      "name": "tender_resupply",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010236",
+      "name": "loadout_dialog",
+      "custom_storage": true,
+      "result": "bool@D0b:1",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010000",
+      "name": "handle_content_click",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "window:void *@D0:4;game:GameState *@D1:4;event:EventRecord *@D2:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010124",
+      "name": "click_control_panel",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010234",
+      "name": "handle_torpedo_panel_click",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001049c",
+      "name": "handle_periscope_control_click",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000105b4",
+      "name": "click_power_buttons",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010702",
+      "name": "handle_mine_panel_click",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010960",
+      "name": "click_rudder_planes",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "sub:Sub *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010ace",
+      "name": "set_throttle_from_click",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "throttle:Throttle *@D0:4;point:Point *@D1:4"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010000",
+      "name": "show_sub_lost",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103e6",
+      "name": "ship_hit",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "ship:ShipSlot *@D0:4;mission:MissionHeader *@D1:4;game:GameState *@D2:4;kind:HitResult@D3b:1"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010000",
+      "name": "handle_game_key",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "game:GameState *@D0:4;key:char@D1b:1"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010778",
+      "name": "plot_sub_on_chart",
+      "custom_storage": true,
+      "result": "void@<VOID>",
+      "parameters": "x:int@D0:4;y:int@D1:4"
+    }
+  ],
+  "missing": [],
+  "wrong_name": [],
+  "non_custom_storage": []
+}

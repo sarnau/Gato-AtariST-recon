@@ -1,0 +1,26 @@
+[
+  {
+    "function": "mac_CODE1_0ab4",
+    "entry": "00010ab4",
+    "cleared_call": "00010bf2",
+    "iteration": 1,
+    "clear_success": true,
+    "body_size": 506
+  },
+  {
+    "function": "mac_CODE1_0cae",
+    "entry": "00010cae",
+    "cleared_call": "00010d10",
+    "iteration": 1,
+    "clear_success": true,
+    "body_size": 358
+  },
+  {
+    "function": "mac_CODE1_4b62",
+    "entry": "00014b62",
+    "cleared_call": "00014c08",
+    "iteration": 1,
+    "clear_success": true,
+    "body_size": 1538
+  }
+]

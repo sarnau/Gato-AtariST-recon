@@ -1,0 +1,131 @@
+{
+  "count": 18,
+  "globals": [
+    {
+      "program": "CODE2.bin",
+      "address": "00000008",
+      "symbol": "BusErrVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0000000c",
+      "symbol": "AddrErrVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000010",
+      "symbol": "IllInstVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000014",
+      "symbol": "ZeroDivVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000018",
+      "symbol": "ChkVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0000001c",
+      "symbol": "TrapVVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000024",
+      "symbol": "TraceVct",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0000002c",
+      "symbol": "Line1111",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000070",
+      "symbol": "AutoInt4",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000074",
+      "symbol": "AutoInt5",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000078",
+      "symbol": "AutoInt6",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0000007c",
+      "symbol": "AutoInt7",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000134",
+      "symbol": "SonyVars",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000001d4",
+      "symbol": "VIA",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000001d8",
+      "symbol": "SCCRd",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0000022a",
+      "symbol": "JRdAddr",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00000252",
+      "symbol": "JAdrDisk",
+      "data_type": "pointer",
+      "length": 4
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0000029e",
+      "symbol": "Key1Trans",
+      "data_type": "pointer",
+      "length": 4
+    }
+  ]
+}

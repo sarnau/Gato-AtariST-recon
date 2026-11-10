@@ -1,0 +1,17 @@
+C_Include	*S	*S::C Includes:	*S::Includes:
+C_Include	*S::Library:C Includes:	*S::Library:Includes:
+C_LIB_Include	*S::Library:C Includes:	*S::Library:Includes:
+C_Source	*S	*S::C Sources:	*S::Sources:
+
+ASM_Include	*S	*S::ASM Includes:	*S::Includes:
+ASM_Include	*S::Library:Includes:	*S::Library:Asm Includes:
+ASM_Source	*S	*S::ASM Sources:	*S::Sources:
+
+LIBRARY_FILE	*S::	*S::Library:	*S::Library:Rels:
+ERROR_FILE	*S::	*S::Errors:
+APPLICATION	*S::
+TEMP_FILE	*S
+LAUNCH_FILE	*L	*R	*B	*S
+REL_FILE	*S::Rels:	*S::	*S	*S::Resources
+LINK_FILE	*S
+Sys_Temp_FILE	*R	*B	*L	*D

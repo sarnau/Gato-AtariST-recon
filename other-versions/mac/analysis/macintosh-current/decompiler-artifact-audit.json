@@ -1,0 +1,396 @@
+{
+  "affected_function_counts": {
+    "concat": 19,
+    "extraout": 36,
+    "generic_local": 133,
+    "subpiece": 4,
+    "unaff": 8,
+    "undefined_type": 81
+  },
+  "interpretation": {
+    "concat": "Decompiler expression for assembling a wider integer from pieces.",
+    "extraout": "Unmodeled secondary register result or trap side effect; not a C variable name.",
+    "generic_local": "Decompiler-generated local name; cosmetic unless its role is independently proven.",
+    "subpiece": "Decompiler expression for extracting part of a wider integer.",
+    "unaff": "Incoming register/global-base state Ghidra cannot prove locally.",
+    "undefined_type": "Width is known but the source-level scalar/pointer type is not proven."
+  },
+  "programs": {
+    "CODE1": {
+      "concat": 11,
+      "extraout": 159,
+      "generic_local": 3013,
+      "unaff": 12,
+      "undefined_type": 267
+    },
+    "CODE10": {
+      "generic_local": 167,
+      "undefined_type": 44
+    },
+    "CODE11": {
+      "extraout": 12,
+      "generic_local": 62,
+      "undefined_type": 17
+    },
+    "CODE12": {
+      "generic_local": 56,
+      "undefined_type": 4
+    },
+    "CODE13": {
+      "extraout": 38,
+      "generic_local": 270,
+      "subpiece": 3,
+      "undefined_type": 40
+    },
+    "CODE14": {
+      "extraout": 19,
+      "generic_local": 309,
+      "undefined_type": 43
+    },
+    "CODE15": {
+      "concat": 1,
+      "extraout": 16,
+      "generic_local": 91,
+      "undefined_type": 6
+    },
+    "CODE2": {
+      "extraout": 3,
+      "generic_local": 43,
+      "unaff": 4,
+      "undefined_type": 2
+    },
+    "CODE3": {
+      "extraout": 16,
+      "generic_local": 476,
+      "undefined_type": 191
+    },
+    "CODE4": {
+      "extraout": 8,
+      "generic_local": 87,
+      "subpiece": 1,
+      "undefined_type": 13
+    },
+    "CODE5": {
+      "extraout": 3,
+      "generic_local": 122,
+      "undefined_type": 12
+    },
+    "CODE6": {
+      "concat": 1,
+      "extraout": 2,
+      "generic_local": 103,
+      "undefined_type": 20
+    },
+    "CODE7": {
+      "concat": 3,
+      "generic_local": 250,
+      "undefined_type": 55
+    },
+    "CODE8": {
+      "extraout": 12,
+      "generic_local": 51,
+      "undefined_type": 4
+    },
+    "CODE9": {
+      "concat": 10,
+      "extraout": 8,
+      "generic_local": 559,
+      "subpiece": 1,
+      "unaff": 6,
+      "undefined_type": 106
+    }
+  },
+  "samples": {
+    "concat": [
+      {
+        "function": "CODE1.bin:000101a0:LDIVU",
+        "line": "uVar1 = CONCAT22((short)(uVar1 >> 0x10),(short)uVar1 + 1);"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "if (CONCAT31(extraout_var,bVar1) != 0) {"
+      },
+      {
+        "function": "CODE1.bin:00011a84:create_and_set_port",
+        "line": "return (void *)CONCAT22(in_D1u,id);"
+      },
+      {
+        "function": "CODE1.bin:00011fb4:draw_needle",
+        "line": "lVar2 = LMULS((int)sVar1,CONCAT22(unaff_D2u,length));"
+      },
+      {
+        "function": "CODE1.bin:00011fb4:draw_needle",
+        "line": "lVar2 = LMULS((int)sVar1,CONCAT22(unaff_D2u,length));"
+      },
+      {
+        "function": "CODE1.bin:00013464:draw_tube_button",
+        "line": "lStack_10 = CONCAT22(in_D1u,tube);"
+      },
+      {
+        "function": "CODE1.bin:00014652:draw_string",
+        "line": "text = (char *)CONCAT31((int3)((uint)text >> 8),*pcVar1);"
+      },
+      {
+        "function": "CODE1.bin:00014668:damage_subsystem",
+        "line": "iStack_10 = CONCAT31(in_register_00000004,system);"
+      },
+      {
+        "function": "CODE1.bin:00014668:damage_subsystem",
+        "line": "uStack_20 = CONCAT22(uStack_20._0_2_,5);"
+      },
+      {
+        "function": "CODE1.bin:0001481a:draw_damage_panel",
+        "line": "local_10 = CONCAT31(in_register_00000004,system);"
+      },
+      {
+        "function": "CODE1.bin:00015bd4:remove_mine",
+        "line": "for (local_18 = CONCAT22(in_D1u,index); local_18 < a5_globals_model.sub_condition.mine_slots_used;"
+      },
+      {
+        "function": "CODE6.bin:0001025c:load_game",
+        "line": "uStack_10 = CONCAT22(in_D1u,slot);"
+      }
+    ],
+    "extraout": [
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined3 extraout_var;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "if (CONCAT31(extraout_var,bVar1) != 0) {"
+      },
+      {
+        "function": "CODE1.bin:00010776:game_tick",
+        "line": "int extraout_A0;"
+      },
+      {
+        "function": "CODE1.bin:00010776:game_tick",
+        "line": "int extraout_A0_00;"
+      },
+      {
+        "function": "CODE1.bin:00010776:game_tick",
+        "line": "int extraout_A1;"
+      },
+      {
+        "function": "CODE1.bin:00010776:game_tick",
+        "line": "if ('\\0' < *(char *)(lVar2 + extraout_A0 + 0x5e7)) {"
+      },
+      {
+        "function": "CODE1.bin:00010776:game_tick",
+        "line": "ship_move((ShipSlot *)(lVar2 + extraout_A0_00 + 0x5c8),game);"
+      },
+      {
+        "function": "CODE1.bin:00010776:game_tick",
+        "line": "ship_detect_sub((ShipSlot *)(lVar2 + extraout_A1 + 0x5c8),sub,game);"
+      },
+      {
+        "function": "CODE1.bin:00010890:sub_update",
+        "line": "int extraout_A0;"
+      },
+      {
+        "function": "CODE1.bin:00010890:sub_update",
+        "line": "int extraout_A0_00;"
+      },
+      {
+        "function": "CODE1.bin:00010890:sub_update",
+        "line": "int extraout_A0_01;"
+      },
+      {
+        "function": "CODE1.bin:00010890:sub_update",
+        "line": "int extraout_A0_02;"
+      }
+    ],
+    "generic_local": [
+      {
+        "function": "CODE1.bin:00010000:START",
+        "line": "long lVar1;"
+      },
+      {
+        "function": "CODE1.bin:00010000:START",
+        "line": "lVar1 = CatchSignal();"
+      },
+      {
+        "function": "CODE1.bin:00010000:START",
+        "line": "if (lVar1 == 0) {"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "uint uVar1;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "byte bVar2;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "ushort uVar3;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "short sVar4;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "byte bVar5;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "int iVar6;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "uint *puVar7;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "uint *puVar8;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "undefined *puVar9;"
+      }
+    ],
+    "subpiece": [
+      {
+        "function": "CODE4.bin:0001003c:level_dialog",
+        "line": "return SUB21(uVar1,0);"
+      },
+      {
+        "function": "CODE9.bin:000115bc:handle_ship_editor_dialog_event",
+        "line": "uVar1 = SUB42(&sStack_2a,0);"
+      },
+      {
+        "function": "CODE13.bin:00010234:handle_torpedo_panel_click",
+        "line": "uStack_24 = SUB42(pRVar2,0);"
+      },
+      {
+        "function": "CODE13.bin:00010234:handle_torpedo_panel_click",
+        "line": "uStack_25 = SUB41(pRVar2,0);"
+      },
+      {
+        "function": "CODE13.bin:0001049c:handle_periscope_control_click",
+        "line": "uStack_2c = SUB42(pPStack_18,0);"
+      }
+    ],
+    "unaff": [
+      {
+        "function": "CODE1.bin:00010112:CatchSignal",
+        "line": "int unaff_A6;"
+      },
+      {
+        "function": "CODE1.bin:00010122:Signal",
+        "line": "int *unaff_A6;"
+      },
+      {
+        "function": "CODE1.bin:00010122:Signal",
+        "line": "unaff_A6 = (int *)*unaff_A6;"
+      },
+      {
+        "function": "CODE1.bin:00010122:Signal",
+        "line": "} while ((code *)unaff_A6[1] == (code *)0x0);"
+      },
+      {
+        "function": "CODE1.bin:00010122:Signal",
+        "line": "(*(code *)unaff_A6[1])();"
+      },
+      {
+        "function": "CODE1.bin:0001171e:mines_update",
+        "line": "int unaff_D2;"
+      },
+      {
+        "function": "CODE1.bin:0001171e:mines_update",
+        "line": "if (*(short *)(unaff_D2 + 0x390) / 5000 == lVar2) {"
+      },
+      {
+        "function": "CODE1.bin:0001171e:mines_update",
+        "line": "bVar7 = *(short *)(unaff_D2 + 0x392) / 5000 == lVar2;"
+      },
+      {
+        "function": "CODE1.bin:00011fb4:draw_needle",
+        "line": "undefined2 unaff_D2u;"
+      },
+      {
+        "function": "CODE1.bin:00011fb4:draw_needle",
+        "line": "lVar2 = LMULS((int)sVar1,CONCAT22(unaff_D2u,length));"
+      },
+      {
+        "function": "CODE1.bin:00011fb4:draw_needle",
+        "line": "lVar2 = LMULS((int)sVar1,CONCAT22(unaff_D2u,length));"
+      },
+      {
+        "function": "CODE2.bin:0001023a:seek_protection_track",
+        "line": "short unaff_D2w;"
+      }
+    ],
+    "undefined_type": [
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "undefined *puVar9;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "SEGSTART = (undefined *)((_LAB_0001434c_3 & 0xffffff) + 4);"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "puVar9 = (undefined *)*puVar8;"
+      },
+      {
+        "function": "CODE1.bin:0001002e:__GetGlobals",
+        "line": "puVar9 = (undefined *)(iVar10 + (short)puVar9);"
+      },
+      {
+        "function": "CODE1.bin:00010112:CatchSignal",
+        "line": "undefined1 uStack00000004;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined3 extraout_var;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined4 *puVar2;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined2 *puVar3;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined1 auStack_e80 [2];"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined2 uStack_e7e;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined2 uStack_e78;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "undefined4 uStack_e72;"
+      }
+    ]
+  },
+  "totals": {
+    "concat": 26,
+    "extraout": 296,
+    "generic_local": 5659,
+    "subpiece": 5,
+    "unaff": 22,
+    "undefined_type": 824
+  },
+  "warnings": {
+    "Bad instruction - Truncating control flow here": 1,
+    "Control flow encountered bad instruction data": 1,
+    "Could not recover jumptable at <address>. Too many branches": 2,
+    "Globals starting with '_' overlap smaller symbols at the same address": 7,
+    "Read-only address (ram,<address>) is written": 1,
+    "Removing unreachable block (ram,<address>)": 10,
+    "Treating indirect jump as call": 2,
+    "Type propagation algorithm not settling": 1,
+    "Unknown calling convention": 179
+  }
+}

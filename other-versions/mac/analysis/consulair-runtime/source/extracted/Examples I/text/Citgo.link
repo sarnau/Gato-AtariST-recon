@@ -1,0 +1,13 @@
+!AltStart
+/Animate
+/Type	'APPL' 'CIGO'
+/Bundle
+
+Standard Library
+marquis
+Citgo
+
+/Resources
+/Include Kenmore.PICT
+CitgoBndl
+$

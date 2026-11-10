@@ -1,0 +1,490 @@
+{
+  "function_index": [
+    {
+      "address": "00010000",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "handle_content_click",
+      "tags": [],
+      "xref_count": 0
+    },
+    {
+      "address": "00010124",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "click_control_panel",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "00010234",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "handle_torpedo_panel_click",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "0001049c",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "handle_periscope_control_click",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "000105b4",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "click_power_buttons",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "00010702",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "handle_mine_panel_click",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "00010960",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "click_rudder_planes",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
+      "address": "00010ace",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "set_throttle_from_click",
+      "tags": [],
+      "xref_count": 1
+    }
+  ],
+  "functions": [
+    {
+      "address": "00010000",
+      "callee_count": 2,
+      "callees": [
+        {
+          "address": "00010124",
+          "name": "click_control_panel"
+        },
+        {
+          "address": "00010702",
+          "name": "handle_mine_panel_click"
+        }
+      ],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid handle_content_click(void *window,GameState *game,EventRecord *event)\n\n{\n  bool bVar1;\n  long *plVar2;\n  undefined4 *puVar3;\n  long *plVar4;\n  long *plVar5;\n  long *plVar6;\n  void **ppvVar7;\n  long alStack_40 [10];\n  void *pvStack_18;\n  GameState *pGStack_14;\n  \n  ppvVar7 = &pvStack_18;\n                    // A5 global: gauge_text_port\n  pvStack_18 = window;\n  pGStack_14 = game;\n  if (window == (void *)a5_globals_model.gauge_text_port) {\n    alStack_40[9] = 0x10020;\n    (*pcRam01001992)();\n    ppvVar7 = (void **)(alStack_40 + 9);\n    alStack_40[9] = 0x1001992;\n    __m68k_trap(0xa9f1);\n  }\n                    // A5 global: mini_chart_port\n  if (pvStack_18 == (void *)a5_globals_model.mini_chart_port) {\n                    // A5 global: map_mode\n    a5_globals_model.map_mode = true;\n                    // A5 global: periscope_mode\n    a5_globals_model.periscope_mode = false;\n                    // A5 global: chart_port\n    *(long *)((int)ppvVar7 + -4) = a5_globals_model.chart_port;\n    __m68k_trap(0xa91f);\n    plVar2 = (long *)((int)ppvVar7 + -8);\n    ppvVar7 = (void **)((int)ppvVar7 + -8);\n    *plVar2 = a5_globals_model.panel_port;\n    __m68k_trap(0xa91f);\n  }\n                    // A5 global: damage_port\n  if (pvStack_18 == (void *)a5_globals_model.damage_port) {\n    *(undefined4 *)((int)ppvVar7 + -4) = 0x1005c;\n    (*pcRam0100199a)();\n    puVar3 = (undefined4 *)((int)ppvVar7 + -4);\n    ppvVar7 = (void **)((int)ppvVar7 + -4);\n    *puVar3 = 0x100199a;\n    __m68k_trap(0xa9f1);\n  }\n                    // A5 global: periscope_port\n  if ((pvStack_18 == (void *)a5_globals_model.periscope_port) &&\n     ((pGStack_14->sub).depth.value < 0x5dc)) {\n    bVar1 = true;\n  }\n  else {\n    bVar1 = false;\n  }\n  if (bVar1) {\n                    // A5 global: periscope_mode\n    a5_globals_model.periscope_mode = false;\n                    // A5 global: map_mode\n    a5_globals_model.map_mode = false;\n    plVar4 = (long *)((int)ppvVar7 + -4);\n    ppvVar7 = (void **)((int)ppvVar7 + -4);\n                    // A5 global: view_port\n    *plVar4 = a5_globals_model.view_port;\n    __m68k_trap(0xa91f);\n  }\n                    // A5 global: view_port\n  if (pvStack_18 == (void *)a5_globals_model.view_port) {\n    plVar5 = (long *)((int)ppvVar7 + -4);\n    ppvVar7 = (void **)((int)ppvVar7 + -4);\n                    // A5 global: periscope_port\n    *plVar5 = a5_globals_model.periscope_port;\n    __m68k_trap(0xa91f);\n    a5_globals_model.periscope_mode = true;\n  }\n                    // A5 global: chart_port\n  if (pvStack_18 == (void *)a5_globals_model.chart_port) {\n                    // A5 global: map_mode\n    a5_globals_model.map_mode = false;\n                    // A5 global: periscope_mode\n    a5_globals_model.periscope_mode = true;\n                    // A5 global: mini_chart_port\n    *(long *)((int)ppvVar7 + -4) = a5_globals_model.mini_chart_port;\n    __m68k_trap(0xa91f);\n    *(long *)((int)ppvVar7 + -8) = a5_globals_model.damage_port;\n    __m68k_trap(0xa91f);\n    plVar6 = (long *)((int)ppvVar7 + -0xc);\n    ppvVar7 = (void **)((int)ppvVar7 + -0xc);\n    *plVar6 = a5_globals_model.periscope_port;\n    __m68k_trap(0xa91f);\n  }\n                    // A5 global: panel_port\n  if (pvStack_18 == (void *)a5_globals_model.panel_port) {\n    *(undefined4 *)((int)ppvVar7 + -4) = 0x100fe;\n    handle_mine_panel_click(&pGStack_14->sub,&event->where);\n  }\n                    // A5 global: gauge_port\n  if (pvStack_18 == (void *)a5_globals_model.gauge_port) {\n    *(undefined4 *)((int)ppvVar7 + -4) = 0x1011e;\n    click_control_panel(pGStack_14,&event->where);\n  }\n  return;\n}\n\n",
+      "entry_point": "00010000",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "handle_content_click",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void handle_content_click(void * window, GameState * game, EventRecord * event)",
+      "size": 256,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010124",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "00010000",
+          "name": "handle_content_click"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid click_control_panel(GameState *game,Point *point)\n\n{\n  char *pcVar1;\n  Point **ppPVar2;\n  int iStack_2a;\n  undefined1 auStack_26 [4];\n  undefined1 auStack_22 [2];\n  Point *pPStack_20;\n  int iStack_1c;\n  int iStack_18;\n  GameState *pGStack_14;\n  Point *pPStack_10;\n  \n  ppPVar2 = &pPStack_20;\n  __m68k_trap(0xa871);\n  iStack_1c = -1;\n  pPStack_20 = point;\n  for (iStack_18 = 0; iStack_18 < 5; iStack_18 = iStack_18 + 1) {\n    *(undefined1 *)((int)ppPVar2 + -2) = 0;\n    *(Point *)((int)ppPVar2 + -6) = *point;\n    pcVar1 = (char *)((int)ppPVar2 + -10);\n    *(int *)((int)ppPVar2 + -10) = iStack_18 * 8 + 0x1000068;\n    __m68k_trap(0xa8ad);\n    ppPVar2 = (Point **)((int)ppPVar2 + -8);\n    if (*pcVar1 != '\\0') {\n      iStack_1c = iStack_18;\n    }\n  }\n  pGStack_14 = game;\n  pPStack_10 = point;\n  if (iStack_1c == 0) {\n    *(undefined4 *)((int)ppPVar2 + -4) = 0x101a6;\n    handle_torpedo_panel_click(&game->sub,point);\n  }\n  else if (iStack_1c == 1) {\n    *(undefined4 *)((int)ppPVar2 + -4) = 0x101be;\n    set_throttle_from_click(&(game->sub).throttle,point);\n  }\n  else if (iStack_1c == 2) {\n    *(undefined4 *)((int)ppPVar2 + -4) = 0x101d6;\n    click_rudder_planes(&game->sub,point);\n  }\n  else if (iStack_1c == 3) {\n    *(undefined4 *)((int)ppPVar2 + -4) = 0x101e6;\n    handle_periscope_control_click(game,point);\n  }\n  else if (iStack_1c == 4) {\n    *(undefined4 *)((int)ppPVar2 + -4) = 0x101fe;\n    click_power_buttons(&game->sub,point);\n  }\n  return;\n}\n\n",
+      "entry_point": "00010124",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "click_control_panel",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void click_control_panel(GameState * game, Point * point)",
+      "size": 16,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010234",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid handle_torpedo_panel_click(Sub *sub,Point *point)\n\n{\n  bool bVar1;\n  int extraout_D1;\n  int extraout_D1_00;\n  int extraout_D1_01;\n  Rect *pRVar2;\n  int extraout_A0;\n  int extraout_A0_00;\n  int extraout_A0_01;\n  undefined2 *puVar3;\n  undefined1 *puVar4;\n  char *pcVar5;\n  bool bVar6;\n  undefined2 uStack_28;\n  char cStack_26;\n  undefined1 uStack_25;\n  undefined2 uStack_24;\n  Point PStack_22;\n  undefined1 uStack_1e;\n  char cStack_1c;\n  char cStack_1a;\n  TubePanel *pTStack_18;\n  Sub *pSStack_14;\n  Point *pPStack_10;\n  \n  pTStack_18 = &sub->tube_panel;\n  uStack_1e = 0;\n  PStack_22 = *point;\n  pRVar2 = &(sub->tube_panel).stern_door_lamp;\n  cStack_26 = (char)((uint)pRVar2 >> 0x18);\n  uStack_25 = (undefined1)((uint)pRVar2 >> 0x10);\n  uStack_24 = SUB42(pRVar2,0);\n  __m68k_trap(0xa8ad);\n  puVar3 = &uStack_24;\n  if ((cStack_26 == '\\0') || (a5_globals_model.game_status.damaged_systems[7] != SYSTEM_INTACT)) {\n    bVar1 = false;\n  }\n  else {\n    bVar1 = true;\n  }\n  pSStack_14 = sub;\n  pPStack_10 = point;\n  if (bVar1) {\n    pTStack_18->stern_open = -(pTStack_18->stern_open == DOORS_CLOSED);\n    pRVar2 = &(sub->tube_panel).stern_door_lamp;\n    uStack_28 = (undefined2)((uint)pRVar2 >> 0x10);\n    cStack_26 = (char)((uint)pRVar2 >> 8);\n    uStack_25 = SUB41(pRVar2,0);\n    __m68k_trap(0xa8ba);\n    (*pcRam010016ca)();\n    puVar3 = &uStack_28;\n  }\n  *(undefined1 *)((int)puVar3 + -2) = 0;\n  *(Point *)((int)puVar3 + -6) = *pPStack_10;\n  *(Rect **)((int)puVar3 + -10) = &pTStack_18->bow_door_lamp;\n  __m68k_trap(0xa8ad);\n  puVar4 = (undefined1 *)((int)puVar3 + -8);\n  if ((*(char *)((int)puVar3 + -10) == '\\0') ||\n     (a5_globals_model.game_status.damaged_systems[6] != SYSTEM_INTACT)) {\n    bVar1 = false;\n  }\n  else {\n    bVar1 = true;\n  }\n  if (bVar1) {\n    pTStack_18->bow_open = -(pTStack_18->bow_open == DOORS_CLOSED);\n    *(Rect **)((int)puVar3 + -0xc) = &pTStack_18->bow_door_lamp;\n    __m68k_trap(0xa8ba);\n    *(undefined1 **)((int)puVar3 + -0x10) = &LAB_0001030a;\n    (*pcRam010016ca)();\n    puVar4 = (undefined1 *)((int)puVar3 + -0xc);\n  }\n  if (5999 < (pSStack_14->depth).value) {\n    return;\n  }\n  cStack_1a = '\\0';\n  for (cStack_1c = '\\x01'; cStack_1c < '\\v'; cStack_1c = cStack_1c + '\\x01') {\n    puVar4[-2] = 0;\n    *(Point *)(puVar4 + -6) = *pPStack_10;\n    *(undefined4 *)(puVar4 + -10) = 0x10364;\n    (*pcRam010016fa)();\n    pcVar5 = puVar4 + -10;\n    *(int *)(puVar4 + -10) = extraout_D1 + extraout_A0 + 0x20;\n    __m68k_trap(0xa8ad);\n    puVar4 = puVar4 + -8;\n    if (*pcVar5 != '\\0') {\n      cStack_1a = cStack_1c;\n    }\n  }\n  if (cStack_1a == '\\0') {\n    return;\n  }\n  *(undefined4 *)(puVar4 + -4) = 0x103a6;\n  (*pcRam010016fa)();\n  if (*(int *)(extraout_D1_00 + extraout_A0_00 + 0x14) < 1) {\n    if ((pTStack_18->bow_open == DOORS_OPEN) && ('\\x06' < cStack_1a)) {\n      bVar1 = true;\n    }\n    else {\n      bVar1 = false;\n    }\n    bVar6 = false;\n    if (!bVar1) {\n      if ((pTStack_18->stern_open == DOORS_OPEN) && (cStack_1a < '\\a')) {\n        bVar6 = true;\n      }\n      else {\n        bVar6 = false;\n      }\n      bVar6 = !bVar6;\n    }\n    if (!bVar6) {\n      bVar1 = true;\n      goto LAB_000103f4;\n    }\n  }\n  bVar1 = false;\nLAB_000103f4:\n  if (bVar1) {\n    *(undefined4 *)(puVar4 + -4) = 0x10416;\n    (*pcRam010016fa)();\n    if (*(char *)(extraout_D1_01 + extraout_A0_01 + 7) == '\\0') {\n      if (0 < pTStack_18->torpedoes) {\n        *(undefined4 *)(puVar4 + -4) = 0x10486;\n        (*pcRam01001772)();\n        *(undefined1 **)(puVar4 + -4) = &LAB_00010496;\n        (*pcRam010016ca)();\n      }\n    }\n    else {\n      *(undefined4 *)(puVar4 + -4) = 0x10458;\n      (*pcRam010016fa)();\n      *(undefined4 *)(puVar4 + -4) = 0x10466;\n      (*pcRam01001742)();\n    }\n  }\n  return;\n}\n\n",
+      "entry_point": "00010234",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "handle_torpedo_panel_click",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void handle_torpedo_panel_click(Sub * sub, Point * point)",
+      "size": 46,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "0001049c",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid handle_periscope_control_click(GameState *game,Point *point)\n\n{\n  undefined2 *puVar1;\n  undefined1 *puVar2;\n  bool bVar3;\n  char cStack_2e;\n  undefined2 uStack_2c;\n  Point PStack_2a;\n  undefined1 uStack_26;\n  undefined1 auStack_24 [8];\n  undefined4 uStack_1c;\n  Periscope *pPStack_18;\n  GameState *pGStack_14;\n  Point *pPStack_10;\n  \n  pPStack_18 = &(game->sub).periscope;\n  uStack_26 = 0;\n  PStack_2a = *point;\n  cStack_2e = (char)((uint)pPStack_18 >> 0x18);\n  uStack_2c = SUB42(pPStack_18,0);\n  __m68k_trap(0xa8ad);\n  if ((cStack_2e == '\\0') || (a5_globals_model.game_status.damaged_systems[0] != SYSTEM_INTACT)) {\n    bVar3 = false;\n  }\n  else {\n    bVar3 = true;\n  }\n  pGStack_14 = game;\n  pPStack_10 = point;\n  if (bVar3) {\n    (game->sub).periscope.up = -((game->sub).periscope.up == PERISCOPE_DOWN);\n    (*pcRam010017e2)();\n    (*pcRam0100172a)();\n  }\n  else {\n    puVar1 = &uStack_2c;\n    for (uStack_1c = 0; uStack_1c < 4; uStack_1c = uStack_1c + 1) {\n      *(undefined1 *)((int)puVar1 + -2) = 0;\n      *(Point *)((int)puVar1 + -6) = *pPStack_10;\n      *(long *)((int)puVar1 + -10) = a5_globals_model.hit_region_handles[uStack_1c + 8];\n      __m68k_trap(0xa8e8);\n      puVar2 = (undefined1 *)((int)puVar1 + -8);\n      bVar3 = *(char *)((int)puVar1 + -10) == '\\0';\n      if (!bVar3) {\n        bVar3 = (short)(char)pPStack_18->direction == uStack_1c;\n      }\n      if (!bVar3) {\n        pPStack_18->direction = (PeriscopeDirection)uStack_1c;\n        *(undefined4 *)((int)puVar1 + -0xc) = 0x1056a;\n        (*pcRam0100171a)();\n        if (a5_globals_model.periscope_mode != false) {\n          *(undefined1 **)((int)puVar1 + -0xc) = &LAB_0001057a;\n          (*pcRam0100172a)();\n        }\n        puVar2 = (undefined1 *)((int)puVar1 + -8);\n        if (a5_globals_model.periscope_mode == false && a5_globals_model.map_mode == false) {\n          *(long *)((int)puVar1 + -0xc) = a5_globals_model.view_port;\n          __m68k_trap(0xa873);\n          *(undefined1 **)((int)puVar1 + -0x10) = auStack_24;\n          *(undefined2 *)((int)puVar1 + -0x12) = 0;\n          *(undefined2 *)((int)puVar1 + -0x14) = 0;\n          *(undefined2 *)((int)puVar1 + -0x16) = 0x1fe;\n          *(undefined2 *)((int)puVar1 + -0x18) = 0x45;\n          __m68k_trap(0xa8a7);\n          *(undefined1 **)((int)puVar1 + -0x1c) = auStack_24;\n          puVar2 = (undefined1 *)((int)puVar1 + -0x20);\n          *(undefined4 *)((int)puVar1 + -0x20) = 0x1000130;\n          __m68k_trap(0xa8a5);\n        }\n      }\n      puVar1 = (undefined2 *)puVar2;\n    }\n  }\n  return;\n}\n\n",
+      "entry_point": "0001049c",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "handle_periscope_control_click",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void handle_periscope_control_click(GameState * game, Point * point)",
+      "size": 38,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "000105b4",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid click_power_buttons(Sub *sub,Point *point)\n\n{\n  int iVar1;\n  int iVar2;\n  int iVar3;\n  short sVar4;\n  bool bVar5;\n  \n  sVar4 = (short)(point->v + -0x2f) / 0xc;\n  if (sVar4 == 2) {\n                    // A5 global: sub_settings_diesel_depth\n    iVar2 = (short)a5_globals_model.sub_settings.diesel_depth * 1000 + 100;\n    iVar1 = (sub->depth).value;\n    iVar3 = iVar2 - iVar1;\n    bVar5 = iVar2 == iVar1;\n    if (iVar2 > iVar1) {\n      iVar3 = (sub->fuel).value;\n      bVar5 = (sub->fuel).value == 0;\n    }\n                    // A5 global: game_status_damaged_systems_11\n    if ((bVar5 || (iVar2 <= iVar1 && SBORROW4(iVar2,iVar1)) != iVar3 < 0) ||\n       (a5_globals_model.game_status.damaged_systems[0xb] != SYSTEM_INTACT)) {\n      bVar5 = false;\n    }\n    else {\n      bVar5 = true;\n    }\n    if (bVar5) {\n      (sub->power).mode = PROP_DIESEL;\n                    // A5 global: game_status_damaged_systems_10\n      if (((sub->battery).value < 1000000) &&\n         (a5_globals_model.game_status.damaged_systems[10] == SYSTEM_INTACT)) {\n        bVar5 = true;\n      }\n      else {\n        bVar5 = false;\n      }\n      if (bVar5) {\n        (sub->power_flash).kind = FLASH_ON;\n        (*pcRam01001702)();\n      }\n    }\n  }\n  else if (sVar4 == 0) {\n                    // A5 global: game_status_damaged_systems_10\n    if (((sub->battery).value < 1) ||\n       (a5_globals_model.game_status.damaged_systems[10] != SYSTEM_INTACT)) {\n      bVar5 = false;\n    }\n    else {\n      bVar5 = true;\n    }\n    if (bVar5) {\n      (sub->power).mode = PROP_ELECTRIC;\n      (sub->power_flash).kind = FLASH_OFF;\n      (*pcRam01001702)();\n    }\n  }\n  else if (sVar4 == 1) {\n    (sub->power).mode = PROP_OFF;\n    (sub->power_flash).kind = FLASH_OFF;\n    (*pcRam01001702)();\n  }\n  (*pcRam010016da)();\n  return;\n}\n\n",
+      "entry_point": "000105b4",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "click_power_buttons",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void click_power_buttons(Sub * sub, Point * point)",
+      "size": 330,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010702",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "00010000",
+          "name": "handle_content_click"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid handle_mine_panel_click(Sub *sub,Point *point)\n\n{\n  int *piVar1;\n  int extraout_D1;\n  int extraout_D1_00;\n  int extraout_D1_01;\n  int extraout_D1_02;\n  int extraout_D1_03;\n  int extraout_D1_04;\n  int extraout_D1_05;\n  int extraout_D1_06;\n  int extraout_A0;\n  int extraout_A0_00;\n  int extraout_A0_01;\n  int extraout_A0_02;\n  int extraout_A0_03;\n  int extraout_A0_04;\n  int extraout_A0_05;\n  int extraout_A0_06;\n  char *pcVar2;\n  Point **ppPVar3;\n  char acStack_32 [4];\n  undefined1 auStack_2e [4];\n  undefined1 auStack_2a [2];\n  Point *pPStack_28;\n  long lStack_24;\n  int iStack_20;\n  Sub *pSStack_1c;\n  int iStack_18;\n  Sub *pSStack_14;\n  Point *pPStack_10;\n  \n  iStack_18 = 0;\n                    // A5 global: panel_port\n  lStack_24 = a5_globals_model.panel_port;\n  __m68k_trap(0xa873);\n  ppPVar3 = &pPStack_28;\n  __m68k_trap(0xa871);\n  pPStack_28 = point;\n  for (iStack_20 = 1; iStack_20 < 6; iStack_20 = iStack_20 + 1) {\n    *(undefined1 *)((int)ppPVar3 + -2) = 0;\n    *(Point *)((int)ppPVar3 + -6) = *point;\n    pcVar2 = (char *)((int)ppPVar3 + -10);\n    *(byte **)((int)ppPVar3 + -10) = sub->padding_002 + iStack_20 * 8;\n    __m68k_trap(0xa8ad);\n    ppPVar3 = (Point **)((int)ppPVar3 + -8);\n    if (*pcVar2 != '\\0') {\n      iStack_18 = iStack_20;\n    }\n  }\n  pSStack_1c = sub;\n  pSStack_14 = sub;\n  pPStack_10 = point;\n  if (iStack_18 == 1) {\n    if (sub->selected_tube < 10) {\n      sub->selected_tube = sub->selected_tube + 1;\n      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_000107a2;\n      (*pcRam0100169a)();\n    }\n  }\n  else if (iStack_18 == 2) {\n    if (1 < sub->selected_tube) {\n      sub->selected_tube = sub->selected_tube + -1;\n      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_000107c6;\n      (*pcRam0100169a)();\n    }\n  }\n  else if (iStack_18 == 3) {\n    *(undefined4 *)((int)ppPVar3 + -4) = 0x107e0;\n    (*pcRam010016e2)();\n    if (*(int *)(extraout_D1 + extraout_A0 + 0xea) < 10) {\n      *(undefined4 *)((int)ppPVar3 + -4) = 0x10804;\n      (*pcRam010016e2)();\n      piVar1 = (int *)(extraout_D1_00 + extraout_A0_00 + 0xea);\n      *piVar1 = *piVar1 + 1;\n      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_00010812;\n      (*pcRam0100169a)();\n    }\n  }\n  else if (iStack_18 == 4) {\n    *(undefined4 *)((int)ppPVar3 + -4) = 0x1082c;\n    (*pcRam010016e2)();\n    if (1 < *(int *)(extraout_D1_01 + extraout_A0_01 + 0xea)) {\n      *(undefined4 *)((int)ppPVar3 + -4) = 0x10850;\n      (*pcRam010016e2)();\n      piVar1 = (int *)(extraout_D1_02 + extraout_A0_02 + 0xea);\n      *piVar1 = *piVar1 + -1;\n      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_0001085e;\n      (*pcRam0100169a)();\n    }\n  }\n  else if (iStack_18 == 5) {\n    *(undefined4 *)((int)ppPVar3 + -4) = 0x10878;\n    (*pcRam010016e2)();\n    if (*(int *)(extraout_D1_03 + extraout_A0_03 + 0xf2) < 1) {\n      *(undefined4 *)((int)ppPVar3 + -4) = 0x10898;\n      (*pcRam010016e2)();\n      if (*(char *)(extraout_D1_04 + extraout_A0_04 + 0xe5) == -1) {\n        *(undefined4 *)((int)ppPVar3 + -4) = 0x108ba;\n        (*pcRam010016e2)();\n        *(undefined1 *)(extraout_D1_05 + extraout_A0_05 + 0xe5) = 0;\n        pSStack_1c->mines = pSStack_1c->mines + 1;\n      }\n      else if (0 < pSStack_1c->mines) {\n        *(undefined4 *)((int)ppPVar3 + -4) = 0x108ea;\n        (*pcRam010016e2)();\n        *(undefined1 *)(extraout_D1_06 + extraout_A0_06 + 0xe5) = 0xff;\n        pSStack_1c->mines = pSStack_1c->mines + -1;\n      }\n      *(undefined4 *)((int)ppPVar3 + -4) = 0x10910;\n      (*pcRam0100166a)();\n      *(undefined4 *)((int)ppPVar3 + -4) = 0x10918;\n      (*pcRam0100169a)();\n      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_00010920;\n      (*pcRam0100168a)();\n    }\n  }\n  return;\n}\n\n",
+      "entry_point": "00010702",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "handle_mine_panel_click",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void handle_mine_panel_click(Sub * sub, Point * point)",
+      "size": 30,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010960",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid click_rudder_planes(Sub *sub,Point *point)\n\n{\n  bool bVar1;\n  Sub **ppSVar2;\n  undefined1 *puVar3;\n  undefined1 auStack_40 [6];\n  Point PStack_3a;\n  char acStack_36 [18];\n  undefined2 uStack_24;\n  short sStack_22;\n  short sStack_20;\n  char cStack_1e;\n  undefined1 uStack_1d;\n  undefined2 uStack_1c;\n  Point PStack_1a;\n  undefined1 uStack_16;\n  Sub *pSStack_14;\n  Point *pPStack_10;\n  \n  pSStack_14 = sub;\n  pPStack_10 = point;\n                    // A5 global: game_status_damaged_systems_13\n  ppSVar2 = &pSStack_14;\n  if (a5_globals_model.game_status.damaged_systems[0xd] == SYSTEM_INTACT) {\n    uStack_16 = 0;\n    PStack_1a = *point;\n                    // A5 global: hit_region_handles_6\n    cStack_1e = (char)((uint)a5_globals_model.hit_region_handles[6] >> 0x18);\n    uStack_1d = (undefined1)((uint)a5_globals_model.hit_region_handles[6] >> 0x10);\n    uStack_1c = (undefined2)a5_globals_model.hit_region_handles[6];\n    __m68k_trap(0xa8e8);\n    if ((cStack_1e == '\\0') || ((sub->depth).value < 1)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      (sub->helm).dive_planes = PLANES_UP;\n      sStack_20 = 1;\n      cStack_1e = 9;\n      uStack_1d = 0xba;\n      (*pcRam010017b2)();\n    }\n    cStack_1e = 0;\n    sStack_22 = (*pPStack_10).v;\n    sStack_20 = (*pPStack_10).h;\n    acStack_36[0x10] = (char)((uint)a5_globals_model.hit_region_handles[7] >> 0x18);\n    uStack_24 = (undefined2)a5_globals_model.hit_region_handles[7];\n    __m68k_trap(0xa8e8);\n    ppSVar2 = (Sub **)&uStack_24;\n    if ((acStack_36[0x10] != '\\0') &&\n       (ppSVar2 = (Sub **)&uStack_24, a5_globals_model.game_status.aground == false)) {\n      (pSStack_14->helm).dive_planes = PLANES_DOWN;\n      (*pcRam010017b2)();\n      ppSVar2 = (Sub **)&uStack_24;\n      if ((pSStack_14->depth).value < 1000) {\n        (*pcRam010016ca)();\n        ppSVar2 = (Sub **)&uStack_24;\n      }\n    }\n  }\n                    // A5 global: game_status_damaged_systems_12\n  puVar3 = (undefined1 *)ppSVar2;\n  if (a5_globals_model.game_status.damaged_systems[0xc] == SYSTEM_INTACT) {\n    *(undefined1 *)((int)ppSVar2 + -2) = 0;\n    *(Point *)((int)ppSVar2 + -6) = *pPStack_10;\n                    // A5 global: hit_region_handles_4\n    *(long *)((int)ppSVar2 + -10) = a5_globals_model.hit_region_handles[4];\n    __m68k_trap(0xa8e8);\n    if (*(char *)((int)ppSVar2 + -10) != '\\0') {\n      (pSStack_14->helm).rudder = RUDDER_LEFT;\n      *(undefined1 **)((int)ppSVar2 + -0xc) = &LAB_00010a4a;\n      (*pcRam010017b2)();\n    }\n    *(undefined1 *)((int)ppSVar2 + -10) = 0;\n    *(Point *)((int)ppSVar2 + -0xe) = *pPStack_10;\n    *(long *)((int)ppSVar2 + -0x12) = a5_globals_model.hit_region_handles[5];\n    __m68k_trap(0xa8e8);\n    puVar3 = (undefined1 *)((int)ppSVar2 + -0x10);\n    if (*(char *)((int)ppSVar2 + -0x12) != '\\0') {\n      (pSStack_14->helm).rudder = RUDDER_RIGHT;\n      *(undefined4 *)((int)ppSVar2 + -0x14) = 0x10a7a;\n      (*pcRam010017b2)();\n      puVar3 = (undefined1 *)((int)ppSVar2 + -0x10);\n    }\n  }\n  puVar3[-2] = 0;\n  *(Point *)(puVar3 + -6) = *pPStack_10;\n  *(Rect **)(puVar3 + -10) = &(pSStack_14->helm).centered_lamp;\n  __m68k_trap(0xa8ad);\n  if (puVar3[-10] != '\\0') {\n    if (a5_globals_model.game_status.damaged_systems[0xc] == SYSTEM_INTACT) {\n      (pSStack_14->helm).rudder = RUDDER_CENTRE;\n    }\n    if (a5_globals_model.game_status.damaged_systems[0xd] == SYSTEM_INTACT) {\n      (pSStack_14->helm).dive_planes = PLANES_CENTRE;\n    }\n    *(undefined1 **)(puVar3 + -0xc) = &LAB_00010ac8;\n    (*pcRam010017b2)();\n  }\n  return;\n}\n\n",
+      "entry_point": "00010960",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "click_rudder_planes",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void click_rudder_planes(Sub * sub, Point * point)",
+      "size": 72,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010ace",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 0,
+      "callers": [],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid set_throttle_from_click(Throttle *throttle,Point *point)\n\n{\n  undefined1 auStack_20 [8];\n  undefined4 uStack_18;\n  Throttle *pTStack_14;\n  Point *pPStack_10;\n  \n  throttle->setting = 4 - (char)((int)(short)(point->v + -0x15) / 9);\n  if (throttle->setting != throttle->shown) {\n    uStack_18 = (short)(char)('\\x04' - throttle->shown) * 9 + 0x16;\n    __m68k_trap(0xa8a7);\n    __m68k_trap(0xa9bc);\n    __m68k_trap(0xa8f6);\n    pTStack_14 = throttle;\n    pPStack_10 = point;\n    (*pcRam0100164a)(auStack_20,0x5c,0,0,uStack_18._2_2_ + 7,0x171,uStack_18._2_2_,0x160,auStack_20)\n    ;\n    pTStack_14->shown = pTStack_14->setting;\n  }\n  return;\n}\n\n",
+      "entry_point": "00010ace",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "set_throttle_from_click",
+      "revision": {
+        "decompiled": true,
+        "epoch": "623cf79a",
+        "modification_number": 3,
+        "saved_time": 1794270850174,
+        "token": "1794270850174:623cf79a:3",
+        "unsaved_changes": false
+      },
+      "signature": "void set_throttle_from_click(Throttle * throttle, Point * point)",
+      "size": 116,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    }
+  ],
+  "language": {
+    "address_spaces": [
+      {
+        "id": 48,
+        "max_offset": "7fffffffffffffff",
+        "min_offset": "8000000000000000",
+        "name": "const",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 0
+      },
+      {
+        "id": 291,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "unique",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 3
+      },
+      {
+        "id": 417,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "ram",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 1
+      },
+      {
+        "id": 548,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "register",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 4
+      },
+      {
+        "id": 183,
+        "max_offset": "ffffffffffffffff",
+        "min_offset": "0",
+        "name": "OTHER",
+        "pointer_size": 8,
+        "size": 64,
+        "type": 7
+      },
+      {
+        "id": 42,
+        "max_offset": "ffffffff",
+        "min_offset": "0",
+        "name": "EXTERNAL",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 10
+      },
+      {
+        "id": 37,
+        "max_offset": "7fffffff",
+        "min_offset": "ffffffff80000000",
+        "name": "stack",
+        "pointer_size": 4,
+        "size": 32,
+        "type": 5
+      },
+      {
+        "id": 126,
+        "max_offset": "fffffffffffffff",
+        "min_offset": "0",
+        "name": "HASH",
+        "pointer_size": 8,
+        "size": 60,
+        "type": 14
+      }
+    ],
+    "available_variants": [
+      {
+        "decoder": "68040.sla",
+        "description": "Motorola 32-bit 68040",
+        "language_id": "68000:BE:32:default",
+        "loaded": false,
+        "variant": "default"
+      },
+      {
+        "decoder": "coldfire.sla",
+        "description": "Motorola 32-bit Coldfire",
+        "language_id": "68000:BE:32:Coldfire",
+        "loaded": false,
+        "variant": "Coldfire"
+      },
+      {
+        "decoder": "CPU32.sla",
+        "description": "Motorola 32-bit CPU32 (MC68340)",
+        "language_id": "68000:BE:32:CPU32",
+        "loaded": false,
+        "variant": "CPU32"
+      },
+      {
+        "decoder": "mac68000.sla",
+        "description": "Motorola 68000 with classic Macintosh A-line traps",
+        "language_id": "68000:BE:32:Macintosh",
+        "loaded": true,
+        "variant": "Macintosh"
+      },
+      {
+        "decoder": "68020.sla",
+        "description": "Motorola 32-bit 68020",
+        "language_id": "68000:BE:32:MC68020",
+        "loaded": false,
+        "variant": "MC68020"
+      },
+      {
+        "decoder": "68030.sla",
+        "description": "Motorola 32-bit 68030",
+        "language_id": "68000:BE:32:MC68030",
+        "loaded": false,
+        "variant": "MC68030"
+      }
+    ],
+    "default_data_space": "ram",
+    "default_space": "ram",
+    "endian": "big",
+    "language_id": "68000:BE:32:Macintosh",
+    "processor": "68000",
+    "program": "CODE13.bin",
+    "program_counter": "PC",
+    "size": 32,
+    "variant": "Macintosh",
+    "variant_ambiguous": true,
+    "variant_enumeration_failed": false
+  },
+  "metadata": {
+    "address_size_bits": 32,
+    "architecture": "68000",
+    "base_address": "00010000",
+    "compiler": "align2_int32",
+    "endian": "big",
+    "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE13.bin",
+    "function_count": 8,
+    "language": "68000:BE:32:Macintosh",
+    "memory_blocks": 2,
+    "program_name": "CODE13.bin",
+    "symbol_count": 29,
+    "total_memory_size": 16786282
+  }
+}
