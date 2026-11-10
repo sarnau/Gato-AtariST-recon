@@ -14,7 +14,7 @@ static MenuHandle checked_menu;
 static short checked_item;
 static Boolean checked_value;
 static short sound_count;
-static void *played_sound;
+static const byte *played_sound;
 static short message_count;
 static char *message_text;
 static bool message_morse;
@@ -86,7 +86,7 @@ void CheckItem(MenuHandle menu,short item,Boolean checked)
   ++check_count;
 }
 
-void play_sound(void *sound,bool asynchronous)
+void play_sound(byte *sound,bool asynchronous)
 {
   assert(asynchronous == true);
   played_sound = sound;

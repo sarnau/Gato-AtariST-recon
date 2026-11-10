@@ -50,7 +50,12 @@ one-short square root and the Captain's Log dates are the ST's own: the Mac code
   16-byte header describes `$460` bytes above A5, `$1600` bytes of globals, a
   `$440`-byte table at A5+`$20`, followed by 136 standard eight-byte unloaded
   slots. Ninety-two are routine entries and 44 contain signed A5 offsets for
-  external data symbols; all 136 now have verified names. See
+  external data symbols; all 136 now have verified names. Ghidra now models the
+  callable address at `A5 + slot + 2` for every routine and applies the same
+  verified Consulair register prototype as the real segment function. Fresh
+  evidence exports contain no anonymous `pcRam0100...` calls while retaining
+  exactly 180 real function boundaries; synthetic entries are excluded from
+  the inventory. See
   [`analysis/macintosh-current/code-resource-audit.md`](analysis/macintosh-current/code-resource-audit.md).
 - **Initialized globals.** `CODE` 255 is a six-byte Mac C header and 35 typed
   initializer records. It sets 34 rectangle words and the byte

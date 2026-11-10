@@ -18,19 +18,23 @@ void START(void)
   __GetGlobals();
   a5_globals_model.QD = 0x1001532;
                     // void InitGraf(GrafPtr *global_port); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 4 argument bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa86e);
                     // void InitFonts(void); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 0 argument
+                    // bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa8fe);
                     // void InitWindows(void); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 0 argument
+                    // bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa912);
   lVar1 = CatchSignal();
   if (lVar1 == 0) {
     main();
   }
-                    // Macintosh A-line trap. Non-returning Toolbox trap.
+                    // void ExitToShell(void); Non-returning Toolbox trap. Verified stack model: 0
+                    // argument bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa9f4);
   return;
 }
@@ -60,11 +64,13 @@ void __GetGlobals(void)
   int iVar10;
   ushort *puVar11;
   
-                    // Macintosh A-line trap. Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // Handle GetResource(MacLong resource_type,short resource_id); Toolbox trap:
+                    // Pascal stack ABI; arguments and any result slot are supplied by the caller.
+                    // Verified stack model: 6 argument bytes at trap entry; 4-byte result slot.
   __m68k_trap(0xa9a0);
-                    // Macintosh A-line trap. Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // Handle GetResource(MacLong resource_type,short resource_id); Toolbox trap:
+                    // Pascal stack ABI; arguments and any result slot are supplied by the caller.
+                    // Verified stack model: 6 argument bytes at trap entry; 4-byte result slot.
   __m68k_trap(0xa9a0);
   SEGSTART = (undefined *)((_LAB_0001434c_3 & 0xffffff) + 4);
                     // Macintosh A-line trap. OS trap: parameter block/register ABI; D0 normally
@@ -121,8 +127,9 @@ LAB_000100fe:
                     // Macintosh A-line trap. OS trap: parameter block/register ABI; D0 normally
                     // carries OSErr and A0 the parameter block.
   __m68k_trap(0xa02a);
-                    // Macintosh A-line trap. Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // void ReleaseResource(Handle resource); Toolbox trap: Pascal stack ABI;
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 4 argument bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa9a3);
   return;
 }
@@ -156,7 +163,8 @@ long CatchSignal(void)
 /* ---- CODE1.bin:00010122 Signal ---- */
 
 // WARNING: Unknown calling convention
-// Signal: internal non-local return entry paired with CatchSignal.
+// Mac C Signal. Walks A6 frames to the latest CatchSignal continuation, restores its saved SP,
+// mirrors D0 to A0, and jumps to the catcher rather than returning to the immediate caller.
 
 void Signal(long signal)
 
@@ -223,10 +231,8 @@ ulong LMULU(ulong left,ulong right)
 /* ---- CODE1.bin:00010178 LDIVS ---- */
 
 // WARNING: Unknown calling convention
-// Consulair signed 32-bit divide. Input D1 = dividend, D0 = divisor. Output D1 = quotient (the
-// primary C result) and D0 = remainder (a secondary ABI result). Ghidra's function model permits
-// one source-level return value, so D0 is intentionally documented as a side result rather than
-// misrepresented as extraout_D0.
+// Consulair signed-long divide: D1 dividend / D0 divisor; quotient returned in D1 and remainder in
+// D0. The prototype models the primary quotient result; D0 is an additional result register.
 
 long LDIVS(long divisor,long dividend)
 
@@ -257,10 +263,9 @@ LAB_00010192:
 /* ---- CODE1.bin:000101a0 LDIVU ---- */
 
 // WARNING: Unknown calling convention
-// Consulair unsigned 32-bit divide. Input D1 = dividend, D0 = divisor. Output D1 = quotient (the
-// primary C result) and D0 = remainder (a secondary ABI result). Ghidra's function model permits
-// one source-level return value, so D0 is intentionally documented as a side result rather than
-// misrepresented as extraout_D0.
+// Consulair unsigned-long divide core: D1 dividend / D0 divisor; quotient returned in D1 and
+// remainder in D0. The prototype models the primary quotient result; D0 is an additional result
+// register.
 
 ulong LDIVU(ulong divisor,ulong dividend)
 
@@ -390,20 +395,19 @@ short pbCall(void *parameter_block,bool asynchronous,ushort trap_word)
 
 /* ---- CODE1.bin:0001026a play_sound ---- */
 
-// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void play_sound(void *sound_record,bool asynchronous)
+void play_sound(SoundRecordHeader *sound_record,bool asynchronous)
 
 {
                     // A5 global: game_status_sound_on
   if (a5_globals_model.game_status.sound_on != 0) {
     do {
-    } while (_DAT_00010246 != 0);
-    DAT_00010256 = (int)sound_record + 2;
-    DAT_0001025a = (uint)*(ushort *)sound_record;
+    } while (sound_write_parameter_block.io_result != 0);
+    sound_write_parameter_block.io_buffer = sound_record + 1;
+    sound_write_parameter_block.io_req_count = (long)sound_record->byte_count;
                     // $A003 = _Write/PBWrite; helper adds $0400 when asynchronous.
-    pbCall(&DAT_00010236,asynchronous,0xa003);
+    pbCall(&sound_write_parameter_block,asynchronous,0xa003);
   }
   return;
 }
@@ -427,6 +431,7 @@ void invert_gauge_panel(void)
 
 /* ---- CODE1.bin:0001053e main ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void main(void)
@@ -434,18 +439,18 @@ void main(void)
 {
   undefined3 extraout_var;
   bool bVar1;
-  undefined4 *puVar2;
+  code **ppcVar2;
   undefined2 *puVar3;
   undefined1 auStack_e80 [2];
   undefined2 uStack_e7e;
   long lStack_e7c;
   undefined2 uStack_e78;
   long lStack_e76;
-  undefined4 uStack_e72;
-  undefined4 uStack_e6e;
-  undefined4 uStack_e6a;
-  undefined4 uStack_e66;
-  undefined1 *puStack_e62;
+  code *pcStack_e72;
+  code *pcStack_e6e;
+  code *pcStack_e6a;
+  long lStack_e66;
+  schar *psStack_e62;
   undefined4 local_e5e;
   int iStack_e5a;
   GameState GStack_e56;
@@ -454,43 +459,43 @@ void main(void)
   local_e5e = 0xff;
   __m68k_trap(0xa852);
   a5_globals_model.copy_protection_clock = 0x188;
-  uStack_e66 = 0x10564;
-  iStack_e5a = (*pcRam010017ea)();
+  lStack_e66 = 0x10564;
+  iStack_e5a = run_copy_protection_check();
   if (iStack_e5a == 0) {
     local_e5e = 0;
   }
-  uStack_e66 = 0x10576;
-  uStack_e66 = (*pcRam010017ea)();
+  lStack_e66 = 0x10576;
+  lStack_e66 = run_copy_protection_check();
   __m68k_trap(0xa9f1);
-  uStack_e6a = 0x1057e;
-  (*pcRam010018ba)();
-  uStack_e6a = 0x10586;
-  (*pcRam010018e2)();
+  pcStack_e6a = (code *)0x1057e;
+  init_menus();
+  pcStack_e6a = (code *)0x10586;
+  show_startup_intro(SUB41(local_e5e,0));
   __m68k_trap(0xa850);
-  uStack_e6a = 0x10590;
-  (*pcRam01001862)();
+  pcStack_e6a = (code *)0x10590;
+  create_game_windows(SUB41(local_e5e,0));
   __m68k_trap(0xa032);
-  uStack_e6a = 0x1059c;
-  (*pcRam01001842)();
-  uStack_e6a = 0x10018ba;
+  pcStack_e6a = (code *)0x1059c;
+  validate_game_windows();
+  pcStack_e6a = init_menus;
   __m68k_trap(0xa9f1);
-  uStack_e6e = 0x105ae;
-  (*pcRam01001972)();
-  uStack_e6e = 0x1001972;
+  pcStack_e6e = (code *)0x105ae;
+  load_game(&GStack_e56,0);
+  pcStack_e6e = load_game;
   __m68k_trap(0xa9f1);
-  uStack_e72 = 0x105be;
-  (*pcRam010019ea)();
-  uStack_e72 = 0x10019ea;
+  pcStack_e72 = (code *)0x105be;
+  redraw_all(&GStack_e56);
+  pcStack_e72 = redraw_all;
   __m68k_trap(0xa9f1);
   __m68k_trap(0xa937);
   lStack_e76 = 0x105ca;
-  iStack_e5a = (*pcRam010017ea)();
+  iStack_e5a = run_copy_protection_check();
   if (iStack_e5a != 0) {
     a5_globals_model.copy_protection_failed = 0xff;
   }
   lStack_e76 = 0x105e2;
   bVar1 = sound_hardware_unavailable();
-  puVar2 = &uStack_e72;
+  ppcVar2 = &pcStack_e72;
   if (CONCAT31(extraout_var,bVar1) != 0) {
     lStack_e76 = a5_globals_model.menus[5];
     uStack_e78 = 2;
@@ -498,7 +503,7 @@ void main(void)
     a5_globals_model.game_status.sound_on = 0;
     lStack_e7c = a5_globals_model.menus[5];
     uStack_e7e = 2;
-    puVar2 = (undefined4 *)auStack_e80;
+    ppcVar2 = (code **)auStack_e80;
     auStack_e80[0] = 0;
     __m68k_trap(0xa945);
   }
@@ -510,39 +515,39 @@ void main(void)
     ;
   }
   for (iStack_e5a = 0; iStack_e5a < 0xc; iStack_e5a = iStack_e5a + 1) {
-    *(undefined4 *)((int)puVar2 + -4) = 0x106b4;
+    *(undefined4 *)((int)ppcVar2 + -4) = 0x106b4;
     copy_rect(a5_globals_model.chart_picture_rects + iStack_e5a,
               a5_globals_model.chart_proximity_rects + iStack_e5a);
-    *(int *)((int)puVar2 + -4) = iStack_e5a * 8 + 0x10013ea;
-    *(undefined2 *)((int)puVar2 + -6) = 0xffda;
-    puVar3 = (undefined2 *)((int)puVar2 + -8);
-    puVar2 = (undefined4 *)((int)puVar2 + -8);
+    *(int *)((int)ppcVar2 + -4) = iStack_e5a * 8 + 0x10013ea;
+    *(undefined2 *)((int)ppcVar2 + -6) = 0xffda;
+    puVar3 = (undefined2 *)((int)ppcVar2 + -8);
+    ppcVar2 = (code **)((int)ppcVar2 + -8);
     *puVar3 = 0xffda;
     __m68k_trap(0xa8a9);
   }
   a5_globals_model.periscope_bitmap.base_addr = 0x1000228;
   a5_globals_model.periscope_bitmap.row_bytes = 0x40;
-  *(undefined4 *)((int)puVar2 + -4) = 0x100020e;
-  *(undefined2 *)((int)puVar2 + -6) = 0;
-  *(undefined2 *)((int)puVar2 + -8) = 0;
-  *(undefined2 *)((int)puVar2 + -10) = 0x1ff;
-  *(undefined2 *)((int)puVar2 + -0xc) = 0x45;
+  *(undefined4 *)((int)ppcVar2 + -4) = 0x100020e;
+  *(undefined2 *)((int)ppcVar2 + -6) = 0;
+  *(undefined2 *)((int)ppcVar2 + -8) = 0;
+  *(undefined2 *)((int)ppcVar2 + -10) = 0x1ff;
+  *(undefined2 *)((int)ppcVar2 + -0xc) = 0x45;
   __m68k_trap(0xa8a7);
   iStack_e5a = 0xff;
-  puStack_e62 = (undefined1 *)0x7fd01;
-  if (((DAT_0007fd00 != -2) && (puStack_e62 = &DAT_0007fd02, DAT_0007fd02 != -3)) &&
-     (puStack_e62 = &DAT_0007fd04, DAT_0007fd04 != -4)) {
+  psStack_e62 = (schar *)0x7fd01;
+  if (((SoundLow != -2) && (psStack_e62 = &protection_marker_2, protection_marker_2 != -3)) &&
+     (psStack_e62 = &protection_marker_3, protection_marker_3 != -4)) {
     a5_globals_model.copy_protection_failed = 0xff;
   }
-  *(undefined4 *)((int)puVar2 + -0x10) = 0x1074c;
-  (*pcRam01001a12)();
-  *(undefined4 *)((int)puVar2 + -0x10) = 0x1001a12;
+  *(undefined4 *)((int)ppcVar2 + -0x10) = 0x1074c;
+  loadout_dialog(&GStack_e56);
+  *(code **)((int)ppcVar2 + -0x10) = loadout_dialog;
   __m68k_trap(0xa9f1);
-  *(undefined4 *)((int)puVar2 + -0x14) = 0x1075c;
+  *(undefined4 *)((int)ppcVar2 + -0x14) = 0x1075c;
   draw_torpedo_count(&GStack_e56.sub.tube_panel);
-  *(undefined4 *)((int)puVar2 + -0x14) = 0x10766;
+  *(undefined4 *)((int)ppcVar2 + -0x14) = 0x10766;
   draw_mines_left(&GStack_e56.sub);
-  *(undefined4 *)((int)puVar2 + -0x14) = 0x10770;
+  *(undefined4 *)((int)ppcVar2 + -0x14) = 0x10770;
   mission_tick(&GStack_e56);
   return;
 }
@@ -810,7 +815,8 @@ void sub_speed(Sub *sub)
   lVar4 = LDIVS(0x38d,local_10->y);
   local_2c = (undefined2)lVar4;
                     // void SetPt(Point *point,short h,short v); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa880);
                     // A5 global: game_status_aground
   a5_globals_model.game_status.aground = false;
@@ -820,7 +826,8 @@ void sub_speed(Sub *sub)
   local_36 = a5_globals_model.hit_region_handles[0];
   uVar2 = local_36;
                     // Boolean PtInRgn(Point point,RgnHandle region); Toolbox trap: Pascal stack
-                    // ABI; arguments and any result slot are supplied by the caller.
+                    // ABI; arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 2-byte result slot.
   __m68k_trap(0xa8e8);
   local_36._0_1_ = (char)((uint)a5_globals_model.hit_region_handles[0] >> 0x18);
   bVar7 = local_36._0_1_ != '\0';
@@ -836,7 +843,8 @@ void sub_speed(Sub *sub)
     local_3e = a5_globals_model.hit_region_handles[2];
     lVar4 = local_3e;
                     // Boolean PtInRgn(Point point,RgnHandle region); Toolbox trap: Pascal stack
-                    // ABI; arguments and any result slot are supplied by the caller.
+                    // ABI; arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 2-byte result slot.
     __m68k_trap(0xa8e8);
     local_3e._0_1_ = (char)((uint)a5_globals_model.hit_region_handles[2] >> 0x18);
     bVar7 = local_3e._0_1_ != '\0';
@@ -873,6 +881,7 @@ void sub_speed(Sub *sub)
 
 /* ---- CODE1.bin:00010cae sub_move_position ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void sub_move_position(GameState *game)
@@ -883,11 +892,11 @@ void sub_move_position(GameState *game)
   long dividend_00;
   long lVar2;
   long lVar3;
-  long *plVar4;
+  GrafPort **ppGVar4;
   bool bVar5;
   undefined2 uStack_34;
   undefined2 uStack_32;
-  long alStack_30 [2];
+  GrafPort *apGStack_30 [2];
   Sub *local_28;
   long local_24;
   long local_20;
@@ -897,31 +906,31 @@ void sub_move_position(GameState *game)
   GameState *local_10;
   
   local_28 = &game->sub;
-  alStack_30[0] = 0x10cd8;
+  apGStack_30[0] = (GrafPort *)0x10cd8;
   local_10 = game;
   lVar2 = LMULS(0x23,(game->sub).speed.value);
                     // A5 global: delta_ticks
-  alStack_30[0] = 0x10ce0;
+  apGStack_30[0] = (GrafPort *)0x10ce0;
   lVar2 = LMULS(a5_globals_model.delta_ticks,lVar2);
-  alStack_30[0] = 0x10cea;
+  apGStack_30[0] = (GrafPort *)0x10cea;
   local_14 = LDIVS(10000,lVar2);
   local_18 = local_28->x;
   local_1c = local_28->y;
-  alStack_30[0] = 0x10d14;
+  apGStack_30[0] = (GrafPort *)0x10d14;
   lVar2 = LDIVS(100,(local_28->heading).value);
-  alStack_30[0] = 0x10d1a;
+  apGStack_30[0] = (GrafPort *)0x10d1a;
   sVar1 = isin((short)lVar2);
-  alStack_30[0] = 0x10d24;
+  apGStack_30[0] = (GrafPort *)0x10d24;
   lVar2 = LMULS((int)sVar1,local_14);
-  alStack_30[0] = 0x10d32;
+  apGStack_30[0] = (GrafPort *)0x10d32;
   local_20 = LDIVS(10000,lVar2);
-  alStack_30[0] = 0x10d4a;
+  apGStack_30[0] = (GrafPort *)0x10d4a;
   lVar2 = LDIVS(100,(local_28->heading).value);
-  alStack_30[0] = 0x10d56;
+  apGStack_30[0] = (GrafPort *)0x10d56;
   sVar1 = isin((short)lVar2 + 0x5a);
-  alStack_30[0] = 0x10d60;
+  apGStack_30[0] = (GrafPort *)0x10d60;
   lVar2 = LMULS((int)sVar1,local_14);
-  alStack_30[0] = 0x10d70;
+  apGStack_30[0] = (GrafPort *)0x10d70;
   local_24 = LDIVS(10000,-lVar2);
   if ((local_28->x + local_20 < 1) || (249999 < local_28->x + local_20)) {
     bVar5 = false;
@@ -944,14 +953,14 @@ void sub_move_position(GameState *game)
   if (bVar5) {
     local_28->x = local_20 + local_28->x;
     local_28->y = local_24 + local_28->y;
-    alStack_30[0] = 0x10e0e;
+    apGStack_30[0] = (GrafPort *)0x10e0e;
     lVar2 = LDIVS(10,local_28->x);
     local_28->x10 = (short)lVar2;
-    alStack_30[0] = 0x10e28;
+    apGStack_30[0] = (GrafPort *)0x10e28;
     lVar2 = LDIVS(10,local_28->y);
     local_28->y10 = (short)lVar2;
     if (a5_globals_model.map_mode == false) {
-      alStack_30[0] = a5_globals_model.mini_chart_port;
+      apGStack_30[0] = a5_globals_model.mini_chart_port;
       __m68k_trap(0xa873);
       uStack_34 = 1;
       uStack_32 = 0xea0;
@@ -969,35 +978,35 @@ void sub_move_position(GameState *game)
         lVar3 = LDIVS(50000,local_28->y);
         bVar5 = lVar3 == lVar2;
       }
-      plVar4 = alStack_30;
+      ppGVar4 = apGStack_30;
       if (!bVar5) {
         uStack_34 = 1;
         uStack_32 = 0xef0;
-        (*pcRam010019f2)();
-        plVar4 = (long *)&uStack_34;
+        redraw_port(a5_globals_model.mini_chart_port,local_10);
+        ppGVar4 = (GrafPort **)&uStack_34;
         uStack_34 = 0x100;
         uStack_32 = 0x19f2;
         __m68k_trap(0xa9f1);
       }
-      *(undefined2 *)((int)plVar4 + -2) = 9;
+      *(undefined2 *)((int)ppGVar4 + -2) = 9;
       __m68k_trap(0xa89c);
       lVar2 = local_28->y;
-      *(undefined4 *)((int)plVar4 + -6) = 0x10f10;
+      *(undefined4 *)((int)ppGVar4 + -6) = 0x10f10;
       LDIVS(50000,lVar2);
-      *(undefined4 *)((int)plVar4 + -6) = 0x10f1c;
+      *(undefined4 *)((int)ppGVar4 + -6) = 0x10f1c;
       lVar3 = LDIVS(0x1c7,dividend);
       lVar2 = local_28->x;
-      *(undefined4 *)((int)plVar4 + -6) = 0x10f34;
+      *(undefined4 *)((int)ppGVar4 + -6) = 0x10f34;
       LDIVS(50000,lVar2);
-      *(undefined4 *)((int)plVar4 + -6) = 0x10f44;
+      *(undefined4 *)((int)ppGVar4 + -6) = 0x10f44;
       lVar2 = LDIVS(0x1c7,dividend_00);
-      *(undefined4 *)((int)plVar4 + -6) = 0x10f50;
+      *(undefined4 *)((int)ppGVar4 + -6) = 0x10f50;
       draw_dot((short)lVar2,(short)lVar3);
-      *(undefined2 *)((int)plVar4 + -4) = 10;
+      *(undefined2 *)((int)ppGVar4 + -4) = 10;
       __m68k_trap(0xa89c);
     }
     else {
-      alStack_30[0] = a5_globals_model.chart_port;
+      apGStack_30[0] = a5_globals_model.chart_port;
       __m68k_trap(0xa873);
       uStack_32 = 9;
       __m68k_trap(0xa89c);
@@ -1110,14 +1119,17 @@ void draw_oxygen_gauge(OxygenGauge *oxygen)
   if (lVar2 != lVar1) {
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
                     // A5 global: gauge_port
                     // void SetPort(GrafPtr port); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 4 argument
+                    // bytes at trap entry; 0-byte result slot.
     __m68k_trap(0xa873);
                     // void EraseRect(const Rect *rect); Toolbox trap: Pascal stack ABI; arguments
-                    // and any result slot are supplied by the caller.
+                    // and any result slot are supplied by the caller. Verified stack model: 4
+                    // argument bytes at trap entry; 0-byte result slot.
     __m68k_trap(0xa8a3);
     draw_oxygen_bar(oxygen);
     oxygen->shown_value = oxygen->value;
@@ -1252,7 +1264,7 @@ void sub_depth(Sub *sub)
   Sub **ppSVar5;
   Sub **ppSVar6;
   bool bVar7;
-  undefined1 *puStack_14;
+  GrafPort *pGStack_14;
   Sub *local_10 [2];
   
                     // A5 global: game_status_aground
@@ -1262,13 +1274,13 @@ void sub_depth(Sub *sub)
   }
   local_10[0] = sub;
   if (bVar7) {
-    puStack_14 = (undefined1 *)0x11364;
+    pGStack_14 = (GrafPort *)0x11364;
     draw_helm_buttons(&sub->helm);
   }
                     // A5 global: delta_ticks
-  puStack_14 = (undefined1 *)0x11378;
+  pGStack_14 = (GrafPort *)0x11378;
   lVar4 = LMULS(a5_globals_model.delta_ticks,(int)(short)(local_10[0]->helm).dive_planes);
-  puStack_14 = (undefined1 *)0x11386;
+  pGStack_14 = (GrafPort *)0x11386;
   lVar4 = LMULS((int)(short)(char)(a5_globals_model.sub_settings.dive_rate + 1),lVar4);
   ppSVar5 = local_10;
   plVar1 = &(local_10[0]->depth).value;
@@ -1288,8 +1300,8 @@ void sub_depth(Sub *sub)
       bVar7 = false;
     }
     if (bVar7) {
-      ppSVar5 = (Sub **)&puStack_14;
-      puStack_14 = (undefined1 *)a5_globals_model.periscope_port;
+      ppSVar5 = (Sub **)&pGStack_14;
+      pGStack_14 = a5_globals_model.periscope_port;
       __m68k_trap(0xa91f);
       a5_globals_model.periscope_mode = true;
     }
@@ -1325,12 +1337,12 @@ void sub_depth(Sub *sub)
   else if (DVar3 == PLANES_UP) {
     if ((local_10[0]->depth).value < 0) {
       (local_10[0]->helm).dive_planes = PLANES_CENTRE;
-      puStack_14 = &LAB_000114c0;
+      pGStack_14 = (GrafPort *)&LAB_000114c0;
       draw_helm_buttons(&local_10[0]->helm);
     }
-    puStack_14 = (undefined1 *)0x114d8;
+    pGStack_14 = (GrafPort *)0x114d8;
     lVar4 = LMULS((local_10[0]->depth).value + -0x1194,0x45);
-    puStack_14 = (undefined1 *)0x114e6;
+    pGStack_14 = (GrafPort *)0x114e6;
     lVar4 = LDIVS(500,lVar4);
     a5_globals_model.game_status.horizon_y = 0x45 - lVar4;
     if (0x45 < a5_globals_model.game_status.horizon_y) {
@@ -1385,13 +1397,12 @@ void torpedo_update(TubePanel *tube_panel)
   int extraout_A0_00;
   int iVar3;
   undefined1 **ppuVar4;
-  long alStack_24 [2];
-  undefined1 *puStack_1c;
+  undefined1 *apuStack_24 [3];
   long lStack_18;
   int local_14;
   TubePanel *local_10;
   
-  ppuVar4 = &puStack_1c;
+  ppuVar4 = apuStack_24 + 2;
   local_10 = tube_panel;
   for (local_14 = 1; local_14 < 0xb; local_14 = local_14 + 1) {
     *(undefined4 *)((int)ppuVar4 + -4) = 0x115ea;
@@ -1400,12 +1411,12 @@ void torpedo_update(TubePanel *tube_panel)
       *(undefined4 *)((int)ppuVar4 + -4) = 0x11606;
       lVar2 = LMULS(local_14,0x26);
       iVar3 = lVar2 + extraout_A0_00;
-      puStack_1c = (undefined1 *)(iVar3 + 6);
+      apuStack_24[2] = (undefined1 *)(iVar3 + 6);
       *(int *)(iVar3 + 0x14) = *(int *)(iVar3 + 0x14) - a5_globals_model.delta_ticks;
       if (*(char *)(iVar3 + 7) == '\0') {
         *(undefined4 *)((int)ppuVar4 + -4) = 0x11634;
         lStack_18 = LMULS(0xe,a5_globals_model.delta_ticks);
-        lVar2 = *(long *)(puStack_1c + 10);
+        lVar2 = *(long *)(apuStack_24[2] + 10);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x1164a;
         lVar2 = LDIVS(100,lVar2);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x11650;
@@ -1414,8 +1425,8 @@ void torpedo_update(TubePanel *tube_panel)
         lVar2 = LMULS((int)sVar1,lStack_18);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x11668;
         lVar2 = LDIVS(10000,lVar2);
-        *(long *)(puStack_1c + 0x12) = lVar2 + *(int *)(puStack_1c + 0x12);
-        lVar2 = *(long *)(puStack_1c + 10);
+        *(long *)(apuStack_24[2] + 0x12) = lVar2 + *(int *)(apuStack_24[2] + 0x12);
+        lVar2 = *(long *)(apuStack_24[2] + 10);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x11684;
         lVar2 = LDIVS(100,lVar2);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x11690;
@@ -1424,20 +1435,20 @@ void torpedo_update(TubePanel *tube_panel)
         lVar2 = LMULS((int)sVar1,lStack_18);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x116aa;
         lVar2 = LDIVS(10000,-lVar2);
-        *(long *)(puStack_1c + 0x16) = lVar2 + *(int *)(puStack_1c + 0x16);
-        lVar2 = *(long *)(puStack_1c + 0x12);
+        *(long *)(apuStack_24[2] + 0x16) = lVar2 + *(int *)(apuStack_24[2] + 0x16);
+        lVar2 = *(long *)(apuStack_24[2] + 0x12);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x116c6;
         lVar2 = LDIVS(10,lVar2);
-        *(short *)(puStack_1c + 2) = (short)lVar2;
-        lVar2 = *(long *)(puStack_1c + 0x16);
+        *(short *)(apuStack_24[2] + 2) = (short)lVar2;
+        lVar2 = *(long *)(apuStack_24[2] + 0x16);
         *(undefined4 *)((int)ppuVar4 + -4) = 0x116e0;
         lVar2 = LDIVS(10,lVar2);
-        *(short *)(puStack_1c + 4) = (short)lVar2;
+        *(short *)(apuStack_24[2] + 4) = (short)lVar2;
       }
-      if (*(int *)(puStack_1c + 0xe) < 1) {
-        *puStack_1c = 0;
-        puStack_1c[1] = 0;
-        *(long *)((int)ppuVar4 + -4) = a5_globals_model.gauge_port;
+      if (*(int *)(apuStack_24[2] + 0xe) < 1) {
+        *apuStack_24[2] = 0;
+        apuStack_24[2][1] = 0;
+        *(GrafPort **)((int)ppuVar4 + -4) = a5_globals_model.gauge_port;
         __m68k_trap(0xa873);
         *(undefined1 **)((int)ppuVar4 + -8) = &LAB_00011714;
         draw_tube_button(local_10,(short)local_14);
@@ -1561,7 +1572,7 @@ LAB_0001189a:
         bVar7 = false;
       }
       if (bVar7) {
-        *(long *)((int)piVar6 + -4) = a5_globals_model.chart_port;
+        *(GrafPort **)((int)piVar6 + -4) = a5_globals_model.chart_port;
         __m68k_trap(0xa873);
         *(undefined2 *)((int)piVar6 + -6) = 2;
         *(undefined2 *)((int)piVar6 + -8) = 2;
@@ -1607,7 +1618,7 @@ LAB_0001189a:
           bVar7 = *(short *)(unaff_D2 + 0x392) / 5000 == lVar2;
         }
         if (bVar7) {
-          *(long *)((int)piVar6 + -4) = a5_globals_model.mini_chart_port;
+          *(GrafPort **)((int)piVar6 + -4) = a5_globals_model.mini_chart_port;
           __m68k_trap(0xa873);
           *(undefined2 *)((int)piVar6 + -6) = 2;
           *(undefined2 *)((int)piVar6 + -8) = 2;
@@ -1652,7 +1663,7 @@ LAB_0001189a:
 
 // WARNING: Unknown calling convention
 
-void * create_and_set_port(Rect *bounds,short id,short kind)
+GrafPort * create_and_set_port(Rect *bounds,short id,short kind)
 
 {
   undefined2 in_D1u;
@@ -1664,7 +1675,7 @@ void * create_and_set_port(Rect *bounds,short id,short kind)
   __m68k_trap(0xa889);
   __m68k_trap(0xa89c);
   __m68k_trap(0xa88a);
-  return (void *)CONCAT22(in_D1u,id);
+  return (GrafPort *)CONCAT22(in_D1u,id);
 }
 
 
@@ -1800,82 +1811,82 @@ void draw_tube_panel(TubePanel *tube_panel)
   int extraout_A0_05;
   undefined4 *puVar2;
   undefined1 *puVar3;
-  long *plVar4;
+  GrafPort **ppGVar4;
   undefined4 *puVar5;
   undefined4 *puVar6;
-  long local_1e;
+  GrafPort *local_1e;
   char acStack_1a [6];
   int iStack_14;
   TubePanel *local_10;
   
-  plVar4 = &local_1e;
+  ppGVar4 = &local_1e;
                     // A5 global: gauge_port
   local_1e = a5_globals_model.gauge_port;
   __m68k_trap(0xa873);
   local_10 = tube_panel;
   for (iStack_14 = 1; iStack_14 < 0xb; iStack_14 = iStack_14 + 1) {
-    *(undefined4 *)((int)plVar4 + -4) = 0x11d58;
+    *(undefined4 *)((int)ppGVar4 + -4) = 0x11d58;
     lVar1 = LMULS(iStack_14,0x26);
     if (*(int *)(lVar1 + extraout_A0 + 0x14) < 1) {
-      *(undefined4 *)((int)plVar4 + -4) = 0x11d9a;
+      *(undefined4 *)((int)ppGVar4 + -4) = 0x11d9a;
       lVar1 = LMULS(iStack_14,0x26);
-      *(undefined2 *)((int)plVar4 + -2) = *(undefined2 *)(lVar1 + extraout_A0_01 + 0x2a);
-      *(undefined4 *)((int)plVar4 + -6) = 0x11db2;
+      *(undefined2 *)((int)ppGVar4 + -2) = *(undefined2 *)(lVar1 + extraout_A0_01 + 0x2a);
+      *(undefined4 *)((int)ppGVar4 + -6) = 0x11db2;
       lVar1 = LMULS(iStack_14,0x26);
-      *(undefined2 *)((int)plVar4 + -4) = *(undefined2 *)(lVar1 + extraout_A0_02 + 0x28);
+      *(undefined2 *)((int)ppGVar4 + -4) = *(undefined2 *)(lVar1 + extraout_A0_02 + 0x28);
       __m68k_trap(0xa893);
-      *(undefined4 *)((int)plVar4 + -8) = 0x11dcc;
+      *(undefined4 *)((int)ppGVar4 + -8) = 0x11dcc;
       lVar1 = LMULS(iStack_14,0x26);
-      puVar3 = (undefined1 *)((int)plVar4 + -4);
+      puVar3 = (undefined1 *)((int)ppGVar4 + -4);
       if (*(char *)(lVar1 + extraout_A0_03 + 7) == '\0') {
-        *(undefined4 *)((int)plVar4 + -8) = 0x11e30;
+        *(undefined4 *)((int)ppGVar4 + -8) = 0x11e30;
         integer_to_string(iStack_14,acStack_1a);
-        *(undefined1 **)((int)plVar4 + -8) = &LAB_00011e3a;
+        *(undefined1 **)((int)ppGVar4 + -8) = &LAB_00011e3a;
         draw_string(acStack_1a);
-        plVar4 = (long *)((int)plVar4 + -4);
+        ppGVar4 = (GrafPort **)((int)ppGVar4 + -4);
       }
       else {
         if (iStack_14 == 10) {
-          *(undefined4 *)((int)plVar4 + -8) = 0x11df4;
+          *(undefined4 *)((int)ppGVar4 + -8) = 0x11df4;
           lVar1 = LMULS(10,0x26);
-          *(short *)((int)plVar4 + -6) = *(short *)(lVar1 + extraout_A0_04 + 0x2a) + 4;
-          *(undefined4 *)((int)plVar4 + -10) = 0x11e10;
+          *(short *)((int)ppGVar4 + -6) = *(short *)(lVar1 + extraout_A0_04 + 0x2a) + 4;
+          *(undefined4 *)((int)ppGVar4 + -10) = 0x11e10;
           lVar1 = LMULS(iStack_14,0x26);
-          puVar3 = (undefined1 *)((int)plVar4 + -8);
-          *(undefined2 *)((int)plVar4 + -8) = *(undefined2 *)(lVar1 + extraout_A0_05 + 0x28);
+          puVar3 = (undefined1 *)((int)ppGVar4 + -8);
+          *(undefined2 *)((int)ppGVar4 + -8) = *(undefined2 *)(lVar1 + extraout_A0_05 + 0x28);
           __m68k_trap(0xa893);
         }
-        plVar4 = (long *)(puVar3 + -2);
+        ppGVar4 = (GrafPort **)(puVar3 + -2);
         *(undefined2 *)(puVar3 + -2) = 0x4d;
         __m68k_trap(0xa883);
       }
     }
     else {
-      *(undefined4 *)((int)plVar4 + -4) = 0x11d74;
+      *(undefined4 *)((int)ppGVar4 + -4) = 0x11d74;
       lVar1 = LMULS(iStack_14,0x26);
-      *(long *)((int)plVar4 + -4) = lVar1 + extraout_A0_00 + 0x20;
-      puVar2 = (undefined4 *)((int)plVar4 + -8);
-      plVar4 = (long *)((int)plVar4 + -8);
+      *(long *)((int)ppGVar4 + -4) = lVar1 + extraout_A0_00 + 0x20;
+      puVar2 = (undefined4 *)((int)ppGVar4 + -8);
+      ppGVar4 = (GrafPort **)((int)ppGVar4 + -8);
       *puVar2 = 0x1000120;
       __m68k_trap(0xa8a5);
     }
   }
   if (local_10->stern_open != DOORS_CLOSED) {
-    *(Rect **)((int)plVar4 + -4) = &local_10->stern_door_lamp;
-    puVar5 = (undefined4 *)((int)plVar4 + -8);
-    plVar4 = (long *)((int)plVar4 + -8);
+    *(Rect **)((int)ppGVar4 + -4) = &local_10->stern_door_lamp;
+    puVar5 = (undefined4 *)((int)ppGVar4 + -8);
+    ppGVar4 = (GrafPort **)((int)ppGVar4 + -8);
     *puVar5 = 0x1000120;
     __m68k_trap(0xa8bb);
   }
   if (local_10->bow_open != DOORS_CLOSED) {
-    *(Rect **)((int)plVar4 + -4) = &local_10->bow_door_lamp;
-    puVar6 = (undefined4 *)((int)plVar4 + -8);
-    plVar4 = (long *)((int)plVar4 + -8);
+    *(Rect **)((int)ppGVar4 + -4) = &local_10->bow_door_lamp;
+    puVar6 = (undefined4 *)((int)ppGVar4 + -8);
+    ppGVar4 = (GrafPort **)((int)ppGVar4 + -8);
     *puVar6 = 0x1000120;
     __m68k_trap(0xa8bb);
   }
   tube_panel_00 = local_10;
-  *(undefined4 *)((int)plVar4 + -4) = 0x11e80;
+  *(undefined4 *)((int)ppGVar4 + -4) = 0x11e80;
   draw_torpedo_count(tube_panel_00);
   return;
 }
@@ -1907,7 +1918,8 @@ void flash_button(Flash *flash)
 {
                     // A5 global: gauge_port
                     // void SetPort(GrafPtr port); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 4 argument
+                    // bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa873);
   if (flash->kind == FLASH_ON) {
     if (flash->count == 0) {
@@ -2195,7 +2207,7 @@ void update_ship_radar_echo(ShipSlot *ship,Sub *sub)
       ship->echo_y = (short)lVar4 + 0x37;
       ship->echo_timer = 0x6e;
       draw_dot(ship->echo_x,ship->echo_y);
-      play_sound(snd_radar_echo,true);
+      play_sound(&snd_radar_echo.header,true);
     }
   }
   return;
@@ -2205,23 +2217,25 @@ void update_ship_radar_echo(ShipSlot *ship,Sub *sub)
 
 /* ---- CODE1.bin:000125f0 handle_event ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void handle_event(GameState *game)
 
 {
+  int extraout_D0;
+  int extraout_D0_00;
   int iVar1;
   bool bVar2;
+  short sStack_40;
   char cStack_38;
-  short sStack_2c;
-  undefined4 uStack_2a;
-  ushort uStack_1e;
-  undefined1 auStack_1c [8];
+  EventRecord EStack_2c;
+  GrafPort *apGStack_1c [2];
   short sStack_14;
-  undefined1 uStack_12;
+  char cStack_12;
   GameState *local_10;
   
-  cStack_38 = (char)((uint)&sStack_2c >> 0x18);
+  cStack_38 = (char)((uint)&EStack_2c >> 0x18);
   __m68k_trap(0xa970);
   bVar2 = cStack_38 == '\0';
   if (!bVar2) {
@@ -2236,50 +2250,52 @@ void handle_event(GameState *game)
   }
   if (!bVar2) {
     local_10 = game;
-    if ((sStack_2c == 5) || (sStack_2c == 3)) {
-      uStack_12 = (undefined1)uStack_2a;
-      if ((uStack_1e & 0x100) == 0) {
+    if ((EStack_2c.what == autoKey) || (EStack_2c.what == keyDown)) {
+      cStack_12 = (char)EStack_2c.message;
+      if ((EStack_2c.modifiers & 0x100U) == 0) {
         if (a5_globals_model.game_status.suspended == 0) {
           __m68k_trap(0xa873);
-          (*pcRam01001a5a)((short)((uint)a5_globals_model.gauge_port >> 0x10),
-                           (char)a5_globals_model.gauge_port,(short)&sStack_2c,0xffff);
+          handle_game_key(game,(char)EStack_2c.message);
           __m68k_trap(0xa9f1);
         }
       }
       else {
         __m68k_trap(0xa93e);
-        (*pcRam01001982)(0);
+        handle_menu_command((uint)(ushort)(short)(char)EStack_2c.message << 0x10,game);
         __m68k_trap(0xa9f1);
       }
     }
-    else if (sStack_2c == 1) {
-      sStack_14 = (short)((uint)auStack_1c >> 0x10);
+    else if (EStack_2c.what == mouseDown) {
+      sStack_40 = (short)((uint)apGStack_1c >> 0x10);
       __m68k_trap(0xa92c);
-      if (sStack_14 == 1) {
+      sStack_14 = sStack_40;
+      if (sStack_40 == 1) {
         __m68k_trap(0xa93d);
-        (*pcRam01001982)(0,0,(short)auStack_1c);
+        handle_menu_command((int)EStack_2c.where,game);
         __m68k_trap(0xa9f1);
       }
-      else if (sStack_14 == 2) {
+      else if (sStack_40 == 2) {
         __m68k_trap(0xa9b3);
       }
-      else if ((sStack_14 == 3) && (a5_globals_model.game_status.suspended == 0)) {
+      else if ((sStack_40 == 3) && (a5_globals_model.game_status.suspended == 0)) {
         __m68k_trap(0xa873);
-        (*pcRam01001a3a)();
+        handle_content_click(apGStack_1c[0],game,&EStack_2c);
       }
     }
-    else if (sStack_2c == 6) {
-      if (uStack_2a == a5_globals_model.gauge_text_port) {
-        iVar1 = (*pcRam010019f2)();
+    else if (EStack_2c.what == updateEvt) {
+      if ((GrafPort *)EStack_2c.message == a5_globals_model.gauge_text_port) {
+        redraw_port((GrafPort *)EStack_2c.message,game);
         __m68k_trap(0xa9f1);
         __m68k_trap(0xa922);
         __m68k_trap(0xa923);
+        iVar1 = extraout_D0_00;
       }
       else {
         __m68k_trap(0xa922);
-        iVar1 = (*pcRam010019f2)();
+        redraw_port((GrafPort *)EStack_2c.message,game);
         __m68k_trap(0xa9f1);
         __m68k_trap(0xa923);
+        iVar1 = extraout_D0;
       }
       __m68k_trap(0xa01c);
       if (iVar1 < 10000) {
@@ -2295,6 +2311,7 @@ void handle_event(GameState *game)
 
 /* ---- CODE1.bin:000127b4 mission_tick ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void mission_tick(GameState *game)
@@ -2308,7 +2325,7 @@ void mission_tick(GameState *game)
   bool bVar6;
   undefined2 uStack_22;
   undefined2 local_20;
-  char cStack_1e;
+  undefined1 uStack_1e;
   undefined1 uStack_1d;
   int iStack_1c;
   int iStack_18;
@@ -2316,7 +2333,7 @@ void mission_tick(GameState *game)
   GameState *local_10;
   
   local_20 = 0;
-  cStack_1e = '\0';
+  uStack_1e = 0;
   uStack_1d = 0;
   __m68k_trap(0xa975);
   a5_globals_model.last_tick = 0;
@@ -2328,34 +2345,34 @@ void mission_tick(GameState *game)
       if ((a5_globals_model.game_status.sub_afloat != 1) &&
          (a5_globals_model.game_status.sub_afloat == SUB_LOST)) {
         *(undefined4 *)((int)puVar4 + -4) = 0x12aa2;
-        (*pcRam01001a4a)();
-        *(undefined4 *)((int)puVar4 + -4) = 0x1001a4a;
+        show_sub_lost(local_10);
+        *(code **)((int)puVar4 + -4) = show_sub_lost;
         __m68k_trap(0xa9f1);
         *(undefined4 *)((int)puVar4 + -8) = 0x12ab0;
-        cStack_1e = (*pcRam01001962)();
-        *(undefined4 *)((int)puVar4 + -8) = 0x1001962;
+        uStack_1e = confirm_new_game(local_10);
+        *(code **)((int)puVar4 + -8) = confirm_new_game;
         __m68k_trap(0xa9f1);
-        if (cStack_1e == '\0') {
-          *(undefined1 **)((int)puVar4 + -0xc) = &LAB_00012b10;
-          (*pcRam0100195a)();
-          puVar4 = (undefined2 *)((int)puVar4 + -8);
-        }
-        else {
+        if ((bool)uStack_1e) {
           a5_globals_model.game_status.sub_afloat = SUB_AFLOAT;
           *(undefined4 *)((int)puVar4 + -0xc) = 0x12ad0;
-          (*pcRam010019ea)();
-          *(undefined4 *)((int)puVar4 + -0xc) = 0x10019ea;
+          redraw_all(local_10);
+          *(code **)((int)puVar4 + -0xc) = redraw_all;
           __m68k_trap(0xa9f1);
           a5_globals_model.sub_condition.hull_damage = 0;
           *(undefined4 *)((int)puVar4 + -0x10) = 0x12ae2;
-          (*pcRam01001a12)();
-          *(undefined4 *)((int)puVar4 + -0x10) = 0x1001a12;
+          loadout_dialog(local_10);
+          *(code **)((int)puVar4 + -0x10) = loadout_dialog;
           __m68k_trap(0xa9f1);
           *(undefined4 *)((int)puVar4 + -0x14) = 0x12af8;
           draw_torpedo_count(&(local_10->sub).tube_panel);
           *(undefined4 *)((int)puVar4 + -0x14) = 0x12b08;
           draw_mines_left(&local_10->sub);
           puVar4 = (undefined2 *)((int)puVar4 + -0x10);
+        }
+        else {
+          *(undefined1 **)((int)puVar4 + -0xc) = &LAB_00012b10;
+          eject_game_disks();
+          puVar4 = (undefined2 *)((int)puVar4 + -8);
         }
       }
     }
@@ -2500,10 +2517,10 @@ LAB_00012a64:
       }
       if (bVar6) {
         *(undefined4 *)((int)puVar4 + -4) = 0x12a74;
-        (*pcRam010019e2)();
+        mission_complete(local_10);
         puVar5 = (undefined4 *)((int)puVar4 + -4);
         puVar4 = (undefined2 *)((int)puVar4 + -4);
-        *puVar5 = 0x10019e2;
+        *puVar5 = mission_complete;
         __m68k_trap(0xa9f1);
       }
     }
@@ -3028,7 +3045,7 @@ void draw_tube_button(TubePanel *tube_panel,short tube)
   undefined2 uStack_2e;
   undefined2 uStack_2c;
   int iStack_2a;
-  long local_26;
+  GrafPort *local_26;
   char acStack_1e [10];
   TubePanel *local_14;
   long lStack_10;
@@ -3439,7 +3456,7 @@ void ship_move(ShipSlot *ship,GameState *game)
               uStack_74 = 1;
               cStack_72 = 0x3c;
               uStack_71 = 0x56;
-              play_sound(snd_gunfire,true);
+              play_sound(&snd_gunfire.header,true);
               __m68k_trap(0xa975);
               uStack_74 = 1;
               cStack_72 = 0x3c;
@@ -3479,7 +3496,7 @@ void ship_move(ShipSlot *ship,GameState *game)
               uStack_74 = 1;
               cStack_72 = 0x3c;
               uStack_71 = 0xf2;
-              play_sound(snd_depth_charge,true);
+              play_sound(&snd_depth_charge.header,true);
               if (iStack_3c < 0xe) {
                 uStack_74 = 1;
                 cStack_72 = 0x3d;
@@ -3616,7 +3633,7 @@ void ship_move(ShipSlot *ship,GameState *game)
     if (bVar6) {
       uStack_74 = (undefined2)((uint)a5_globals_model.mini_chart_port >> 0x10);
       cStack_72 = (char)((uint)a5_globals_model.mini_chart_port >> 8);
-      uStack_71 = (undefined1)a5_globals_model.mini_chart_port;
+      uStack_71 = SUB41(a5_globals_model.mini_chart_port,0);
       __m68k_trap(0xa873);
       uStack_78 = 1;
       uStack_76 = 0x4042;
@@ -3652,7 +3669,7 @@ void ship_move(ShipSlot *ship,GameState *game)
     if (bVar6) {
       uStack_74 = (undefined2)((uint)a5_globals_model.chart_port >> 0x10);
       cStack_72 = (char)((uint)a5_globals_model.chart_port >> 8);
-      uStack_71 = (undefined1)a5_globals_model.chart_port;
+      uStack_71 = SUB41(a5_globals_model.chart_port,0);
       __m68k_trap(0xa873);
       uStack_76 = 9;
       __m68k_trap(0xa89c);
@@ -3747,6 +3764,7 @@ int isqrt(int value)
 
 /* ---- CODE1.bin:000141f2 ship_detect_sub ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void ship_detect_sub(ShipSlot *ship,Sub *sub,GameState *game)
@@ -3803,7 +3821,7 @@ void ship_detect_sub(ShipSlot *ship,Sub *sub,GameState *game)
         a5_globals_model.mission_progress.tender_alert = 0;
         a5_globals_model.game_status.detection = 0;
         lStack_46 = 0x142c4;
-        (*pcRam010019b2)();
+        radio_message_box(s_MAYDAY____MAYDAY____SUBTENDER_UN_000160ca,true);
         __m68k_trap(0xa9f1);
       }
     }
@@ -3926,7 +3944,7 @@ void ship_detect_sub(ShipSlot *ship,Sub *sub,GameState *game)
           a5_globals_model.game_status.last_known_depth = (pSStack_14->depth).value;
           if (a5_globals_model.game_status.alarm_cooldown < 1) {
             *(undefined4 *)((int)piVar3 + -4) = 0x1448c;
-            play_sound(snd_alarm,true);
+            play_sound(&snd_alarm.header,true);
             a5_globals_model.game_status.alarm_cooldown = 0xf0;
           }
         }
@@ -3992,16 +4010,16 @@ void damage_subsystem(Sub *sub,DamageSystem system)
   undefined4 *puVar1;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined1 *puStack_1c;
+  GrafPort *pGStack_1c;
   undefined1 auStack_18 [4];
   Sub *pSStack_14;
   int iStack_10;
   
   iStack_10 = CONCAT31(in_register_00000004,system);
   if (a5_globals_model.game_status.damaged_systems[iStack_10] == SYSTEM_INTACT) {
-    puStack_1c = (undefined1 *)0x14692;
+    pGStack_1c = (GrafPort *)0x14692;
     pSStack_14 = sub;
-    play_sound(snd_damage,true);
+    play_sound(&snd_damage.header,true);
     a5_globals_model.game_status.damaged_systems[iStack_10] = SYSTEM_DAMAGED;
     a5_globals_model.sub_condition.hull_damage =
          iStack_10 + 1 + a5_globals_model.sub_condition.hull_damage;
@@ -4010,7 +4028,7 @@ void damage_subsystem(Sub *sub,DamageSystem system)
     }
     if (iStack_10 == 0) {
       (pSStack_14->periscope).up = PERISCOPE_DOWN;
-      puStack_1c = (undefined1 *)a5_globals_model.periscope_port;
+      pGStack_1c = a5_globals_model.periscope_port;
       __m68k_trap(0xa873);
       uStack_20 = 0x1000020;
       uStack_24 = 0x1000128;
@@ -4035,7 +4053,7 @@ void damage_subsystem(Sub *sub,DamageSystem system)
               puVar1 = (undefined4 *)auStack_18;
             }
             else if (iStack_10 == 8) {
-              puStack_1c = (undefined1 *)a5_globals_model.menus[7];
+              pGStack_1c = (GrafPort *)a5_globals_model.menus[7];
               uStack_20 = CONCAT22(uStack_20._0_2_,5);
               __m68k_trap(0xa93a);
               puVar1 = (undefined4 *)((int)&uStack_20 + 2);
@@ -4046,7 +4064,7 @@ void damage_subsystem(Sub *sub,DamageSystem system)
                 if (iStack_10 == 10) {
                   if ((pSStack_14->power).mode == PROP_ELECTRIC) {
                     (pSStack_14->power).mode = PROP_OFF;
-                    puStack_1c = &LAB_00014748;
+                    pGStack_1c = (GrafPort *)&LAB_00014748;
                     draw_power_buttons(&pSStack_14->power);
                   }
                   puVar1 = (undefined4 *)auStack_18;
@@ -4056,7 +4074,7 @@ void damage_subsystem(Sub *sub,DamageSystem system)
                   if (iStack_10 == 0xb) {
                     if ((pSStack_14->power).mode == PROP_DIESEL) {
                       (pSStack_14->power).mode = PROP_OFF;
-                      puStack_1c = &LAB_00014774;
+                      pGStack_1c = (GrafPort *)&LAB_00014774;
                       draw_power_buttons(&pSStack_14->power);
                     }
                     puVar1 = (undefined4 *)auStack_18;
@@ -4090,7 +4108,7 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
   undefined2 local_48;
   undefined2 uStack_46;
   undefined2 uStack_44;
-  long local_42;
+  GrafPort *local_42;
   undefined2 local_3e;
   undefined2 local_3c;
   undefined2 local_3a;
@@ -4118,7 +4136,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x45;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 1) {
@@ -4130,7 +4149,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x5d;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 2) {
@@ -4142,7 +4162,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x45;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 3) {
@@ -4154,7 +4175,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x39;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
                     // A5 global: game_status_damaged_systems_3
     if (a5_globals_model.game_status.damaged_systems[3] != SYSTEM_INTACT) {
@@ -4165,16 +4187,19 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
       local_3e = 0x50;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
       __m68k_trap(0xa8a7);
                     // A5 global: gauge_port
       local_42 = a5_globals_model.gauge_port;
                     // void SetPort(GrafPtr port); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 4 argument
+                    // bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa873);
       uStack_44 = 0;
                     // PicHandle GetPicture(short resource_id); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 2 argument bytes at trap entry; 4-byte result slot.
       __m68k_trap(0xa9bc);
       local_48 = 0x457;
       uStack_46 = 0;
@@ -4182,6 +4207,7 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
       ppuVar1 = &puStack_4c;
                     // void DrawPicture(PicHandle picture,const Rect *destination); Toolbox trap:
                     // Pascal stack ABI; arguments and any result slot are supplied by the caller.
+                    // Verified stack model: 8 argument bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa8f6);
     }
   }
@@ -4194,7 +4220,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x39;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
                     // A5 global: game_status_damaged_systems_4
     if (a5_globals_model.game_status.damaged_systems[4] != SYSTEM_INTACT) {
@@ -4205,16 +4232,19 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
       local_3e = 0x50;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
       __m68k_trap(0xa8a7);
                     // A5 global: gauge_port
       local_42 = a5_globals_model.gauge_port;
                     // void SetPort(GrafPtr port); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 4 argument
+                    // bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa873);
       uStack_44 = 0;
                     // PicHandle GetPicture(short resource_id); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 2 argument bytes at trap entry; 4-byte result slot.
       __m68k_trap(0xa9bc);
       local_48 = 0x457;
       uStack_46 = 0;
@@ -4222,6 +4252,7 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
       ppuVar1 = &puStack_4c;
                     // void DrawPicture(PicHandle picture,const Rect *destination); Toolbox trap:
                     // Pascal stack ABI; arguments and any result slot are supplied by the caller.
+                    // Verified stack model: 8 argument bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa8f6);
     }
   }
@@ -4234,7 +4265,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x39;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
                     // A5 global: game_status_damaged_systems_5
     if (a5_globals_model.game_status.damaged_systems[5] != SYSTEM_INTACT) {
@@ -4245,16 +4277,19 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
       local_3e = 0x50;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
       __m68k_trap(0xa8a7);
                     // A5 global: gauge_port
       local_42 = a5_globals_model.gauge_port;
                     // void SetPort(GrafPtr port); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 4 argument
+                    // bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa873);
       uStack_44 = 0;
                     // PicHandle GetPicture(short resource_id); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 2 argument bytes at trap entry; 4-byte result slot.
       __m68k_trap(0xa9bc);
       local_48 = 0x457;
       uStack_46 = 0;
@@ -4262,6 +4297,7 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
       ppuVar1 = &puStack_4c;
                     // void DrawPicture(PicHandle picture,const Rect *destination); Toolbox trap:
                     // Pascal stack ABI; arguments and any result slot are supplied by the caller.
+                    // Verified stack model: 8 argument bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa8f6);
     }
   }
@@ -4274,7 +4310,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x39;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 6) {
@@ -4286,7 +4323,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x69;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 7) {
@@ -4298,7 +4336,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x69;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 8) {
@@ -4310,7 +4349,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x5d;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 9) {
@@ -4322,7 +4362,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x51;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 10) {
@@ -4334,7 +4375,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x51;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   else if (local_10 == 0xb) {
@@ -4346,7 +4388,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
     local_32 = 0x39;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
     __m68k_trap(0xa8a7);
   }
   bVar2 = local_10 == 3 || local_10 == 5;
@@ -4361,9 +4404,10 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
   }
   local_26[0] = -bVar2;
                     // A5 global: damage_port
-  *(long *)((int)ppuVar1 + -4) = a5_globals_model.damage_port;
+  *(GrafPort **)((int)ppuVar1 + -4) = a5_globals_model.damage_port;
                     // void SetPort(GrafPtr port); Toolbox trap: Pascal stack ABI; arguments and any
-                    // result slot are supplied by the caller.
+                    // result slot are supplied by the caller. Verified stack model: 4 argument
+                    // bytes at trap entry; 0-byte result slot.
   __m68k_trap(0xa873);
                     // A5 global: game_status_damaged_systems
   bVar2 = false;
@@ -4386,7 +4430,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
                     // A5 global: white_pattern
     *(undefined4 *)((int)ppuVar1 + -0xc) = 0x1000130;
                     // void FillOval(const Rect *rect,const Pattern pattern); Toolbox trap: Pascal
-                    // stack ABI; arguments and any result slot are supplied by the caller.
+                    // stack ABI; arguments and any result slot are supplied by the caller. Verified
+                    // stack model: 8 argument bytes at trap entry; 0-byte result slot.
     __m68k_trap(0xa8bb);
   }
   else {
@@ -4394,7 +4439,8 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
                     // A5 global: black_pattern
     *(undefined4 *)((int)ppuVar1 + -0xc) = 0x1000120;
                     // void FillOval(const Rect *rect,const Pattern pattern); Toolbox trap: Pascal
-                    // stack ABI; arguments and any result slot are supplied by the caller.
+                    // stack ABI; arguments and any result slot are supplied by the caller. Verified
+                    // stack model: 8 argument bytes at trap entry; 0-byte result slot.
     __m68k_trap(0xa8bb);
     (sub->damage_flash).kind = FLASH_ON;
     *(undefined4 *)((int)ppuVar1 + -0x10) = 0x14b4e;
@@ -4408,6 +4454,7 @@ void draw_damage_panel(Sub *sub,DamageSystem system)
 
 /* ---- CODE1.bin:00014b62 resolve_ship_contacts ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void resolve_ship_contacts(ShipSlot *ship,GameState *game)
@@ -4438,12 +4485,12 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
   int extraout_A0_09;
   int extraout_A0_10;
   int extraout_A0_11;
-  char *pcVar6;
+  code **ppcVar6;
   undefined1 *puVar7;
   undefined4 *puVar8;
   undefined1 *puVar9;
   undefined1 *puVar10;
-  undefined4 uStack_3e;
+  code *pcStack_3e;
   char local_3a [2];
   undefined4 local_38;
   undefined1 auStack_34 [8];
@@ -4456,21 +4503,21 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
   GameState *local_10;
   
   local_2c = &game->sub;
-  uStack_3e = 0x14ba8;
+  pcStack_3e = (code *)0x14ba8;
   local_14 = ship;
   local_10 = game;
   local_18 = distance((game->sub).x10,(game->sub).y10,ship->x10,ship->y10);
   if ((local_2c->heading).value < local_14->course) {
-    uStack_3e = 0x14be2;
+    pcStack_3e = (code *)0x14be2;
     LDIVS(0x168,((local_2c->heading).value - local_14->course) + 0x168);
     local_26 = extraout_D0w;
   }
   else {
-    uStack_3e = 0x14c0c;
+    pcStack_3e = (code *)0x14c0c;
     LDIVS(0x168,(local_14->course + 0x168) - (local_2c->heading).value);
     local_26 = extraout_D0w_00;
   }
-  pcVar6 = local_3a;
+  ppcVar6 = (code **)local_3a;
   if ((local_18 < 1000) && (local_14->ship_class == SUB_TENDER)) {
     bVar4 = true;
   }
@@ -4503,12 +4550,13 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
                     // MacLong CompactMem(MacLong bytes_needed); OS trap: parameter block/register
                     // ABI; D0 normally carries OSErr and A0 the parameter block.
     __m68k_trap(0xa04c);
-    uStack_3e = 0x14c8c;
-    (*pcRam01001a0a)();
-    pcVar6 = (char *)&uStack_3e;
-    uStack_3e = 0x1001a0a;
+    pcStack_3e = (code *)0x14c8c;
+    tender_resupply(local_10);
+    ppcVar6 = &pcStack_3e;
+    pcStack_3e = tender_resupply;
                     // void UnloadSeg(ProcPtr routine); Toolbox trap: Pascal stack ABI; arguments
-                    // and any result slot are supplied by the caller.
+                    // and any result slot are supplied by the caller. Verified stack model: 4
+                    // argument bytes at trap entry; 0-byte result slot.
     __m68k_trap(0xa9f1);
                     // A5 global: game_status_tender_visit
     a5_globals_model.game_status.tender_visit = 0xff;
@@ -4527,23 +4575,23 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
     if ((local_2c->depth).value < 0x11f8) {
                     // A5 global: game_status_sub_afloat
       a5_globals_model.game_status.sub_afloat = SUB_LOST;
-      *(undefined4 *)(pcVar6 + -4) = 0x14cea;
+      *(undefined4 *)((int)ppcVar6 + -4) = 0x14cea;
       alert(s_Running_into_ships_can_be_hazard_000161a8);
     }
     else if ((local_2c->depth).value < 0x17d4) {
       if ((local_2c->depth).value < 0x11f8) {
-        *(undefined4 *)(pcVar6 + -4) = 0x14d1c;
+        *(undefined4 *)((int)ppcVar6 + -4) = 0x14d1c;
         damage_subsystem(local_2c,SYS_RADAR);
       }
       if ((local_2c->periscope).up != PERISCOPE_DOWN) {
-        *(undefined4 *)(pcVar6 + -4) = 0x14d32;
+        *(undefined4 *)((int)ppcVar6 + -4) = 0x14d32;
         damage_subsystem(local_2c,SYS_PERISCOPE);
       }
     }
   }
                     // A5 global: resolve_ship_contacts_hit_reported
   a5_globals_model.resolve_ship_contacts_hit_reported = false;
-  puVar9 = pcVar6;
+  puVar9 = (undefined1 *)ppcVar6;
   for (local_1c = 1; local_1c < 0xb; local_1c = local_1c + 1) {
     *(undefined4 **)(puVar9 + -4) = &local_38;
     *(undefined4 *)(puVar9 + -8) = 0x14d72;
@@ -4553,14 +4601,16 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
     lVar5 = LMULS(local_1c,0x26);
     *(short *)(puVar9 + -8) = *(short *)(lVar5 + extraout_A0_00 + 0xe8) / 0x5b;
                     // void SetPt(Point *point,short h,short v); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 0-byte result slot.
     __m68k_trap(0xa880);
     puVar9[-10] = 0;
     *(undefined4 *)(puVar9 + -0xe) = local_38;
                     // A5 global: hit_region_handles_2
     *(long *)(puVar9 + -0x12) = a5_globals_model.hit_region_handles[2];
                     // Boolean PtInRgn(Point point,RgnHandle region); Toolbox trap: Pascal stack
-                    // ABI; arguments and any result slot are supplied by the caller.
+                    // ABI; arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 2-byte result slot.
     __m68k_trap(0xa8e8);
     if (puVar9[-0x12] != '\0') {
       *(undefined4 *)(puVar9 + -0x14) = 0x14dcc;
@@ -4636,22 +4686,24 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
                     // A5 global: resolve_ship_contacts_hit_reported
           a5_globals_model.resolve_ship_contacts_hit_reported = true;
           *(undefined4 *)(puVar9 + -0x14) = 0x14fe4;
-          (*pcRam01001a52)();
+          ship_hit(local_14,&(local_10->sub).mission,local_10,HIT_SUNK);
           puVar7 = puVar9 + -0x14;
-          *(undefined4 *)(puVar9 + -0x14) = 0x1001a52;
+          *(code **)(puVar9 + -0x14) = ship_hit;
                     // void UnloadSeg(ProcPtr routine); Toolbox trap: Pascal stack ABI; arguments
-                    // and any result slot are supplied by the caller.
+                    // and any result slot are supplied by the caller. Verified stack model: 4
+                    // argument bytes at trap entry; 0-byte result slot.
           __m68k_trap(0xa9f1);
         }
                     // A5 global: resolve_ship_contacts_hit_reported
         if (a5_globals_model.resolve_ship_contacts_hit_reported == false) {
           *(undefined4 *)(puVar7 + -4) = 0x1500c;
-          (*pcRam01001a52)();
+          ship_hit(local_14,&(local_10->sub).mission,local_10,HIT_DAMAGED);
           puVar8 = (undefined4 *)(puVar7 + -4);
           puVar7 = puVar7 + -4;
-          *puVar8 = 0x1001a52;
+          *puVar8 = ship_hit;
                     // void UnloadSeg(ProcPtr routine); Toolbox trap: Pascal stack ABI; arguments
-                    // and any result slot are supplied by the caller.
+                    // and any result slot are supplied by the caller. Verified stack model: 4
+                    // argument bytes at trap entry; 0-byte result slot.
           __m68k_trap(0xa9f1);
         }
       }
@@ -4682,19 +4734,22 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
       *(short *)(puVar9 + -0xc) = (short)*(undefined4 *)(lVar5 + extraout_A0_11 + 0x144) + 0x5b;
                     // void SetRect(Rect *rect,short left,short top,short right,short bottom);
                     // Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by
-                    // the caller.
+                    // the caller. Verified stack model: 12 argument bytes at trap entry; 0-byte
+                    // result slot.
       __m68k_trap(0xa8a7);
       *(undefined4 **)(puVar9 + -0x10) = &local_38;
       *(short *)(puVar9 + -0x12) = local_14->x10;
       *(short *)(puVar9 + -0x14) = local_14->y10;
                     // void SetPt(Point *point,short h,short v); Toolbox trap: Pascal stack ABI;
-                    // arguments and any result slot are supplied by the caller.
+                    // arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 0-byte result slot.
       __m68k_trap(0xa880);
       puVar9[-0x16] = 0;
       *(undefined4 *)(puVar9 + -0x1a) = local_38;
       *(undefined1 **)(puVar9 + -0x1e) = auStack_34;
                     // Boolean PtInRect(Point point,const Rect *rect); Toolbox trap: Pascal stack
-                    // ABI; arguments and any result slot are supplied by the caller.
+                    // ABI; arguments and any result slot are supplied by the caller. Verified stack
+                    // model: 8 argument bytes at trap entry; 2-byte result slot.
       __m68k_trap(0xa8ad);
       puVar10 = puVar9 + -0x1c;
       if (puVar9[-0x1e] != '\0') {
@@ -4707,11 +4762,12 @@ void resolve_ship_contacts(ShipSlot *ship,GameState *game)
                     // A5 global: resolve_ship_contacts_hit_reported
           a5_globals_model.resolve_ship_contacts_hit_reported = true;
           *(undefined4 *)(puVar9 + -0x20) = 0x15154;
-          (*pcRam01001a52)();
+          ship_hit(local_14,&(local_10->sub).mission,local_10,HIT_SUNK);
           puVar10 = puVar9 + -0x20;
-          *(undefined4 *)(puVar9 + -0x20) = 0x1001a52;
+          *(code **)(puVar9 + -0x20) = ship_hit;
                     // void UnloadSeg(ProcPtr routine); Toolbox trap: Pascal stack ABI; arguments
-                    // and any result slot are supplied by the caller.
+                    // and any result slot are supplied by the caller. Verified stack model: 4
+                    // argument bytes at trap entry; 0-byte result slot.
           __m68k_trap(0xa9f1);
         }
       }
@@ -4803,7 +4859,7 @@ void draw_periscope_view(GameState *game)
   undefined2 local_d6;
   short local_d4;
   undefined4 *puStack_d2;
-  long local_ce;
+  GrafPort *local_ce;
   undefined4 uStack_ca;
   undefined1 auStack_c6 [14];
   Rect RStack_b8;
@@ -5006,7 +5062,7 @@ void draw_periscope_view(GameState *game)
         }
         if (bVar13) {
           if (a5_globals_model.periscope_view_dirty != false) {
-            *(long *)((int)puVar9 + -4) = local_ce;
+            *(GrafPort **)((int)puVar9 + -4) = local_ce;
             __m68k_trap(0xa873);
             a5_globals_model.periscope_view_dirty = false;
             if (a5_globals_model.periscope_mode == false) {
@@ -5040,7 +5096,7 @@ void draw_periscope_view(GameState *game)
           }
         }
         else {
-          *(long *)((int)puVar9 + -4) = a5_globals_model.periscope_port;
+          *(GrafPort **)((int)puVar9 + -4) = a5_globals_model.periscope_port;
           __m68k_trap(0xa873);
           *(Rect **)((int)puVar9 + -8) = &RStack_b8;
           *(undefined2 *)((int)puVar9 + -10) = 0;
@@ -5077,7 +5133,7 @@ void draw_periscope_view(GameState *game)
           __m68k_trap(0xa14d);
           __m68k_trap(0xa04c);
         }
-        *(long *)((int)puVar9 + -4) = local_ce;
+        *(GrafPort **)((int)puVar9 + -4) = local_ce;
         __m68k_trap(0xa873);
         __m68k_trap(0xa02e);
         *(undefined4 *)((int)puVar9 + -8) = 0x1000208;
@@ -5205,7 +5261,7 @@ void draw_periscope_view(GameState *game)
           *(undefined4 *)(puVar10 + -4) = 0x15a78;
           radar_update(local_10);
           puVar11 = puVar10 + -4;
-          *(long *)(puVar10 + -4) = local_ce;
+          *(GrafPort **)(puVar10 + -4) = local_ce;
           __m68k_trap(0xa873);
         }
         if (a5_globals_model.periscope_mode != false) {
@@ -5225,7 +5281,7 @@ void draw_periscope_view(GameState *game)
         *(undefined1 **)(puVar11 + -4) = auStack_c6;
         __m68k_trap(0xa875);
         *(undefined4 *)(puVar11 + -8) = 0x1000208;
-        *(long *)(puVar11 + -0xc) = local_ce + 2;
+        *(BitMap **)(puVar11 + -0xc) = &local_ce->port_bits;
         *(undefined4 *)(puVar11 + -0x10) = 0x100020e;
         *(undefined4 *)(puVar11 + -0x14) = 0x100020e;
         *(undefined2 *)(puVar11 + -0x16) = 0;
@@ -5406,8 +5462,8 @@ short fs_open(char *name,short volume_ref,short *file_ref)
   short sVar2;
   char *pcVar3;
   short *psVar4;
-  short asStack_7ffffffe [1073741816];
-  short local_e;
+  short asStack_7ffffffe [1073741801];
+  IOOpenParam parameters;
   
   sVar2 = 0xf;
   psVar1 = asStack_7ffffffe + 0x3ffffff9;
@@ -5444,7 +5500,7 @@ short fs_read(short file_ref,ulong count,void *buffer)
   undefined1 *puVar1;
   short sVar2;
   undefined1 *puVar3;
-  undefined2 local_6;
+  IOParam parameters;
   
   sVar2 = 0x18;
   puVar1 = (undefined1 *)((int)register_SP + -4);
@@ -5473,7 +5529,7 @@ short fs_write(short file_ref,ulong count,void *buffer)
   undefined1 *puVar1;
   short sVar2;
   undefined1 *puVar3;
-  undefined2 local_6;
+  IOParam parameters;
   
   sVar2 = 0x18;
   puVar1 = (undefined1 *)((int)register_SP + -4);
@@ -5502,6 +5558,7 @@ short fs_close(short file_ref)
   undefined1 *puVar1;
   short sVar2;
   undefined1 *puVar3;
+  IOParamHeader parameters;
   
   sVar2 = 0xc;
   puVar1 = (undefined1 *)register_SP;
@@ -5528,7 +5585,7 @@ short set_file_position(short file_ref,short position_mode,long offset)
   undefined1 *puVar1;
   short sVar2;
   undefined1 *puVar3;
-  undefined2 local_6;
+  IOParam parameters;
   
   sVar2 = 0x18;
   puVar1 = (undefined1 *)((int)register_SP + -4);
@@ -5573,7 +5630,7 @@ bool sound_hardware_unavailable(void)
 {
   undefined1 uVar1;
   
-  if (DAT_00400009 < '\0') {
+  if ((char)ROMVersionByte < '\0') {
     uVar1 = 0xff;
   }
   else {

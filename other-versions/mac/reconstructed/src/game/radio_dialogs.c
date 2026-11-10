@@ -67,7 +67,7 @@ void send_radio_message_dialog(void)
   short item_hit;
   char text[256];
 
-  dialog = GetNewDialog(2300,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_RADIO,0,(WindowPtr)-1L);
   GetDItem(dialog,3,&item_kind,&text_item,&item_box);
   do {
     ModalDialog(0,&item_hit);

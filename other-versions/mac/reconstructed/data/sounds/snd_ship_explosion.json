@@ -1,0 +1,16 @@
+{
+  "name": "snd_ship_explosion",
+  "source": "src/game/code14_sound_data.c",
+  "bytes": 520,
+  "driver_buffer_bytes": 518,
+  "mode": "ffMode",
+  "count_fixed_raw": 1510,
+  "count_fixed": 0.02304077,
+  "horizontal_rate_hz": 22256.844,
+  "waveform_bytes": 512,
+  "playback_rate_hz": 512.815,
+  "duration_seconds": 0.998411,
+  "preview_note": "Original unsigned 8-bit FreeWave bytes",
+  "wav": "snd_ship_explosion.wav",
+  "aiff": "snd_ship_explosion.aiff"
+}

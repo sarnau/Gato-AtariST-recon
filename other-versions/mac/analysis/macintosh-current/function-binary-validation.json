@@ -1,0 +1,1450 @@
+{
+  "function_count": 180,
+  "status_counts": {
+    "semantic-reconstruction": 158,
+    "byte-identical-runtime": 11,
+    "byte-exact-assembly": 11
+  },
+  "functions": [
+    {
+      "program": "CODE1.bin",
+      "address": "00010000",
+      "name": "START",
+      "signature": "noreturn void START(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001002e",
+      "name": "__GetGlobals",
+      "signature": "void __GetGlobals(void)",
+      "status": "byte-identical-runtime",
+      "evidence": "228 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 354"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010112",
+      "name": "CatchSignal",
+      "signature": "long CatchSignal(void)",
+      "status": "byte-identical-runtime",
+      "evidence": "16 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 582"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010122",
+      "name": "Signal",
+      "signature": "noreturn void Signal(long signal)",
+      "status": "byte-identical-runtime",
+      "evidence": "22 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 598"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010138",
+      "name": "LMULS",
+      "signature": "long LMULS(long left, long right)",
+      "status": "byte-identical-runtime",
+      "evidence": "38 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 620"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001015e",
+      "name": "LMULU",
+      "signature": "ulong LMULU(ulong left, ulong right)",
+      "status": "byte-identical-runtime",
+      "evidence": "26 bytes match consulair/files/Consulair Utilities/SuperMake.rsrc at offset 22808"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010178",
+      "name": "LDIVS",
+      "signature": "long LDIVS(long divisor, long dividend)",
+      "status": "byte-identical-runtime",
+      "evidence": "40 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 684"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000101a0",
+      "name": "LDIVU",
+      "signature": "ulong LDIVU(ulong divisor, ulong dividend)",
+      "status": "byte-identical-runtime",
+      "evidence": "78 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 724"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000101ee",
+      "name": "CtoPStr",
+      "signature": "char * CtoPStr(char * text)",
+      "status": "byte-identical-runtime",
+      "evidence": "28 bytes match consulair/files/Consulair Utilities/SuperMake.rsrc at offset 22946"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001020a",
+      "name": "PtoCStr",
+      "signature": "char * PtoCStr(char * text)",
+      "status": "byte-identical-runtime",
+      "evidence": "24 bytes match consulair/files/Consulair Utilities/SuperMake.rsrc at offset 22974"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010222",
+      "name": "pbCall",
+      "signature": "short pbCall(void * parameter_block, bool asynchronous, ushort trap_word)",
+      "status": "byte-identical-runtime",
+      "evidence": "20 bytes match consulair/files/Examples I/DeskMaker.rsrc at offset 854"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001026a",
+      "name": "play_sound",
+      "signature": "void play_sound(void * sound_record, bool asynchronous)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010300",
+      "name": "invert_gauge_panel",
+      "signature": "void invert_gauge_panel(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001053e",
+      "name": "main",
+      "signature": "void main(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010776",
+      "name": "game_tick",
+      "signature": "void game_tick(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010890",
+      "name": "sub_update",
+      "signature": "void sub_update(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010ab4",
+      "name": "sub_speed",
+      "signature": "void sub_speed(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010cae",
+      "name": "sub_move_position",
+      "signature": "void sub_move_position(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010f5c",
+      "name": "sub_turn",
+      "signature": "void sub_turn(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010fd0",
+      "name": "sub_oxygen",
+      "signature": "void sub_oxygen(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011064",
+      "name": "draw_oxygen_gauge",
+      "signature": "void draw_oxygen_gauge(OxygenGauge * oxygen)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110d6",
+      "name": "draw_oxygen_bar",
+      "signature": "void draw_oxygen_bar(OxygenGauge * oxygen)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001116e",
+      "name": "sub_power",
+      "signature": "void sub_power(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001132c",
+      "name": "sub_depth",
+      "signature": "void sub_depth(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000115a8",
+      "name": "torpedo_update",
+      "signature": "void torpedo_update(TubePanel * tube_panel)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001171e",
+      "name": "mines_update",
+      "signature": "void mines_update(Sub * sub, MissionHeader * mission)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011a84",
+      "name": "create_and_set_port",
+      "signature": "GrafPort * create_and_set_port(Rect * bounds, short id, short kind)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011af0",
+      "name": "draw_round_gauge",
+      "signature": "void draw_round_gauge(Dial * dial)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b50",
+      "name": "clear_screen",
+      "signature": "void clear_screen(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b74",
+      "name": "launch_torpedo",
+      "signature": "void launch_torpedo(Sub * sub, short tube)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011c68",
+      "name": "draw_torpedo_count",
+      "signature": "void draw_torpedo_count(TubePanel * tube_panel)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cc6",
+      "name": "draw_periscope_direction_indicator",
+      "signature": "void draw_periscope_direction_indicator(Periscope * periscope)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011d10",
+      "name": "draw_tube_panel",
+      "signature": "void draw_tube_panel(TubePanel * tube_panel)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e86",
+      "name": "draw_periscope_lamp",
+      "signature": "void draw_periscope_lamp(Periscope * periscope)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ecc",
+      "name": "flash_button",
+      "signature": "void flash_button(Flash * flash)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011f42",
+      "name": "draw_power_buttons",
+      "signature": "void draw_power_buttons(PowerPanel * power)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011fb4",
+      "name": "draw_needle",
+      "signature": "void draw_needle(short x, short y, short length, short degrees)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012020",
+      "name": "isin",
+      "signature": "short isin(short degrees)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000120de",
+      "name": "radar_update",
+      "signature": "void radar_update(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000122b2",
+      "name": "radar_draw_scope",
+      "signature": "void radar_draw_scope(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000123ec",
+      "name": "update_ship_radar_echo",
+      "signature": "void update_ship_radar_echo(ShipSlot * ship, Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000125f0",
+      "name": "handle_event",
+      "signature": "void handle_event(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000127b4",
+      "name": "mission_tick",
+      "signature": "void mission_tick(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012b32",
+      "name": "long_abs",
+      "signature": "long long_abs(long value)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012b3a",
+      "name": "update_gauges",
+      "signature": "void update_gauges(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012bf2",
+      "name": "draw_dial_value",
+      "signature": "void draw_dial_value(Dial * dial)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012c5a",
+      "name": "draw_dial_needle",
+      "signature": "void draw_dial_needle(Dial * dial)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d1e",
+      "name": "update_level_readout",
+      "signature": "void update_level_readout(LevelGauge * gauge)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d82",
+      "name": "draw_dial_digits",
+      "signature": "void draw_dial_digits(Dial * dial)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012dd2",
+      "name": "draw_level_readout",
+      "signature": "void draw_level_readout(LevelGauge * gauge)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012e5a",
+      "name": "reverse_string",
+      "signature": "void reverse_string(char * text)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ed8",
+      "name": "integer_to_string",
+      "signature": "void integer_to_string(int value, char * buffer)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012f72",
+      "name": "draw_view_background",
+      "signature": "void draw_view_background(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001300e",
+      "name": "draw_control_panel",
+      "signature": "void draw_control_panel(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001312c",
+      "name": "distance",
+      "signature": "int distance(short x1, short y1, short x2, short y2)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013168",
+      "name": "draw_helm_buttons",
+      "signature": "void draw_helm_buttons(Helm * helm)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132ac",
+      "name": "draw_throttle_knob",
+      "signature": "void draw_throttle_knob(Throttle * throttle)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013302",
+      "name": "draw_water_region",
+      "signature": "void draw_water_region(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013332",
+      "name": "lay_mine",
+      "signature": "void lay_mine(TubeSlot * tube, Sub * sub, int x10, int y10, int tube_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013464",
+      "name": "draw_tube_button",
+      "signature": "void draw_tube_button(TubePanel * tube_panel, short tube)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001354c",
+      "name": "draw_mines_left",
+      "signature": "void draw_mines_left(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000135a0",
+      "name": "draw_mine_control_panel",
+      "signature": "void draw_mine_control_panel(Sub * sub)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013690",
+      "name": "draw_panel_number",
+      "signature": "void draw_panel_number(Rect * rect, Point * position, int value)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000136d0",
+      "name": "ship_init",
+      "signature": "void ship_init(ShipSlot * ship)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013882",
+      "name": "ship_move",
+      "signature": "void ship_move(ShipSlot * ship, GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014158",
+      "name": "course_to",
+      "signature": "short course_to(short x1, short y1, short x2, short y2)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141aa",
+      "name": "isqrt",
+      "signature": "int isqrt(int value)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141f2",
+      "name": "ship_detect_sub",
+      "signature": "void ship_detect_sub(ShipSlot * ship, Sub * sub, GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001462c",
+      "name": "draw_dot",
+      "signature": "void draw_dot(short h, short v)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014652",
+      "name": "draw_string",
+      "signature": "void draw_string(char * text)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014668",
+      "name": "damage_subsystem",
+      "signature": "void damage_subsystem(Sub * sub, DamageSystem system)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001481a",
+      "name": "draw_damage_panel",
+      "signature": "void draw_damage_panel(Sub * sub, DamageSystem system)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014b62",
+      "name": "resolve_ship_contacts",
+      "signature": "void resolve_ship_contacts(ShipSlot * ship, GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015164",
+      "name": "delay_ticks",
+      "signature": "void delay_ticks(long ticks)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000151b0",
+      "name": "copy_rect",
+      "signature": "void copy_rect(Rect * source, Rect * destination)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000151ba",
+      "name": "draw_periscope_view",
+      "signature": "void draw_periscope_view(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015bd4",
+      "name": "remove_mine",
+      "signature": "void remove_mine(Sub * sub, short index)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cac",
+      "name": "draw_crosshair",
+      "signature": "void draw_crosshair(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d58",
+      "name": "alert",
+      "signature": "void alert(char * text)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015da6",
+      "name": "strlen",
+      "signature": "int strlen(char * text)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015dda",
+      "name": "strcpy",
+      "signature": "void strcpy(char * destination, char * source)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e0e",
+      "name": "strcat",
+      "signature": "void strcat(char * destination, char * source)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e70",
+      "name": "fs_open",
+      "signature": "short fs_open(char * name, short volume_ref, short * file_ref)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015eb4",
+      "name": "fs_read",
+      "signature": "short fs_read(short file_ref, ulong count, void * buffer)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ee0",
+      "name": "fs_write",
+      "signature": "short fs_write(short file_ref, ulong count, void * buffer)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f08",
+      "name": "fs_close",
+      "signature": "short fs_close(short file_ref)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f20",
+      "name": "set_file_position",
+      "signature": "short set_file_position(short file_ref, short position_mode, long offset)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f48",
+      "name": "_SWAP",
+      "signature": "void _SWAP(long * left, long * right)",
+      "status": "byte-identical-runtime",
+      "evidence": "12 bytes match consulair/files/Consulair Utilities/SuperMake.rsrc at offset 17658"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001600a",
+      "name": "sound_hardware_unavailable",
+      "signature": "bool sound_hardware_unavailable(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010000",
+      "name": "copy_protection_entry",
+      "signature": "short copy_protection_entry(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001002c",
+      "name": "verify_original_disk",
+      "signature": "short verify_original_disk(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001014c",
+      "name": "finish_disk_access",
+      "signature": "void finish_disk_access(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101b8",
+      "name": "push_address_disk_entry",
+      "signature": "void * push_address_disk_entry(short disk_register)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101be",
+      "name": "drive_command",
+      "signature": "void * drive_command(short command)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101cc",
+      "name": "measure_bytes_to_sync",
+      "signature": "short measure_bytes_to_sync(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101f6",
+      "name": "delay_via_ticks",
+      "signature": "void delay_via_ticks(ushort ticks)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001023a",
+      "name": "seek_protection_track",
+      "signature": "void seek_protection_track(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010264",
+      "name": "read_address_header",
+      "signature": "ushort read_address_header(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010282",
+      "name": "disable_debugger",
+      "signature": "void disable_debugger(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000102ca",
+      "name": "run_copy_protection_check",
+      "signature": "long run_copy_protection_check(void)",
+      "status": "byte-exact-assembly",
+      "evidence": "CODE2.s reproduces the complete 766-byte segment"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010000",
+      "name": "create_game_windows",
+      "signature": "void create_game_windows(bool protection_failed)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000100e6",
+      "name": "show_startup_intro",
+      "signature": "void show_startup_intro(bool protection_failed)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000101fc",
+      "name": "animate_intro_wipe",
+      "signature": "void animate_intro_wipe(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001034e",
+      "name": "draw_spectrum_holobyte_logo",
+      "signature": "void draw_spectrum_holobyte_logo(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001038e",
+      "name": "draw_presents_card",
+      "signature": "void draw_presents_card(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103ce",
+      "name": "scroll_gato_title",
+      "signature": "void scroll_gato_title(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010474",
+      "name": "init_menus",
+      "signature": "void init_menus(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010494",
+      "name": "init_menu_resources",
+      "signature": "void init_menu_resources(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000104f8",
+      "name": "init_island_geometry",
+      "signature": "void init_island_geometry(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001066c",
+      "name": "init_hit_regions",
+      "signature": "void init_hit_regions(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bda",
+      "name": "validate_game_windows",
+      "signature": "void validate_game_windows(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010000",
+      "name": "about_dialog",
+      "signature": "void about_dialog(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001003c",
+      "name": "level_dialog",
+      "signature": "bool level_dialog(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010156",
+      "name": "show_target_book",
+      "signature": "void show_target_book(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010332",
+      "name": "show_history",
+      "signature": "void show_history(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103cc",
+      "name": "show_shortcuts",
+      "signature": "void show_shortcuts(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001044c",
+      "name": "mission_time_alert",
+      "signature": "void mission_time_alert(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010000",
+      "name": "sub_settings_dialog",
+      "signature": "bool sub_settings_dialog(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000101e0",
+      "name": "ship_settings_dialog",
+      "signature": "bool ship_settings_dialog(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010602",
+      "name": "update_ship_settings_controls",
+      "signature": "void update_ship_settings_controls(GrafPort * dialog, short selected_ship, ShipSettings * settings)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010000",
+      "name": "save_load_dialog",
+      "signature": "bool save_load_dialog(GameState * game, short slot)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100ae",
+      "name": "quit_dialog",
+      "signature": "void quit_dialog(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010104",
+      "name": "confirm_new_game",
+      "signature": "bool confirm_new_game(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010180",
+      "name": "save_game",
+      "signature": "void save_game(GameState * game, short slot)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001025c",
+      "name": "load_game",
+      "signature": "void load_game(GameState * game, short slot)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001052e",
+      "name": "eject_game_disks",
+      "signature": "void eject_game_disks(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010000",
+      "name": "set_dialog_control_value",
+      "signature": "void set_dialog_control_value(GrafPort * dialog, short item, short value)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010032",
+      "name": "handle_menu_command",
+      "signature": "void handle_menu_command(int menu_hit, GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010000",
+      "name": "sonar_report",
+      "signature": "void sonar_report(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103f0",
+      "name": "xo_report",
+      "signature": "void xo_report(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010000",
+      "name": "start_mission",
+      "signature": "void start_mission(GameState * game, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000101a2",
+      "name": "radio_message",
+      "signature": "bool radio_message(char * text, bool wrap, bool send_morse)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010246",
+      "name": "radio_message_page",
+      "signature": "void radio_message_page(char * text, bool wrap, bool send_morse)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010346",
+      "name": "radio_message_box",
+      "signature": "void radio_message_box(char * text, bool send_morse)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103f0",
+      "name": "send_radio_message_dialog",
+      "signature": "void send_radio_message_dialog(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001048e",
+      "name": "morse_char",
+      "signature": "void morse_char(char character)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105a6",
+      "name": "extract_bit_field",
+      "signature": "uint extract_bit_field(uchar value, int end_bit, int width)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105de",
+      "name": "edit_mission_dialog",
+      "signature": "schar edit_mission_dialog(GameState * game, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010882",
+      "name": "update_mission_editor_controls",
+      "signature": "void update_mission_editor_controls(MissionHeader * mission, GrafPort * dialog)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c22",
+      "name": "set_dialog_text",
+      "signature": "void set_dialog_text(GrafPort * dialog, short item, char * text)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c62",
+      "name": "get_dialog_text",
+      "signature": "void get_dialog_text(GrafPort * dialog, short item, char * text)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010cb6",
+      "name": "set_dialog_control_hilite",
+      "signature": "void set_dialog_control_hilite(GrafPort * dialog, short item, short hilite_state)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ce8",
+      "name": "read_mission_header",
+      "signature": "void read_mission_header(MissionHeader * header, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010d4e",
+      "name": "write_mission",
+      "signature": "void write_mission(MissionHeader * header, ShipSlot * ships, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010dc8",
+      "name": "load_mission",
+      "signature": "void load_mission(MissionHeader * header, ShipSlot * ships, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010e42",
+      "name": "write_mission_header",
+      "signature": "void write_mission_header(MissionHeader * header, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ea8",
+      "name": "to_upper_ascii",
+      "signature": "char to_upper_ascii(char character)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ee2",
+      "name": "is_ascii_alphanumeric",
+      "signature": "bool is_ascii_alphanumeric(char character)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010f6a",
+      "name": "assign_ship_name",
+      "signature": "int assign_ship_name(ShipSlot * ship)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001103e",
+      "name": "release_names",
+      "signature": "void release_names(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011092",
+      "name": "ship_class_from_name_index",
+      "signature": "ShipClass ship_class_from_name_index(int name_index)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011150",
+      "name": "read_ship_slot",
+      "signature": "void read_ship_slot(ShipSlot * ship, short mission_number, short slot)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000111d0",
+      "name": "write_ship_slot",
+      "signature": "void write_ship_slot(ShipSlot * ship, short mission_number, short slot)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011250",
+      "name": "edit_mission_ships",
+      "signature": "void edit_mission_ships(GameState * game, schar ship_count, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011418",
+      "name": "handle_ship_route_click",
+      "signature": "void handle_ship_route_click(ShipSlot * ship, EventRecord * event, schar * current_ship, GrafPort * dialog)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000115bc",
+      "name": "handle_ship_editor_dialog_event",
+      "signature": "bool handle_ship_editor_dialog_event(ShipSlot * ship, EventRecord * event, schar * current_ship, GrafPort * dialog, schar ship_count, short mission_number)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011784",
+      "name": "extra_missions_dialog",
+      "signature": "bool extra_missions_dialog(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000118ea",
+      "name": "radio_for_help",
+      "signature": "void radio_for_help(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001193e",
+      "name": "mission_complete",
+      "signature": "void mission_complete(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010000",
+      "name": "draw_patrol_chart",
+      "signature": "void draw_patrol_chart(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001016a",
+      "name": "draw_quadrant_chart",
+      "signature": "void draw_quadrant_chart(int quadrant)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001035e",
+      "name": "redraw_all",
+      "signature": "void redraw_all(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010414",
+      "name": "redraw_port",
+      "signature": "void redraw_port(GrafPort * port, GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010000",
+      "name": "show_captains_log",
+      "signature": "void show_captains_log(uchar * captains_log)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102b4",
+      "name": "draw_log_frame",
+      "signature": "void draw_log_frame(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010378",
+      "name": "show_growlers_flag",
+      "signature": "void show_growlers_flag(void)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010000",
+      "name": "tender_resupply",
+      "signature": "void tender_resupply(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010236",
+      "name": "loadout_dialog",
+      "signature": "bool loadout_dialog(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010000",
+      "name": "handle_content_click",
+      "signature": "void handle_content_click(GrafPort * window, GameState * game, EventRecord * event)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010124",
+      "name": "click_control_panel",
+      "signature": "void click_control_panel(GameState * game, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010234",
+      "name": "handle_torpedo_panel_click",
+      "signature": "void handle_torpedo_panel_click(Sub * sub, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001049c",
+      "name": "handle_periscope_control_click",
+      "signature": "void handle_periscope_control_click(GameState * game, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000105b4",
+      "name": "click_power_buttons",
+      "signature": "void click_power_buttons(Sub * sub, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010702",
+      "name": "handle_mine_panel_click",
+      "signature": "void handle_mine_panel_click(Sub * sub, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010960",
+      "name": "click_rudder_planes",
+      "signature": "void click_rudder_planes(Sub * sub, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010ace",
+      "name": "set_throttle_from_click",
+      "signature": "void set_throttle_from_click(Throttle * throttle, Point * point)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010000",
+      "name": "show_sub_lost",
+      "signature": "void show_sub_lost(GameState * game)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103e6",
+      "name": "ship_hit",
+      "signature": "void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * game, HitResult kind)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010000",
+      "name": "handle_game_key",
+      "signature": "void handle_game_key(GameState * game, char key)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010778",
+      "name": "plot_sub_on_chart",
+      "signature": "void plot_sub_on_chart(int x, int y)",
+      "status": "semantic-reconstruction",
+      "evidence": "prototype/body checked against current disassembly; compiler byte match not yet claimed"
+    }
+  ]
+}

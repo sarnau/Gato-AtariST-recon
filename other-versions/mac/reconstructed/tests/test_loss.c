@@ -41,7 +41,7 @@ void redraw_port(GrafPtr port,GameState *game)
 
 void UnloadSeg(ProcPtr routine) { (void)routine; ++unload_count; }
 
-void play_sound(void *record,bool asynchronous)
+void play_sound(byte *record,bool asynchronous)
 {
   assert(record == snd_sub_lost && asynchronous == true);
   ++sound_count;

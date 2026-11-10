@@ -29,9 +29,16 @@ been removed.
 - `data/code-resources/`: complete readable decodes of CODE 0's 136-slot A5
   jump/external-symbol table and CODE 255's 35 initialized-global records.
   `tools/decode_code_resources.py` rebuilds both resources byte-for-byte.
+- `data/sounds/`: semantic JSON decodes and playable WAV/AIFF previews for all
+  13 original Sound Driver command buffers. The nine `swMode` records preserve
+  their count/amplitude/duration triplets; the four `ffMode` records preserve
+  their original FreeWave bytes and 16.16 sampling counts.
+- `data/resource-manifest.json`, `.tsv`, and `.md`: a generated C/Rez ID audit
+  covering all 190 resources, their symbolic IDs, source references, duplicate
+  checks, and DLOG/DITL pairing.
 - `data/media-validation.json`: original-segment locations and formats for all
   13 recovered sound records, plus the graphics-validation totals.
-- `src/gato.h`: all 24 packed structures and 18 enums whose Macintosh offsets
+- `src/gato.h`: all 24 packed structures and 24 enums whose Macintosh offsets
   or values have been established, including the complete 3,416-byte `Sub` and
   3,658-byte `GameState` layouts.
 - `src/mac_toolbox.h`: direct classic Macintosh Toolbox types and calls seen in
@@ -39,9 +46,9 @@ been removed.
 - `rsrc/`: readable Rez sources for all 190 non-code resources in
   `extracted/Finder.rsrc`.
 
-The nine remaining boundaries are compiler/runtime startup and arithmetic
-support and are deliberately not duplicated as invented application C. See
-`reconstruction-status.md` for the exact promoted-function ledger.
+The nine non-application boundaries are supplied from the official Consulair
+runtime sources through `src/mac/consulair_runtime.asm`, not duplicated as
+invented application C. See `reconstruction-status.md` for the exact ledger.
 
 ## Binary evidence
 
@@ -66,6 +73,12 @@ Run `./test.sh`. It checks:
 - lossless decoding and rebuilding of all 89 `Ship List` records;
 - lossless decoding and rebuilding of all 30 missions and all six complete
   3,996-byte save templates;
+- integration of the nine CODE1 runtime boundaries from the official
+  Consulair `DeskMacCLib.Asm`, `initglobals.asm`, and `Math.asm` sources;
+- semantic decoding of all 13 Sound Driver records into JSON and playable
+  WAV/AIFF previews;
+- one-to-one C/Rez resource-ID checks, duplicate detection, and DLOG/DITL
+  pairing across all 190 resources;
 - C/Pascal strings, rectangle copying and TickCount delay;
 - the CODE14 loss/hit animations, the distinct 16-byte submarine-loss command,
   and 520-byte sampled ship explosion;

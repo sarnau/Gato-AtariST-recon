@@ -6,7 +6,7 @@
 static RgnHandle hit_region;
 static bool hit_center;
 static int draw_count;
-static void *sound_record;
+static const byte *sound_record;
 static bool sound_async;
 static int sound_count;
 
@@ -15,7 +15,7 @@ Boolean PtInRgn(Point point,RgnHandle region)
 Boolean PtInRect(Point point,const Rect *rect)
 { (void)point; (void)rect; return hit_center; }
 void draw_helm_buttons(Helm *helm) { (void)helm; draw_count++; }
-void play_sound(void *record,bool asynchronous)
+void play_sound(byte *record,bool asynchronous)
 {
   sound_record = record;
   sound_async = asynchronous;

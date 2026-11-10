@@ -2,22 +2,20 @@
 
 #include "gato.h"
 
-static IOParam sound_parameters = {
+static IOParam sound_write_parameter_block = {
   0, 5, 0, 0, 0, 0, 0, -4, 2, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
-void play_sound(void *sound_record,bool asynchronous)
+void play_sound(byte *sound_record,bool asynchronous)
 {
-  byte *bytes;
-
   if (!game_status.sound_on)
     return;
 
-  while (sound_parameters.io_result != 0) {
+  while (sound_write_parameter_block.io_result != 0) {
   }
 
-  bytes = sound_record;
-  sound_parameters.io_buffer = bytes + 2;
-  sound_parameters.io_req_count = (MacLong)bytes[0] * 256 + bytes[1];
-  PBWrite(&sound_parameters,asynchronous);
+  sound_write_parameter_block.io_buffer = sound_record + 2;
+  sound_write_parameter_block.io_req_count =
+      (MacLong)sound_record[0] * 256 + sound_record[1];
+  PBWrite(&sound_write_parameter_block,asynchronous);
 }

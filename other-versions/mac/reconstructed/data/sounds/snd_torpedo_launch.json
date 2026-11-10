@@ -1,0 +1,16 @@
+{
+  "name": "snd_torpedo_launch",
+  "source": "src/game/code13_sound_data.c",
+  "bytes": 264,
+  "driver_buffer_bytes": 262,
+  "mode": "ffMode",
+  "count_fixed_raw": 2441,
+  "count_fixed": 0.0372467,
+  "horizontal_rate_hz": 22256.844,
+  "waveform_bytes": 256,
+  "playback_rate_hz": 828.994,
+  "duration_seconds": 0.308808,
+  "preview_note": "Original unsigned 8-bit FreeWave bytes",
+  "wav": "snd_torpedo_launch.wav",
+  "aiff": "snd_torpedo_launch.aiff"
+}

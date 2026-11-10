@@ -236,8 +236,16 @@
   "functions": [
     {
       "address": "00010000",
-      "callee_count": 4,
+      "callee_count": 8,
       "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "0100177a",
+          "name": "alert"
+        },
         {
           "address": "00010f6a",
           "name": "assign_ship_name"
@@ -247,26 +255,34 @@
           "name": "load_mission"
         },
         {
+          "address": "01001a12",
+          "name": "loadout_dialog"
+        },
+        {
           "address": "00010246",
           "name": "radio_message_page"
         },
         {
           "address": "0001103e",
           "name": "release_names"
+        },
+        {
+          "address": "010017ca",
+          "name": "ship_init"
         }
       ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid start_mission(GameState *game,short mission_number)\n\n{\n  undefined2 in_D1u;\n  int extraout_D1;\n  int extraout_A0;\n  int *piVar1;\n  undefined4 uStack_24;\n  int aiStack_20 [2];\n  int iStack_18;\n  GameState *pGStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT22(in_D1u,mission_number);\n  aiStack_20[0] = 0;\n  for (iStack_18 = 0; iStack_18 < 0x59; iStack_18 = iStack_18 + 1) {\n                    // A5 global: ship_name_usage\n    if (0 < a5_globals_model.ship_name_usage[iStack_18]) {\n      aiStack_20[0] = aiStack_20[0] + 1;\n    }\n  }\n  pGStack_14 = game;\n  if (aiStack_20[0] < 0x50) {\n    uStack_24 = 0x10070;\n    release_names();\n    uStack_24 = 0x10090;\n    load_mission(&(pGStack_14->sub).mission,(pGStack_14->sub).ships + 1,(short)uStack_10);\n    piVar1 = aiStack_20;\n    for (iStack_18 = 1; iStack_18 <= (short)(char)(pGStack_14->sub).mission.ship_count;\n        iStack_18 = iStack_18 + 1) {\n      uStack_24 = 0x100d0;\n      (*pcRam010016e2)();\n      uStack_24 = 0x100de;\n      assign_ship_name((ShipSlot *)(extraout_D1 + extraout_A0 + 0x5c8));\n      uStack_24 = 0x100f0;\n      (*pcRam010016e2)();\n      uStack_24 = 0x100fe;\n      (*pcRam010017ca)();\n    }\n                    // A5 global: game_status_level\n    uStack_24 = 0x10124;\n    radio_message_page((pGStack_14->sub).mission.orders,\n                       (bool)-((char)a5_globals_model.game_status.level < '\\b'),true);\n                    // A5 global: mission_progress_mission_clock\n    a5_globals_model.mission_progress.mission_clock = 0;\n                    // A5 global: mission_progress_mission_count\n    a5_globals_model.mission_progress.mission_count = 0;\n                    // A5 global: mission_progress_task_done\n    a5_globals_model.mission_progress.task_done = TASK_IN_PROGRESS;\n    if ((pGStack_14->sub).mission.category == MISSION_MINE) {\n      uStack_24 = 0x10146;\n      (*pcRam01001a12)();\n      uStack_24 = 0x1001a12;\n      __m68k_trap(0xa9f1);\n      (*pcRam01001642)();\n      (*pcRam0100168a)();\n      piVar1 = &uStack_24;\n    }\n    if ((char)(pGStack_14->sub).mission.hours < '\\x0f') {\n                    // A5 global: menus_4\n      *(long *)((int)piVar1 + -4) = a5_globals_model.menus[4];\n      *(undefined2 *)((int)piVar1 + -6) = 4;\n      __m68k_trap(0xa93a);\n    }\n    else {\n                    // A5 global: menus_4\n      *(long *)((int)piVar1 + -4) = a5_globals_model.menus[4];\n      *(undefined2 *)((int)piVar1 + -6) = 4;\n      __m68k_trap(0xa939);\n    }\n    *(long *)((int)piVar1 + -10) = a5_globals_model.menus[6];\n    *(undefined2 *)((int)piVar1 + -0xc) = 2;\n    __m68k_trap(0xa939);\n  }\n  else {\n    uStack_24 = 0x10068;\n    (*pcRam0100177a)();\n  }\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid start_mission(GameState *game,short mission_number)\n\n{\n  undefined2 in_D1u;\n  long lVar1;\n  int extraout_A0;\n  int extraout_A0_00;\n  code **ppcVar2;\n  code *pcStack_24;\n  int aiStack_20 [2];\n  int iStack_18;\n  GameState *pGStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT22(in_D1u,mission_number);\n  aiStack_20[0] = 0;\n  for (iStack_18 = 0; iStack_18 < 0x59; iStack_18 = iStack_18 + 1) {\n                    // A5 global: ship_name_usage\n    if (0 < a5_globals_model.ship_name_usage[iStack_18]) {\n      aiStack_20[0] = aiStack_20[0] + 1;\n    }\n  }\n  pGStack_14 = game;\n  if (aiStack_20[0] < 0x50) {\n    pcStack_24 = (code *)0x10070;\n    release_names();\n    pcStack_24 = (code *)0x10090;\n    load_mission(&(pGStack_14->sub).mission,(pGStack_14->sub).ships + 1,(short)uStack_10);\n    ppcVar2 = (code **)aiStack_20;\n    for (iStack_18 = 1; iStack_18 <= (short)(char)(pGStack_14->sub).mission.ship_count;\n        iStack_18 = iStack_18 + 1) {\n      pcStack_24 = (code *)0x100d0;\n      lVar1 = LMULS(iStack_18,0xf2);\n      pcStack_24 = (code *)0x100de;\n      assign_ship_name((ShipSlot *)(lVar1 + extraout_A0 + 0x5c8));\n      pcStack_24 = (code *)0x100f0;\n      lVar1 = LMULS(iStack_18,0xf2);\n      pcStack_24 = (code *)0x100fe;\n      ship_init((ShipSlot *)(lVar1 + extraout_A0_00 + 0x5c8));\n    }\n                    // A5 global: game_status_level\n    pcStack_24 = (code *)0x10124;\n    radio_message_page((pGStack_14->sub).mission.orders,\n                       (bool)-((char)a5_globals_model.game_status.level < '\\b'),true);\n                    // A5 global: mission_progress_mission_clock\n    a5_globals_model.mission_progress.mission_clock = 0;\n                    // A5 global: mission_progress_mission_count\n    a5_globals_model.mission_progress.mission_count = 0;\n                    // A5 global: mission_progress_task_done\n    a5_globals_model.mission_progress.task_done = TASK_IN_PROGRESS;\n    if ((pGStack_14->sub).mission.category == MISSION_MINE) {\n      pcStack_24 = (code *)0x10146;\n      loadout_dialog(pGStack_14);\n      pcStack_24 = loadout_dialog;\n      __m68k_trap(0xa9f1);\n      draw_torpedo_count(&(pGStack_14->sub).tube_panel);\n      draw_mines_left(&pGStack_14->sub);\n      ppcVar2 = &pcStack_24;\n    }\n    if ((char)(pGStack_14->sub).mission.hours < '\\x0f') {\n                    // A5 global: menus_4\n      *(long *)((int)ppcVar2 + -4) = a5_globals_model.menus[4];\n      *(undefined2 *)((int)ppcVar2 + -6) = 4;\n      __m68k_trap(0xa93a);\n    }\n    else {\n                    // A5 global: menus_4\n      *(long *)((int)ppcVar2 + -4) = a5_globals_model.menus[4];\n      *(undefined2 *)((int)ppcVar2 + -6) = 4;\n      __m68k_trap(0xa939);\n    }\n    *(long *)((int)ppcVar2 + -10) = a5_globals_model.menus[6];\n    *(undefined2 *)((int)ppcVar2 + -0xc) = 2;\n    __m68k_trap(0xa939);\n  }\n  else {\n    pcStack_24 = (code *)0x10068;\n    alert(s_You_sunk_so_many_ships__there_ar_00011aa5);\n  }\n  return;\n}\n\n",
       "entry_point": "00010000",
       "language_id": "68000:BE:32:Macintosh",
       "name": "start_mission",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void start_mission(GameState * game, short mission_number)",
@@ -295,10 +311,10 @@
       "name": "radio_message",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "bool radio_message(char * text, bool wrap, bool send_morse)",
@@ -326,16 +342,16 @@
           "name": "start_mission"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid radio_message_page(char *text,bool wrap,bool send_morse)\n\n{\n  undefined3 in_register_00000004;\n  undefined3 unaff_00000008;\n  undefined4 extraout_A0;\n  undefined4 *puVar1;\n  bool bVar2;\n  undefined4 uStack_48;\n  undefined4 uStack_44;\n  undefined4 uStack_40;\n  undefined2 uStack_3c;\n  undefined2 uStack_3a;\n  undefined2 uStack_38;\n  undefined2 uStack_36;\n  undefined4 uStack_34;\n  undefined2 uStack_30;\n  undefined2 uStack_2e;\n  undefined2 uStack_2c;\n  undefined2 uStack_2a;\n  undefined1 *puStack_28;\n  undefined4 uStack_24;\n  undefined1 auStack_20 [8];\n  char *pcStack_18;\n  undefined4 uStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT31(unaff_00000008,send_morse);\n  uStack_14 = CONCAT31(in_register_00000004,wrap);\n  puStack_28 = auStack_20;\n  uStack_2a = 0x32;\n  uStack_2c = 0x3c;\n  uStack_2e = 0x1c2;\n  uStack_30 = 0xd2;\n  __m68k_trap(0xa8a7);\n  uStack_34 = 0x1027e;\n  pcStack_18 = text;\n  (*pcRam010016f2)();\n  __m68k_trap(0xa873);\n  uStack_36 = 3;\n  uStack_38 = 0x14;\n  __m68k_trap(0xa893);\n  uStack_3a = 4;\n  __m68k_trap(0xa887);\n  uStack_3c = 0xc;\n  __m68k_trap(0xa88a);\n  bVar2 = a5_globals_model.game_status.sound_on == 0;\n  if (!bVar2) {\n    bVar2 = (char)uStack_10 == '\\0';\n  }\n  uStack_40 = 0x102c0;\n  uStack_24 = extraout_A0;\n  bVar2 = radio_message(s_TO__GROWLER_00011a97,uStack_14._3_1_,(bool)-!bVar2);\n  puVar1 = (undefined4 *)&uStack_3c;\n  if (!bVar2) {\n    uStack_40 = 0x220003;\n    __m68k_trap(0xa893);\n    bVar2 = a5_globals_model.game_status.sound_on == 0;\n    if (!bVar2) {\n      bVar2 = (char)uStack_10 == '\\0';\n    }\n    uStack_44 = 0x102f2;\n    bVar2 = radio_message(s_FROM__COMSUBPAC_00011b1f,uStack_14._3_1_,(bool)-!bVar2);\n    puVar1 = &uStack_40;\n    if (!bVar2) {\n      uStack_44 = 0x3e0003;\n      __m68k_trap(0xa893);\n      bVar2 = a5_globals_model.game_status.sound_on == 0;\n      if (!bVar2) {\n        bVar2 = (char)uStack_10 == '\\0';\n      }\n      radio_message(pcStack_18,uStack_14._3_1_,(bool)-!bVar2);\n      puVar1 = &uStack_44;\n    }\n  }\n  do {\n    *(undefined1 *)((int)puVar1 + -2) = 0;\n    __m68k_trap(0xa974);\n  } while (*(char *)((int)puVar1 + -2) == '\\0');\n  __m68k_trap(0xa032);\n  *(undefined4 *)((int)puVar1 + -4) = uStack_24;\n  __m68k_trap(0xa914);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid radio_message_page(char *text,bool wrap,bool send_morse)\n\n{\n  undefined3 in_register_00000004;\n  undefined3 unaff_00000008;\n  undefined4 *puVar1;\n  bool bVar2;\n  undefined4 uStack_48;\n  undefined4 uStack_44;\n  undefined4 uStack_40;\n  undefined2 uStack_3c;\n  undefined2 uStack_3a;\n  undefined2 uStack_38;\n  undefined2 uStack_36;\n  GrafPort *pGStack_34;\n  undefined2 uStack_30;\n  undefined2 uStack_2e;\n  undefined2 uStack_2c;\n  undefined2 uStack_2a;\n  Rect *pRStack_28;\n  GrafPort *pGStack_24;\n  Rect RStack_20;\n  char *pcStack_18;\n  undefined4 uStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT31(unaff_00000008,send_morse);\n  uStack_14 = CONCAT31(in_register_00000004,wrap);\n  pRStack_28 = &RStack_20;\n  uStack_2a = 0x32;\n  uStack_2c = 0x3c;\n  uStack_2e = 0x1c2;\n  uStack_30 = 0xd2;\n  __m68k_trap(0xa8a7);\n  pGStack_34 = (GrafPort *)0x1027e;\n  pcStack_18 = text;\n  pGStack_34 = create_and_set_port(&RStack_20,0xc,1);\n  __m68k_trap(0xa873);\n  uStack_36 = 3;\n  uStack_38 = 0x14;\n  __m68k_trap(0xa893);\n  uStack_3a = 4;\n  __m68k_trap(0xa887);\n  uStack_3c = 0xc;\n  __m68k_trap(0xa88a);\n  bVar2 = a5_globals_model.game_status.sound_on == 0;\n  if (!bVar2) {\n    bVar2 = (char)uStack_10 == '\\0';\n  }\n  uStack_40 = 0x102c0;\n  pGStack_24 = pGStack_34;\n  bVar2 = radio_message(s_TO__GROWLER_00011a97,uStack_14._3_1_,(bool)-!bVar2);\n  puVar1 = (undefined4 *)&uStack_3c;\n  if (!bVar2) {\n    uStack_40 = 0x220003;\n    __m68k_trap(0xa893);\n    bVar2 = a5_globals_model.game_status.sound_on == 0;\n    if (!bVar2) {\n      bVar2 = (char)uStack_10 == '\\0';\n    }\n    uStack_44 = 0x102f2;\n    bVar2 = radio_message(s_FROM__COMSUBPAC_00011b1f,uStack_14._3_1_,(bool)-!bVar2);\n    puVar1 = &uStack_40;\n    if (!bVar2) {\n      uStack_44 = 0x3e0003;\n      __m68k_trap(0xa893);\n      bVar2 = a5_globals_model.game_status.sound_on == 0;\n      if (!bVar2) {\n        bVar2 = (char)uStack_10 == '\\0';\n      }\n      radio_message(pcStack_18,uStack_14._3_1_,(bool)-!bVar2);\n      puVar1 = &uStack_44;\n    }\n  }\n  do {\n    *(undefined1 *)((int)puVar1 + -2) = 0;\n    __m68k_trap(0xa974);\n  } while (*(char *)((int)puVar1 + -2) == '\\0');\n  __m68k_trap(0xa032);\n  *(GrafPort **)((int)puVar1 + -4) = pGStack_24;\n  __m68k_trap(0xa914);\n  return;\n}\n\n",
       "entry_point": "00010246",
       "language_id": "68000:BE:32:Macintosh",
       "name": "radio_message_page",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void radio_message_page(char * text, bool wrap, bool send_morse)",
@@ -363,16 +379,16 @@
           "name": "radio_for_help"
         }
       ],
-      "decompiled_code": "\n// WARNING: Removing unreachable block (ram,0x000103dc)\n// WARNING: Unknown calling convention\n\nvoid radio_message_box(char *text,bool send_morse)\n\n{\n  undefined3 in_register_00000004;\n  bool bVar1;\n  undefined1 auStack_1c [8];\n  char *pcStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT31(in_register_00000004,send_morse);\n  __m68k_trap(0xa8a7);\n  pcStack_14 = text;\n  (*pcRam010016f2)(100,0x1c2,0x3c,0x32,auStack_1c);\n  __m68k_trap(0xa873);\n  __m68k_trap(0xa893);\n  __m68k_trap(0xa887);\n  __m68k_trap(0xa88a);\n  __m68k_trap(0xa893);\n  bVar1 = a5_globals_model.game_status.sound_on == 0;\n  if (!bVar1) {\n    bVar1 = (char)uStack_10 == '\\0';\n  }\n  radio_message(pcStack_14,(bool)-((char)a5_globals_model.game_status.level < '\\b'),(bool)-!bVar1);\n  do {\n    __m68k_trap(0xa974);\n  } while( true );\n}\n\n",
+      "decompiled_code": "\n// WARNING: Removing unreachable block (ram,0x000103dc)\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid radio_message_box(char *text,bool send_morse)\n\n{\n  undefined3 in_register_00000004;\n  bool bVar1;\n  Rect RStack_1c;\n  char *pcStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT31(in_register_00000004,send_morse);\n  __m68k_trap(0xa8a7);\n  pcStack_14 = text;\n  create_and_set_port(&RStack_1c,0xc,1);\n  __m68k_trap(0xa873);\n  __m68k_trap(0xa893);\n  __m68k_trap(0xa887);\n  __m68k_trap(0xa88a);\n  __m68k_trap(0xa893);\n  bVar1 = a5_globals_model.game_status.sound_on == 0;\n  if (!bVar1) {\n    bVar1 = (char)uStack_10 == '\\0';\n  }\n  radio_message(pcStack_14,(bool)-((char)a5_globals_model.game_status.level < '\\b'),(bool)-!bVar1);\n  do {\n    __m68k_trap(0xa974);\n  } while( true );\n}\n\n",
       "entry_point": "00010346",
       "language_id": "68000:BE:32:Macintosh",
       "name": "radio_message_box",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void radio_message_box(char * text, bool send_morse)",
@@ -395,16 +411,16 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid send_radio_message_dialog(void)\n\n{\n  undefined1 **ppuVar1;\n  char *text;\n  undefined1 *puVar2;\n  undefined1 *puStack_13c;\n  undefined4 *puStack_138;\n  undefined1 *puStack_134;\n  undefined2 uStack_130;\n  undefined4 uStack_12e;\n  undefined4 uStack_12a;\n  undefined2 uStack_126;\n  undefined4 uStack_124;\n  undefined1 auStack_120 [256];\n  undefined1 auStack_20 [2];\n  undefined4 uStack_1e;\n  undefined1 auStack_1a [8];\n  short sStack_12;\n  undefined4 uStack_10;\n  \n  uStack_124 = 0;\n  uStack_126 = 0x8fc;\n  uStack_12a = 0;\n  __m68k_trap(0xa97c);\n  uStack_10 = 0xffffffff;\n  uStack_12e = 0xffffffff;\n  uStack_130 = 3;\n  puStack_134 = auStack_20;\n  puStack_138 = &uStack_1e;\n  puStack_13c = auStack_1a;\n  __m68k_trap(0xa98d);\n  ppuVar1 = &puStack_13c;\n  do {\n    while( true ) {\n      puVar2 = (undefined1 *)ppuVar1;\n      *(undefined4 *)(puVar2 + -4) = 0;\n      *(short **)(puVar2 + -8) = &sStack_12;\n      __m68k_trap(0xa991);\n      if ((sStack_12 != 3) && (sStack_12 != 1)) break;\n      *(undefined4 *)(puVar2 + -0xc) = uStack_1e;\n      *(undefined1 **)(puVar2 + -0x10) = auStack_120;\n      __m68k_trap(0xa990);\n      *(undefined4 *)(puVar2 + -0x14) = 0x10446;\n      text = (char *)(*pcRam01001632)();\n      *(undefined4 *)(puVar2 + -0x14) = 0x10452;\n      radio_message(text,false,true);\n      *(undefined4 *)(puVar2 + -0x14) = 0x1045c;\n      (*pcRam010016a2)();\n      ppuVar1 = (undefined1 **)(puVar2 + -0x10);\n    }\n    ppuVar1 = (undefined1 **)(puVar2 + -8);\n  } while (sStack_12 != 2);\n  *(undefined4 *)(puVar2 + -0xc) = uStack_10;\n  __m68k_trap(0xa983);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid send_radio_message_dialog(void)\n\n{\n  undefined1 **ppuVar1;\n  char *text;\n  undefined1 *puVar2;\n  undefined1 *puStack_13c;\n  undefined4 *puStack_138;\n  undefined1 *puStack_134;\n  undefined2 uStack_130;\n  undefined4 uStack_12e;\n  undefined4 uStack_12a;\n  undefined2 uStack_126;\n  undefined4 uStack_124;\n  char acStack_120 [256];\n  undefined1 auStack_20 [2];\n  undefined4 uStack_1e;\n  undefined1 auStack_1a [8];\n  short sStack_12;\n  undefined4 uStack_10;\n  \n  uStack_124 = 0;\n  uStack_126 = 0x8fc;\n  uStack_12a = 0;\n  __m68k_trap(0xa97c);\n  uStack_10 = 0xffffffff;\n  uStack_12e = 0xffffffff;\n  uStack_130 = 3;\n  puStack_134 = auStack_20;\n  puStack_138 = &uStack_1e;\n  puStack_13c = auStack_1a;\n  __m68k_trap(0xa98d);\n  ppuVar1 = &puStack_13c;\n  do {\n    while( true ) {\n      puVar2 = (undefined1 *)ppuVar1;\n      *(undefined4 *)(puVar2 + -4) = 0;\n      *(short **)(puVar2 + -8) = &sStack_12;\n      __m68k_trap(0xa991);\n      if ((sStack_12 != 3) && (sStack_12 != 1)) break;\n      *(undefined4 *)(puVar2 + -0xc) = uStack_1e;\n      *(char **)(puVar2 + -0x10) = acStack_120;\n      __m68k_trap(0xa990);\n      *(undefined4 *)(puVar2 + -0x14) = 0x10446;\n      PtoCStr(acStack_120);\n      *(undefined4 *)(puVar2 + -0x14) = 0x10452;\n      radio_message(text,false,true);\n      *(undefined4 *)(puVar2 + -0x14) = 0x1045c;\n      CtoPStr(acStack_120);\n      ppuVar1 = (undefined1 **)(puVar2 + -0x10);\n    }\n    ppuVar1 = (undefined1 **)(puVar2 + -8);\n  } while (sStack_12 != 2);\n  *(undefined4 *)(puVar2 + -0xc) = uStack_10;\n  __m68k_trap(0xa983);\n  return;\n}\n\n",
       "entry_point": "000103f0",
       "language_id": "68000:BE:32:Macintosh",
       "name": "send_radio_message_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void send_radio_message_dialog(void)",
@@ -423,8 +439,12 @@
     },
     {
       "address": "0001048e",
-      "callee_count": 3,
+      "callee_count": 5,
       "callees": [
+        {
+          "address": "010017da",
+          "name": "delay_ticks"
+        },
         {
           "address": "000105a6",
           "name": "extract_bit_field"
@@ -434,22 +454,26 @@
           "name": "is_ascii_alphanumeric"
         },
         {
+          "address": "010016ca",
+          "name": "play_sound"
+        },
+        {
           "address": "00010ea8",
           "name": "to_upper_ascii"
         }
       ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid morse_char(char character)\n\n{\n  char character_00;\n  bool bVar3;\n  uint uVar1;\n  uint uVar2;\n  char cStack_18;\n  \n  character_00 = to_upper_ascii(character);\n  bVar3 = is_ascii_alphanumeric(character_00);\n  if (bVar3) {\n    uVar1 = extract_bit_field(morse_table[(byte)(character_00 - 0x30U)],7,3);\n    for (cStack_18 = '\\0'; (int)(short)cStack_18 < (int)uVar1; cStack_18 = cStack_18 + '\\x01') {\n      uVar2 = extract_bit_field(morse_table[(byte)(character_00 - 0x30U)],\n                                (int)(short)(char)('\\x04' - cStack_18),1);\n      if (uVar2 == 0) {\n        (*pcRam010016ca)();\n      }\n      else {\n        (*pcRam010016ca)();\n      }\n      (*pcRam010017da)();\n    }\n    (*pcRam010017da)();\n                    // A5 global: game_status_level\n    if ('\\a' < (char)a5_globals_model.game_status.level) {\n      (*pcRam010017da)();\n    }\n  }\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid morse_char(char character)\n\n{\n  char character_00;\n  bool bVar3;\n  uint uVar1;\n  uint uVar2;\n  char cStack_18;\n  \n  character_00 = to_upper_ascii(character);\n  bVar3 = is_ascii_alphanumeric(character_00);\n  if (bVar3) {\n    uVar1 = extract_bit_field(morse_table[(byte)(character_00 - 0x30U)],7,3);\n    for (cStack_18 = '\\0'; (int)(short)cStack_18 < (int)uVar1; cStack_18 = cStack_18 + '\\x01') {\n      uVar2 = extract_bit_field(morse_table[(byte)(character_00 - 0x30U)],\n                                (int)(short)(char)('\\x04' - cStack_18),1);\n      if (uVar2 == 0) {\n        play_sound(&snd_morse_dot.header,false);\n      }\n      else {\n        play_sound(&snd_morse_dash.header,false);\n      }\n      delay_ticks(0x32);\n    }\n    delay_ticks(0x5a);\n                    // A5 global: game_status_level\n    if ('\\a' < (char)a5_globals_model.game_status.level) {\n      delay_ticks(0x46);\n    }\n  }\n  return;\n}\n\n",
       "entry_point": "0001048e",
       "language_id": "68000:BE:32:Macintosh",
       "name": "morse_char",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void morse_char(char character)",
@@ -483,10 +507,10 @@
       "name": "extract_bit_field",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "uint extract_bit_field(uchar value, int end_bit, int width)",
@@ -514,16 +538,16 @@
       ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nschar edit_mission_dialog(GameState *game,short mission_number)\n\n{\n  bool bVar1;\n  int *piVar2;\n  undefined2 in_D1u;\n  undefined1 *puVar3;\n  int aiStack_14c [4];\n  undefined2 uStack_13c;\n  undefined2 uStack_13a;\n  undefined2 uStack_138;\n  undefined2 uStack_136;\n  undefined4 uStack_134;\n  undefined4 uStack_130;\n  undefined4 uStack_12c;\n  undefined2 uStack_128;\n  undefined4 uStack_126;\n  MissionHeader MStack_122;\n  short sStack_1a;\n  void *pvStack_18;\n  GameState *pGStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT22(in_D1u,mission_number);\n  uStack_126 = 0x105f8;\n  pGStack_14 = game;\n  read_mission_header(&MStack_122,mission_number);\n  uStack_126 = 0;\n  uStack_128 = 0x1392;\n  uStack_12c = 0;\n  __m68k_trap(0xa97c);\n  pvStack_18 = (void *)0xffffffff;\n  uStack_130 = 0xffffffff;\n  __m68k_trap(0xa873);\n  uStack_134 = 0x1000128;\n  __m68k_trap(0xa89d);\n  uStack_136 = 0x128;\n  uStack_138 = 0x23;\n  __m68k_trap(0xa893);\n  uStack_13a = 0x128;\n  uStack_13c = 0xf7;\n  __m68k_trap(0xa891);\n  aiStack_14c[3] = 0x1000120;\n  __m68k_trap(0xa89d);\n  update_mission_editor_controls(&MStack_122,(void *)0xffffffff);\n  set_dialog_text(pvStack_18,4,MStack_122.orders);\n  piVar2 = aiStack_14c + 3;\n  do {\n    puVar3 = (undefined1 *)piVar2;\n    *(undefined4 *)(puVar3 + -4) = 0;\n    *(short **)(puVar3 + -8) = &sStack_1a;\n    __m68k_trap(0xa991);\n    if ((sStack_1a < 5) || (7 < sStack_1a)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      MStack_122.category = (char)sStack_1a + ~MISSION_MINE;\n      *(undefined1 **)(puVar3 + -0xc) = &LAB_00010694;\n      update_mission_editor_controls(&MStack_122,pvStack_18);\n    }\n    if ((sStack_1a < 8) || (0x1b < sStack_1a)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x106c6;\n      (*pcRam0100198a)();\n      *(undefined4 *)(puVar3 + -0xc) = 0x106da;\n      (*pcRam0100198a)();\n      MStack_122.target_quadrant = (char)sStack_1a - 7;\n    }\n    if ((sStack_1a < 0x1c) || (0x23 < sStack_1a)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x10718;\n      (*pcRam0100198a)();\n      *(undefined4 *)(puVar3 + -0xc) = 0x1072c;\n      (*pcRam0100198a)();\n      MStack_122.ship_count = (char)sStack_1a - 0x1b;\n    }\n    if ((sStack_1a < 0x24) || (0x2b < sStack_1a)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x1076c;\n      (*pcRam0100198a)();\n      *(undefined4 *)(puVar3 + -0xc) = 0x10780;\n      (*pcRam0100198a)();\n      MStack_122.required = (char)sStack_1a - 0x23;\n    }\n    if ((sStack_1a < 0x2c) || (0x31 < sStack_1a)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x107c6;\n      (*pcRam0100198a)();\n      *(undefined4 *)(puVar3 + -0xc) = 0x107da;\n      (*pcRam0100198a)();\n      MStack_122.hours = ((char)sStack_1a + -0x2c) * '\\x0f';\n    }\n    if (sStack_1a == 1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x10808;\n      get_dialog_text(pvStack_18,4,MStack_122.orders);\n      *(undefined4 *)(puVar3 + -0xc) = 0x10816;\n      write_mission_header(&MStack_122,(short)uStack_10);\n      *(void **)(puVar3 + -0xc) = pvStack_18;\n      __m68k_trap(0xa983);\n      return '\\0';\n    }\n    if (sStack_1a == 2) {\n      *(void **)(puVar3 + -0xc) = pvStack_18;\n      __m68k_trap(0xa983);\n      return '\\0';\n    }\n    piVar2 = (int *)(puVar3 + -8);\n  } while (sStack_1a != 3);\n  *(undefined4 *)(puVar3 + -0xc) = 0x1085a;\n  get_dialog_text(pvStack_18,4,MStack_122.orders);\n  *(undefined4 *)(puVar3 + -0xc) = 0x10868;\n  write_mission_header(&MStack_122,(short)uStack_10);\n  *(void **)(puVar3 + -0xc) = pvStack_18;\n  __m68k_trap(0xa983);\n  return MStack_122.ship_count;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nschar edit_mission_dialog(GameState *game,short mission_number)\n\n{\n  bool bVar1;\n  int *piVar2;\n  undefined2 in_D1u;\n  undefined1 *puVar3;\n  int aiStack_14c [4];\n  undefined2 uStack_13c;\n  undefined2 uStack_13a;\n  undefined2 uStack_138;\n  undefined2 uStack_136;\n  undefined4 uStack_134;\n  undefined4 uStack_130;\n  undefined4 uStack_12c;\n  undefined2 uStack_128;\n  undefined4 uStack_126;\n  MissionHeader mission;\n  short item;\n  GrafPort *dialog;\n  GameState *pGStack_14;\n  short mission_number_copy;\n  \n  _mission_number_copy = CONCAT22(in_D1u,mission_number);\n  uStack_126 = 0x105f8;\n  pGStack_14 = game;\n  read_mission_header(&mission,mission_number);\n  uStack_126 = 0;\n  uStack_128 = 0x1392;\n  uStack_12c = 0;\n  __m68k_trap(0xa97c);\n  dialog = (GrafPort *)0xffffffff;\n  uStack_130 = 0xffffffff;\n  __m68k_trap(0xa873);\n  uStack_134 = 0x1000128;\n  __m68k_trap(0xa89d);\n  uStack_136 = 0x128;\n  uStack_138 = 0x23;\n  __m68k_trap(0xa893);\n  uStack_13a = 0x128;\n  uStack_13c = 0xf7;\n  __m68k_trap(0xa891);\n  aiStack_14c[3] = 0x1000120;\n  __m68k_trap(0xa89d);\n  update_mission_editor_controls(&mission,(GrafPort *)0xffffffff);\n  set_dialog_text(dialog,4,mission.orders);\n  piVar2 = aiStack_14c + 3;\n  do {\n    puVar3 = (undefined1 *)piVar2;\n    *(undefined4 *)(puVar3 + -4) = 0;\n    *(short **)(puVar3 + -8) = &item;\n    __m68k_trap(0xa991);\n    if ((item < 5) || (7 < item)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      mission.category = (char)item + ~MISSION_MINE;\n      *(undefined1 **)(puVar3 + -0xc) = &LAB_00010694;\n      update_mission_editor_controls(&mission,dialog);\n    }\n    if ((item < 8) || (0x1b < item)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x106c6;\n      set_dialog_control_value(dialog,(short)(char)(mission.target_quadrant + 7),0);\n      *(undefined4 *)(puVar3 + -0xc) = 0x106da;\n      set_dialog_control_value(dialog,item,0xff);\n      mission.target_quadrant = (char)item - 7;\n    }\n    if ((item < 0x1c) || (0x23 < item)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x10718;\n      set_dialog_control_value(dialog,(short)(char)(mission.ship_count + 0x1b),0);\n      *(undefined4 *)(puVar3 + -0xc) = 0x1072c;\n      set_dialog_control_value(dialog,item,0xff);\n      mission.ship_count = (char)item - 0x1b;\n    }\n    if ((item < 0x24) || (0x2b < item)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x1076c;\n      set_dialog_control_value(dialog,(short)(char)(mission.required + 0x23),0);\n      *(undefined4 *)(puVar3 + -0xc) = 0x10780;\n      set_dialog_control_value(dialog,item,0xff);\n      mission.required = (char)item - 0x23;\n    }\n    if ((item < 0x2c) || (0x31 < item)) {\n      bVar1 = false;\n    }\n    else {\n      bVar1 = true;\n    }\n    if (bVar1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x107c6;\n      set_dialog_control_value(dialog,(short)(char)mission.hours / 0xf + 0x2c,0);\n      *(undefined4 *)(puVar3 + -0xc) = 0x107da;\n      set_dialog_control_value(dialog,item,0xff);\n      mission.hours = ((char)item + -0x2c) * '\\x0f';\n    }\n    if (item == 1) {\n      *(undefined4 *)(puVar3 + -0xc) = 0x10808;\n      get_dialog_text(dialog,4,mission.orders);\n      *(undefined4 *)(puVar3 + -0xc) = 0x10816;\n      write_mission_header(&mission,(short)_mission_number_copy);\n      *(GrafPort **)(puVar3 + -0xc) = dialog;\n      __m68k_trap(0xa983);\n      return '\\0';\n    }\n    if (item == 2) {\n      *(GrafPort **)(puVar3 + -0xc) = dialog;\n      __m68k_trap(0xa983);\n      return '\\0';\n    }\n    piVar2 = (int *)(puVar3 + -8);\n  } while (item != 3);\n  *(undefined4 *)(puVar3 + -0xc) = 0x1085a;\n  get_dialog_text(dialog,4,mission.orders);\n  *(undefined4 *)(puVar3 + -0xc) = 0x10868;\n  write_mission_header(&mission,(short)_mission_number_copy);\n  *(GrafPort **)(puVar3 + -0xc) = dialog;\n  __m68k_trap(0xa983);\n  return mission.ship_count;\n}\n\n",
       "entry_point": "000105de",
       "language_id": "68000:BE:32:Macintosh",
       "name": "edit_mission_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "schar edit_mission_dialog(GameState * game, short mission_number)",
@@ -542,28 +566,32 @@
     },
     {
       "address": "00010882",
-      "callee_count": 1,
+      "callee_count": 2,
       "callees": [
         {
           "address": "00010cb6",
           "name": "set_dialog_control_hilite"
+        },
+        {
+          "address": "0100198a",
+          "name": "set_dialog_control_value"
         }
       ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid update_mission_editor_controls(MissionHeader *mission,void *dialog)\n\n{\n  MissionCategory MVar1;\n  int iStack_18;\n  \n  MVar1 = mission->category;\n  if (MVar1 == MISSION_DESTROY) {\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0);\n    }\n    for (iStack_18 = 8; iStack_18 < 0x1c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0xff);\n    }\n    (*pcRam0100198a)();\n  }\n  else if (MVar1 == MISSION_RESCUE) {\n                    // A5 global: chart_quadrant_available\n    if (a5_globals_model.chart_quadrant_available[mission->target_quadrant] == 0) {\n      (*pcRam0100198a)();\n      mission->target_quadrant = 0x13;\n    }\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0xff);\n    }\n    (*pcRam0100198a)();\n    for (iStack_18 = 1; iStack_18 < 0x15; iStack_18 = iStack_18 + 1) {\n                    // A5 global: chart_quadrant_available\n      if (a5_globals_model.chart_quadrant_available[iStack_18] == 0) {\n        set_dialog_control_hilite(dialog,(short)iStack_18 + 7,0xff);\n      }\n      else {\n        set_dialog_control_hilite(dialog,(short)iStack_18 + 7,0);\n      }\n    }\n  }\n  else if (MVar1 == MISSION_MINE) {\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    (*pcRam0100198a)();\n    for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0);\n    }\n    for (iStack_18 = 8; iStack_18 < 0x1c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0);\n    }\n    (*pcRam0100198a)();\n  }\n  (*pcRam0100198a)();\n  (*pcRam0100198a)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid update_mission_editor_controls(MissionHeader *mission,GrafPort *dialog)\n\n{\n  MissionCategory MVar1;\n  int iStack_18;\n  \n  MVar1 = mission->category;\n  if (MVar1 == MISSION_DESTROY) {\n    set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0);\n    set_dialog_control_value(dialog,5,0xff);\n    set_dialog_control_value(dialog,6,0);\n    set_dialog_control_value(dialog,7,0);\n    for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0);\n    }\n    for (iStack_18 = 8; iStack_18 < 0x1c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0xff);\n    }\n    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0xff);\n  }\n  else if (MVar1 == MISSION_RESCUE) {\n                    // A5 global: chart_quadrant_available\n    if (a5_globals_model.chart_quadrant_available[mission->target_quadrant] == 0) {\n      set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0);\n      mission->target_quadrant = 0x13;\n    }\n    set_dialog_control_value(dialog,6,0xff);\n    set_dialog_control_value(dialog,5,0);\n    set_dialog_control_value(dialog,7,0);\n    set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0xff);\n    for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0xff);\n    }\n    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0);\n    for (iStack_18 = 1; iStack_18 < 0x15; iStack_18 = iStack_18 + 1) {\n                    // A5 global: chart_quadrant_available\n      if (a5_globals_model.chart_quadrant_available[iStack_18] == 0) {\n        set_dialog_control_hilite(dialog,(short)iStack_18 + 7,0xff);\n      }\n      else {\n        set_dialog_control_hilite(dialog,(short)iStack_18 + 7,0);\n      }\n    }\n  }\n  else if (MVar1 == MISSION_MINE) {\n    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0);\n    set_dialog_control_value(dialog,7,0xff);\n    set_dialog_control_value(dialog,5,0);\n    set_dialog_control_value(dialog,6,0);\n    set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0xff);\n    for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0);\n    }\n    for (iStack_18 = 8; iStack_18 < 0x1c; iStack_18 = iStack_18 + 1) {\n      set_dialog_control_hilite(dialog,(short)iStack_18,0);\n    }\n    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0xff);\n  }\n  set_dialog_control_value(dialog,(short)(char)(mission->ship_count + 0x1b),0xff);\n  set_dialog_control_value(dialog,(short)(char)mission->hours / 0xf + 0x2c,0xff);\n  return;\n}\n\n",
       "entry_point": "00010882",
       "language_id": "68000:BE:32:Macintosh",
       "name": "update_mission_editor_controls",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
-      "signature": "void update_mission_editor_controls(MissionHeader * mission, void * dialog)",
+      "signature": "void update_mission_editor_controls(MissionHeader * mission, GrafPort * dialog)",
       "size": 928,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -583,19 +611,19 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid set_dialog_text(void *dialog,short item,char *text)\n\n{\n  undefined4 extraout_A0;\n  \n  __m68k_trap(0xa98d);\n  (*pcRam010016a2)();\n  __m68k_trap(0xa98f);\n  (*pcRam01001632)(extraout_A0);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid set_dialog_text(GrafPort *dialog,short item,char *text)\n\n{\n  __m68k_trap(0xa98d);\n  CtoPStr(text);\n  __m68k_trap(0xa98f);\n  PtoCStr(text);\n  return;\n}\n\n",
       "entry_point": "00010c22",
       "language_id": "68000:BE:32:Macintosh",
       "name": "set_dialog_text",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
-      "signature": "void set_dialog_text(void * dialog, short item, char * text)",
+      "signature": "void set_dialog_text(GrafPort * dialog, short item, char * text)",
       "size": 32,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -615,19 +643,19 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid get_dialog_text(void *dialog,short item,char *text)\n\n{\n  undefined2 in_D1u;\n  undefined1 auStack_126 [270];\n  void *pvStack_18;\n  undefined4 uStack_14;\n  \n  uStack_14 = CONCAT22(in_D1u,item);\n  __m68k_trap(0xa98d);\n  __m68k_trap(0xa990);\n  pvStack_18 = dialog;\n  (*pcRam01001632)(auStack_126);\n  (*pcRam0100178a)();\n  (*pcRam010016a2)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid get_dialog_text(GrafPort *dialog,short item,char *text)\n\n{\n  undefined2 in_D1u;\n  char acStack_126 [270];\n  GrafPort *pGStack_18;\n  undefined4 uStack_14;\n  \n  uStack_14 = CONCAT22(in_D1u,item);\n  __m68k_trap(0xa98d);\n  __m68k_trap(0xa990);\n  pGStack_18 = dialog;\n  PtoCStr(acStack_126);\n  strcpy(text,acStack_126);\n  CtoPStr(acStack_126);\n  return;\n}\n\n",
       "entry_point": "00010c62",
       "language_id": "68000:BE:32:Macintosh",
       "name": "get_dialog_text",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
-      "signature": "void get_dialog_text(void * dialog, short item, char * text)",
+      "signature": "void get_dialog_text(GrafPort * dialog, short item, char * text)",
       "size": 32,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -652,19 +680,19 @@
           "name": "update_mission_editor_controls"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid set_dialog_control_hilite(void *dialog,short item,short hilite_state)\n\n{\n  __m68k_trap(0xa98d);\n  __m68k_trap(0xa95d);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid set_dialog_control_hilite(GrafPort *dialog,short item,short hilite_state)\n\n{\n  __m68k_trap(0xa98d);\n  __m68k_trap(0xa95d);\n  return;\n}\n\n",
       "entry_point": "00010cb6",
       "language_id": "68000:BE:32:Macintosh",
       "name": "set_dialog_control_hilite",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
-      "signature": "void set_dialog_control_hilite(void * dialog, short item, short hilite_state)",
+      "signature": "void set_dialog_control_hilite(GrafPort * dialog, short item, short hilite_state)",
       "size": 32,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -680,8 +708,29 @@
     },
     {
       "address": "00010ce8",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 5,
+      "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "0100165a",
+          "name": "fs_read"
+        },
+        {
+          "address": "01001782",
+          "name": "set_file_position"
+        }
+      ],
       "caller_count": 1,
       "callers": [
         {
@@ -689,16 +738,16 @@
           "name": "edit_mission_dialog"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid read_mission_header(MissionHeader *header,short mission_number)\n\n{\n  (*pcRam01001792)();\n  (*pcRam010016e2)();\n  (*pcRam01001782)();\n  (*pcRam0100165a)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid read_mission_header(MissionHeader *header,short mission_number)\n\n{\n  undefined2 in_D1u;\n  long offset;\n  short sStack_16;\n  MissionHeader *pMStack_14;\n  int iStack_10;\n  \n  iStack_10 = CONCAT22(in_D1u,mission_number);\n  pMStack_14 = header;\n  fs_open(s_Mission_File_00011a88,0,&sStack_16);\n  offset = LMULS(0x898,iStack_10 + -1);\n  set_file_position(sStack_16,1,offset);\n  fs_read(sStack_16,0x108,pMStack_14);\n  fs_close(sStack_16);\n  return;\n}\n\n",
       "entry_point": "00010ce8",
       "language_id": "68000:BE:32:Macintosh",
       "name": "read_mission_header",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void read_mission_header(MissionHeader * header, short mission_number)",
@@ -717,20 +766,41 @@
     },
     {
       "address": "00010d4e",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 5,
+      "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "010016aa",
+          "name": "fs_write"
+        },
+        {
+          "address": "01001782",
+          "name": "set_file_position"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid write_mission(MissionHeader *header,ShipSlot *ships,short mission_number)\n\n{\n  (*pcRam01001792)();\n  (*pcRam010016e2)();\n  (*pcRam01001782)();\n  (*pcRam010016aa)();\n  (*pcRam010016aa)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid write_mission(MissionHeader *header,ShipSlot *ships,short mission_number)\n\n{\n  long offset;\n  undefined2 unaff_D2u;\n  short sStack_1a;\n  MissionHeader *pMStack_18;\n  ShipSlot *pSStack_14;\n  int iStack_10;\n  \n  iStack_10 = CONCAT22(unaff_D2u,mission_number);\n  pMStack_18 = header;\n  pSStack_14 = ships;\n  fs_open(s_Mission_File_00011a88,0,&sStack_1a);\n  offset = LMULS(0x898,iStack_10 + -1);\n  set_file_position(sStack_1a,1,offset);\n  fs_write(sStack_1a,0x108,pMStack_18);\n  fs_write(sStack_1a,0x790,pSStack_14);\n  fs_close(sStack_1a);\n  return;\n}\n\n",
       "entry_point": "00010d4e",
       "language_id": "68000:BE:32:Macintosh",
       "name": "write_mission",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void write_mission(MissionHeader * header, ShipSlot * ships, short mission_number)",
@@ -749,8 +819,29 @@
     },
     {
       "address": "00010dc8",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 5,
+      "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "0100165a",
+          "name": "fs_read"
+        },
+        {
+          "address": "01001782",
+          "name": "set_file_position"
+        }
+      ],
       "caller_count": 1,
       "callers": [
         {
@@ -758,16 +849,16 @@
           "name": "start_mission"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid load_mission(MissionHeader *header,ShipSlot *ships,short mission_number)\n\n{\n  (*pcRam01001792)();\n  (*pcRam010016e2)();\n  (*pcRam01001782)();\n  (*pcRam0100165a)();\n  (*pcRam0100165a)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid load_mission(MissionHeader *header,ShipSlot *ships,short mission_number)\n\n{\n  long offset;\n  undefined2 unaff_D2u;\n  short sStack_1a;\n  MissionHeader *pMStack_18;\n  ShipSlot *pSStack_14;\n  int iStack_10;\n  \n  iStack_10 = CONCAT22(unaff_D2u,mission_number);\n  pMStack_18 = header;\n  pSStack_14 = ships;\n  fs_open(s_Mission_File_00011a88,0,&sStack_1a);\n  offset = LMULS(0x898,iStack_10 + -1);\n  set_file_position(sStack_1a,1,offset);\n  fs_read(sStack_1a,0x108,pMStack_18);\n  fs_read(sStack_1a,0x790,pSStack_14);\n  fs_close(sStack_1a);\n  return;\n}\n\n",
       "entry_point": "00010dc8",
       "language_id": "68000:BE:32:Macintosh",
       "name": "load_mission",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void load_mission(MissionHeader * header, ShipSlot * ships, short mission_number)",
@@ -786,20 +877,41 @@
     },
     {
       "address": "00010e42",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 5,
+      "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "010016aa",
+          "name": "fs_write"
+        },
+        {
+          "address": "01001782",
+          "name": "set_file_position"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid write_mission_header(MissionHeader *header,short mission_number)\n\n{\n  (*pcRam01001792)();\n  (*pcRam010016e2)();\n  (*pcRam01001782)();\n  (*pcRam010016aa)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid write_mission_header(MissionHeader *header,short mission_number)\n\n{\n  undefined2 in_D1u;\n  long offset;\n  short sStack_16;\n  MissionHeader *pMStack_14;\n  int iStack_10;\n  \n  iStack_10 = CONCAT22(in_D1u,mission_number);\n  pMStack_14 = header;\n  fs_open(s_Mission_File_00011a88,0,&sStack_16);\n  offset = LMULS(0x898,iStack_10 + -1);\n  set_file_position(sStack_16,1,offset);\n  fs_write(sStack_16,0x108,pMStack_14);\n  fs_close(sStack_16);\n  return;\n}\n\n",
       "entry_point": "00010e42",
       "language_id": "68000:BE:32:Macintosh",
       "name": "write_mission_header",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void write_mission_header(MissionHeader * header, short mission_number)",
@@ -833,10 +945,10 @@
       "name": "to_upper_ascii",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "char to_upper_ascii(char character)",
@@ -870,10 +982,10 @@
       "name": "is_ascii_alphanumeric",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "bool is_ascii_alphanumeric(char character)",
@@ -912,10 +1024,10 @@
       "name": "assign_ship_name",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "int assign_ship_name(ShipSlot * ship)",
@@ -949,10 +1061,10 @@
       "name": "release_names",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void release_names(void)",
@@ -986,10 +1098,10 @@
       "name": "ship_class_from_name_index",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "ShipClass ship_class_from_name_index(int name_index)",
@@ -1008,20 +1120,41 @@
     },
     {
       "address": "00011150",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 5,
+      "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "0100165a",
+          "name": "fs_read"
+        },
+        {
+          "address": "01001782",
+          "name": "set_file_position"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid read_ship_slot(ShipSlot *ship,short mission_number,short slot)\n\n{\n  (*pcRam01001792)();\n  (*pcRam010016e2)();\n  (*pcRam010016e2)();\n  (*pcRam01001782)();\n  (*pcRam0100165a)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid read_ship_slot(ShipSlot *ship,short mission_number,short slot)\n\n{\n  undefined2 in_D1u;\n  long lVar1;\n  long lVar2;\n  undefined2 unaff_D2u;\n  short sStack_1a;\n  ShipSlot *pSStack_18;\n  int iStack_14;\n  int iStack_10;\n  \n  iStack_10 = CONCAT22(unaff_D2u,slot);\n  iStack_14 = CONCAT22(in_D1u,mission_number);\n  pSStack_18 = ship;\n  fs_open(s_Mission_File_00011a88,0,&sStack_1a);\n  lVar1 = LMULS(0x898,iStack_14 + -1);\n  lVar2 = LMULS(iStack_10 + -1,0xf2);\n  set_file_position(sStack_1a,1,lVar2 + lVar1 + 0x108);\n  fs_read(sStack_1a,0xf2,pSStack_18);\n  fs_close(sStack_1a);\n  return;\n}\n\n",
       "entry_point": "00011150",
       "language_id": "68000:BE:32:Macintosh",
       "name": "read_ship_slot",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void read_ship_slot(ShipSlot * ship, short mission_number, short slot)",
@@ -1040,20 +1173,41 @@
     },
     {
       "address": "000111d0",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 5,
+      "callees": [
+        {
+          "address": "010016e2",
+          "name": "LMULS"
+        },
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "010016aa",
+          "name": "fs_write"
+        },
+        {
+          "address": "01001782",
+          "name": "set_file_position"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid write_ship_slot(ShipSlot *ship,short mission_number,short slot)\n\n{\n  (*pcRam01001792)();\n  (*pcRam010016e2)();\n  (*pcRam010016e2)();\n  (*pcRam01001782)();\n  (*pcRam010016aa)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid write_ship_slot(ShipSlot *ship,short mission_number,short slot)\n\n{\n  undefined2 in_D1u;\n  long lVar1;\n  long lVar2;\n  undefined2 unaff_D2u;\n  short sStack_1a;\n  ShipSlot *pSStack_18;\n  int iStack_14;\n  int iStack_10;\n  \n  iStack_10 = CONCAT22(unaff_D2u,slot);\n  iStack_14 = CONCAT22(in_D1u,mission_number);\n  pSStack_18 = ship;\n  fs_open(s_Mission_File_00011a88,0,&sStack_1a);\n  lVar1 = LMULS(0x898,iStack_14 + -1);\n  lVar2 = LMULS(iStack_10 + -1,0xf2);\n  set_file_position(sStack_1a,1,lVar2 + lVar1 + 0x108);\n  fs_write(sStack_1a,0xf2,pSStack_18);\n  fs_close(sStack_1a);\n  return;\n}\n\n",
       "entry_point": "000111d0",
       "language_id": "68000:BE:32:Macintosh",
       "name": "write_ship_slot",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void write_ship_slot(ShipSlot * ship, short mission_number, short slot)",
@@ -1076,16 +1230,16 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid edit_mission_ships(GameState *game,schar ship_count,short mission_number)\n\n{\n  undefined4 *puVar1;\n  bool bVar2;\n  undefined3 in_register_00000004;\n  undefined2 unaff_D2u;\n  undefined1 *puVar3;\n  undefined4 uStack_148;\n  undefined2 uStack_144;\n  undefined2 uStack_142;\n  undefined2 uStack_140;\n  void *pvStack_13e;\n  undefined4 uStack_13a;\n  undefined2 uStack_136;\n  undefined4 uStack_134;\n  schar asStack_126 [2];\n  ShipSlot SStack_124;\n  EventRecord EStack_32;\n  int iStack_22;\n  short sStack_1e;\n  void *pvStack_1c;\n  GameState *pGStack_18;\n  undefined4 uStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT22(unaff_D2u,mission_number);\n  uStack_14 = CONCAT31(in_register_00000004,ship_count);\n  asStack_126[0] = '\\x01';\n  __m68k_trap(0xa14d);\n  __m68k_trap(0xa04c);\n  uStack_134 = 0;\n  uStack_136 = 0x164e;\n  uStack_13a = 0;\n  __m68k_trap(0xa97c);\n  pvStack_1c = (void *)0xffffffff;\n  pvStack_13e = (void *)0x112a0;\n  pGStack_18 = game;\n  (*pcRam0100198a)();\n  SStack_124.waypoint_count = 0;\n  SStack_124.ship_class = PT_BOAT;\n  SStack_124.loop_waypoint = 1;\n  pvStack_13e = pvStack_1c;\n  __m68k_trap(0xa873);\n  uStack_140 = 8;\n  __m68k_trap(0xa889);\n  uStack_142 = 0x6a;\n  uStack_144 = 0x30;\n  __m68k_trap(0xa893);\n  uStack_148 = 0x112ce;\n  (*pcRam0100175a)();\n  uStack_148 = 0x680063;\n  __m68k_trap(0xa893);\n  (*pcRam0100167a)();\n  (*pcRam0100175a)();\n  __m68k_trap(0xa14d);\n  __m68k_trap(0xa04c);\n  puVar1 = &uStack_148;\n  do {\n    while( true ) {\n      do {\n        puVar3 = (undefined1 *)puVar1;\n        __m68k_trap(0xa9b4);\n        puVar3[-2] = 0;\n        *(undefined2 *)(puVar3 + -4) = 0xffff;\n        *(EventRecord **)(puVar3 + -8) = &EStack_32;\n        __m68k_trap(0xa970);\n        puVar1 = (undefined4 *)(puVar3 + -6);\n      } while (puVar3[-8] == '\\0');\n      puVar3[-8] = 0;\n      *(EventRecord **)(puVar3 + -0xc) = &EStack_32;\n      __m68k_trap(0xa97f);\n      if (puVar3[-0xc] != '\\0') break;\n      if ((EStack_32.what == autoKey) || (EStack_32.what == keyDown)) {\n        *(undefined2 *)(puVar3 + -0xc) = 10;\n        __m68k_trap(0xa9c8);\n        puVar1 = (undefined4 *)(puVar3 + -0xc);\n      }\n      else {\n        puVar1 = (undefined4 *)(puVar3 + -10);\n        if (EStack_32.what == mouseDown) {\n          *(undefined2 *)(puVar3 + -0xc) = 0;\n          *(Point *)(puVar3 + -0x10) = EStack_32.where;\n          *(int **)(puVar3 + -0x14) = &iStack_22;\n          __m68k_trap(0xa92c);\n          sStack_1e = *(short *)(puVar3 + -0x14);\n          if (sStack_1e == 1) {\n            *(undefined2 *)(puVar3 + -0x14) = 10;\n            __m68k_trap(0xa9c8);\n            puVar1 = (undefined4 *)(puVar3 + -0x14);\n          }\n          else if (sStack_1e == 2) {\n            *(EventRecord **)(puVar3 + -0x16) = &EStack_32;\n            *(int *)(puVar3 + -0x1a) = iStack_22;\n            __m68k_trap(0xa9b3);\n            puVar1 = (undefined4 *)(puVar3 + -0x1a);\n          }\n          else {\n            puVar1 = (undefined4 *)(puVar3 + -0x12);\n            if (sStack_1e == 3) {\n              if (iStack_22 == a5_globals_model.chart_port) {\n                *(undefined4 *)(puVar3 + -0x16) = 0x113d2;\n                handle_ship_route_click(&SStack_124,&EStack_32,asStack_126,pvStack_1c);\n                puVar1 = (undefined4 *)(puVar3 + -0x12);\n              }\n              else {\n                *(undefined2 *)(puVar3 + -0x14) = 10;\n                __m68k_trap(0xa9c8);\n                puVar1 = (undefined4 *)(puVar3 + -0x14);\n              }\n            }\n          }\n        }\n      }\n    }\n    *(undefined4 *)(puVar3 + -0xe) = 0x11350;\n    bVar2 = handle_ship_editor_dialog_event\n                      (&SStack_124,&EStack_32,asStack_126,pvStack_1c,(schar)uStack_14,\n                       (short)uStack_10);\n    puVar1 = (undefined4 *)(puVar3 + -10);\n  } while (!bVar2);\n  *(void **)(puVar3 + -0xe) = pvStack_1c;\n  __m68k_trap(0xa983);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid edit_mission_ships(GameState *game,schar ship_count,short mission_number)\n\n{\n  undefined4 *puVar1;\n  bool bVar2;\n  undefined3 in_register_00000004;\n  undefined2 unaff_D2u;\n  undefined1 *puVar3;\n  undefined4 uStack_148;\n  undefined2 uStack_144;\n  undefined2 uStack_142;\n  undefined2 uStack_140;\n  GrafPort *pGStack_13e;\n  undefined4 uStack_13a;\n  undefined2 uStack_136;\n  undefined4 uStack_134;\n  char acStack_130 [10];\n  schar asStack_126 [2];\n  ShipSlot SStack_124;\n  EventRecord EStack_32;\n  GrafPort *pGStack_22;\n  short sStack_1e;\n  GrafPort *pGStack_1c;\n  GameState *pGStack_18;\n  undefined4 uStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10 = CONCAT22(unaff_D2u,mission_number);\n  uStack_14 = CONCAT31(in_register_00000004,ship_count);\n  asStack_126[0] = '\\x01';\n  __m68k_trap(0xa14d);\n  __m68k_trap(0xa04c);\n  uStack_134 = 0;\n  uStack_136 = 0x164e;\n  uStack_13a = 0;\n  __m68k_trap(0xa97c);\n  pGStack_1c = (GrafPort *)0xffffffff;\n  pGStack_13e = (GrafPort *)0x112a0;\n  pGStack_18 = game;\n  set_dialog_control_value((GrafPort *)0xffffffff,6,0xff);\n  SStack_124.waypoint_count = 0;\n  SStack_124.ship_class = PT_BOAT;\n  SStack_124.loop_waypoint = 1;\n  pGStack_13e = pGStack_1c;\n  __m68k_trap(0xa873);\n  uStack_140 = 8;\n  __m68k_trap(0xa889);\n  uStack_142 = 0x6a;\n  uStack_144 = 0x30;\n  __m68k_trap(0xa893);\n  uStack_148 = 0x112ce;\n  draw_string(s___00011a95);\n  uStack_148 = 0x680063;\n  __m68k_trap(0xa893);\n  integer_to_string((int)(short)asStack_126[0],acStack_130);\n  draw_string(acStack_130);\n  __m68k_trap(0xa14d);\n  __m68k_trap(0xa04c);\n  puVar1 = &uStack_148;\n  do {\n    while( true ) {\n      do {\n        puVar3 = (undefined1 *)puVar1;\n        __m68k_trap(0xa9b4);\n        puVar3[-2] = 0;\n        *(undefined2 *)(puVar3 + -4) = 0xffff;\n        *(EventRecord **)(puVar3 + -8) = &EStack_32;\n        __m68k_trap(0xa970);\n        puVar1 = (undefined4 *)(puVar3 + -6);\n      } while (puVar3[-8] == '\\0');\n      puVar3[-8] = 0;\n      *(EventRecord **)(puVar3 + -0xc) = &EStack_32;\n      __m68k_trap(0xa97f);\n      if (puVar3[-0xc] != '\\0') break;\n      if ((EStack_32.what == autoKey) || (EStack_32.what == keyDown)) {\n        *(undefined2 *)(puVar3 + -0xc) = 10;\n        __m68k_trap(0xa9c8);\n        puVar1 = (undefined4 *)(puVar3 + -0xc);\n      }\n      else {\n        puVar1 = (undefined4 *)(puVar3 + -10);\n        if (EStack_32.what == mouseDown) {\n          *(undefined2 *)(puVar3 + -0xc) = 0;\n          *(Point *)(puVar3 + -0x10) = EStack_32.where;\n          *(GrafPort ***)(puVar3 + -0x14) = &pGStack_22;\n          __m68k_trap(0xa92c);\n          sStack_1e = *(short *)(puVar3 + -0x14);\n          if (sStack_1e == 1) {\n            *(undefined2 *)(puVar3 + -0x14) = 10;\n            __m68k_trap(0xa9c8);\n            puVar1 = (undefined4 *)(puVar3 + -0x14);\n          }\n          else if (sStack_1e == 2) {\n            *(EventRecord **)(puVar3 + -0x16) = &EStack_32;\n            *(GrafPort **)(puVar3 + -0x1a) = pGStack_22;\n            __m68k_trap(0xa9b3);\n            puVar1 = (undefined4 *)(puVar3 + -0x1a);\n          }\n          else {\n            puVar1 = (undefined4 *)(puVar3 + -0x12);\n            if (sStack_1e == 3) {\n              if (pGStack_22 == a5_globals_model.chart_port) {\n                *(undefined4 *)(puVar3 + -0x16) = 0x113d2;\n                handle_ship_route_click(&SStack_124,&EStack_32,asStack_126,pGStack_1c);\n                puVar1 = (undefined4 *)(puVar3 + -0x12);\n              }\n              else {\n                *(undefined2 *)(puVar3 + -0x14) = 10;\n                __m68k_trap(0xa9c8);\n                puVar1 = (undefined4 *)(puVar3 + -0x14);\n              }\n            }\n          }\n        }\n      }\n    }\n    *(undefined4 *)(puVar3 + -0xe) = 0x11350;\n    bVar2 = handle_ship_editor_dialog_event\n                      (&SStack_124,&EStack_32,asStack_126,pGStack_1c,(schar)uStack_14,\n                       (short)uStack_10);\n    puVar1 = (undefined4 *)(puVar3 + -10);\n  } while (!bVar2);\n  *(GrafPort **)(puVar3 + -0xe) = pGStack_1c;\n  __m68k_trap(0xa983);\n  return;\n}\n\n",
       "entry_point": "00011250",
       "language_id": "68000:BE:32:Macintosh",
       "name": "edit_mission_ships",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void edit_mission_ships(GameState * game, schar ship_count, short mission_number)",
@@ -1108,19 +1262,19 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_ship,void *dialog)\n\n{\n  short sVar1;\n  bool bVar2;\n  short *psVar3;\n  short sStack_3c;\n  char cStack_3a;\n  undefined1 uStack_39;\n  undefined2 uStack_38;\n  Point PStack_36;\n  undefined1 uStack_32;\n  Point *pPStack_30;\n  undefined2 uStack_2c;\n  long lStack_2a;\n  ShipSlot *pSStack_1c;\n  EventRecord *pEStack_18;\n  \n                    // A5 global: chart_port\n  lStack_2a = a5_globals_model.chart_port;\n  __m68k_trap(0xa873);\n  uStack_2c = 8;\n  __m68k_trap(0xa89c);\n  pPStack_30 = &event->where;\n  __m68k_trap(0xa871);\n  uStack_32 = 0;\n  PStack_36 = event->where;\n  cStack_3a = (char)((uint)a5_globals_model.hit_region_handles[1] >> 0x18);\n  uStack_38 = (undefined2)a5_globals_model.hit_region_handles[1];\n  __m68k_trap(0xa8e8);\n  if (cStack_3a == '\\0') {\n    pSStack_1c = ship;\n    pEStack_18 = event;\n    if (ship->waypoint_count == 0) {\n      sStack_3c = 1;\n      cStack_3a = '\\x14';\n      uStack_39 = 0x7a;\n      (*pcRam01001652)();\n      sStack_3c = 1;\n      cStack_3a = '\\x14';\n      uStack_39 = 0x8e;\n      (*pcRam0100198a)();\n    }\n    if ((pSStack_1c->waypoint_count == 0x14) || ((pEStack_18->where).h < 0x12)) {\n      bVar2 = true;\n    }\n    else {\n      bVar2 = false;\n    }\n    if ((bVar2) || (0x123 < (pEStack_18->where).h)) {\n      bVar2 = true;\n    }\n    else {\n      bVar2 = false;\n    }\n    if (bVar2) {\n      psVar3 = (short *)&cStack_3a;\n      cStack_3a = '\\0';\n      uStack_39 = 10;\n      __m68k_trap(0xa9c8);\n    }\n    else {\n      sVar1 = (pEStack_18->where).h;\n      cStack_3a = (char)((ushort)sVar1 >> 8);\n      uStack_39 = (undefined1)sVar1;\n      sStack_3c = (pEStack_18->where).v;\n      __m68k_trap(0xa891);\n      pSStack_1c->waypoint_count = pSStack_1c->waypoint_count + 1;\n      pSStack_1c->waypoint_x[pSStack_1c->waypoint_count] =\n           (short)((pEStack_18->where).h + -0x12) * 0x38d;\n      pSStack_1c->waypoint_y[pSStack_1c->waypoint_count] = (pEStack_18->where).v * 0x38d;\n      (*pcRam0100198a)();\n      psVar3 = &sStack_3c;\n    }\n    *(void **)((int)psVar3 + -4) = dialog;\n    __m68k_trap(0xa873);\n    *(undefined2 *)((int)psVar3 + -6) = 0x6a;\n    *(undefined2 *)((int)psVar3 + -8) = 0x30;\n    __m68k_trap(0xa893);\n    *(undefined4 *)((int)psVar3 + -0xc) = 0x11584;\n    (*pcRam0100167a)();\n    *(undefined4 *)((int)psVar3 + -0xc) = 0x1158e;\n    (*pcRam0100175a)();\n    *(undefined2 *)((int)psVar3 + -10) = 99;\n    *(undefined2 *)((int)psVar3 + -0xc) = 0x68;\n    __m68k_trap(0xa893);\n    *(undefined4 *)((int)psVar3 + -0x10) = 0x115ac;\n    (*pcRam0100167a)();\n    *(undefined1 **)((int)psVar3 + -0x10) = &LAB_000115b6;\n    (*pcRam0100175a)();\n  }\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_ship,GrafPort *dialog)\n\n{\n  short sVar1;\n  char cVar2;\n  byte bVar3;\n  bool bVar4;\n  short *psVar5;\n  short sStack_3c;\n  char cStack_3a;\n  undefined1 uStack_39;\n  undefined2 uStack_38;\n  Point PStack_36;\n  undefined1 uStack_32;\n  Point *pPStack_30;\n  undefined2 uStack_2c;\n  GrafPort *pGStack_2a;\n  char number [10];\n  ShipSlot *ship_copy;\n  EventRecord *event_copy;\n  \n                    // A5 global: chart_port\n  pGStack_2a = a5_globals_model.chart_port;\n  __m68k_trap(0xa873);\n  uStack_2c = 8;\n  __m68k_trap(0xa89c);\n  pPStack_30 = &event->where;\n  __m68k_trap(0xa871);\n  uStack_32 = 0;\n  PStack_36 = event->where;\n  cStack_3a = (char)((uint)a5_globals_model.hit_region_handles[1] >> 0x18);\n  uStack_38 = (undefined2)a5_globals_model.hit_region_handles[1];\n  __m68k_trap(0xa8e8);\n  if (cStack_3a == '\\0') {\n    if (ship->waypoint_count == 0) {\n      sStack_3c = 1;\n      cStack_3a = '\\x14';\n      uStack_39 = 0x7a;\n      draw_dot((event->where).h,(event->where).v);\n      sStack_3c = 1;\n      cStack_3a = '\\x14';\n      uStack_39 = 0x8e;\n      set_dialog_control_value(dialog,5,0xff);\n    }\n    if ((ship->waypoint_count == 0x14) || ((event->where).h < 0x12)) {\n      bVar4 = true;\n    }\n    else {\n      bVar4 = false;\n    }\n    if ((bVar4) || (0x123 < (event->where).h)) {\n      bVar4 = true;\n    }\n    else {\n      bVar4 = false;\n    }\n    if (bVar4) {\n      psVar5 = (short *)&cStack_3a;\n      cStack_3a = '\\0';\n      uStack_39 = 10;\n      __m68k_trap(0xa9c8);\n    }\n    else {\n      sVar1 = (event->where).h;\n      cStack_3a = (char)((ushort)sVar1 >> 8);\n      uStack_39 = (undefined1)sVar1;\n      sStack_3c = (event->where).v;\n      __m68k_trap(0xa891);\n      ship->waypoint_count = ship->waypoint_count + 1;\n      ship->waypoint_x[ship->waypoint_count] = (short)((event->where).h + -0x12) * 0x38d;\n      ship->waypoint_y[ship->waypoint_count] = (event->where).v * 0x38d;\n      set_dialog_control_value(dialog,5,0);\n      psVar5 = &sStack_3c;\n    }\n    *(GrafPort **)((int)psVar5 + -4) = dialog;\n    __m68k_trap(0xa873);\n    *(undefined2 *)((int)psVar5 + -6) = 0x6a;\n    *(undefined2 *)((int)psVar5 + -8) = 0x30;\n    __m68k_trap(0xa893);\n    bVar3 = ship->waypoint_count;\n    *(undefined4 *)((int)psVar5 + -0xc) = 0x11584;\n    integer_to_string((int)(short)(char)bVar3,number);\n    *(undefined4 *)((int)psVar5 + -0xc) = 0x1158e;\n    draw_string(number);\n    *(undefined2 *)((int)psVar5 + -10) = 99;\n    *(undefined2 *)((int)psVar5 + -0xc) = 0x68;\n    __m68k_trap(0xa893);\n    cVar2 = *current_ship;\n    *(undefined4 *)((int)psVar5 + -0x10) = 0x115ac;\n    integer_to_string((int)(short)cVar2,number);\n    *(undefined1 **)((int)psVar5 + -0x10) = &LAB_000115b6;\n    draw_string(number);\n  }\n  return;\n}\n\n",
       "entry_point": "00011418",
       "language_id": "68000:BE:32:Macintosh",
       "name": "handle_ship_route_click",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
-      "signature": "void handle_ship_route_click(ShipSlot * ship, EventRecord * event, schar * current_ship, void * dialog)",
+      "signature": "void handle_ship_route_click(ShipSlot * ship, EventRecord * event, schar * current_ship, GrafPort * dialog)",
       "size": 16,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -1140,19 +1294,19 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nbool handle_ship_editor_dialog_event\n               (ShipSlot *ship,EventRecord *event,schar *current_ship,void *dialog,schar ship_count,\n               short mission_number)\n\n{\n  char cStack_64;\n  undefined2 uVar1;\n  undefined1 *puVar2;\n  int iStack_2e;\n  short sStack_2a;\n  undefined1 auStack_28 [4];\n  ShipSlot *pSStack_24;\n  EventRecord *pEStack_20;\n  \n  puVar2 = auStack_28;\n  cStack_64 = (char)((uint)&sStack_2a >> 0x18);\n  uVar1 = SUB42(&sStack_2a,0);\n  __m68k_trap(0xa980);\n  if (cStack_64 != '\\0') {\n    pSStack_24 = ship;\n    pEStack_20 = event;\n    if (sStack_2a == 1) {\n      if ('\\0' < (char)ship->waypoint_count) {\n        write_ship_slot(ship,mission_number,(short)*current_ship);\n      }\n      if (*current_ship == ship_count) {\n        return true;\n      }\n      *current_ship = *current_ship + '\\x01';\n      (*pcRam0100198a)(uVar1,puVar2,event);\n      for (iStack_2e = 6; iStack_2e < 0xb; iStack_2e = iStack_2e + 1) {\n        (*pcRam0100198a)();\n      }\n      (*pcRam0100198a)();\n      pSStack_24->waypoint_count = 0;\n      pSStack_24->ship_class = PT_BOAT;\n      pSStack_24->loop_waypoint = 1;\n      __m68k_trap(0xa873);\n      __m68k_trap(0xa893);\n      (*pcRam0100175a)(0x30,0x6a,(short)((uint)dialog >> 0x10),(char)dialog);\n      __m68k_trap(0xa893);\n      (*pcRam0100167a)(0x68,99);\n      (*pcRam0100175a)();\n    }\n    else if (sStack_2a == 5) {\n      ship->loop_waypoint = ship->waypoint_count;\n      (*pcRam0100198a)();\n    }\n    else if ((((sStack_2a == 6) || (sStack_2a == 7)) || (sStack_2a == 8)) ||\n            ((sStack_2a == 9 || (sStack_2a == 10)))) {\n      (*pcRam0100198a)();\n      pSStack_24->ship_class = (char)sStack_2a + ~SUB_TENDER;\n      (*pcRam0100198a)();\n    }\n  }\n  return false;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nbool handle_ship_editor_dialog_event\n               (ShipSlot *ship,EventRecord *event,schar *current_ship,GrafPort *dialog,\n               schar ship_count,short mission_number)\n\n{\n  bool dialog_selected;\n  char number [20];\n  short class_item;\n  short asStack_2a [3];\n  ShipSlot *ship_copy;\n  EventRecord *event_copy;\n  \n  dialog_selected = SUB41((uint)asStack_2a >> 0x18,0);\n  __m68k_trap(0xa980);\n  if (dialog_selected != false) {\n    ship_copy = ship;\n    event_copy = event;\n    if (asStack_2a[0] == 1) {\n      if ('\\0' < (char)ship->waypoint_count) {\n        write_ship_slot(ship,mission_number,(short)*current_ship);\n      }\n      if (*current_ship == ship_count) {\n        return true;\n      }\n      *current_ship = *current_ship + '\\x01';\n      set_dialog_control_value(dialog,5,0xff);\n      for (_class_item = 6; _class_item < 0xb; _class_item = _class_item + 1) {\n        set_dialog_control_value(dialog,(short)_class_item,0);\n      }\n      set_dialog_control_value(dialog,6,0xff);\n      ship_copy->waypoint_count = 0;\n      ship_copy->ship_class = PT_BOAT;\n      ship_copy->loop_waypoint = 1;\n      __m68k_trap(0xa873);\n      __m68k_trap(0xa893);\n      draw_string(s___00011a95);\n      __m68k_trap(0xa893);\n      integer_to_string((int)(short)*current_ship,number);\n      draw_string(number);\n    }\n    else if (asStack_2a[0] == 5) {\n      ship->loop_waypoint = ship->waypoint_count;\n      set_dialog_control_value(dialog,5,0xff);\n    }\n    else if ((((asStack_2a[0] == 6) || (asStack_2a[0] == 7)) || (asStack_2a[0] == 8)) ||\n            ((asStack_2a[0] == 9 || (asStack_2a[0] == 10)))) {\n      set_dialog_control_value(dialog,(short)(char)(ship->ship_class + (TANKER|FREIGHTER)),0);\n      ship_copy->ship_class = (char)asStack_2a[0] + ~SUB_TENDER;\n      set_dialog_control_value(dialog,asStack_2a[0],0xff);\n    }\n  }\n  return false;\n}\n\n",
       "entry_point": "000115bc",
       "language_id": "68000:BE:32:Macintosh",
       "name": "handle_ship_editor_dialog_event",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
-      "signature": "bool handle_ship_editor_dialog_event(ShipSlot * ship, EventRecord * event, schar * current_ship, void * dialog, schar ship_count, short mission_number)",
+      "signature": "bool handle_ship_editor_dialog_event(ShipSlot * ship, EventRecord * event, schar * current_ship, GrafPort * dialog, schar ship_count, short mission_number)",
       "size": 26,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -1168,20 +1322,25 @@
     },
     {
       "address": "00011784",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "0100177a",
+          "name": "alert"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nbool extra_missions_dialog(GameState *game)\n\n{\n  undefined1 uVar1;\n  int *piVar2;\n  int aiStack_36 [5];\n  undefined2 uStack_22;\n  undefined4 uStack_20;\n  short sStack_1c;\n  short sStack_1a;\n  short sStack_18;\n  short sStack_16;\n  undefined4 uStack_14;\n  GameState *pGStack_10;\n  \n  sStack_1c = 0;\n  for (sStack_1a = 0; sStack_1a < 0x59; sStack_1a = sStack_1a + 1) {\n                    // A5 global: ship_name_usage\n    if (0 < *(short *)((int)a5_globals_model.ship_name_usage + (int)(short)(sStack_1a << 1))) {\n      sStack_1c = sStack_1c + 1;\n    }\n  }\n  pGStack_10 = game;\n  if (0x4f < sStack_1c) {\n    uStack_20 = 0x117e6;\n    uVar1 = (*pcRam0100177a)();\n    return (bool)uVar1;\n  }\n  sStack_18 = 4;\n  uStack_20 = 0;\n  uStack_22 = 0x15ea;\n  aiStack_36[4] = 0;\n  __m68k_trap(0xa97c);\n  uStack_14 = 0xffffffff;\n  (*pcRam0100198a)();\n  piVar2 = aiStack_36 + 4;\n  while( true ) {\n    *(undefined4 *)((int)piVar2 + -4) = 0;\n    *(short **)((int)piVar2 + -8) = &sStack_16;\n    __m68k_trap(0xa991);\n    if (sStack_16 == 1) {\n      *(undefined4 *)((int)piVar2 + -0xc) = uStack_14;\n      __m68k_trap(0xa983);\n      *(undefined4 *)((int)piVar2 + -0x10) = 0x11840;\n      start_mission(pGStack_10,sStack_18 + 7);\n      return true;\n    }\n    if (sStack_16 == 2) break;\n    if (((((((sStack_16 == 4) || (sStack_16 == 5)) || (sStack_16 == 6)) ||\n          ((sStack_16 == 7 || (sStack_16 == 8)))) ||\n         ((sStack_16 == 9 || ((sStack_16 == 10 || (sStack_16 == 0xb)))))) ||\n        ((sStack_16 == 0xc || (sStack_16 == 0xd)))) && (sStack_18 != sStack_16)) {\n      *(undefined4 *)((int)piVar2 + -0xc) = 0x11874;\n      (*pcRam0100198a)();\n      *(undefined4 *)((int)piVar2 + -0xc) = 0x11888;\n      (*pcRam0100198a)();\n      sStack_18 = sStack_16;\n    }\n    piVar2 = (int *)((int)piVar2 + -8);\n  }\n  *(undefined4 *)((int)piVar2 + -0xc) = uStack_14;\n  __m68k_trap(0xa983);\n  return false;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nbool extra_missions_dialog(GameState *game)\n\n{\n  undefined1 extraout_D0b;\n  int *piVar1;\n  int aiStack_36 [5];\n  undefined2 uStack_22;\n  undefined4 uStack_20;\n  short sStack_1c;\n  short sStack_1a;\n  short sStack_18;\n  short sStack_16;\n  GrafPort *pGStack_14;\n  GameState *pGStack_10;\n  \n  sStack_1c = 0;\n  for (sStack_1a = 0; sStack_1a < 0x59; sStack_1a = sStack_1a + 1) {\n                    // A5 global: ship_name_usage\n    if (0 < *(short *)((int)a5_globals_model.ship_name_usage + (int)(short)(sStack_1a << 1))) {\n      sStack_1c = sStack_1c + 1;\n    }\n  }\n  pGStack_10 = game;\n  if (0x4f < sStack_1c) {\n    uStack_20 = 0x117e6;\n    alert(s_You_sunk_so_many_ships__there_ar_00011aa5);\n    return (bool)extraout_D0b;\n  }\n  sStack_18 = 4;\n  uStack_20 = 0;\n  uStack_22 = 0x15ea;\n  aiStack_36[4] = 0;\n  __m68k_trap(0xa97c);\n  pGStack_14 = (GrafPort *)0xffffffff;\n  set_dialog_control_value((GrafPort *)0xffffffff,4,0xff);\n  piVar1 = aiStack_36 + 4;\n  while( true ) {\n    *(undefined4 *)((int)piVar1 + -4) = 0;\n    *(short **)((int)piVar1 + -8) = &sStack_16;\n    __m68k_trap(0xa991);\n    if (sStack_16 == 1) {\n      *(GrafPort **)((int)piVar1 + -0xc) = pGStack_14;\n      __m68k_trap(0xa983);\n      *(undefined4 *)((int)piVar1 + -0x10) = 0x11840;\n      start_mission(pGStack_10,sStack_18 + 7);\n      return true;\n    }\n    if (sStack_16 == 2) break;\n    if (((((((sStack_16 == 4) || (sStack_16 == 5)) || (sStack_16 == 6)) ||\n          ((sStack_16 == 7 || (sStack_16 == 8)))) ||\n         ((sStack_16 == 9 || ((sStack_16 == 10 || (sStack_16 == 0xb)))))) ||\n        ((sStack_16 == 0xc || (sStack_16 == 0xd)))) && (sStack_18 != sStack_16)) {\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x11874;\n      set_dialog_control_value(pGStack_14,sStack_18,0);\n      *(undefined4 *)((int)piVar1 + -0xc) = 0x11888;\n      set_dialog_control_value(pGStack_14,sStack_16,0xff);\n      sStack_18 = sStack_16;\n    }\n    piVar1 = (int *)((int)piVar1 + -8);\n  }\n  *(GrafPort **)((int)piVar1 + -0xc) = pGStack_14;\n  __m68k_trap(0xa983);\n  return false;\n}\n\n",
       "entry_point": "00011784",
       "language_id": "68000:BE:32:Macintosh",
       "name": "extra_missions_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "bool extra_missions_dialog(GameState * game)",
@@ -1215,10 +1374,10 @@
       "name": "radio_for_help",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void radio_for_help(GameState * game)",
@@ -1237,20 +1396,25 @@
     },
     {
       "address": "0001193e",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "0100177a",
+          "name": "alert"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid mission_complete(GameState *game)\n\n{\n  MissionCategory MVar1;\n  \n  (*pcRam0100177a)(0);\n                    // A5 global: menus_5\n  __m68k_trap(0xa939);\n  __m68k_trap(0xa939);\n  __m68k_trap(0xa939);\n  __m68k_trap(0xa939);\n  (game->sub).mission.accomplished = true;\n  MVar1 = (game->sub).mission.category;\n  if (MVar1 == MISSION_DESTROY) {\n    a5_globals_model.mission_progress.destroy_done =\n         a5_globals_model.mission_progress.destroy_done + 1;\n  }\n  else if (MVar1 == MISSION_RESCUE) {\n    a5_globals_model.mission_progress.rescue_done =\n         a5_globals_model.mission_progress.rescue_done + 1;\n  }\n  else if (MVar1 == MISSION_MINE) {\n    a5_globals_model.mission_progress.mine_done = a5_globals_model.mission_progress.mine_done + 1;\n  }\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid mission_complete(GameState *game)\n\n{\n  MissionCategory MVar1;\n  \n  alert(s_Congratulations__you_have_succes_00011a05);\n                    // A5 global: menus_5\n  __m68k_trap(0xa939);\n  __m68k_trap(0xa939);\n  __m68k_trap(0xa939);\n  __m68k_trap(0xa939);\n  (game->sub).mission.accomplished = true;\n  MVar1 = (game->sub).mission.category;\n  if (MVar1 == MISSION_DESTROY) {\n    a5_globals_model.mission_progress.destroy_done =\n         a5_globals_model.mission_progress.destroy_done + 1;\n  }\n  else if (MVar1 == MISSION_RESCUE) {\n    a5_globals_model.mission_progress.rescue_done =\n         a5_globals_model.mission_progress.rescue_done + 1;\n  }\n  else if (MVar1 == MISSION_MINE) {\n    a5_globals_model.mission_progress.mine_done = a5_globals_model.mission_progress.mine_done + 1;\n  }\n  return;\n}\n\n",
       "entry_point": "0001193e",
       "language_id": "68000:BE:32:Macintosh",
       "name": "mission_complete",
       "revision": {
         "decompiled": true,
-        "epoch": "ad7463ba",
+        "epoch": "05e0fd75",
         "modification_number": 3,
-        "saved_time": 1794271933115,
-        "token": "1794271933115:ad7463ba:3",
+        "saved_time": 1794326584278,
+        "token": "1794326584278:05e0fd75:3",
         "unsaved_changes": false
       },
       "signature": "void mission_complete(GameState * game)",
@@ -1406,11 +1570,11 @@
     "compiler": "align2_int32",
     "endian": "big",
     "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE9.bin",
-    "function_count": 29,
+    "function_count": 121,
     "language": "68000:BE:32:Macintosh",
-    "memory_blocks": 2,
+    "memory_blocks": 7,
     "program_name": "CODE9.bin",
-    "symbol_count": 96,
-    "total_memory_size": 16789808
+    "symbol_count": 405,
+    "total_memory_size": 14743
   }
 }

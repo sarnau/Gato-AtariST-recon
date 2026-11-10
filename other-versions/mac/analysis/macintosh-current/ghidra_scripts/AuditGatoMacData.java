@@ -26,7 +26,7 @@ public class AuditGatoMacData extends GhidraScript {
     public void run() {
         String name = currentProgram.getName();
         if (name.equals("CODE1.bin")) {
-            for (long offset : new long[] { 0x2d6, 0x2e8, 0x32a, 0x434, 0x519e }) report(offset);
+            for (long offset : new long[] { 0x236, 0x2d6, 0x2e8, 0x32a, 0x434, 0x519e }) report(offset);
         }
         else if (name.equals("CODE9.bin")) {
             for (long offset : new long[] { 0xf46, 0xf58, 0x19da }) report(offset);

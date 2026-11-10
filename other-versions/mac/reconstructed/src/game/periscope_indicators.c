@@ -9,7 +9,7 @@ void draw_periscope_direction_indicator(Periscope *periscope)
 
   SetPort(gauge_port);
   SetRect(&destination,441,17,466,42);
-  picture = GetPicture((short)(periscope->direction + 96));
+  picture = GetPicture((short)(periscope->direction + PICTURE_PERISCOPE_FORWARD));
   DrawPicture(picture,&destination);
 }
 

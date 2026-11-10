@@ -6,31 +6,34 @@
 
 /* ---- CODE6.bin:00010000 save_load_dialog ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 bool save_load_dialog(GameState *game,short slot)
 
 {
-  undefined4 extraout_A0;
-  undefined1 uStack_1e;
-  short sStack_1c;
+  undefined2 in_D1u;
+  bool loaded;
+  short item;
+  char slot_text [2];
+  short slot_copy;
   
-  uStack_1e = 0;
-  (*pcRam0100167a)();
+  loaded = false;
+  integer_to_string(CONCAT22(in_D1u,slot),slot_text);
   __m68k_trap(0xa97c);
-  (*pcRam010016a2)(0,5000,0);
+  CtoPStr(slot_text);
   __m68k_trap(0xa98b);
-  (*pcRam01001632)(0,0,0,extraout_A0);
+  PtoCStr(slot_text);
   __m68k_trap(0xa991);
-  if (sStack_1c == 1) {
+  if (item == 1) {
     load_game(game,slot);
-    uStack_1e = 0xff;
+    loaded = true;
   }
-  else if ((sStack_1c != 2) && (sStack_1c == 3)) {
+  else if ((item != 2) && (item == 3)) {
     save_game(game,slot);
   }
   __m68k_trap(0xa983);
-  return (bool)uStack_1e;
+  return loaded;
 }
 
 
@@ -107,30 +110,36 @@ bool confirm_new_game(GameState *game)
 
 /* ---- CODE6.bin:00010180 save_game ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void save_game(GameState *game,short slot)
 
 {
-  char cStack_d;
+  undefined2 in_D1u;
+  short sStack_16;
+  GameState *pGStack_14;
+  undefined4 uStack_10;
   
-  cStack_d = (char)slot;
-  s_Game_00010576[4] = cStack_d + '0';
-  (*pcRam01001792)();
-  (*pcRam010016aa)();
+  uStack_10._3_1_ = (char)slot;
+  s_Game_00010576[4] = (char)uStack_10 + '0';
+  pGStack_14 = game;
+  uStack_10 = CONCAT22(in_D1u,slot);
+  fs_open(s_Game_00010576,0,&sStack_16);
+  fs_write(sStack_16,0xe4a,pGStack_14);
                     // A5 global: game_status_alarm_cooldown
-  (*pcRam010016aa)();
+  fs_write(sStack_16,0x34,&a5_globals_model.game_status);
                     // A5 global: sub_condition_hull_damage
-  (*pcRam010016aa)();
+  fs_write(sStack_16,0x28,&a5_globals_model.sub_condition);
                     // A5 global: sub_settings_acceleration
-  (*pcRam010016aa)();
+  fs_write(sStack_16,0xb,&a5_globals_model.sub_settings);
                     // A5 global: ship_settings
-  (*pcRam010016aa)();
+  fs_write(sStack_16,0x12,&a5_globals_model.ship_settings);
                     // A5 global: ship_name_usage
-  (*pcRam010016aa)();
+  fs_write(sStack_16,0xb2,a5_globals_model.ship_name_usage);
                     // A5 global: mission_progress_mission_clock
-  (*pcRam010016aa)();
-  (*pcRam010017ba)();
+  fs_write(sStack_16,0x1a,&a5_globals_model.mission_progress);
+  fs_close(sStack_16);
   return;
 }
 
@@ -138,6 +147,7 @@ void save_game(GameState *game,short slot)
 
 /* ---- CODE6.bin:0001025c load_game ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void load_game(GameState *game,short slot)
@@ -152,6 +162,7 @@ void load_game(GameState *game,short slot)
   int iStack_22;
   int iStack_1e;
   char *pcStack_1a;
+  short sStack_16;
   GameState *pGStack_14;
   undefined4 uStack_10;
   
@@ -162,29 +173,29 @@ void load_game(GameState *game,short slot)
   uStack_2a = 0x10298;
   pGStack_14 = game;
   uStack_10 = CONCAT22(in_D1u,slot);
-  (*pcRam01001792)();
+  fs_open(s_Game_00010576,0,&sStack_16);
   uStack_2a = 0x102ac;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0xe4a,pGStack_14);
                     // A5 global: game_status_alarm_cooldown
   uStack_2a = 0x102c2;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0x34,&a5_globals_model.game_status);
                     // A5 global: sub_condition_hull_damage
   uStack_2a = 0x102d8;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0x28,&a5_globals_model.sub_condition);
                     // A5 global: sub_settings_acceleration
   uStack_2a = 0x102ee;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0xb,&a5_globals_model.sub_settings);
                     // A5 global: ship_settings
   uStack_2a = 0x10304;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0x12,&a5_globals_model.ship_settings);
                     // A5 global: ship_name_usage
   uStack_2a = 0x1031a;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0xb2,a5_globals_model.ship_name_usage);
                     // A5 global: mission_progress_mission_clock
   uStack_2a = 0x10330;
-  (*pcRam0100165a)();
+  fs_read(sStack_16,0x1a,&a5_globals_model.mission_progress);
   uStack_2a = 0x1033a;
-  (*pcRam010017ba)();
+  fs_close(sStack_16);
                     // A5 global: periscope_view_dirty
   a5_globals_model.periscope_view_dirty = false;
   if (((pGStack_14->sub).mission.accomplished == false) && (uStack_10 != 0)) {
@@ -284,6 +295,7 @@ void eject_game_disks(void)
   short sVar2;
   undefined1 *puVar3;
   undefined1 *puVar4;
+  CntrlParam parameters;
   
   sVar2 = 0x18;
   puVar1 = (undefined1 *)register_SP;

@@ -87,14 +87,15 @@ def compare_graphics(art):
 
 def source_sound_arrays():
     pattern = re.compile(
-        r"(?:static\s+)?byte\s+(snd_[A-Za-z0-9_]+)\[(\d+)\]\s*=\s*\{(.*?)\};",
+        r"(?:static\s+)?SoundRecord(\d+)\s+"
+        r"(snd_[A-Za-z0-9_]+)\s*=\s*\{(.*?)\};",
         re.DOTALL,
     )
     arrays = []
     for path in sorted((ROOT / "src").rglob("*.c")):
         text = path.read_text()
         for match in pattern.finditer(text):
-            name, declared, body = match.groups()
+            declared, name, body = match.groups()
             values = bytes(int(token, 0) for token in re.findall(r"0x[0-9a-fA-F]+|\d+", body))
             if len(values) != int(declared):
                 raise AssertionError("%s declares %s bytes but has %d" % (name, declared, len(values)))

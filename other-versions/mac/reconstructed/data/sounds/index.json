@@ -1,0 +1,492 @@
+{
+  "format": "Macintosh Sound Driver synthesizer buffers",
+  "records": [
+    {
+      "name": "snd_torpedo_door",
+      "source": "src/game/code13_sound_data.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 2225,
+          "frequency_hz": 176.036,
+          "amplitude": 85,
+          "duration_ticks": 3,
+          "duration_seconds": 0.05
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_torpedo_door.wav",
+      "aiff": "snd_torpedo_door.aiff"
+    },
+    {
+      "name": "snd_torpedo_launch",
+      "source": "src/game/code13_sound_data.c",
+      "bytes": 264,
+      "driver_buffer_bytes": 262,
+      "mode": "ffMode",
+      "count_fixed_raw": 2441,
+      "count_fixed": 0.0372467,
+      "horizontal_rate_hz": 22256.844,
+      "waveform_bytes": 256,
+      "playback_rate_hz": 828.994,
+      "duration_seconds": 0.308808,
+      "preview_note": "Original unsigned 8-bit FreeWave bytes",
+      "wav": "snd_torpedo_launch.wav",
+      "aiff": "snd_torpedo_launch.aiff"
+    },
+    {
+      "name": "snd_sub_lost",
+      "source": "src/game/code14_sound_data.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 8345,
+          "frequency_hz": 46.936,
+          "amplitude": 255,
+          "duration_ticks": 6,
+          "duration_seconds": 0.1
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_sub_lost.wav",
+      "aiff": "snd_sub_lost.aiff"
+    },
+    {
+      "name": "snd_ship_explosion",
+      "source": "src/game/code14_sound_data.c",
+      "bytes": 520,
+      "driver_buffer_bytes": 518,
+      "mode": "ffMode",
+      "count_fixed_raw": 1510,
+      "count_fixed": 0.02304077,
+      "horizontal_rate_hz": 22256.844,
+      "waveform_bytes": 512,
+      "playback_rate_hz": 512.815,
+      "duration_seconds": 0.998411,
+      "preview_note": "Original unsigned 8-bit FreeWave bytes",
+      "wav": "snd_ship_explosion.wav",
+      "aiff": "snd_ship_explosion.aiff"
+    },
+    {
+      "name": "snd_depth_charge",
+      "source": "src/game/code1_attack_sound_data.c",
+      "bytes": 264,
+      "driver_buffer_bytes": 262,
+      "mode": "ffMode",
+      "count_fixed_raw": 883,
+      "count_fixed": 0.01347351,
+      "horizontal_rate_hz": 22256.844,
+      "waveform_bytes": 256,
+      "playback_rate_hz": 299.878,
+      "duration_seconds": 0.853681,
+      "preview_note": "Original unsigned 8-bit FreeWave bytes",
+      "wav": "snd_depth_charge.wav",
+      "aiff": "snd_depth_charge.aiff"
+    },
+    {
+      "name": "snd_gunfire",
+      "source": "src/game/code1_attack_sound_data.c",
+      "bytes": 264,
+      "driver_buffer_bytes": 262,
+      "mode": "ffMode",
+      "count_fixed_raw": 3300,
+      "count_fixed": 0.050354,
+      "horizontal_rate_hz": 22256.844,
+      "waveform_bytes": 256,
+      "playback_rate_hz": 1120.721,
+      "duration_seconds": 0.228424,
+      "preview_note": "Original unsigned 8-bit FreeWave bytes",
+      "wav": "snd_gunfire.wav",
+      "aiff": "snd_gunfire.aiff"
+    },
+    {
+      "name": "snd_alarm",
+      "source": "src/game/code1_detection_sound_data.c",
+      "bytes": 22,
+      "driver_buffer_bytes": 20,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 464,
+          "frequency_hz": 844.138,
+          "amplitude": 51,
+          "duration_ticks": 6,
+          "duration_seconds": 0.1
+        },
+        {
+          "count": 396,
+          "frequency_hz": 989.091,
+          "amplitude": 51,
+          "duration_ticks": 6,
+          "duration_seconds": 0.1
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_alarm.wav",
+      "aiff": "snd_alarm.aiff"
+    },
+    {
+      "name": "snd_pump",
+      "source": "src/game/tender_resupply.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 1391,
+          "frequency_hz": 281.582,
+          "amplitude": 37,
+          "duration_ticks": 3,
+          "duration_seconds": 0.05
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_pump.wav",
+      "aiff": "snd_pump.aiff"
+    },
+    {
+      "name": "snd_damage",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 4451,
+          "frequency_hz": 87.998,
+          "amplitude": 221,
+          "duration_ticks": 3,
+          "duration_seconds": 0.05
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_damage.wav",
+      "aiff": "snd_damage.aiff"
+    },
+    {
+      "name": "snd_radar_echo",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 791,
+          "frequency_hz": 495.171,
+          "amplitude": 85,
+          "duration_ticks": 2,
+          "duration_seconds": 0.033333
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_radar_echo.wav",
+      "aiff": "snd_radar_echo.aiff"
+    },
+    {
+      "name": "snd_morse_dash",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 1391,
+          "frequency_hz": 281.582,
+          "amplitude": 37,
+          "duration_ticks": 7,
+          "duration_seconds": 0.116667
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_morse_dash.wav",
+      "aiff": "snd_morse_dash.aiff"
+    },
+    {
+      "name": "snd_morse_dot",
+      "source": "src/globals.c",
+      "bytes": 16,
+      "driver_buffer_bytes": 14,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 1391,
+          "frequency_hz": 281.582,
+          "amplitude": 37,
+          "duration_ticks": 4,
+          "duration_seconds": 0.066667
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_morse_dot.wav",
+      "aiff": "snd_morse_dot.aiff"
+    },
+    {
+      "name": "snd_dive_warning",
+      "source": "src/globals.c",
+      "bytes": 226,
+      "driver_buffer_bytes": 224,
+      "mode": "swMode",
+      "tones": [
+        {
+          "count": 2473,
+          "frequency_hz": 158.383,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2374,
+          "frequency_hz": 164.987,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2225,
+          "frequency_hz": 176.036,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2086,
+          "frequency_hz": 187.766,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1978,
+          "frequency_hz": 198.018,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1855,
+          "frequency_hz": 211.148,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1780,
+          "frequency_hz": 220.045,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1696,
+          "frequency_hz": 230.943,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1583,
+          "frequency_hz": 247.429,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1484,
+          "frequency_hz": 263.935,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1391,
+          "frequency_hz": 281.582,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1319,
+          "frequency_hz": 296.952,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1236,
+          "frequency_hz": 316.893,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1187,
+          "frequency_hz": 329.975,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1113,
+          "frequency_hz": 351.914,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1043,
+          "frequency_hz": 375.532,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 989,
+          "frequency_hz": 396.036,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 927,
+          "frequency_hz": 422.524,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2473,
+          "frequency_hz": 158.383,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2374,
+          "frequency_hz": 164.987,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2225,
+          "frequency_hz": 176.036,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 2086,
+          "frequency_hz": 187.766,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1978,
+          "frequency_hz": 198.018,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1855,
+          "frequency_hz": 211.148,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1780,
+          "frequency_hz": 220.045,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1696,
+          "frequency_hz": 230.943,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1583,
+          "frequency_hz": 247.429,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1484,
+          "frequency_hz": 263.935,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1391,
+          "frequency_hz": 281.582,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1319,
+          "frequency_hz": 296.952,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1236,
+          "frequency_hz": 316.893,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1187,
+          "frequency_hz": 329.975,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1113,
+          "frequency_hz": 351.914,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 1043,
+          "frequency_hz": 375.532,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 989,
+          "frequency_hz": 396.036,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        },
+        {
+          "count": 927,
+          "frequency_hz": 422.524,
+          "amplitude": 127,
+          "duration_ticks": 1,
+          "duration_seconds": 0.016667
+        }
+      ],
+      "preview_note": "Host-rendered square-wave preview",
+      "wav": "snd_dive_warning.wav",
+      "aiff": "snd_dive_warning.aiff"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "snd_alarm",
+  "source": "src/game/code1_detection_sound_data.c",
+  "bytes": 22,
+  "driver_buffer_bytes": 20,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 464,
+      "frequency_hz": 844.138,
+      "amplitude": 51,
+      "duration_ticks": 6,
+      "duration_seconds": 0.1
+    },
+    {
+      "count": 396,
+      "frequency_hz": 989.091,
+      "amplitude": 51,
+      "duration_ticks": 6,
+      "duration_seconds": 0.1
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_alarm.wav",
+  "aiff": "snd_alarm.aiff"
+}

@@ -1,5 +1,9 @@
 # CODE 2 low-memory globals
 
+The common Macintosh definitions described in `mac-system-globals.md` are
+installed in every executable CODE program. This document records the
+additional CODE 2-specific evidence and semantics for those addresses.
+
 CODE 2 now has a dedicated `MAC_LOW_MEMORY` analysis block in Ghidra.  Every
 absolute Macintosh low-memory location referenced by the segment is defined as
 a four-byte pointer, with a primary symbol and an explanatory plate comment.

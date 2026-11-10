@@ -56,7 +56,7 @@ void show_captains_log(byte *captains_log)
   shown = 0;
   /* CODE11 deliberately does not initialize sunk_count before incrementing it. */
   fs_open("Ship List",0,&file_ref);
-  dialog = GetNewDialog(2001,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_CAPTAINS_LOG,0,(WindowPtr)-1L);
   SetPort(dialog);
   TextFont(2);
   TextSize(12);
@@ -121,7 +121,7 @@ void show_growlers_flag(void)
   char message[256];
   char count[256];
 
-  dialog = GetNewDialog(5410,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_GROWLERS_FLAG,0,(WindowPtr)-1L);
   integer_to_string(mission_progress.destroy_done,destroy);
   integer_to_string(mission_progress.rescue_done,rescue);
   integer_to_string(mission_progress.mine_done,mines);

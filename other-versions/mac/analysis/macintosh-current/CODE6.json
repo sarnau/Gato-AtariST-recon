@@ -52,20 +52,25 @@
   "functions": [
     {
       "address": "00010000",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "0100167a",
+          "name": "integer_to_string"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nbool save_load_dialog(GameState *game,short slot)\n\n{\n  undefined4 extraout_A0;\n  undefined1 uStack_1e;\n  short sStack_1c;\n  \n  uStack_1e = 0;\n  (*pcRam0100167a)();\n  __m68k_trap(0xa97c);\n  (*pcRam010016a2)(0,5000,0);\n  __m68k_trap(0xa98b);\n  (*pcRam01001632)(0,0,0,extraout_A0);\n  __m68k_trap(0xa991);\n  if (sStack_1c == 1) {\n    load_game(game,slot);\n    uStack_1e = 0xff;\n  }\n  else if ((sStack_1c != 2) && (sStack_1c == 3)) {\n    save_game(game,slot);\n  }\n  __m68k_trap(0xa983);\n  return (bool)uStack_1e;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nbool save_load_dialog(GameState *game,short slot)\n\n{\n  undefined2 in_D1u;\n  bool loaded;\n  short item;\n  char slot_text [2];\n  short slot_copy;\n  \n  loaded = false;\n  integer_to_string(CONCAT22(in_D1u,slot),slot_text);\n  __m68k_trap(0xa97c);\n  CtoPStr(slot_text);\n  __m68k_trap(0xa98b);\n  PtoCStr(slot_text);\n  __m68k_trap(0xa991);\n  if (item == 1) {\n    load_game(game,slot);\n    loaded = true;\n  }\n  else if ((item != 2) && (item == 3)) {\n    save_game(game,slot);\n  }\n  __m68k_trap(0xa983);\n  return loaded;\n}\n\n",
       "entry_point": "00010000",
       "language_id": "68000:BE:32:Macintosh",
       "name": "save_load_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "6c68ae3b",
+        "epoch": "d059bb65",
         "modification_number": 3,
-        "saved_time": 1794271927055,
-        "token": "1794271927055:6c68ae3b:3",
+        "saved_time": 1794326577790,
+        "token": "1794326577790:d059bb65:3",
         "unsaved_changes": false
       },
       "signature": "bool save_load_dialog(GameState * game, short slot)",
@@ -94,10 +99,10 @@
       "name": "quit_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "6c68ae3b",
+        "epoch": "d059bb65",
         "modification_number": 3,
-        "saved_time": 1794271927055,
-        "token": "1794271927055:6c68ae3b:3",
+        "saved_time": 1794326577790,
+        "token": "1794326577790:d059bb65:3",
         "unsaved_changes": false
       },
       "signature": "void quit_dialog(void)",
@@ -126,10 +131,10 @@
       "name": "confirm_new_game",
       "revision": {
         "decompiled": true,
-        "epoch": "6c68ae3b",
+        "epoch": "d059bb65",
         "modification_number": 3,
-        "saved_time": 1794271927055,
-        "token": "1794271927055:6c68ae3b:3",
+        "saved_time": 1794326577790,
+        "token": "1794326577790:d059bb65:3",
         "unsaved_changes": false
       },
       "signature": "bool confirm_new_game(GameState * game)",
@@ -148,20 +153,33 @@
     },
     {
       "address": "00010180",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 3,
+      "callees": [
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "010016aa",
+          "name": "fs_write"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid save_game(GameState *game,short slot)\n\n{\n  char cStack_d;\n  \n  cStack_d = (char)slot;\n  s_Game_00010576[4] = cStack_d + '0';\n  (*pcRam01001792)();\n  (*pcRam010016aa)();\n                    // A5 global: game_status_alarm_cooldown\n  (*pcRam010016aa)();\n                    // A5 global: sub_condition_hull_damage\n  (*pcRam010016aa)();\n                    // A5 global: sub_settings_acceleration\n  (*pcRam010016aa)();\n                    // A5 global: ship_settings\n  (*pcRam010016aa)();\n                    // A5 global: ship_name_usage\n  (*pcRam010016aa)();\n                    // A5 global: mission_progress_mission_clock\n  (*pcRam010016aa)();\n  (*pcRam010017ba)();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid save_game(GameState *game,short slot)\n\n{\n  undefined2 in_D1u;\n  short sStack_16;\n  GameState *pGStack_14;\n  undefined4 uStack_10;\n  \n  uStack_10._3_1_ = (char)slot;\n  s_Game_00010576[4] = (char)uStack_10 + '0';\n  pGStack_14 = game;\n  uStack_10 = CONCAT22(in_D1u,slot);\n  fs_open(s_Game_00010576,0,&sStack_16);\n  fs_write(sStack_16,0xe4a,pGStack_14);\n                    // A5 global: game_status_alarm_cooldown\n  fs_write(sStack_16,0x34,&a5_globals_model.game_status);\n                    // A5 global: sub_condition_hull_damage\n  fs_write(sStack_16,0x28,&a5_globals_model.sub_condition);\n                    // A5 global: sub_settings_acceleration\n  fs_write(sStack_16,0xb,&a5_globals_model.sub_settings);\n                    // A5 global: ship_settings\n  fs_write(sStack_16,0x12,&a5_globals_model.ship_settings);\n                    // A5 global: ship_name_usage\n  fs_write(sStack_16,0xb2,a5_globals_model.ship_name_usage);\n                    // A5 global: mission_progress_mission_clock\n  fs_write(sStack_16,0x1a,&a5_globals_model.mission_progress);\n  fs_close(sStack_16);\n  return;\n}\n\n",
       "entry_point": "00010180",
       "language_id": "68000:BE:32:Macintosh",
       "name": "save_game",
       "revision": {
         "decompiled": true,
-        "epoch": "6c68ae3b",
+        "epoch": "d059bb65",
         "modification_number": 3,
-        "saved_time": 1794271927055,
-        "token": "1794271927055:6c68ae3b:3",
+        "saved_time": 1794326577790,
+        "token": "1794326577790:d059bb65:3",
         "unsaved_changes": false
       },
       "signature": "void save_game(GameState * game, short slot)",
@@ -180,20 +198,33 @@
     },
     {
       "address": "0001025c",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 3,
+      "callees": [
+        {
+          "address": "010017ba",
+          "name": "fs_close"
+        },
+        {
+          "address": "01001792",
+          "name": "fs_open"
+        },
+        {
+          "address": "0100165a",
+          "name": "fs_read"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid load_game(GameState *game,short slot)\n\n{\n  bool bVar1;\n  undefined2 in_D1u;\n  undefined1 *puVar2;\n  undefined1 auStack_78 [12];\n  undefined1 auStack_6c [66];\n  undefined4 uStack_2a;\n  int iStack_22;\n  int iStack_1e;\n  char *pcStack_1a;\n  GameState *pGStack_14;\n  undefined4 uStack_10;\n  \n  iStack_22 = 0;\n  pcStack_1a = s_Game_00010576;\n  uStack_10._3_1_ = (char)slot;\n  s_Game_00010576[4] = (char)uStack_10 + '0';\n  uStack_2a = 0x10298;\n  pGStack_14 = game;\n  uStack_10 = CONCAT22(in_D1u,slot);\n  (*pcRam01001792)();\n  uStack_2a = 0x102ac;\n  (*pcRam0100165a)();\n                    // A5 global: game_status_alarm_cooldown\n  uStack_2a = 0x102c2;\n  (*pcRam0100165a)();\n                    // A5 global: sub_condition_hull_damage\n  uStack_2a = 0x102d8;\n  (*pcRam0100165a)();\n                    // A5 global: sub_settings_acceleration\n  uStack_2a = 0x102ee;\n  (*pcRam0100165a)();\n                    // A5 global: ship_settings\n  uStack_2a = 0x10304;\n  (*pcRam0100165a)();\n                    // A5 global: ship_name_usage\n  uStack_2a = 0x1031a;\n  (*pcRam0100165a)();\n                    // A5 global: mission_progress_mission_clock\n  uStack_2a = 0x10330;\n  (*pcRam0100165a)();\n  uStack_2a = 0x1033a;\n  (*pcRam010017ba)();\n                    // A5 global: periscope_view_dirty\n  a5_globals_model.periscope_view_dirty = false;\n  if (((pGStack_14->sub).mission.accomplished == false) && (uStack_10 != 0)) {\n    bVar1 = false;\n  }\n  else {\n    bVar1 = true;\n  }\n  if (bVar1) {\n                    // A5 global: menus_6\n    __m68k_trap(0xa93a);\n  }\n  else {\n                    // A5 global: menus_6\n    __m68k_trap(0xa939);\n  }\n  if (a5_globals_model.game_status.detection < 0x3840) {\n    __m68k_trap(0xa939);\n    __m68k_trap(0xa939);\n    __m68k_trap(0xa939);\n    __m68k_trap(0xa939);\n    if (a5_globals_model.game_status.time_scale == 10) {\n      __m68k_trap(0xa945);\n    }\n    else {\n      __m68k_trap(0xa945);\n    }\n  }\n  else {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa945);\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa93a);\n  }\n  if (a5_globals_model.game_status.daytime == 0) {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  else {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  __m68k_trap(0xa945);\n  if (a5_globals_model.game_status.suspended == 0) {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  else {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  puVar2 = auStack_6c;\n  for (iStack_1e = 0; iStack_1e < 0x59; iStack_1e = iStack_1e + 1) {\n    if (0 < a5_globals_model.ship_name_usage[iStack_1e]) {\n      iStack_22 = iStack_22 + 1;\n    }\n  }\n  if (0x4f < iStack_22) {\n    __m68k_trap(0xa93a);\n    puVar2 = auStack_78;\n    __m68k_trap(0xa93a);\n  }\n  if ((char)(pGStack_14->sub).mission.hours < '\\x0f') {\n    *(long *)(puVar2 + -4) = a5_globals_model.menus[4];\n    *(undefined2 *)(puVar2 + -6) = 4;\n    __m68k_trap(0xa93a);\n  }\n  else {\n    *(long *)(puVar2 + -4) = a5_globals_model.menus[4];\n    *(undefined2 *)(puVar2 + -6) = 4;\n    __m68k_trap(0xa939);\n  }\n  if (a5_globals_model.game_status.damaged_systems[8] == SYSTEM_DAMAGED) {\n    *(long *)(puVar2 + -10) = a5_globals_model.menus[7];\n    *(undefined2 *)(puVar2 + -0xc) = 5;\n    __m68k_trap(0xa93a);\n  }\n  else {\n    *(long *)(puVar2 + -10) = a5_globals_model.menus[7];\n    *(undefined2 *)(puVar2 + -0xc) = 5;\n    __m68k_trap(0xa939);\n  }\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid load_game(GameState *game,short slot)\n\n{\n  bool bVar1;\n  undefined2 in_D1u;\n  undefined1 *puVar2;\n  undefined1 auStack_78 [12];\n  undefined1 auStack_6c [66];\n  undefined4 uStack_2a;\n  int iStack_22;\n  int iStack_1e;\n  char *pcStack_1a;\n  short sStack_16;\n  GameState *pGStack_14;\n  undefined4 uStack_10;\n  \n  iStack_22 = 0;\n  pcStack_1a = s_Game_00010576;\n  uStack_10._3_1_ = (char)slot;\n  s_Game_00010576[4] = (char)uStack_10 + '0';\n  uStack_2a = 0x10298;\n  pGStack_14 = game;\n  uStack_10 = CONCAT22(in_D1u,slot);\n  fs_open(s_Game_00010576,0,&sStack_16);\n  uStack_2a = 0x102ac;\n  fs_read(sStack_16,0xe4a,pGStack_14);\n                    // A5 global: game_status_alarm_cooldown\n  uStack_2a = 0x102c2;\n  fs_read(sStack_16,0x34,&a5_globals_model.game_status);\n                    // A5 global: sub_condition_hull_damage\n  uStack_2a = 0x102d8;\n  fs_read(sStack_16,0x28,&a5_globals_model.sub_condition);\n                    // A5 global: sub_settings_acceleration\n  uStack_2a = 0x102ee;\n  fs_read(sStack_16,0xb,&a5_globals_model.sub_settings);\n                    // A5 global: ship_settings\n  uStack_2a = 0x10304;\n  fs_read(sStack_16,0x12,&a5_globals_model.ship_settings);\n                    // A5 global: ship_name_usage\n  uStack_2a = 0x1031a;\n  fs_read(sStack_16,0xb2,a5_globals_model.ship_name_usage);\n                    // A5 global: mission_progress_mission_clock\n  uStack_2a = 0x10330;\n  fs_read(sStack_16,0x1a,&a5_globals_model.mission_progress);\n  uStack_2a = 0x1033a;\n  fs_close(sStack_16);\n                    // A5 global: periscope_view_dirty\n  a5_globals_model.periscope_view_dirty = false;\n  if (((pGStack_14->sub).mission.accomplished == false) && (uStack_10 != 0)) {\n    bVar1 = false;\n  }\n  else {\n    bVar1 = true;\n  }\n  if (bVar1) {\n                    // A5 global: menus_6\n    __m68k_trap(0xa93a);\n  }\n  else {\n                    // A5 global: menus_6\n    __m68k_trap(0xa939);\n  }\n  if (a5_globals_model.game_status.detection < 0x3840) {\n    __m68k_trap(0xa939);\n    __m68k_trap(0xa939);\n    __m68k_trap(0xa939);\n    __m68k_trap(0xa939);\n    if (a5_globals_model.game_status.time_scale == 10) {\n      __m68k_trap(0xa945);\n    }\n    else {\n      __m68k_trap(0xa945);\n    }\n  }\n  else {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa945);\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa93a);\n  }\n  if (a5_globals_model.game_status.daytime == 0) {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  else {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  __m68k_trap(0xa945);\n  if (a5_globals_model.game_status.suspended == 0) {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  else {\n    __m68k_trap(0xa93a);\n    __m68k_trap(0xa939);\n  }\n  puVar2 = auStack_6c;\n  for (iStack_1e = 0; iStack_1e < 0x59; iStack_1e = iStack_1e + 1) {\n    if (0 < a5_globals_model.ship_name_usage[iStack_1e]) {\n      iStack_22 = iStack_22 + 1;\n    }\n  }\n  if (0x4f < iStack_22) {\n    __m68k_trap(0xa93a);\n    puVar2 = auStack_78;\n    __m68k_trap(0xa93a);\n  }\n  if ((char)(pGStack_14->sub).mission.hours < '\\x0f') {\n    *(long *)(puVar2 + -4) = a5_globals_model.menus[4];\n    *(undefined2 *)(puVar2 + -6) = 4;\n    __m68k_trap(0xa93a);\n  }\n  else {\n    *(long *)(puVar2 + -4) = a5_globals_model.menus[4];\n    *(undefined2 *)(puVar2 + -6) = 4;\n    __m68k_trap(0xa939);\n  }\n  if (a5_globals_model.game_status.damaged_systems[8] == SYSTEM_DAMAGED) {\n    *(long *)(puVar2 + -10) = a5_globals_model.menus[7];\n    *(undefined2 *)(puVar2 + -0xc) = 5;\n    __m68k_trap(0xa93a);\n  }\n  else {\n    *(long *)(puVar2 + -10) = a5_globals_model.menus[7];\n    *(undefined2 *)(puVar2 + -0xc) = 5;\n    __m68k_trap(0xa939);\n  }\n  return;\n}\n\n",
       "entry_point": "0001025c",
       "language_id": "68000:BE:32:Macintosh",
       "name": "load_game",
       "revision": {
         "decompiled": true,
-        "epoch": "6c68ae3b",
+        "epoch": "d059bb65",
         "modification_number": 3,
-        "saved_time": 1794271927055,
-        "token": "1794271927055:6c68ae3b:3",
+        "saved_time": 1794326577790,
+        "token": "1794326577790:d059bb65:3",
         "unsaved_changes": false
       },
       "signature": "void load_game(GameState * game, short slot)",
@@ -216,16 +247,16 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid eject_game_disks(void)\n\n{\n  undefined1 *puVar1;\n  short sVar2;\n  undefined1 *puVar3;\n  undefined1 *puVar4;\n  \n  sVar2 = 0x18;\n  puVar1 = (undefined1 *)register_SP;\n  do {\n    puVar3 = puVar1;\n    *(undefined2 *)(puVar3 + -2) = 0;\n    sVar2 = sVar2 + -1;\n    puVar1 = puVar3 + -2;\n  } while (sVar2 != -1);\n  *(undefined2 *)(puVar3 + 0x16) = 0xfffb;\n  *(undefined2 *)(puVar3 + 0x14) = 1;\n  *(undefined2 *)(puVar3 + 0x18) = 7;\n  __m68k_trap(0xa017);\n  sVar2 = 0x18;\n  puVar1 = puVar3 + 0x30;\n  do {\n    puVar4 = puVar1;\n    *(undefined2 *)(puVar4 + -2) = 0;\n    sVar2 = sVar2 + -1;\n    puVar1 = puVar4 + -2;\n  } while (sVar2 != -1);\n  *(undefined2 *)(puVar4 + 0x16) = 0xfffb;\n  *(undefined2 *)(puVar4 + 0x14) = 2;\n  *(undefined2 *)(puVar4 + 0x18) = 7;\n  __m68k_trap(0xa017);\n  reset();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid eject_game_disks(void)\n\n{\n  undefined1 *puVar1;\n  short sVar2;\n  undefined1 *puVar3;\n  undefined1 *puVar4;\n  CntrlParam parameters;\n  \n  sVar2 = 0x18;\n  puVar1 = (undefined1 *)register_SP;\n  do {\n    puVar3 = puVar1;\n    *(undefined2 *)(puVar3 + -2) = 0;\n    sVar2 = sVar2 + -1;\n    puVar1 = puVar3 + -2;\n  } while (sVar2 != -1);\n  *(undefined2 *)(puVar3 + 0x16) = 0xfffb;\n  *(undefined2 *)(puVar3 + 0x14) = 1;\n  *(undefined2 *)(puVar3 + 0x18) = 7;\n  __m68k_trap(0xa017);\n  sVar2 = 0x18;\n  puVar1 = puVar3 + 0x30;\n  do {\n    puVar4 = puVar1;\n    *(undefined2 *)(puVar4 + -2) = 0;\n    sVar2 = sVar2 + -1;\n    puVar1 = puVar4 + -2;\n  } while (sVar2 != -1);\n  *(undefined2 *)(puVar4 + 0x16) = 0xfffb;\n  *(undefined2 *)(puVar4 + 0x14) = 2;\n  *(undefined2 *)(puVar4 + 0x18) = 7;\n  __m68k_trap(0xa017);\n  reset();\n  return;\n}\n\n",
       "entry_point": "0001052e",
       "language_id": "68000:BE:32:Macintosh",
       "name": "eject_game_disks",
       "revision": {
         "decompiled": true,
-        "epoch": "6c68ae3b",
+        "epoch": "d059bb65",
         "modification_number": 3,
-        "saved_time": 1794271927055,
-        "token": "1794271927055:6c68ae3b:3",
+        "saved_time": 1794326577790,
+        "token": "1794326577790:d059bb65:3",
         "unsaved_changes": false
       },
       "signature": "void eject_game_disks(void)",
@@ -381,11 +412,11 @@
     "compiler": "align2_int32",
     "endian": "big",
     "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE6.bin",
-    "function_count": 6,
+    "function_count": 98,
     "language": "68000:BE:32:Macintosh",
-    "memory_blocks": 2,
+    "memory_blocks": 7,
     "program_name": "CODE6.bin",
-    "symbol_count": 14,
-    "total_memory_size": 16784252
+    "symbol_count": 316,
+    "total_memory_size": 9187
   }
 }

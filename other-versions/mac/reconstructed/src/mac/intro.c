@@ -48,12 +48,12 @@ static void draw_intro_picture(short picture_id,short left,short top,
 
 void draw_spectrum_holobyte_logo(void)
 {
-  draw_intro_picture(20,53,60,458,161);
+  draw_intro_picture(PICTURE_SPECTRUM_HOLOBYTE,53,60,458,161);
 }
 
 void draw_presents_card(void)
 {
-  draw_intro_picture(21,156,250,356,292);
+  draw_intro_picture(PICTURE_PRESENTS,156,250,356,292);
 }
 
 void animate_intro_wipe(void)
@@ -98,7 +98,7 @@ void scroll_gato_title(void)
 
   update_region = NewRgn();
   SetRect(&destination,48,79,464,271);
-  picture = GetPicture(22);
+  picture = GetPicture(PICTURE_GATO_TITLE);
   DrawPicture(picture,&destination);
   SetRect(&scroll_area,48,79,464,342);
   delay_ticks(1900);

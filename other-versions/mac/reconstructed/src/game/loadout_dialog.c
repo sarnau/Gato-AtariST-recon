@@ -9,7 +9,7 @@ bool loadout_dialog(GameState *game)
   short item;
 
   selected = 4;
-  dialog = GetNewDialog(5510,0,(WindowPtr)-1);
+  dialog = GetNewDialog(DIALOG_LOADOUT,0,(WindowPtr)-1);
   set_dialog_control_value(dialog,selected,true);
   for (;;) {
     ModalDialog(0,&item);

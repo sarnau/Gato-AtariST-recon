@@ -1,0 +1,19 @@
+{
+  "name": "snd_damage",
+  "source": "src/globals.c",
+  "bytes": 16,
+  "driver_buffer_bytes": 14,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 4451,
+      "frequency_hz": 87.998,
+      "amplitude": 221,
+      "duration_ticks": 3,
+      "duration_seconds": 0.05
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_damage.wav",
+  "aiff": "snd_damage.aiff"
+}

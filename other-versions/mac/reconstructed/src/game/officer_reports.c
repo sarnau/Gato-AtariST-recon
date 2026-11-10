@@ -122,7 +122,7 @@ void sonar_report(GameState *game)
     range_line[0] = 0;
   }
 
-  show_report_dialog(2004,count_line,heading_line,speed_line,range_line);
+  show_report_dialog(DIALOG_SONAR_REPORT,count_line,heading_line,speed_line,range_line);
 }
 
 void xo_report(GameState *game)
@@ -231,5 +231,5 @@ void xo_report(GameState *game)
     }
   }
 
-  show_report_dialog(2002,battery,fuel,condition,hull);
+  show_report_dialog(DIALOG_XO_REPORT,battery,fuel,condition,hull);
 }

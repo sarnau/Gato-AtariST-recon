@@ -14,7 +14,7 @@ void set_throttle_from_click(Throttle *throttle,Point *point)
 
   top = (long)(4 - throttle->shown) * 9 + 22;
   SetRect(&old_knob,352,(short)top,369,(short)(top + 7));
-  background = GetPicture(92);
+  background = GetPicture(PICTURE_THROTTLE_BACKGROUND);
   DrawPicture(background,&old_knob);
   draw_throttle_knob(throttle);
   throttle->shown = throttle->setting;

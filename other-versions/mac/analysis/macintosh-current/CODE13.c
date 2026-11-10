@@ -6,59 +6,59 @@
 
 /* ---- CODE13.bin:00010000 handle_content_click ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void handle_content_click(void *window,GameState *game,EventRecord *event)
+void handle_content_click(GrafPort *window,GameState *game,EventRecord *event)
 
 {
   bool bVar1;
-  long *plVar2;
+  undefined4 *puVar2;
   undefined4 *puVar3;
-  long *plVar4;
-  long *plVar5;
-  long *plVar6;
-  void **ppvVar7;
-  long alStack_40 [10];
-  void *pvStack_18;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  code **ppcVar7;
+  code *apcStack_40 [10];
+  GrafPort *pGStack_18;
   GameState *pGStack_14;
   
-  ppvVar7 = &pvStack_18;
+  ppcVar7 = apcStack_40 + 10;
                     // A5 global: gauge_text_port
-  pvStack_18 = window;
+  pGStack_18 = window;
   pGStack_14 = game;
-  if (window == (void *)a5_globals_model.gauge_text_port) {
-    alStack_40[9] = 0x10020;
-    (*pcRam01001992)();
-    ppvVar7 = (void **)(alStack_40 + 9);
-    alStack_40[9] = 0x1001992;
+  if (window == a5_globals_model.gauge_text_port) {
+    apcStack_40[9] = (code *)0x10020;
+    sonar_report(game);
+    ppcVar7 = apcStack_40 + 9;
+    apcStack_40[9] = sonar_report;
     __m68k_trap(0xa9f1);
   }
                     // A5 global: mini_chart_port
-  if (pvStack_18 == (void *)a5_globals_model.mini_chart_port) {
+  if (pGStack_18 == a5_globals_model.mini_chart_port) {
                     // A5 global: map_mode
     a5_globals_model.map_mode = true;
                     // A5 global: periscope_mode
     a5_globals_model.periscope_mode = false;
                     // A5 global: chart_port
-    *(long *)((int)ppvVar7 + -4) = a5_globals_model.chart_port;
+    *(GrafPort **)((int)ppcVar7 + -4) = a5_globals_model.chart_port;
     __m68k_trap(0xa91f);
-    plVar2 = (long *)((int)ppvVar7 + -8);
-    ppvVar7 = (void **)((int)ppvVar7 + -8);
-    *plVar2 = a5_globals_model.panel_port;
+    puVar2 = (undefined4 *)((int)ppcVar7 + -8);
+    ppcVar7 = (code **)((int)ppcVar7 + -8);
+    *puVar2 = a5_globals_model.panel_port;
     __m68k_trap(0xa91f);
   }
                     // A5 global: damage_port
-  if (pvStack_18 == (void *)a5_globals_model.damage_port) {
-    *(undefined4 *)((int)ppvVar7 + -4) = 0x1005c;
-    (*pcRam0100199a)();
-    puVar3 = (undefined4 *)((int)ppvVar7 + -4);
-    ppvVar7 = (void **)((int)ppvVar7 + -4);
-    *puVar3 = 0x100199a;
+  if (pGStack_18 == a5_globals_model.damage_port) {
+    *(undefined4 *)((int)ppcVar7 + -4) = 0x1005c;
+    xo_report(pGStack_14);
+    puVar3 = (undefined4 *)((int)ppcVar7 + -4);
+    ppcVar7 = (code **)((int)ppcVar7 + -4);
+    *puVar3 = xo_report;
     __m68k_trap(0xa9f1);
   }
                     // A5 global: periscope_port
-  if ((pvStack_18 == (void *)a5_globals_model.periscope_port) &&
-     ((pGStack_14->sub).depth.value < 0x5dc)) {
+  if ((pGStack_18 == a5_globals_model.periscope_port) && ((pGStack_14->sub).depth.value < 0x5dc)) {
     bVar1 = true;
   }
   else {
@@ -69,45 +69,45 @@ void handle_content_click(void *window,GameState *game,EventRecord *event)
     a5_globals_model.periscope_mode = false;
                     // A5 global: map_mode
     a5_globals_model.map_mode = false;
-    plVar4 = (long *)((int)ppvVar7 + -4);
-    ppvVar7 = (void **)((int)ppvVar7 + -4);
+    puVar4 = (undefined4 *)((int)ppcVar7 + -4);
+    ppcVar7 = (code **)((int)ppcVar7 + -4);
                     // A5 global: view_port
-    *plVar4 = a5_globals_model.view_port;
+    *puVar4 = a5_globals_model.view_port;
     __m68k_trap(0xa91f);
   }
                     // A5 global: view_port
-  if (pvStack_18 == (void *)a5_globals_model.view_port) {
-    plVar5 = (long *)((int)ppvVar7 + -4);
-    ppvVar7 = (void **)((int)ppvVar7 + -4);
+  if (pGStack_18 == a5_globals_model.view_port) {
+    puVar5 = (undefined4 *)((int)ppcVar7 + -4);
+    ppcVar7 = (code **)((int)ppcVar7 + -4);
                     // A5 global: periscope_port
-    *plVar5 = a5_globals_model.periscope_port;
+    *puVar5 = a5_globals_model.periscope_port;
     __m68k_trap(0xa91f);
     a5_globals_model.periscope_mode = true;
   }
                     // A5 global: chart_port
-  if (pvStack_18 == (void *)a5_globals_model.chart_port) {
+  if (pGStack_18 == a5_globals_model.chart_port) {
                     // A5 global: map_mode
     a5_globals_model.map_mode = false;
                     // A5 global: periscope_mode
     a5_globals_model.periscope_mode = true;
                     // A5 global: mini_chart_port
-    *(long *)((int)ppvVar7 + -4) = a5_globals_model.mini_chart_port;
+    *(GrafPort **)((int)ppcVar7 + -4) = a5_globals_model.mini_chart_port;
     __m68k_trap(0xa91f);
-    *(long *)((int)ppvVar7 + -8) = a5_globals_model.damage_port;
+    *(GrafPort **)((int)ppcVar7 + -8) = a5_globals_model.damage_port;
     __m68k_trap(0xa91f);
-    plVar6 = (long *)((int)ppvVar7 + -0xc);
-    ppvVar7 = (void **)((int)ppvVar7 + -0xc);
-    *plVar6 = a5_globals_model.periscope_port;
+    puVar6 = (undefined4 *)((int)ppcVar7 + -0xc);
+    ppcVar7 = (code **)((int)ppcVar7 + -0xc);
+    *puVar6 = a5_globals_model.periscope_port;
     __m68k_trap(0xa91f);
   }
                     // A5 global: panel_port
-  if (pvStack_18 == (void *)a5_globals_model.panel_port) {
-    *(undefined4 *)((int)ppvVar7 + -4) = 0x100fe;
+  if (pGStack_18 == a5_globals_model.panel_port) {
+    *(undefined4 *)((int)ppcVar7 + -4) = 0x100fe;
     handle_mine_panel_click(&pGStack_14->sub,&event->where);
   }
                     // A5 global: gauge_port
-  if (pvStack_18 == (void *)a5_globals_model.gauge_port) {
-    *(undefined4 *)((int)ppvVar7 + -4) = 0x1011e;
+  if (pGStack_18 == a5_globals_model.gauge_port) {
+    *(undefined4 *)((int)ppcVar7 + -4) = 0x1011e;
     click_control_panel(pGStack_14,&event->where);
   }
   return;
@@ -177,31 +177,34 @@ void click_control_panel(GameState *game,Point *point)
 
 /* ---- CODE13.bin:00010234 handle_torpedo_panel_click ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void handle_torpedo_panel_click(Sub *sub,Point *point)
 
 {
-  bool bVar1;
-  int extraout_D1;
-  int extraout_D1_00;
-  int extraout_D1_01;
-  Rect *pRVar2;
+  short sVar1;
+  short sVar2;
+  bool bVar3;
+  ulong uVar4;
+  short sVar5;
+  Rect *pRVar6;
   int extraout_A0;
   int extraout_A0_00;
   int extraout_A0_01;
-  undefined2 *puVar3;
-  undefined1 *puVar4;
-  char *pcVar5;
-  bool bVar6;
+  int extraout_A0_02;
+  undefined2 *puVar7;
+  undefined1 *puVar8;
+  char *pcVar9;
+  bool bVar10;
   undefined2 uStack_28;
   char cStack_26;
   undefined1 uStack_25;
   undefined2 uStack_24;
   Point PStack_22;
   undefined1 uStack_1e;
-  char cStack_1c;
-  char cStack_1a;
+  byte bStack_1c;
+  byte bStack_1a;
   TubePanel *pTStack_18;
   Sub *pSStack_14;
   Point *pPStack_10;
@@ -209,112 +212,116 @@ void handle_torpedo_panel_click(Sub *sub,Point *point)
   pTStack_18 = &sub->tube_panel;
   uStack_1e = 0;
   PStack_22 = *point;
-  pRVar2 = &(sub->tube_panel).stern_door_lamp;
-  cStack_26 = (char)((uint)pRVar2 >> 0x18);
-  uStack_25 = (undefined1)((uint)pRVar2 >> 0x10);
-  uStack_24 = SUB42(pRVar2,0);
+  pRVar6 = &(sub->tube_panel).stern_door_lamp;
+  cStack_26 = (char)((uint)pRVar6 >> 0x18);
+  uStack_25 = (undefined1)((uint)pRVar6 >> 0x10);
+  uStack_24 = SUB42(pRVar6,0);
   __m68k_trap(0xa8ad);
-  puVar3 = &uStack_24;
+  puVar7 = &uStack_24;
   if ((cStack_26 == '\0') || (a5_globals_model.game_status.damaged_systems[7] != SYSTEM_INTACT)) {
-    bVar1 = false;
+    bVar3 = false;
   }
   else {
-    bVar1 = true;
+    bVar3 = true;
   }
   pSStack_14 = sub;
   pPStack_10 = point;
-  if (bVar1) {
+  if (bVar3) {
     pTStack_18->stern_open = -(pTStack_18->stern_open == DOORS_CLOSED);
-    pRVar2 = &(sub->tube_panel).stern_door_lamp;
-    uStack_28 = (undefined2)((uint)pRVar2 >> 0x10);
-    cStack_26 = (char)((uint)pRVar2 >> 8);
-    uStack_25 = SUB41(pRVar2,0);
+    pRVar6 = &(sub->tube_panel).stern_door_lamp;
+    uStack_28 = (undefined2)((uint)pRVar6 >> 0x10);
+    cStack_26 = (char)((uint)pRVar6 >> 8);
+    uStack_25 = SUB41(pRVar6,0);
     __m68k_trap(0xa8ba);
-    (*pcRam010016ca)();
-    puVar3 = &uStack_28;
+    play_sound(&snd_torpedo_door.header,true);
+    puVar7 = &uStack_28;
   }
-  *(undefined1 *)((int)puVar3 + -2) = 0;
-  *(Point *)((int)puVar3 + -6) = *pPStack_10;
-  *(Rect **)((int)puVar3 + -10) = &pTStack_18->bow_door_lamp;
+  *(undefined1 *)((int)puVar7 + -2) = 0;
+  *(Point *)((int)puVar7 + -6) = *pPStack_10;
+  *(Rect **)((int)puVar7 + -10) = &pTStack_18->bow_door_lamp;
   __m68k_trap(0xa8ad);
-  puVar4 = (undefined1 *)((int)puVar3 + -8);
-  if ((*(char *)((int)puVar3 + -10) == '\0') ||
+  puVar8 = (undefined1 *)((int)puVar7 + -8);
+  if ((*(char *)((int)puVar7 + -10) == '\0') ||
      (a5_globals_model.game_status.damaged_systems[6] != SYSTEM_INTACT)) {
-    bVar1 = false;
+    bVar3 = false;
   }
   else {
-    bVar1 = true;
+    bVar3 = true;
   }
-  if (bVar1) {
+  if (bVar3) {
     pTStack_18->bow_open = -(pTStack_18->bow_open == DOORS_CLOSED);
-    *(Rect **)((int)puVar3 + -0xc) = &pTStack_18->bow_door_lamp;
+    *(Rect **)((int)puVar7 + -0xc) = &pTStack_18->bow_door_lamp;
     __m68k_trap(0xa8ba);
-    *(undefined1 **)((int)puVar3 + -0x10) = &LAB_0001030a;
-    (*pcRam010016ca)();
-    puVar4 = (undefined1 *)((int)puVar3 + -0xc);
+    *(undefined1 **)((int)puVar7 + -0x10) = &LAB_0001030a;
+    play_sound(&snd_torpedo_door.header,true);
+    puVar8 = (undefined1 *)((int)puVar7 + -0xc);
   }
   if (5999 < (pSStack_14->depth).value) {
     return;
   }
-  cStack_1a = '\0';
-  for (cStack_1c = '\x01'; cStack_1c < '\v'; cStack_1c = cStack_1c + '\x01') {
-    puVar4[-2] = 0;
-    *(Point *)(puVar4 + -6) = *pPStack_10;
-    *(undefined4 *)(puVar4 + -10) = 0x10364;
-    (*pcRam010016fa)();
-    pcVar5 = puVar4 + -10;
-    *(int *)(puVar4 + -10) = extraout_D1 + extraout_A0 + 0x20;
+  bStack_1a = 0;
+  for (bStack_1c = 1; (char)bStack_1c < '\v'; bStack_1c = bStack_1c + 1) {
+    puVar8[-2] = 0;
+    *(Point *)(puVar8 + -6) = *pPStack_10;
+    *(undefined4 *)(puVar8 + -10) = 0x10364;
+    uVar4 = LMULU((uint)bStack_1c,0x26);
+    pcVar9 = puVar8 + -10;
+    *(ulong *)(puVar8 + -10) = uVar4 + extraout_A0 + 0x20;
     __m68k_trap(0xa8ad);
-    puVar4 = puVar4 + -8;
-    if (*pcVar5 != '\0') {
-      cStack_1a = cStack_1c;
+    puVar8 = puVar8 + -8;
+    if (*pcVar9 != '\0') {
+      bStack_1a = bStack_1c;
     }
   }
-  if (cStack_1a == '\0') {
+  if (bStack_1a == 0) {
     return;
   }
-  *(undefined4 *)(puVar4 + -4) = 0x103a6;
-  (*pcRam010016fa)();
-  if (*(int *)(extraout_D1_00 + extraout_A0_00 + 0x14) < 1) {
-    if ((pTStack_18->bow_open == DOORS_OPEN) && ('\x06' < cStack_1a)) {
-      bVar1 = true;
+  *(undefined4 *)(puVar8 + -4) = 0x103a6;
+  uVar4 = LMULU((uint)bStack_1a,0x26);
+  if (*(int *)(uVar4 + extraout_A0_00 + 0x14) < 1) {
+    if ((pTStack_18->bow_open == DOORS_OPEN) && ('\x06' < (char)bStack_1a)) {
+      bVar3 = true;
     }
     else {
-      bVar1 = false;
+      bVar3 = false;
     }
-    bVar6 = false;
-    if (!bVar1) {
-      if ((pTStack_18->stern_open == DOORS_OPEN) && (cStack_1a < '\a')) {
-        bVar6 = true;
+    bVar10 = false;
+    if (!bVar3) {
+      if ((pTStack_18->stern_open == DOORS_OPEN) && ((char)bStack_1a < '\a')) {
+        bVar10 = true;
       }
       else {
-        bVar6 = false;
+        bVar10 = false;
       }
-      bVar6 = !bVar6;
+      bVar10 = !bVar10;
     }
-    if (!bVar6) {
-      bVar1 = true;
+    if (!bVar10) {
+      bVar3 = true;
       goto LAB_000103f4;
     }
   }
-  bVar1 = false;
+  bVar3 = false;
 LAB_000103f4:
-  if (bVar1) {
-    *(undefined4 *)(puVar4 + -4) = 0x10416;
-    (*pcRam010016fa)();
-    if (*(char *)(extraout_D1_01 + extraout_A0_01 + 7) == '\0') {
+  if (bVar3) {
+    *(undefined4 *)(puVar8 + -4) = 0x10416;
+    uVar4 = LMULU((uint)bStack_1a,0x26);
+    if (*(char *)(uVar4 + extraout_A0_01 + 7) == '\0') {
       if (0 < pTStack_18->torpedoes) {
-        *(undefined4 *)(puVar4 + -4) = 0x10486;
-        (*pcRam01001772)();
-        *(undefined1 **)(puVar4 + -4) = &LAB_00010496;
-        (*pcRam010016ca)();
+        *(undefined4 *)(puVar8 + -4) = 0x10486;
+        launch_torpedo(pSStack_14,(short)(char)bStack_1a);
+        *(undefined1 **)(puVar8 + -4) = &LAB_00010496;
+        play_sound(&snd_torpedo_launch.header,true);
       }
     }
     else {
-      *(undefined4 *)(puVar4 + -4) = 0x10458;
-      (*pcRam010016fa)();
-      *(undefined4 *)(puVar4 + -4) = 0x10466;
-      (*pcRam01001742)();
+      sVar5 = (short)(char)bStack_1a;
+      sVar1 = pSStack_14->y10;
+      sVar2 = pSStack_14->x10;
+      *(undefined4 *)(puVar8 + -4) = 0x10458;
+      uVar4 = LMULU((uint)bStack_1a,0x26);
+      *(undefined4 *)(puVar8 + -4) = 0x10466;
+      lay_mine((TubeSlot *)(uVar4 + extraout_A0_02 + 6),pSStack_14,(int)sVar2,(int)sVar1,(int)sVar5)
+      ;
     }
   }
   return;
@@ -324,6 +331,7 @@ LAB_000103f4:
 
 /* ---- CODE13.bin:0001049c handle_periscope_control_click ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void handle_periscope_control_click(GameState *game,Point *point)
@@ -358,8 +366,8 @@ void handle_periscope_control_click(GameState *game,Point *point)
   pPStack_10 = point;
   if (bVar3) {
     (game->sub).periscope.up = -((game->sub).periscope.up == PERISCOPE_DOWN);
-    (*pcRam010017e2)();
-    (*pcRam0100172a)();
+    draw_periscope_lamp(pPStack_18);
+    draw_view_background(pGStack_14);
   }
   else {
     puVar1 = &uStack_2c;
@@ -376,14 +384,14 @@ void handle_periscope_control_click(GameState *game,Point *point)
       if (!bVar3) {
         pPStack_18->direction = (PeriscopeDirection)uStack_1c;
         *(undefined4 *)((int)puVar1 + -0xc) = 0x1056a;
-        (*pcRam0100171a)();
+        draw_periscope_direction_indicator(pPStack_18);
         if (a5_globals_model.periscope_mode != false) {
           *(undefined1 **)((int)puVar1 + -0xc) = &LAB_0001057a;
-          (*pcRam0100172a)();
+          draw_view_background(pGStack_14);
         }
         puVar2 = (undefined1 *)((int)puVar1 + -8);
         if (a5_globals_model.periscope_mode == false && a5_globals_model.map_mode == false) {
-          *(long *)((int)puVar1 + -0xc) = a5_globals_model.view_port;
+          *(GrafPort **)((int)puVar1 + -0xc) = a5_globals_model.view_port;
           __m68k_trap(0xa873);
           *(undefined1 **)((int)puVar1 + -0x10) = auStack_24;
           *(undefined2 *)((int)puVar1 + -0x12) = 0;
@@ -407,6 +415,7 @@ void handle_periscope_control_click(GameState *game,Point *point)
 
 /* ---- CODE13.bin:000105b4 click_power_buttons ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void click_power_buttons(Sub *sub,Point *point)
@@ -449,7 +458,7 @@ void click_power_buttons(Sub *sub,Point *point)
       }
       if (bVar5) {
         (sub->power_flash).kind = FLASH_ON;
-        (*pcRam01001702)();
+        flash_button(&sub->power_flash);
       }
     }
   }
@@ -465,15 +474,15 @@ void click_power_buttons(Sub *sub,Point *point)
     if (bVar5) {
       (sub->power).mode = PROP_ELECTRIC;
       (sub->power_flash).kind = FLASH_OFF;
-      (*pcRam01001702)();
+      flash_button(&sub->power_flash);
     }
   }
   else if (sVar4 == 1) {
     (sub->power).mode = PROP_OFF;
     (sub->power_flash).kind = FLASH_OFF;
-    (*pcRam01001702)();
+    flash_button(&sub->power_flash);
   }
-  (*pcRam010016da)();
+  draw_power_buttons(&sub->power);
   return;
 }
 
@@ -481,20 +490,14 @@ void click_power_buttons(Sub *sub,Point *point)
 
 /* ---- CODE13.bin:00010702 handle_mine_panel_click ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void handle_mine_panel_click(Sub *sub,Point *point)
 
 {
   int *piVar1;
-  int extraout_D1;
-  int extraout_D1_00;
-  int extraout_D1_01;
-  int extraout_D1_02;
-  int extraout_D1_03;
-  int extraout_D1_04;
-  int extraout_D1_05;
-  int extraout_D1_06;
+  long lVar2;
   int extraout_A0;
   int extraout_A0_00;
   int extraout_A0_01;
@@ -503,13 +506,13 @@ void handle_mine_panel_click(Sub *sub,Point *point)
   int extraout_A0_04;
   int extraout_A0_05;
   int extraout_A0_06;
-  char *pcVar2;
-  Point **ppPVar3;
+  char *pcVar3;
+  Point **ppPVar4;
   char acStack_32 [4];
   undefined1 auStack_2e [4];
   undefined1 auStack_2a [2];
   Point *pPStack_28;
-  long lStack_24;
+  GrafPort *pGStack_24;
   int iStack_20;
   Sub *pSStack_1c;
   int iStack_18;
@@ -518,19 +521,19 @@ void handle_mine_panel_click(Sub *sub,Point *point)
   
   iStack_18 = 0;
                     // A5 global: panel_port
-  lStack_24 = a5_globals_model.panel_port;
+  pGStack_24 = a5_globals_model.panel_port;
   __m68k_trap(0xa873);
-  ppPVar3 = &pPStack_28;
+  ppPVar4 = &pPStack_28;
   __m68k_trap(0xa871);
   pPStack_28 = point;
   for (iStack_20 = 1; iStack_20 < 6; iStack_20 = iStack_20 + 1) {
-    *(undefined1 *)((int)ppPVar3 + -2) = 0;
-    *(Point *)((int)ppPVar3 + -6) = *point;
-    pcVar2 = (char *)((int)ppPVar3 + -10);
-    *(byte **)((int)ppPVar3 + -10) = sub->padding_002 + iStack_20 * 8;
+    *(undefined1 *)((int)ppPVar4 + -2) = 0;
+    *(Point *)((int)ppPVar4 + -6) = *point;
+    pcVar3 = (char *)((int)ppPVar4 + -10);
+    *(byte **)((int)ppPVar4 + -10) = sub->padding_002 + iStack_20 * 8;
     __m68k_trap(0xa8ad);
-    ppPVar3 = (Point **)((int)ppPVar3 + -8);
-    if (*pcVar2 != '\0') {
+    ppPVar4 = (Point **)((int)ppPVar4 + -8);
+    if (*pcVar3 != '\0') {
       iStack_18 = iStack_20;
     }
   }
@@ -540,65 +543,74 @@ void handle_mine_panel_click(Sub *sub,Point *point)
   if (iStack_18 == 1) {
     if (sub->selected_tube < 10) {
       sub->selected_tube = sub->selected_tube + 1;
-      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_000107a2;
-      (*pcRam0100169a)();
+      *(undefined1 **)((int)ppPVar4 + -4) = &LAB_000107a2;
+      draw_mine_control_panel(sub);
     }
   }
   else if (iStack_18 == 2) {
     if (1 < sub->selected_tube) {
       sub->selected_tube = sub->selected_tube + -1;
-      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_000107c6;
-      (*pcRam0100169a)();
+      *(undefined1 **)((int)ppPVar4 + -4) = &LAB_000107c6;
+      draw_mine_control_panel(sub);
     }
   }
   else if (iStack_18 == 3) {
-    *(undefined4 *)((int)ppPVar3 + -4) = 0x107e0;
-    (*pcRam010016e2)();
-    if (*(int *)(extraout_D1 + extraout_A0 + 0xea) < 10) {
-      *(undefined4 *)((int)ppPVar3 + -4) = 0x10804;
-      (*pcRam010016e2)();
-      piVar1 = (int *)(extraout_D1_00 + extraout_A0_00 + 0xea);
+    lVar2 = sub->selected_tube;
+    *(undefined4 *)((int)ppPVar4 + -4) = 0x107e0;
+    lVar2 = LMULS(lVar2,0x26);
+    if (*(int *)(lVar2 + extraout_A0 + 0xea) < 10) {
+      lVar2 = pSStack_1c->selected_tube;
+      *(undefined4 *)((int)ppPVar4 + -4) = 0x10804;
+      lVar2 = LMULS(lVar2,0x26);
+      piVar1 = (int *)(lVar2 + extraout_A0_00 + 0xea);
       *piVar1 = *piVar1 + 1;
-      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_00010812;
-      (*pcRam0100169a)();
+      *(undefined1 **)((int)ppPVar4 + -4) = &LAB_00010812;
+      draw_mine_control_panel(pSStack_14);
     }
   }
   else if (iStack_18 == 4) {
-    *(undefined4 *)((int)ppPVar3 + -4) = 0x1082c;
-    (*pcRam010016e2)();
-    if (1 < *(int *)(extraout_D1_01 + extraout_A0_01 + 0xea)) {
-      *(undefined4 *)((int)ppPVar3 + -4) = 0x10850;
-      (*pcRam010016e2)();
-      piVar1 = (int *)(extraout_D1_02 + extraout_A0_02 + 0xea);
+    lVar2 = sub->selected_tube;
+    *(undefined4 *)((int)ppPVar4 + -4) = 0x1082c;
+    lVar2 = LMULS(lVar2,0x26);
+    if (1 < *(int *)(lVar2 + extraout_A0_01 + 0xea)) {
+      lVar2 = pSStack_1c->selected_tube;
+      *(undefined4 *)((int)ppPVar4 + -4) = 0x10850;
+      lVar2 = LMULS(lVar2,0x26);
+      piVar1 = (int *)(lVar2 + extraout_A0_02 + 0xea);
       *piVar1 = *piVar1 + -1;
-      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_0001085e;
-      (*pcRam0100169a)();
+      *(undefined1 **)((int)ppPVar4 + -4) = &LAB_0001085e;
+      draw_mine_control_panel(pSStack_14);
     }
   }
   else if (iStack_18 == 5) {
-    *(undefined4 *)((int)ppPVar3 + -4) = 0x10878;
-    (*pcRam010016e2)();
-    if (*(int *)(extraout_D1_03 + extraout_A0_03 + 0xf2) < 1) {
-      *(undefined4 *)((int)ppPVar3 + -4) = 0x10898;
-      (*pcRam010016e2)();
-      if (*(char *)(extraout_D1_04 + extraout_A0_04 + 0xe5) == -1) {
-        *(undefined4 *)((int)ppPVar3 + -4) = 0x108ba;
-        (*pcRam010016e2)();
-        *(undefined1 *)(extraout_D1_05 + extraout_A0_05 + 0xe5) = 0;
+    lVar2 = sub->selected_tube;
+    *(undefined4 *)((int)ppPVar4 + -4) = 0x10878;
+    lVar2 = LMULS(lVar2,0x26);
+    if (*(int *)(lVar2 + extraout_A0_03 + 0xf2) < 1) {
+      lVar2 = pSStack_1c->selected_tube;
+      *(undefined4 *)((int)ppPVar4 + -4) = 0x10898;
+      lVar2 = LMULS(lVar2,0x26);
+      if (*(char *)(lVar2 + extraout_A0_04 + 0xe5) == -1) {
+        lVar2 = pSStack_1c->selected_tube;
+        *(undefined4 *)((int)ppPVar4 + -4) = 0x108ba;
+        lVar2 = LMULS(lVar2,0x26);
+        *(undefined1 *)(lVar2 + extraout_A0_05 + 0xe5) = 0;
         pSStack_1c->mines = pSStack_1c->mines + 1;
       }
       else if (0 < pSStack_1c->mines) {
-        *(undefined4 *)((int)ppPVar3 + -4) = 0x108ea;
-        (*pcRam010016e2)();
-        *(undefined1 *)(extraout_D1_06 + extraout_A0_06 + 0xe5) = 0xff;
+        lVar2 = pSStack_1c->selected_tube;
+        *(undefined4 *)((int)ppPVar4 + -4) = 0x108ea;
+        lVar2 = LMULS(lVar2,0x26);
+        *(undefined1 *)(lVar2 + extraout_A0_06 + 0xe5) = 0xff;
         pSStack_1c->mines = pSStack_1c->mines + -1;
       }
-      *(undefined4 *)((int)ppPVar3 + -4) = 0x10910;
-      (*pcRam0100166a)();
-      *(undefined4 *)((int)ppPVar3 + -4) = 0x10918;
-      (*pcRam0100169a)();
-      *(undefined1 **)((int)ppPVar3 + -4) = &LAB_00010920;
-      (*pcRam0100168a)();
+      lVar2 = pSStack_1c->selected_tube;
+      *(undefined4 *)((int)ppPVar4 + -4) = 0x10910;
+      draw_tube_button(&pSStack_14->tube_panel,(short)lVar2);
+      *(undefined4 *)((int)ppPVar4 + -4) = 0x10918;
+      draw_mine_control_panel(pSStack_14);
+      *(undefined1 **)((int)ppPVar4 + -4) = &LAB_00010920;
+      draw_mines_left(pSStack_1c);
     }
   }
   return;
@@ -608,14 +620,16 @@ void handle_mine_panel_click(Sub *sub,Point *point)
 
 /* ---- CODE13.bin:00010960 click_rudder_planes ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void click_rudder_planes(Sub *sub,Point *point)
 
 {
   bool bVar1;
-  Sub **ppSVar2;
-  undefined1 *puVar3;
+  Helm *pHVar2;
+  Sub **ppSVar3;
+  undefined1 *puVar4;
   undefined1 auStack_40 [6];
   Point PStack_3a;
   char acStack_36 [18];
@@ -633,7 +647,7 @@ void click_rudder_planes(Sub *sub,Point *point)
   pSStack_14 = sub;
   pPStack_10 = point;
                     // A5 global: game_status_damaged_systems_13
-  ppSVar2 = &pSStack_14;
+  ppSVar3 = &pSStack_14;
   if (a5_globals_model.game_status.damaged_systems[0xd] == SYSTEM_INTACT) {
     uStack_16 = 0;
     PStack_1a = *point;
@@ -653,7 +667,7 @@ void click_rudder_planes(Sub *sub,Point *point)
       sStack_20 = 1;
       cStack_1e = 9;
       uStack_1d = 0xba;
-      (*pcRam010017b2)();
+      draw_helm_buttons(&sub->helm);
     }
     cStack_1e = 0;
     sStack_22 = (*pPStack_10).v;
@@ -661,56 +675,58 @@ void click_rudder_planes(Sub *sub,Point *point)
     acStack_36[0x10] = (char)((uint)a5_globals_model.hit_region_handles[7] >> 0x18);
     uStack_24 = (undefined2)a5_globals_model.hit_region_handles[7];
     __m68k_trap(0xa8e8);
-    ppSVar2 = (Sub **)&uStack_24;
+    ppSVar3 = (Sub **)&uStack_24;
     if ((acStack_36[0x10] != '\0') &&
-       (ppSVar2 = (Sub **)&uStack_24, a5_globals_model.game_status.aground == false)) {
+       (ppSVar3 = (Sub **)&uStack_24, a5_globals_model.game_status.aground == false)) {
       (pSStack_14->helm).dive_planes = PLANES_DOWN;
-      (*pcRam010017b2)();
-      ppSVar2 = (Sub **)&uStack_24;
+      draw_helm_buttons(&pSStack_14->helm);
+      ppSVar3 = (Sub **)&uStack_24;
       if ((pSStack_14->depth).value < 1000) {
-        (*pcRam010016ca)();
-        ppSVar2 = (Sub **)&uStack_24;
+        play_sound(&snd_dive_warning.header,true);
+        ppSVar3 = (Sub **)&uStack_24;
       }
     }
   }
                     // A5 global: game_status_damaged_systems_12
-  puVar3 = (undefined1 *)ppSVar2;
+  puVar4 = (undefined1 *)ppSVar3;
   if (a5_globals_model.game_status.damaged_systems[0xc] == SYSTEM_INTACT) {
-    *(undefined1 *)((int)ppSVar2 + -2) = 0;
-    *(Point *)((int)ppSVar2 + -6) = *pPStack_10;
+    *(undefined1 *)((int)ppSVar3 + -2) = 0;
+    *(Point *)((int)ppSVar3 + -6) = *pPStack_10;
                     // A5 global: hit_region_handles_4
-    *(long *)((int)ppSVar2 + -10) = a5_globals_model.hit_region_handles[4];
+    *(long *)((int)ppSVar3 + -10) = a5_globals_model.hit_region_handles[4];
     __m68k_trap(0xa8e8);
-    if (*(char *)((int)ppSVar2 + -10) != '\0') {
+    if (*(char *)((int)ppSVar3 + -10) != '\0') {
       (pSStack_14->helm).rudder = RUDDER_LEFT;
-      *(undefined1 **)((int)ppSVar2 + -0xc) = &LAB_00010a4a;
-      (*pcRam010017b2)();
+      pHVar2 = &pSStack_14->helm;
+      *(undefined1 **)((int)ppSVar3 + -0xc) = &LAB_00010a4a;
+      draw_helm_buttons(pHVar2);
     }
-    *(undefined1 *)((int)ppSVar2 + -10) = 0;
-    *(Point *)((int)ppSVar2 + -0xe) = *pPStack_10;
-    *(long *)((int)ppSVar2 + -0x12) = a5_globals_model.hit_region_handles[5];
+    *(undefined1 *)((int)ppSVar3 + -10) = 0;
+    *(Point *)((int)ppSVar3 + -0xe) = *pPStack_10;
+    *(long *)((int)ppSVar3 + -0x12) = a5_globals_model.hit_region_handles[5];
     __m68k_trap(0xa8e8);
-    puVar3 = (undefined1 *)((int)ppSVar2 + -0x10);
-    if (*(char *)((int)ppSVar2 + -0x12) != '\0') {
+    puVar4 = (undefined1 *)((int)ppSVar3 + -0x10);
+    if (*(char *)((int)ppSVar3 + -0x12) != '\0') {
       (pSStack_14->helm).rudder = RUDDER_RIGHT;
-      *(undefined4 *)((int)ppSVar2 + -0x14) = 0x10a7a;
-      (*pcRam010017b2)();
-      puVar3 = (undefined1 *)((int)ppSVar2 + -0x10);
+      *(undefined4 *)((int)ppSVar3 + -0x14) = 0x10a7a;
+      draw_helm_buttons(&pSStack_14->helm);
+      puVar4 = (undefined1 *)((int)ppSVar3 + -0x10);
     }
   }
-  puVar3[-2] = 0;
-  *(Point *)(puVar3 + -6) = *pPStack_10;
-  *(Rect **)(puVar3 + -10) = &(pSStack_14->helm).centered_lamp;
+  puVar4[-2] = 0;
+  *(Point *)(puVar4 + -6) = *pPStack_10;
+  *(Rect **)(puVar4 + -10) = &(pSStack_14->helm).centered_lamp;
   __m68k_trap(0xa8ad);
-  if (puVar3[-10] != '\0') {
+  if (puVar4[-10] != '\0') {
     if (a5_globals_model.game_status.damaged_systems[0xc] == SYSTEM_INTACT) {
       (pSStack_14->helm).rudder = RUDDER_CENTRE;
     }
     if (a5_globals_model.game_status.damaged_systems[0xd] == SYSTEM_INTACT) {
       (pSStack_14->helm).dive_planes = PLANES_CENTRE;
     }
-    *(undefined1 **)(puVar3 + -0xc) = &LAB_00010ac8;
-    (*pcRam010017b2)();
+    pHVar2 = &pSStack_14->helm;
+    *(undefined1 **)(puVar4 + -0xc) = &LAB_00010ac8;
+    draw_helm_buttons(pHVar2);
   }
   return;
 }
@@ -719,27 +735,19 @@ void click_rudder_planes(Sub *sub,Point *point)
 
 /* ---- CODE13.bin:00010ace set_throttle_from_click ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void set_throttle_from_click(Throttle *throttle,Point *point)
 
 {
-  undefined1 auStack_20 [8];
-  undefined4 uStack_18;
-  Throttle *pTStack_14;
-  Point *pPStack_10;
-  
   throttle->setting = 4 - (char)((int)(short)(point->v + -0x15) / 9);
   if (throttle->setting != throttle->shown) {
-    uStack_18 = (short)(char)('\x04' - throttle->shown) * 9 + 0x16;
     __m68k_trap(0xa8a7);
     __m68k_trap(0xa9bc);
     __m68k_trap(0xa8f6);
-    pTStack_14 = throttle;
-    pPStack_10 = point;
-    (*pcRam0100164a)(auStack_20,0x5c,0,0,uStack_18._2_2_ + 7,0x171,uStack_18._2_2_,0x160,auStack_20)
-    ;
-    pTStack_14->shown = pTStack_14->setting;
+    draw_throttle_knob(throttle);
+    throttle->shown = throttle->setting;
   }
   return;
 }

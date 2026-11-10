@@ -72,7 +72,7 @@ void draw_throttle_knob(Throttle *throttle)
 
   top = (4 - throttle->setting) * 9 + 22;
   SetRect(&destination,352,top,369,top + 7);
-  DrawPicture(GetPicture(91),&destination);
+  DrawPicture(GetPicture(PICTURE_THROTTLE_HANDLE),&destination);
 }
 
 void draw_control_panel(Sub *sub)

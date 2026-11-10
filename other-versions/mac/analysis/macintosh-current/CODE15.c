@@ -6,18 +6,17 @@
 
 /* ---- CODE15.bin:00010000 handle_game_key ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void handle_game_key(GameState *game,char key)
 
 {
   undefined3 in_register_00000004;
-  int extraout_D1;
-  int extraout_D1_00;
-  int extraout_D1_01;
-  int extraout_D1_02;
-  bool bVar1;
-  undefined1 auStack_18 [4];
+  long lVar1;
+  long lVar2;
+  bool bVar3;
+  Point PStack_18;
   GameState *local_14;
   undefined4 uStack_10;
   
@@ -25,127 +24,127 @@ void handle_game_key(GameState *game,char key)
   local_14 = game;
   if (key == '7') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x2f,0x10b,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '8') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x2f,0x124,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '9') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x39,0x10b,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '0') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x39,0x124,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '1') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x45,0x10b,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '2') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x45,0x124,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '3') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x45,0x13d,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '4') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x4f,0x10b,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '5') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x4f,0x124,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '6') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x4f,0x13e,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '-') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x34,0xf4,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == '`') {
     __m68k_trap(0xa880);
-    (*pcRam01001a22)(0x4a,0xf4,auStack_18);
+    handle_torpedo_panel_click(&game->sub,&PStack_18);
   }
   else if (key == 'I') {
     __m68k_trap(0xa880);
-    (*pcRam01001a1a)(0x16,0x1c5,auStack_18);
+    handle_periscope_control_click(game,&PStack_18);
   }
   else if (key == 'J') {
     __m68k_trap(0xa880);
-    (*pcRam01001a1a)(0x1d,0x1be,auStack_18);
+    handle_periscope_control_click(game,&PStack_18);
   }
   else if (key == 'K') {
     __m68k_trap(0xa880);
-    (*pcRam01001a1a)(0x1e,0x1db,auStack_18);
+    handle_periscope_control_click(game,&PStack_18);
   }
   else if (key == 'L') {
     __m68k_trap(0xa880);
-    (*pcRam01001a1a)(0x1d,0x1cc,auStack_18);
+    handle_periscope_control_click(game,&PStack_18);
   }
   else if (key == '<') {
     __m68k_trap(0xa880);
-    (*pcRam01001a1a)(0x25,0x1c5,auStack_18);
+    handle_periscope_control_click(game,&PStack_18);
   }
   else if (key == 'i') {
     __m68k_trap(0xa880);
-    (*pcRam01001a42)(0x1c,0x194,auStack_18);
+    click_rudder_planes(&game->sub,&PStack_18);
   }
   else if (key == 'j') {
     __m68k_trap(0xa880);
-    (*pcRam01001a42)(0x31,0x17f,auStack_18);
+    click_rudder_planes(&game->sub,&PStack_18);
   }
   else if (key == 'k') {
     __m68k_trap(0xa880);
-    (*pcRam01001a42)(0x30,0x194,auStack_18);
+    click_rudder_planes(&game->sub,&PStack_18);
   }
   else if (key == 'l') {
     __m68k_trap(0xa880);
-    (*pcRam01001a42)(0x31,0x1aa,auStack_18);
+    click_rudder_planes(&game->sub,&PStack_18);
   }
   else if (key == ',') {
     __m68k_trap(0xa880);
-    (*pcRam01001a42)(0x45,0x194,auStack_18);
+    click_rudder_planes(&game->sub,&PStack_18);
   }
   else if ((key == 'q') || (key == 'Q')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a32)(0x46,0x168,auStack_18);
+    set_throttle_from_click(&(game->sub).throttle,&PStack_18);
   }
   else if ((key == 'w') || (key == 'W')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a32)(0x3d,0x168,auStack_18);
+    set_throttle_from_click(&(game->sub).throttle,&PStack_18);
   }
   else if ((key == 'e') || (key == 'E')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a32)(0x34,0x168,auStack_18);
+    set_throttle_from_click(&(game->sub).throttle,&PStack_18);
   }
   else if ((key == 'r') || (key == 'R')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a32)(0x2b,0x168,auStack_18);
+    set_throttle_from_click(&(game->sub).throttle,&PStack_18);
   }
   else if ((key == 't') || (key == 'T')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a32)(0x22,0x168,auStack_18);
+    set_throttle_from_click(&(game->sub).throttle,&PStack_18);
   }
   else if ((key == 'y') || (key == 'Y')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a32)(0x19,0x168,auStack_18);
+    set_throttle_from_click(&(game->sub).throttle,&PStack_18);
   }
   else if ((key == 'b') || (key == 'B')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a2a)(0x35,0x1cc,auStack_18);
+    click_power_buttons(&game->sub,&PStack_18);
   }
   else if ((key == 'o') || (key == 'O')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a2a)(0x41,0x1cc,auStack_18);
+    click_power_buttons(&game->sub,&PStack_18);
   }
   else if ((key == 'd') || (key == 'D')) {
     __m68k_trap(0xa880);
-    (*pcRam01001a2a)(0x4d,0x1cc,auStack_18);
+    click_power_buttons(&game->sub,&PStack_18);
   }
   else if ((key == 'P') || (key == 'p')) {
                     // A5 global: mini_chart_port
@@ -176,22 +175,22 @@ void handle_game_key(GameState *game,char key)
     plot_sub_on_chart((game->sub).x,(game->sub).y);
   }
   else if ((key == 'S') || (key == 's')) {
-    (*pcRam010017d2)();
-    (*pcRam010017d2)();
-    bVar1 = false;
-    if (extraout_D1_00 == extraout_D1) {
-      (*pcRam010017d2)();
-      (*pcRam010017d2)();
-      bVar1 = extraout_D1_02 == extraout_D1_01;
+    lVar1 = LDIVS(50000,(game->sub).ships[0].x);
+    lVar2 = LDIVS(50000,(local_14->sub).x);
+    bVar3 = false;
+    if (lVar2 == lVar1) {
+      lVar1 = LDIVS(50000,(local_14->sub).ships[0].y);
+      lVar2 = LDIVS(50000,(local_14->sub).y);
+      bVar3 = lVar2 == lVar1;
     }
                     // A5 global: map_mode
-    if ((bVar1) || (a5_globals_model.map_mode != false)) {
-      bVar1 = true;
+    if ((bVar3) || (a5_globals_model.map_mode != false)) {
+      bVar3 = true;
     }
     else {
-      bVar1 = false;
+      bVar3 = false;
     }
-    if (bVar1) {
+    if (bVar3) {
       if ((local_14->sub).ships[0].hit_points < 1) {
         __m68k_trap(0xa9c8);
       }
@@ -207,83 +206,81 @@ void handle_game_key(GameState *game,char key)
 
 /* ---- CODE15.bin:00010778 plot_sub_on_chart ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void plot_sub_on_chart(int x,int y)
 
 {
   short sVar1;
-  short extraout_D1w;
-  short extraout_D1w_00;
-  short extraout_D1w_01;
-  short extraout_D1w_02;
-  int *piVar2;
-  undefined1 *puVar3;
-  int *piVar4;
+  long lVar2;
+  int *piVar3;
+  undefined1 *puVar4;
+  int *piVar5;
   int iStack_3a;
   short asStack_36 [4];
   int iStack_2e;
   undefined1 auStack_2a [2];
-  long local_28;
+  GrafPort *local_28;
   short sStack_24;
   short sStack_22;
   int iStack_20;
   undefined1 auStack_1c [8];
   int local_14;
-  int iStack_10;
+  long lStack_10;
   
   local_14 = x;
-  iStack_10 = y;
+  lStack_10 = y;
                     // A5 global: map_mode
   if (a5_globals_model.map_mode) {
                     // A5 global: chart_port
     local_28 = a5_globals_model.chart_port;
     __m68k_trap(0xa873);
-    (*pcRam010017d2)();
-    sStack_22 = extraout_D1w + 0x12;
-    (*pcRam010017d2)();
-    sStack_24 = extraout_D1w_00;
+    lVar2 = LDIVS(0x38d,x);
+    sStack_22 = (short)lVar2 + 0x12;
+    lVar2 = LDIVS(0x38d,lStack_10);
+    sStack_24 = (short)lVar2;
   }
   else {
                     // A5 global: mini_chart_port
     local_28 = a5_globals_model.mini_chart_port;
     __m68k_trap(0xa873);
-    (*pcRam010017c2)();
-    (*pcRam010017d2)();
-    sStack_22 = extraout_D1w_01;
-    (*pcRam010017c2)();
-    (*pcRam010017d2)();
-    sStack_24 = extraout_D1w_02;
+    lVar2 = LDIVS();
+    lVar2 = LDIVS(0x1c7,lVar2);
+    sStack_22 = (short)lVar2;
+    lVar2 = LDIVS();
+    lVar2 = LDIVS(0x1c7,lVar2);
+    sStack_24 = (short)lVar2;
   }
-  puVar3 = auStack_2a;
+  puVar4 = auStack_2a;
   __m68k_trap(0xa89c);
   for (iStack_20 = 2; iStack_20 < 0xc; iStack_20 = iStack_20 + 2) {
-    *(undefined1 **)(puVar3 + -4) = auStack_1c;
+    *(undefined1 **)(puVar4 + -4) = auStack_1c;
     sVar1 = (short)iStack_20;
-    *(short *)(puVar3 + -6) = sStack_22 - sVar1;
-    *(short *)(puVar3 + -8) = sStack_24 - sVar1;
-    *(short *)(puVar3 + -10) = sVar1 + sStack_22;
-    *(short *)(puVar3 + -0xc) = sVar1 + sStack_24;
+    *(short *)(puVar4 + -6) = sStack_22 - sVar1;
+    *(short *)(puVar4 + -8) = sStack_24 - sVar1;
+    *(short *)(puVar4 + -10) = sVar1 + sStack_22;
+    *(short *)(puVar4 + -0xc) = sVar1 + sStack_24;
     __m68k_trap(0xa8a7);
-    piVar2 = (int *)(puVar3 + -0x10);
-    puVar3 = puVar3 + -0x10;
-    *piVar2 = (int)auStack_1c;
+    piVar3 = (int *)(puVar4 + -0x10);
+    puVar4 = puVar4 + -0x10;
+    *piVar3 = (int)auStack_1c;
     __m68k_trap(0xa8b7);
   }
   for (iStack_20 = 10; 0 < iStack_20; iStack_20 = iStack_20 + -2) {
-    *(undefined1 **)(puVar3 + -4) = auStack_1c;
+    *(undefined1 **)(puVar4 + -4) = auStack_1c;
     sVar1 = (short)iStack_20;
-    *(short *)(puVar3 + -6) = sStack_22 - sVar1;
-    *(short *)(puVar3 + -8) = sStack_24 - sVar1;
-    *(short *)(puVar3 + -10) = sVar1 + sStack_22;
-    *(short *)(puVar3 + -0xc) = sVar1 + sStack_24;
+    *(short *)(puVar4 + -6) = sStack_22 - sVar1;
+    *(short *)(puVar4 + -8) = sStack_24 - sVar1;
+    *(short *)(puVar4 + -10) = sVar1 + sStack_22;
+    *(short *)(puVar4 + -0xc) = sVar1 + sStack_24;
     __m68k_trap(0xa8a7);
-    piVar4 = (int *)(puVar3 + -0x10);
-    puVar3 = puVar3 + -0x10;
-    *piVar4 = (int)auStack_1c;
+    piVar5 = (int *)(puVar4 + -0x10);
+    puVar4 = puVar4 + -0x10;
+    *piVar5 = (int)auStack_1c;
     __m68k_trap(0xa8b7);
   }
-  *(undefined2 *)(puVar3 + -2) = 8;
+  *(undefined2 *)(puVar4 + -2) = 8;
   __m68k_trap(0xa89c);
   return;
 }

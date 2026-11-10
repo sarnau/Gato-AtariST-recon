@@ -1,0 +1,19 @@
+{
+  "name": "snd_sub_lost",
+  "source": "src/game/code14_sound_data.c",
+  "bytes": 16,
+  "driver_buffer_bytes": 14,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 8345,
+      "frequency_hz": 46.936,
+      "amplitude": 255,
+      "duration_ticks": 6,
+      "duration_seconds": 0.1
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_sub_lost.wav",
+  "aiff": "snd_sub_lost.aiff"
+}

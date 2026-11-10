@@ -43,20 +43,20 @@ void show_sub_lost(GameState *game)
 
   play_sound(snd_sub_lost,true);
   SetPort(periscope_port);
-  draw_loss_picture(1112,1,1,510,109);
+  draw_loss_picture(PICTURE_CRACKED_PERISCOPE,1,1,510,109);
 
   SetPort(gauge_port);
   if (game_status.damaged_systems[SYS_SPEED_GAUGE] == SYSTEM_INTACT) {
     play_sound(snd_sub_lost,true);
-    draw_loss_picture(1111,16,84,80,148);
+    draw_loss_picture(PICTURE_CRACKED_GAUGE,16,84,80,148);
   }
   if (game_status.damaged_systems[SYS_HEADING_GAUGE] == SYSTEM_INTACT) {
     play_sound(snd_sub_lost,true);
-    draw_loss_picture(1111,16,157,80,221);
+    draw_loss_picture(PICTURE_CRACKED_GAUGE,16,157,80,221);
   }
   if (game_status.damaged_systems[SYS_DEPTH_GAUGE] == SYSTEM_INTACT) {
     play_sound(snd_sub_lost,true);
-    draw_loss_picture(1111,16,11,80,75);
+    draw_loss_picture(PICTURE_CRACKED_GAUGE,16,11,80,75);
   }
 
   PenMode(8);

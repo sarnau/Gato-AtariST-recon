@@ -7,7 +7,7 @@ void about_dialog(void)
   DialogPtr dialog;
   short item;
 
-  dialog = GetNewDialog(257,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_ABOUT,0,(WindowPtr)-1L);
   SetPort(dialog);
   TextFont(2);
   ModalDialog(0,&item);
@@ -21,7 +21,7 @@ bool level_dialog(void)
   short item;
 
   selected = game_status.level + 3;
-  dialog = GetNewDialog(301,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_LEVEL,0,(WindowPtr)-1L);
   set_dialog_control_value(dialog,selected,true);
   for (;;) {
     ModalDialog(0,&item);
@@ -66,12 +66,12 @@ void show_target_book(void)
   TextFont(2);
   TextFace(1);
 
-  draw_target(2003,10,45,146,78,10,"PT Boat");
-  draw_target(2103,167,20,303,78,167,"Destroyer");
-  draw_target(2203,334,25,450,78,324,"Freighter");
-  draw_target(2303,10,144,146,187,10,"Troop Carrier");
-  draw_target(2403,167,134,303,187,167,"Tanker");
-  draw_target(2503,324,134,460,187,324,"Subtender");
+  draw_target(PICTURE_PT_BOAT_BASE + 3,10,45,146,78,10,"PT Boat");
+  draw_target(PICTURE_DESTROYER_BASE + 3,167,20,303,78,167,"Destroyer");
+  draw_target(PICTURE_FREIGHTER_BASE + 3,334,25,450,78,324,"Freighter");
+  draw_target(PICTURE_TROOP_CARRIER_BASE + 3,10,144,146,187,10,"Troop Carrier");
+  draw_target(PICTURE_TANKER_BASE + 3,167,134,303,187,167,"Tanker");
+  draw_target(PICTURE_SUB_TENDER_BASE + 3,324,134,460,187,324,"Subtender");
 
   while (!Button()) {
   }
@@ -88,7 +88,7 @@ void show_history(void)
 
   page = 0;
   while (page < 7) {
-    dialog = GetNewDialog((short)(2020 + page),0,(WindowPtr)-1L);
+    dialog = GetNewDialog((short)(DIALOG_HISTORY_FIRST + page),0,(WindowPtr)-1L);
     SetPort(dialog);
     TextFont(2);
     ModalDialog(0,&item);
@@ -115,7 +115,7 @@ void show_shortcuts(void)
 
   SetRect(&bounds,66,40,431,313);
   window = create_and_set_port(&bounds,12,1);
-  picture = GetPicture(1113);
+  picture = GetPicture(PICTURE_SHORTCUTS);
   SetPort(window);
   DrawPicture(picture,&(**picture).pic_frame);
   while (!Button()) {
@@ -134,7 +134,7 @@ void mission_time_alert(GameState *game)
   char elapsed[16];
   char remaining[16];
 
-  dialog = GetNewDialog(5310,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_MISSION_TIME,0,(WindowPtr)-1L);
   integer_to_string(game->sub.mission.hours,allowed);
   elapsed_hours = mission_progress.mission_clock / 3600L;
   integer_to_string(elapsed_hours,elapsed);

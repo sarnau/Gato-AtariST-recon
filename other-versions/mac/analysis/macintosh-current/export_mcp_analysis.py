@@ -2,9 +2,9 @@
 """Export a fresh, reproducible Macintosh analysis from Ghidra MCP HTTP."""
 
 from datetime import datetime, timezone
+import argparse
 import json
 from pathlib import Path
-import sys
 import urllib.parse
 import urllib.request
 
@@ -12,6 +12,7 @@ import urllib.request
 SERVER = "http://127.0.0.1:8089"
 HERE = Path(__file__).resolve().parent
 PROGRAMS = ["CODE0.bin"] + [f"CODE{number}.bin" for number in range(1, 16)] + ["CODE255.bin"]
+A5_MODEL_BASE = 0x01000000
 
 
 def request(path, params=None, timeout=300):
@@ -20,6 +21,20 @@ def request(path, params=None, timeout=300):
         url += "?" + urllib.parse.urlencode(params)
     with urllib.request.urlopen(url, timeout=timeout) as response:
         return json.load(response)
+
+
+def close_program(program):
+    url = SERVER + "/close_program"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps({"name": program, "save": True}).encode("utf-8"),
+        method="POST",
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=300) as response:
+        result = json.load(response)
+    if not result.get("success"):
+        raise RuntimeError(f"failed to close {program}: {result}")
 
 
 def all_functions(program):
@@ -38,7 +53,10 @@ def all_functions(program):
         functions.extend(page["functions"])
         offset += page["count"]
         if offset >= page["total"]:
-            return functions
+            # Synthetic A5 globals and linker stubs improve references in the
+            # real segment but are not recovered CODE-resource functions.
+            return [item for item in functions
+                    if int(item["address"], 16) < A5_MODEL_BASE]
 
 
 def function_details(program, functions):
@@ -90,11 +108,16 @@ def write_c_export(program, details):
 
 
 def main():
-    selected_programs = sys.argv[1:] or PROGRAMS
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--keep-open", action="store_true",
+                        help="do not save/close programs after export")
+    parser.add_argument("programs", nargs="*")
+    options = parser.parse_args()
+    selected_programs = options.programs or PROGRAMS
     unknown_programs = sorted(set(selected_programs) - set(PROGRAMS))
     if unknown_programs:
         raise SystemExit("unknown program(s): " + ", ".join(unknown_programs))
-    partial_export = bool(sys.argv[1:])
+    partial_export = bool(options.programs)
     exported_count = 0
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -166,6 +189,11 @@ def main():
                 "variant": language["variant"],
             }
         )
+        # The MCP provider keeps at most eight on-demand programs cached. Close
+        # each completed, saved program so a full 17-program export never has to
+        # evict a dirty program while another decompiler request is in flight.
+        if not options.keep_open:
+            close_program(program)
 
     if not partial_export:
         (HERE / "manifest.json").write_text(

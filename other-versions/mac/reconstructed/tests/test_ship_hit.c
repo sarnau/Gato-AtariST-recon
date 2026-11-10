@@ -116,7 +116,7 @@ void LineTo(short h,short v)
 
 void radar_update(GameState *game) { (void)game; ++radar_count; }
 short Random(void) { return 0; }
-void play_sound(void *sound,bool asynchronous)
+void play_sound(byte *sound,bool asynchronous)
 {
   assert(sound == snd_ship_explosion && asynchronous == true);
   ++sound_count;

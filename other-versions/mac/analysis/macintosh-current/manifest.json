@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-10T00:54:41.406749+00:00",
+  "generated_at": "2026-11-10T14:31:39.967568+00:00",
   "programs": [
     {
       "base_address": "00000000",
@@ -14,7 +14,7 @@
       "function_count": 89,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE1.bin",
-      "size": 16807900,
+      "size": 32835,
       "variant": "Macintosh"
     },
     {
@@ -22,7 +22,7 @@
       "function_count": 11,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE2.bin",
-      "size": 16853248,
+      "size": 77152,
       "variant": "Macintosh"
     },
     {
@@ -30,7 +30,7 @@
       "function_count": 11,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE3.bin",
-      "size": 16785992,
+      "size": 10927,
       "variant": "Macintosh"
     },
     {
@@ -38,7 +38,7 @@
       "function_count": 6,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE4.bin",
-      "size": 16784226,
+      "size": 9161,
       "variant": "Macintosh"
     },
     {
@@ -46,7 +46,7 @@
       "function_count": 3,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE5.bin",
-      "size": 16784682,
+      "size": 9617,
       "variant": "Macintosh"
     },
     {
@@ -54,7 +54,7 @@
       "function_count": 6,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE6.bin",
-      "size": 16784252,
+      "size": 9187,
       "variant": "Macintosh"
     },
     {
@@ -62,7 +62,7 @@
       "function_count": 2,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE7.bin",
-      "size": 16784594,
+      "size": 9529,
       "variant": "Macintosh"
     },
     {
@@ -70,7 +70,7 @@
       "function_count": 2,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE8.bin",
-      "size": 16785598,
+      "size": 10533,
       "variant": "Macintosh"
     },
     {
@@ -78,7 +78,7 @@
       "function_count": 29,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE9.bin",
-      "size": 16789808,
+      "size": 14743,
       "variant": "Macintosh"
     },
     {
@@ -86,7 +86,7 @@
       "function_count": 4,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE10.bin",
-      "size": 16784688,
+      "size": 9623,
       "variant": "Macintosh"
     },
     {
@@ -94,7 +94,7 @@
       "function_count": 3,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE11.bin",
-      "size": 16784256,
+      "size": 9191,
       "variant": "Macintosh"
     },
     {
@@ -102,7 +102,7 @@
       "function_count": 2,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE12.bin",
-      "size": 16783706,
+      "size": 8641,
       "variant": "Macintosh"
     },
     {
@@ -110,7 +110,7 @@
       "function_count": 8,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE13.bin",
-      "size": 16786282,
+      "size": 11217,
       "variant": "Macintosh"
     },
     {
@@ -118,7 +118,7 @@
       "function_count": 2,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE14.bin",
-      "size": 16786944,
+      "size": 11879,
       "variant": "Macintosh"
     },
     {
@@ -126,7 +126,7 @@
       "function_count": 2,
       "language_id": "68000:BE:32:Macintosh",
       "name": "CODE15.bin",
-      "size": 16785104,
+      "size": 10039,
       "variant": "Macintosh"
     },
     {
@@ -140,16 +140,16 @@
   ],
   "server": {
     "endpoint_count": 205,
-    "pid": 13862,
+    "pid": 56005,
     "programs": [
       {
         "name": "CODE9.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE9.bin"
       },
       {
         "name": "CODE10.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE10.bin"
       },
       {
@@ -164,7 +164,7 @@
       },
       {
         "name": "CODE14.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE14.bin"
       },
       {
@@ -174,7 +174,7 @@
       },
       {
         "name": "CODE12.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE12.bin"
       },
       {
@@ -189,12 +189,12 @@
       },
       {
         "name": "CODE8.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE8.bin"
       },
       {
         "name": "CODE15.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE15.bin"
       },
       {
@@ -204,12 +204,12 @@
       },
       {
         "name": "CODE0.bin",
-        "open": false,
+        "open": true,
         "path": "/CODE0.bin"
       },
       {
         "name": "CODE11.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE11.bin"
       },
       {
@@ -219,7 +219,7 @@
       },
       {
         "name": "CODE13.bin",
-        "open": true,
+        "open": false,
         "path": "/CODE13.bin"
       },
       {

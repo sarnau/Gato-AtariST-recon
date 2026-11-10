@@ -18,7 +18,7 @@ def main():
         json.dumps({"count": len(rows), "data_units": rows}, indent=2) + "\n",
         encoding="utf-8",
     )
-    if len(rows) != 16 or any(row["data_type"] == "undefined" for row in rows):
+    if len(rows) != 17 or any(row["data_type"] == "undefined" for row in rows):
         raise SystemExit("embedded-data audit is incomplete; see data-model-audit.json")
     print("verified %d typed embedded data units" % len(rows))
 

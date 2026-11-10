@@ -2,6 +2,7 @@
 """Replay and verify every accepted Mac GATO name and register prototype."""
 
 import json
+import argparse
 from pathlib import Path
 import urllib.parse
 import urllib.request
@@ -19,7 +20,7 @@ PROTOTYPE_PROGRAMS = (
 DATA_PROGRAMS = ("CODE0.bin", "CODE255.bin")
 
 
-def request(path, program=None, body=None, timeout=300):
+def request(path, program=None, body=None, timeout=900):
     url = SERVER + path
     if program is not None:
         url += "?" + urllib.parse.urlencode({"program": program})
@@ -35,6 +36,7 @@ def request(path, program=None, body=None, timeout=300):
 
 
 def run_java(program, filename, args=""):
+    print("RUN %s %s" % (program, filename), flush=True)
     code = (SCRIPTS / filename).read_text(encoding="utf-8")
     body = {"code": code}
     if args:
@@ -42,12 +44,27 @@ def run_java(program, filename, args=""):
     result = request("/run_script_inline", program, body)
     if not result.get("success"):
         raise RuntimeError("%s on %s failed: %r" % (filename, program, result))
+    print("OK  %s %s" % (program, filename), flush=True)
     return result.get("console_output", "")
+
+
+def save_and_close(program):
+    print("SAVE %s" % program, flush=True)
+    result = request("/save_program", program, timeout=900)
+    if not result.get("success"):
+        raise RuntimeError("save %s failed: %r" % (program, result))
+    result = request("/close_program", body={"name": program, "save": True}, timeout=300)
+    if not result.get("success"):
+        raise RuntimeError("close %s failed: %r" % (program, result))
+    print("OK   %s saved and closed" % program, flush=True)
 
 
 def rename_all():
     results = []
+    previous_program = None
     for program, offset, name, evidence in NAMES:
+        if previous_program is not None and program != previous_program:
+            save_and_close(previous_program)
         result = request(
             "/batch_rename_function_components",
             program,
@@ -63,6 +80,9 @@ def rename_all():
                                (program, offset, name, result))
         results.append({"program": program, "offset": "%04X" % offset,
                         "name": name, "evidence": evidence})
+        previous_program = program
+    if previous_program is not None:
+        save_and_close(previous_program)
     return results
 
 
@@ -155,12 +175,43 @@ def parse_code2_model(output):
     return rows
 
 
+def parse_a5_jumps(output):
+    rows = []
+    for line in output.splitlines():
+        if not line.startswith("A5JUMP\t"):
+            continue
+        _, program, address, symbol, segment, target = line.split("\t")
+        rows.append({"program": program, "address": address, "symbol": symbol,
+                     "segment": int(segment), "target": target})
+    return rows
+
+
+def parse_system_globals(output):
+    rows = []
+    for line in output.splitlines():
+        if not line.startswith("SYSGLOBAL\t"):
+            continue
+        fields = line.split("\t")
+        rows.append({"program": fields[1], "address": fields[2],
+                     "symbol": fields[3], "data_type": fields[4],
+                     "length": int(fields[5])})
+    return rows
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--resume", action="store_true",
+                        help="reuse the last verified name ledger after an interrupted replay")
+    options = parser.parse_args()
     instance = request("/mcp/instance_info")
     # The verified JRdAddr trampoline was previously disassembled but was not
     # a function, so restore it before the common name replay addresses it.
     run_java("CODE2.bin", "EnsureCode2Functions.java")
-    renamed = rename_all()
+    if options.resume and (HERE / "ghidra-replay-report.json").exists():
+        renamed = json.loads((HERE / "ghidra-replay-report.json").read_text(
+            encoding="utf-8"))["verified_names"]
+    else:
+        renamed = rename_all()
 
     prototypes = []
     flows = []
@@ -168,23 +219,40 @@ def main():
     a5_bindings = []
     low_memory = []
     code2_model = []
+    a5_jumps = []
+    system_globals = []
     table_dir = str(HERE.parents[1] / "reconstructed" / "data" / "code-resources")
     toolbox_header = str(HERE.parents[1] / "reconstructed" / "src" / "mac_toolbox.h")
     for program in DATA_PROGRAMS + PROTOTYPE_PROGRAMS:
-        run_java(program, "SetConsulairCompilerSpec.java")
+        metadata = request("/get_metadata", program)
+        if metadata.get("compiler") != "align2_int32":
+            run_java(program, "SetConsulairCompilerSpec.java")
+        else:
+            print("SKIP %s SetConsulairCompilerSpec.java (already align2_int32)" %
+                  program, flush=True)
     for program in DATA_PROGRAMS:
         run_java(program, "TypeCodeResource.java", table_dir)
         run_java(program, "AuditCodeResourceTypes.java")
+        save_and_close(program)
     for program in PROTOTYPE_PROGRAMS:
         run_java(program, "InstallGatoMacTypes.java")
+        system_globals.extend(parse_system_globals(
+            run_java(program, "DefineMacSystemGlobals.java")))
         if program == "CODE2.bin":
             run_java(program, "DefineCode2LowMemoryGlobals.java")
             run_java(program, "DefineCode2Internals.java")
-        run_java(program, "InstallGatoMacA5World.java")
+        a5_jumps.extend(parse_a5_jumps(
+            run_java(program, "InstallGatoMacA5World.java", table_dir + "/CODE0.tsv")))
         run_java(program, "LabelGatoMacData.java")
         a5_bindings.extend(parse_a5_bindings(
             run_java(program, "ApplyGatoMacA5Globals.java")))
         run_java(program, "ApplyGatoMacRegisterPrototypes.java")
+        run_java(program, "ApplyGatoMacRegisterPrototypes.java",
+                 "A5 " + table_dir + "/CODE0.tsv")
+        if program in ("CODE1.bin", "CODE5.bin", "CODE6.bin", "CODE9.bin"):
+            run_java(program, "ApplyVerifiedLocalVariables.java")
+        run_java(program, "ApplyGatoMacA5CallOverrides.java",
+                 table_dir + "/CODE0.tsv")
         if program == "CODE1.bin":
             run_java(program, "SynchronizeConsulairRuntimeSymbols.java")
             run_java(program, "RepairConsulairRuntimeBodies.java")
@@ -192,6 +260,7 @@ def main():
         if program == "CODE1.bin":
             run_java(program, "ClearReturningRuntimeCallFlowOverrides.java")
             run_java(program, "ModelConsulairRuntimeFlows.java")
+        run_java(program, "CancelPendingSyntheticAnalysis.java")
         prototypes.extend(parse_prototypes(
             run_java(program, "AuditGatoMacPrototypes.java")))
         flows.extend(parse_flows(
@@ -202,6 +271,7 @@ def main():
                 run_java(program, "AuditCode2LowMemoryGlobals.java")))
             code2_model.extend(parse_code2_model(
                 run_java(program, "AuditCode2Model.java")))
+        save_and_close(program)
 
     by_key = {(row["program"], int(row["address"], 16)): row
               for row in prototypes}
@@ -245,6 +315,12 @@ def main():
         "00dff9ff": ("IWM_q6L", 1),
     }
     code2_model_errors = []
+    if len(a5_jumps) != len(PROTOTYPE_PROGRAMS) * 92:
+        code2_model_errors.append({"a5_jump_count": len(a5_jumps),
+                                   "expected": len(PROTOTYPE_PROGRAMS) * 92})
+    if len(system_globals) != len(PROTOTYPE_PROGRAMS) * 28:
+        code2_model_errors.append({"system_global_count": len(system_globals),
+                                   "expected": len(PROTOTYPE_PROGRAMS) * 28})
     low_by_address = {row["address"].lower(): row for row in low_memory}
     for address, symbol in expected_low_memory.items():
         row = low_by_address.get(address)
@@ -271,6 +347,8 @@ def main():
         "wrong_name": wrong_name,
         "non_custom_storage": non_custom,
         "code2_model_errors": code2_model_errors,
+        "a5_jump_table": a5_jumps,
+        "system_globals": system_globals,
     }
     (HERE / "ghidra-replay-report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -291,12 +369,6 @@ def main():
     (HERE / "code2-model-audit.json").write_text(
         json.dumps({"count": len(code2_model), "items": code2_model}, indent=2) + "\n",
         encoding="utf-8")
-
-    # Save only after every replay/audit request has completed. Saving inside
-    # the per-program loop can block the small MCP HTTP worker pool while
-    # another script request still owns a program transaction.
-    for program in DATA_PROGRAMS + PROTOTYPE_PROGRAMS:
-        request("/save_program", program, timeout=120)
 
     if missing or wrong_name or non_custom or code2_model_errors:
         raise SystemExit("Ghidra replay verification failed; see ghidra-replay-report.json")

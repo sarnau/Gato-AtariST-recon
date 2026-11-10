@@ -15,7 +15,7 @@ static short course_calls;
 static short course_x2;
 static short course_y2;
 static short sound_count;
-static void *last_sound;
+static const byte *last_sound;
 static short damage_count;
 static DamageSystem last_damage;
 static short invert_count;
@@ -115,7 +115,7 @@ short isin(short degrees) { (void)degrees; return 0; }
 long TickCount(void) { return tick_results[tick_index++]; }
 short Random(void) { return random_result; }
 long long_abs(long value) { return value < 0 ? -value : value; }
-void play_sound(void *record,bool asynchronous)
+void play_sound(byte *record,bool asynchronous)
 {
   assert(asynchronous == true);
   last_sound = record;

@@ -6,6 +6,7 @@
 
 /* ---- CODE10.bin:00010000 draw_patrol_chart ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void draw_patrol_chart(void)
@@ -37,7 +38,7 @@ void draw_patrol_chart(void)
   puStack_28 = auStack_14;
   __m68k_trap(0xa87b);
   uStack_2c = 0x10022;
-  (*pcRam010016ea)();
+  clear_screen();
   __m68k_trap(0xa89d);
   puVar2 = auStack_2e;
   __m68k_trap(0xa89c);
@@ -113,6 +114,7 @@ void draw_patrol_chart(void)
 
 /* ---- CODE10.bin:0001016a draw_quadrant_chart ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void draw_quadrant_chart(int quadrant)
@@ -131,7 +133,7 @@ void draw_quadrant_chart(int quadrant)
   
   uStack_20 = 0x10178;
   iStack_10 = quadrant;
-  (*pcRam010016ea)();
+  clear_screen();
   puVar4 = auStack_28;
   __m68k_trap(0xa8a7);
   for (uStack_1c = 0x16; uStack_1c < 0x6e; uStack_1c = uStack_1c + 0x16) {
@@ -205,22 +207,22 @@ void redraw_all(GameState *game)
 
 {
   __m68k_trap(0xa874);
-  redraw_port((void *)a5_globals_model.gauge_text_port,game);
+  redraw_port(a5_globals_model.gauge_text_port,game);
   if (a5_globals_model.periscope_mode == true) {
-    redraw_port((void *)a5_globals_model.mini_chart_port,game);
-    redraw_port((void *)a5_globals_model.damage_port,game);
-    redraw_port((void *)a5_globals_model.periscope_port,game);
+    redraw_port(a5_globals_model.mini_chart_port,game);
+    redraw_port(a5_globals_model.damage_port,game);
+    redraw_port(a5_globals_model.periscope_port,game);
   }
   if (a5_globals_model.map_mode == true) {
-    redraw_port((void *)a5_globals_model.panel_port,game);
-    redraw_port((void *)a5_globals_model.chart_port,game);
+    redraw_port(a5_globals_model.panel_port,game);
+    redraw_port(a5_globals_model.chart_port,game);
   }
   if (a5_globals_model.map_mode == false && a5_globals_model.periscope_mode == false) {
-    redraw_port((void *)a5_globals_model.mini_chart_port,game);
-    redraw_port((void *)a5_globals_model.damage_port,game);
-    redraw_port((void *)a5_globals_model.view_port,game);
+    redraw_port(a5_globals_model.mini_chart_port,game);
+    redraw_port(a5_globals_model.damage_port,game);
+    redraw_port(a5_globals_model.view_port,game);
   }
-  redraw_port((void *)a5_globals_model.gauge_port,game);
+  redraw_port(a5_globals_model.gauge_port,game);
   __m68k_trap(0xa873);
   return;
 }
@@ -229,13 +231,14 @@ void redraw_all(GameState *game)
 
 /* ---- CODE10.bin:00010414 redraw_port ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void redraw_port(void *port,GameState *game)
+void redraw_port(GrafPort *port,GameState *game)
 
 {
   undefined1 *puVar1;
-  undefined1 **ppuVar2;
+  GrafPort **ppGVar2;
   undefined1 *puVar3;
   int *piVar4;
   int *piVar5;
@@ -248,18 +251,18 @@ void redraw_port(void *port,GameState *game)
   undefined2 uStack_2c;
   undefined2 uStack_2a;
   undefined1 *puStack_28;
-  void *pvStack_24;
+  GrafPort *pGStack_24;
   int iStack_20;
   undefined1 auStack_1c [8];
-  void *pvStack_14;
+  GrafPort *pGStack_14;
   GameState *pGStack_10;
   
-  ppuVar2 = &pvStack_24;
+  ppGVar2 = &pGStack_24;
   __m68k_trap(0xa873);
-  pvStack_24 = port;
-  pvStack_14 = port;
+  pGStack_24 = port;
+  pGStack_14 = port;
   pGStack_10 = game;
-  if (port == (void *)a5_globals_model.gauge_text_port) {
+  if (port == a5_globals_model.gauge_text_port) {
     puStack_28 = auStack_1c;
     uStack_2a = 0;
     uStack_2c = 0;
@@ -272,36 +275,36 @@ void redraw_port(void *port,GameState *game)
     uStack_34 = 0;
     puStack_3a = auStack_1c;
     __m68k_trap(0xa8f6);
-    (*pcRam01001692)();
-    ppuVar2 = &puStack_3a;
+    radar_draw_scope(game);
+    ppGVar2 = (GrafPort **)&puStack_3a;
   }
-  if (pvStack_14 == (void *)a5_globals_model.mini_chart_port) {
+  if (pGStack_14 == a5_globals_model.mini_chart_port) {
     iStack_20 = (int)(short)((pGStack_10->sub).x10 / 5000 + 1) +
                 (short)(3 - (pGStack_10->sub).y10 / 5000) * 5;
-    *(undefined1 **)((int)ppuVar2 + -4) = &LAB_000104a2;
+    *(undefined1 **)((int)ppGVar2 + -4) = &LAB_000104a2;
     draw_quadrant_chart(iStack_20);
   }
-  puVar3 = (undefined1 *)ppuVar2;
-  if (pvStack_14 == (void *)a5_globals_model.damage_port) {
-    *(undefined1 **)((int)ppuVar2 + -4) = auStack_1c;
-    *(undefined2 *)((int)ppuVar2 + -6) = 0;
-    *(undefined2 *)((int)ppuVar2 + -8) = 0;
-    *(undefined2 *)((int)ppuVar2 + -10) = 0xc9;
-    *(undefined2 *)((int)ppuVar2 + -0xc) = 0x6d;
+  puVar3 = (undefined1 *)ppGVar2;
+  if (pGStack_14 == a5_globals_model.damage_port) {
+    *(undefined1 **)((int)ppGVar2 + -4) = auStack_1c;
+    *(undefined2 *)((int)ppGVar2 + -6) = 0;
+    *(undefined2 *)((int)ppGVar2 + -8) = 0;
+    *(undefined2 *)((int)ppGVar2 + -10) = 0xc9;
+    *(undefined2 *)((int)ppGVar2 + -0xc) = 0x6d;
     __m68k_trap(0xa8a7);
-    *(undefined4 *)((int)ppuVar2 + -0x10) = 0;
-    *(undefined2 *)((int)ppuVar2 + -0x12) = 3;
+    *(undefined4 *)((int)ppGVar2 + -0x10) = 0;
+    *(undefined2 *)((int)ppGVar2 + -0x12) = 3;
     __m68k_trap(0xa9bc);
-    *(undefined4 *)((int)ppuVar2 + -0x12) = *(undefined4 *)((int)ppuVar2 + -0x12);
-    puVar3 = (undefined1 *)((int)ppuVar2 + -0x16);
-    *(undefined1 **)((int)ppuVar2 + -0x16) = auStack_1c;
+    *(undefined4 *)((int)ppGVar2 + -0x12) = *(undefined4 *)((int)ppGVar2 + -0x12);
+    puVar3 = (undefined1 *)((int)ppGVar2 + -0x16);
+    *(undefined1 **)((int)ppGVar2 + -0x16) = auStack_1c;
     __m68k_trap(0xa8f6);
     for (iStack_20 = 0; iStack_20 < 0xe; iStack_20 = iStack_20 + 1) {
-      *(undefined4 *)((int)ppuVar2 + -0x1a) = 0x10508;
-      (*pcRam010016ba)();
+      *(undefined4 *)((int)ppGVar2 + -0x1a) = 0x10508;
+      draw_damage_panel(&pGStack_10->sub,(DamageSystem)iStack_20);
     }
   }
-  if (pvStack_14 == (void *)a5_globals_model.periscope_port) {
+  if (pGStack_14 == a5_globals_model.periscope_port) {
     *(undefined1 **)(puVar3 + -4) = auStack_1c;
     *(undefined2 *)(puVar3 + -6) = 0;
     *(undefined2 *)(puVar3 + -8) = 0;
@@ -337,10 +340,10 @@ void redraw_port(void *port,GameState *game)
     *(long *)(puVar3 + -0x40) = a5_globals_model.hit_region_handles[3];
     __m68k_trap(0xa879);
     *(undefined1 **)(puVar3 + -0x44) = &LAB_00010588;
-    (*pcRam0100172a)();
+    draw_view_background(pGStack_10);
     puVar3 = puVar3 + -0x40;
   }
-  if (pvStack_14 == (void *)a5_globals_model.gauge_port) {
+  if (pGStack_14 == a5_globals_model.gauge_port) {
     *(undefined1 **)(puVar3 + -4) = auStack_1c;
     *(undefined2 *)(puVar3 + -6) = 0;
     *(undefined2 *)(puVar3 + -8) = 0;
@@ -366,7 +369,7 @@ void redraw_port(void *port,GameState *game)
     *(undefined1 **)(puVar3 + -0x2c) = auStack_1c;
     __m68k_trap(0xa8f6);
     *(undefined4 *)(puVar3 + -0x30) = 0x105ee;
-    (*pcRam010016d2)();
+    draw_control_panel(&pGStack_10->sub);
     puVar1 = puVar3 + -0x2c;
     if (a5_globals_model.game_status.damaged_systems[3] != SYSTEM_INTACT) {
       *(undefined1 **)(puVar3 + -0x30) = auStack_1c;
@@ -417,11 +420,11 @@ void redraw_port(void *port,GameState *game)
       __m68k_trap(0xa8f6);
     }
   }
-  if (pvStack_14 == (void *)a5_globals_model.chart_port) {
+  if (pGStack_14 == a5_globals_model.chart_port) {
     *(undefined1 **)(puVar3 + -4) = &LAB_0001068e;
     draw_patrol_chart();
   }
-  if (pvStack_14 == (void *)a5_globals_model.panel_port) {
+  if (pGStack_14 == a5_globals_model.panel_port) {
     *(undefined1 **)(puVar3 + -4) = auStack_1c;
     *(undefined2 *)(puVar3 + -6) = 0;
     *(undefined2 *)(puVar3 + -8) = 0;
@@ -435,10 +438,10 @@ void redraw_port(void *port,GameState *game)
     *(undefined1 **)(puVar3 + -0x16) = auStack_1c;
     __m68k_trap(0xa8f6);
     *(undefined1 **)(puVar3 + -0x1a) = &LAB_000106ce;
-    (*pcRam0100169a)();
+    draw_mine_control_panel(&pGStack_10->sub);
     puVar3 = puVar3 + -0x16;
   }
-  if (pvStack_14 == (void *)a5_globals_model.view_port) {
+  if (pGStack_14 == a5_globals_model.view_port) {
     *(undefined1 **)(puVar3 + -4) = auStack_1c;
     *(undefined2 *)(puVar3 + -6) = 0;
     *(undefined2 *)(puVar3 + -8) = 0;

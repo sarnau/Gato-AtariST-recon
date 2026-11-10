@@ -16,6 +16,11 @@ import ghidra.program.model.symbol.EquateTable;
 public class ApplyGatoMacA5Globals extends GhidraScript {
     private final Map<Long, String> names = new LinkedHashMap<>();
 
+    @Override
+    public AnalysisMode getScriptAnalysisMode() {
+        return AnalysisMode.DISABLED;
+    }
+
     private void add(long displacement, String name) {
         names.put(displacement, name);
     }

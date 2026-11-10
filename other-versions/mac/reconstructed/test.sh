@@ -478,6 +478,8 @@ echo "copy protection model and byte-exact assembly tests passed"
 python3 "$root/tools/decode_ship_list.py" --verify
 python3 "$root/tools/decode_game_data.py" --verify
 python3 "$root/tools/decode_code_resources.py" verify
+python3 "$root/tools/decode_sounds.py"
+python3 "$root/tools/generate_resource_manifest.py"
 
 cc -std=c89 -Wall -Wextra -Werror -fno-builtin -I"$root/src" \
   "$root/src/mac_helpers.c" "$root/tests/test_mac_helpers.c" \
@@ -496,6 +498,7 @@ for source in "$root"/src/core.c "$root"/src/mac_helpers.c \
 done
 
 python3 "$root/tools/verify_source.py"
+python3 "$root/tools/verify_consulair_runtime_integration.py"
 python3 "$root/../analysis/consulair-runtime/verify_runtime_symbol_sync.py"
 
 "$root/rsrc/verify_resources.sh"

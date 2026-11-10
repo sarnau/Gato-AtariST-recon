@@ -6,52 +6,36 @@
 
 /* ---- CODE3.bin:00010000 create_game_windows ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void create_game_windows(bool protection_failed)
 
 {
-  long extraout_A0;
-  long extraout_A0_00;
-  long extraout_A0_01;
-  long extraout_A0_02;
-  long extraout_A0_03;
-  long extraout_A0_04;
-  long extraout_A0_05;
-  long extraout_A0_06;
-  
                     // A5 global: gauge_text_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.panel_port = extraout_A0;
+  a5_globals_model.panel_port = create_and_set_port(&a5_globals_model.gauge_text_bounds,8,2);
                     // A5 global: panel_port
                     // A5 global: mini_chart_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.view_port = extraout_A0_00;
+  a5_globals_model.view_port = create_and_set_port(&a5_globals_model.mini_chart_bounds,7,2);
                     // A5 global: view_port
                     // A5 global: damage_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.chart_port = extraout_A0_01;
+  a5_globals_model.chart_port = create_and_set_port(&a5_globals_model.damage_bounds,6,2);
                     // A5 global: chart_port
                     // A5 global: periscope_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.gauge_port = extraout_A0_02;
+  a5_globals_model.gauge_port = create_and_set_port(&a5_globals_model.periscope_bounds,5,2);
                     // A5 global: gauge_port
                     // A5 global: gauge_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.periscope_port = extraout_A0_03;
+  a5_globals_model.periscope_port = create_and_set_port(&a5_globals_model.gauge_bounds,4,2);
                     // A5 global: periscope_port
                     // A5 global: chart_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.damage_port = extraout_A0_04;
+  a5_globals_model.damage_port = create_and_set_port(&a5_globals_model.chart_bounds,3,2);
                     // A5 global: damage_port
                     // A5 global: view_bounds
-  (*pcRam010016f2)();
-  a5_globals_model.mini_chart_port = extraout_A0_05;
+  a5_globals_model.mini_chart_port = create_and_set_port(&a5_globals_model.view_bounds,2,2);
                     // A5 global: mini_chart_port
                     // A5 global: panel_bounds
-  (*pcRam010016f2)();
+  a5_globals_model.gauge_text_port = create_and_set_port(&a5_globals_model.panel_bounds,1,2);
                     // A5 global: gauge_text_port
-  a5_globals_model.gauge_text_port = extraout_A0_06;
                     // A5 global: copy_protection_failed
   a5_globals_model.copy_protection_failed._0_1_ = protection_failed;
   return;
@@ -61,34 +45,35 @@ void create_game_windows(bool protection_failed)
 
 /* ---- CODE3.bin:000100e6 show_startup_intro ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void show_startup_intro(bool protection_failed)
 
 {
-  int iVar1;
+  int local_24;
   
                     // A5 global: view_rect
-  (*pcRam010016a2)(0x1000020,0,0,&DAT_00010c46);
+  CtoPStr(&DAT_00010c46);
   __m68k_trap(0xa913);
-  (*pcRam01001632)();
+  PtoCStr(&DAT_00010c46);
   __m68k_trap(0xa873);
-  for (iVar1 = 0; iVar1 < 8; iVar1 = iVar1 + 1) {
-    a5_globals_model.black_pattern[iVar1] = 0xff;
+  for (local_24 = 0; local_24 < 8; local_24 = local_24 + 1) {
+    a5_globals_model.black_pattern[local_24] = 0xff;
   }
-  for (iVar1 = 0; iVar1 < 7; iVar1 = iVar1 + 2) {
-    a5_globals_model.gray_pattern[iVar1] = 0x55;
-    a5_globals_model.gray_pattern[iVar1 + 1] = 0xaa;
+  for (local_24 = 0; local_24 < 7; local_24 = local_24 + 2) {
+    a5_globals_model.gray_pattern[local_24] = 0x55;
+    a5_globals_model.gray_pattern[local_24 + 1] = 0xaa;
     a5_globals_model.copy_protection_failed._0_1_ = protection_failed;
-    a5_globals_model.chart_border_pattern[iVar1] = 0xaa;
-    a5_globals_model.chart_border_pattern[iVar1 + 1] = 0;
+    a5_globals_model.chart_border_pattern[local_24] = 0xaa;
+    a5_globals_model.chart_border_pattern[local_24 + 1] = 0;
   }
   draw_spectrum_holobyte_logo();
   animate_intro_wipe();
-  (*pcRam010017da)();
+  delay_ticks(1000);
   draw_presents_card();
-  (*pcRam010017da)();
-  (*pcRam010016ea)();
+  delay_ticks(0x5dc);
+  clear_screen();
   scroll_gato_title();
   __m68k_trap(0xa914);
   return;
@@ -195,6 +180,7 @@ void draw_presents_card(void)
 
 /* ---- CODE3.bin:000103ce scroll_gato_title ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void scroll_gato_title(void)
@@ -242,7 +228,7 @@ void scroll_gato_title(void)
   uStack_40 = 0x1d0;
   uStack_42 = 0x156;
   __m68k_trap(0xa8a7);
-  (*pcRam010017da)();
+  delay_ticks(0x76c);
   puVar1 = &uStack_42;
   for (iStack_20 = 0; iStack_20 < 0x108; iStack_20 = iStack_20 + 1) {
     *(undefined1 **)((int)puVar1 + -4) = auStack_14;
@@ -355,6 +341,7 @@ void init_island_geometry(void)
 
 /* ---- CODE3.bin:0001066c init_hit_regions ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void init_hit_regions(void)
@@ -519,7 +506,7 @@ void init_hit_regions(void)
   undefined4 uStack_28;
   undefined4 uStack_24;
   undefined4 uStack_20;
-  undefined1 auStack_1c [8];
+  Rect RStack_1c;
   undefined1 auStack_14 [12];
   
   __m68k_trap(0xa8d8);
@@ -785,8 +772,8 @@ void init_hit_regions(void)
   __m68k_trap(0xa8da);
   for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {
     *(undefined4 *)((int)puVar1 + -4) = 0x10a4a;
-    (*pcRam01001672)();
-    *(undefined1 **)((int)puVar1 + -4) = auStack_1c;
+    copy_rect(a5_globals_model.chart_picture_rects + iStack_30,&RStack_1c);
+    *(Rect **)((int)puVar1 + -4) = &RStack_1c;
     *(short *)((int)puVar1 + -6) =
          (short)(a5_globals_model.chart_picture_rects[iStack_30].left -
                 a5_globals_model.chart_picture_rects[iStack_30].right) / 6;
@@ -796,7 +783,7 @@ void init_hit_regions(void)
     __m68k_trap(0xa8a9);
     piVar2 = (int *)((int)puVar1 + -0xc);
     puVar1 = (undefined2 *)((int)puVar1 + -0xc);
-    *piVar2 = (int)auStack_1c;
+    *piVar2 = (int)&RStack_1c;
     __m68k_trap(0xa8b7);
   }
   puVar3 = (undefined1 *)((int)puVar1 + -4);
@@ -808,8 +795,8 @@ void init_hit_regions(void)
   __m68k_trap(0xa8da);
   for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {
     *(undefined4 *)(puVar3 + -4) = 0x10af4;
-    (*pcRam01001672)();
-    *(undefined1 **)(puVar3 + -4) = auStack_1c;
+    copy_rect(a5_globals_model.chart_picture_rects + iStack_30,&RStack_1c);
+    *(Rect **)(puVar3 + -4) = &RStack_1c;
     *(short *)(puVar3 + -6) =
          (short)(a5_globals_model.chart_picture_rects[iStack_30].left -
                 a5_globals_model.chart_picture_rects[iStack_30].right) / 3;
@@ -819,7 +806,7 @@ void init_hit_regions(void)
     __m68k_trap(0xa8a9);
     piVar4 = (int *)(puVar3 + -0xc);
     puVar3 = puVar3 + -0xc;
-    *piVar4 = (int)auStack_1c;
+    *piVar4 = (int)&RStack_1c;
     __m68k_trap(0xa8b7);
   }
   puVar5 = puVar3 + -4;
@@ -831,14 +818,14 @@ void init_hit_regions(void)
   __m68k_trap(0xa8da);
   for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {
     *(undefined4 *)(puVar5 + -4) = 0x10b9e;
-    (*pcRam01001672)();
-    *(undefined1 **)(puVar5 + -4) = auStack_1c;
+    copy_rect(a5_globals_model.chart_picture_rects + iStack_30,&RStack_1c);
+    *(Rect **)(puVar5 + -4) = &RStack_1c;
     *(undefined2 *)(puVar5 + -6) = 2;
     *(undefined2 *)(puVar5 + -8) = 2;
     __m68k_trap(0xa8a9);
     piVar6 = (int *)(puVar5 + -0xc);
     puVar5 = puVar5 + -0xc;
-    *piVar6 = (int)auStack_1c;
+    *piVar6 = (int)&RStack_1c;
     __m68k_trap(0xa8b7);
   }
   *(long *)(puVar5 + -4) = a5_globals_model.hit_region_handles[2];

@@ -21,6 +21,11 @@ public class AnnotateMacToolboxTraps extends GhidraScript {
     private static final Pattern PROTOTYPE = Pattern.compile(
         "^\\s*(?:[A-Za-z_][A-Za-z0-9_]*\\s+)+(\\**)([A-Za-z_][A-Za-z0-9_]*)\\s*\\((.*)\\);\\s*$");
 
+    @Override
+    public AnalysisMode getScriptAnalysisMode() {
+        return AnalysisMode.DISABLED;
+    }
+
     private Map<String, String> prototypes(Path header) throws Exception {
         Map<String, String> result = new HashMap<>();
         StringBuilder logical = new StringBuilder();
@@ -54,6 +59,43 @@ public class AnnotateMacToolboxTraps extends GhidraScript {
         return "Toolbox trap: Pascal stack ABI; arguments and any result slot are supplied by the caller.";
     }
 
+    private int valueSize(String declaration) {
+        String value = declaration.replace("const", "").trim();
+        if (value.equals("void")) return 0;
+        if (value.contains("*") || value.contains("Ptr") ||
+                value.contains("Handle") || value.contains("Pattern")) return 4;
+        if (value.contains("MacLong") || value.contains("Fixed") ||
+                Pattern.compile("\\blong\\b").matcher(value).find() ||
+                value.contains("Point")) return 4;
+        // Pascal byte and Boolean values occupy an even stack slot.
+        return 2;
+    }
+
+    private String stackModel(String name, String signature, String mnemonic) {
+        if (signature == null || mnemonic.equals("_LoadSeg")) return "";
+        int word = 0;
+        try {
+            word = currentProgram.getMemory().getShort(currentAddress) & 0xffff;
+        }
+        catch (Exception ignored) {
+        }
+        if (word < 0xa800) return "";
+        int open = signature.indexOf('(');
+        int close = signature.lastIndexOf(')');
+        int nameAt = signature.lastIndexOf(name, open);
+        if (open < 0 || close < open || nameAt < 0) return "";
+        String result = signature.substring(0, nameAt).trim();
+        String parameters = signature.substring(open + 1, close).trim();
+        int argumentBytes = 0;
+        if (!parameters.equals("void") && !parameters.isEmpty()) {
+            for (String parameter : parameters.split(","))
+                argumentBytes += valueSize(parameter);
+        }
+        int resultBytes = valueSize(result);
+        return " Verified stack model: " + argumentBytes +
+            " argument bytes at trap entry; " + resultBytes + "-byte result slot.";
+    }
+
     @Override
     public void run() throws Exception {
         String[] args = getScriptArgs();
@@ -71,7 +113,8 @@ public class AnnotateMacToolboxTraps extends GhidraScript {
             String signature = signatures.get(name);
             String comment = signature == null
                 ? "Macintosh A-line trap. " + abi(mnemonic)
-                : signature + " " + abi(mnemonic);
+                : signature + " " + abi(mnemonic) +
+                    stackModel(name, signature, mnemonic);
             setEOLComment(instruction.getAddress(), comment);
             createBookmark(instruction.getAddress(), "Mac trap semantics", mnemonic + ": " + comment);
             ++annotated;

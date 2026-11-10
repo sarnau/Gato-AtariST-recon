@@ -1,0 +1,19 @@
+{
+  "name": "snd_torpedo_door",
+  "source": "src/game/code13_sound_data.c",
+  "bytes": 16,
+  "driver_buffer_bytes": 14,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 2225,
+      "frequency_hz": 176.036,
+      "amplitude": 85,
+      "duration_ticks": 3,
+      "duration_seconds": 0.05
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_torpedo_door.wav",
+  "aiff": "snd_torpedo_door.aiff"
+}

@@ -32,7 +32,7 @@ void draw_patrol_chart(void)
   FrameRect(&area);
 
   for (index = 0; index < 12; index++) {
-    DrawPicture(GetPicture(chart_picture_ids[index] + 400),
+    DrawPicture(GetPicture(chart_picture_ids[index] + PICTURE_CHART_QUADRANT_BASE),
                 &chart_picture_rects[index]);
   }
 
@@ -70,7 +70,7 @@ void draw_quadrant_chart(int quadrant)
       destination.right = (chart_picture_rects[index].right - 18) % 55 * 2;
       destination.top = chart_picture_rects[index].top % 55 * 2;
       destination.bottom = chart_picture_rects[index].bottom % 55 * 2;
-      DrawPicture(GetPicture(quadrant + 400),&destination);
+      DrawPicture(GetPicture(quadrant + PICTURE_CHART_QUADRANT_BASE),&destination);
       InsetRect(&destination,
                 (chart_picture_rects[index].left -
                  chart_picture_rects[index].right) / 6,

@@ -1,11 +1,11 @@
 {
   "affected_function_counts": {
-    "concat": 19,
-    "extraout": 36,
-    "generic_local": 136,
-    "subpiece": 4,
-    "unaff": 8,
-    "undefined_type": 79
+    "concat": 27,
+    "extraout": 30,
+    "generic_local": 139,
+    "subpiece": 7,
+    "unaff": 12,
+    "undefined_type": 78
   },
   "interpretation": {
     "concat": "Decompiler expression for assembling a wider integer from pieces.",
@@ -18,40 +18,39 @@
   "programs": {
     "CODE1": {
       "concat": 11,
-      "extraout": 159,
-      "generic_local": 3013,
+      "extraout": 163,
+      "generic_local": 2963,
+      "subpiece": 4,
       "unaff": 12,
-      "undefined_type": 267
+      "undefined_type": 239
     },
     "CODE10": {
-      "generic_local": 167,
-      "undefined_type": 44
+      "generic_local": 151,
+      "undefined_type": 43
     },
     "CODE11": {
-      "extraout": 12,
-      "generic_local": 62,
-      "undefined_type": 17
+      "generic_local": 129,
+      "undefined_type": 12
     },
     "CODE12": {
-      "generic_local": 56,
-      "undefined_type": 4
+      "generic_local": 50,
+      "undefined_type": 2
     },
     "CODE13": {
-      "extraout": 38,
-      "generic_local": 270,
+      "extraout": 21,
+      "generic_local": 308,
       "subpiece": 3,
-      "undefined_type": 40
+      "undefined_type": 46
     },
     "CODE14": {
-      "extraout": 19,
-      "generic_local": 309,
-      "undefined_type": 43
+      "extraout": 2,
+      "generic_local": 392,
+      "undefined_type": 42
     },
     "CODE15": {
       "concat": 1,
-      "extraout": 16,
-      "generic_local": 91,
-      "undefined_type": 6
+      "generic_local": 86,
+      "undefined_type": 5
     },
     "CODE2": {
       "extraout": 3,
@@ -59,44 +58,43 @@
       "unaff": 2
     },
     "CODE3": {
-      "extraout": 16,
-      "generic_local": 476,
-      "undefined_type": 191
+      "generic_local": 478,
+      "undefined_type": 190
     },
     "CODE4": {
-      "extraout": 8,
-      "generic_local": 87,
+      "extraout": 6,
+      "generic_local": 91,
       "subpiece": 1,
-      "undefined_type": 13
+      "undefined_type": 7
     },
     "CODE5": {
-      "extraout": 3,
-      "generic_local": 122,
-      "undefined_type": 12
+      "extraout": 2,
+      "generic_local": 98,
+      "undefined_type": 11
     },
     "CODE6": {
-      "concat": 1,
-      "extraout": 2,
-      "generic_local": 103,
-      "undefined_type": 20
+      "concat": 3,
+      "generic_local": 116,
+      "undefined_type": 21
     },
     "CODE7": {
-      "concat": 3,
-      "generic_local": 250,
-      "undefined_type": 55
+      "concat": 2,
+      "generic_local": 205,
+      "subpiece": 2,
+      "undefined_type": 19
     },
     "CODE8": {
-      "extraout": 12,
-      "generic_local": 51,
-      "undefined_type": 4
+      "extraout": 9,
+      "generic_local": 214,
+      "undefined_type": 2
     },
     "CODE9": {
-      "concat": 10,
-      "extraout": 8,
-      "generic_local": 559,
+      "concat": 18,
+      "extraout": 6,
+      "generic_local": 576,
       "subpiece": 1,
-      "unaff": 6,
-      "undefined_type": 106
+      "unaff": 14,
+      "undefined_type": 99
     }
   },
   "samples": {
@@ -111,7 +109,7 @@
       },
       {
         "function": "CODE1.bin:00011a84:create_and_set_port",
-        "line": "return (void *)CONCAT22(in_D1u,id);"
+        "line": "return (GrafPort *)CONCAT22(in_D1u,id);"
       },
       {
         "function": "CODE1.bin:00011fb4:draw_needle",
@@ -146,8 +144,8 @@
         "line": "for (local_18 = CONCAT22(in_D1u,index); local_18 < a5_globals_model.sub_condition.mine_slots_used;"
       },
       {
-        "function": "CODE6.bin:0001025c:load_game",
-        "line": "uStack_10 = CONCAT22(in_D1u,slot);"
+        "function": "CODE6.bin:00010000:save_load_dialog",
+        "line": "integer_to_string(CONCAT22(in_D1u,slot),slot_text);"
       }
     ],
     "extraout": [
@@ -252,20 +250,44 @@
     ],
     "subpiece": [
       {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "show_startup_intro(SUB41(local_e5e,0));"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "create_game_windows(SUB41(local_e5e,0));"
+      },
+      {
+        "function": "CODE1.bin:00013882:ship_move",
+        "line": "uStack_71 = SUB41(a5_globals_model.mini_chart_port,0);"
+      },
+      {
+        "function": "CODE1.bin:00013882:ship_move",
+        "line": "uStack_71 = SUB41(a5_globals_model.chart_port,0);"
+      },
+      {
         "function": "CODE4.bin:0001003c:level_dialog",
-        "line": "return SUB21(uVar1,0);"
+        "line": "return SUB41(uVar1,0);"
+      },
+      {
+        "function": "CODE7.bin:00010032:handle_menu_command",
+        "line": "uStack_2c = SUB42(a5_globals_model.chart_port,0);"
+      },
+      {
+        "function": "CODE7.bin:00010032:handle_menu_command",
+        "line": "uStack_30 = SUB42(a5_globals_model.panel_port,0);"
       },
       {
         "function": "CODE9.bin:000115bc:handle_ship_editor_dialog_event",
-        "line": "uVar1 = SUB42(&sStack_2a,0);"
+        "line": "dialog_selected = SUB41((uint)asStack_2a >> 0x18,0);"
       },
       {
         "function": "CODE13.bin:00010234:handle_torpedo_panel_click",
-        "line": "uStack_24 = SUB42(pRVar2,0);"
+        "line": "uStack_24 = SUB42(pRVar6,0);"
       },
       {
         "function": "CODE13.bin:00010234:handle_torpedo_panel_click",
-        "line": "uStack_25 = SUB41(pRVar2,0);"
+        "line": "uStack_25 = SUB41(pRVar6,0);"
       },
       {
         "function": "CODE13.bin:0001049c:handle_periscope_control_click",
@@ -349,10 +371,6 @@
       },
       {
         "function": "CODE1.bin:0001053e:main",
-        "line": "undefined4 *puVar2;"
-      },
-      {
-        "function": "CODE1.bin:0001053e:main",
         "line": "undefined2 *puVar3;"
       },
       {
@@ -369,25 +387,29 @@
       },
       {
         "function": "CODE1.bin:0001053e:main",
-        "line": "undefined4 uStack_e72;"
+        "line": "undefined4 local_e5e;"
+      },
+      {
+        "function": "CODE1.bin:0001053e:main",
+        "line": "puVar3 = (undefined2 *)((int)ppcVar2 + -8);"
       }
     ]
   },
   "totals": {
-    "concat": 26,
-    "extraout": 296,
-    "generic_local": 5673,
-    "subpiece": 5,
-    "unaff": 20,
-    "undefined_type": 822
+    "concat": 35,
+    "extraout": 212,
+    "generic_local": 5914,
+    "subpiece": 11,
+    "unaff": 28,
+    "undefined_type": 738
   },
   "warnings": {
     "Bad instruction - Truncating control flow here": 1,
     "Control flow encountered bad instruction data": 1,
     "Could not recover jumptable at <address>. Too many branches": 2,
-    "Globals starting with '_' overlap smaller symbols at the same address": 2,
+    "Globals starting with '_' overlap smaller symbols at the same address": 63,
     "Read-only address (ram,<address>) is written": 1,
-    "Removing unreachable block (ram,<address>)": 10,
+    "Removing unreachable block (ram,<address>)": 3,
     "Treating indirect jump as call": 2,
     "Type propagation algorithm not settling": 1,
     "Unknown calling convention": 180

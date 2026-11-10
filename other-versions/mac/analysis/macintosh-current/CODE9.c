@@ -6,16 +6,18 @@
 
 /* ---- CODE9.bin:00010000 start_mission ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void start_mission(GameState *game,short mission_number)
 
 {
   undefined2 in_D1u;
-  int extraout_D1;
+  long lVar1;
   int extraout_A0;
-  int *piVar1;
-  undefined4 uStack_24;
+  int extraout_A0_00;
+  code **ppcVar2;
+  code *pcStack_24;
   int aiStack_20 [2];
   int iStack_18;
   GameState *pGStack_14;
@@ -31,24 +33,24 @@ void start_mission(GameState *game,short mission_number)
   }
   pGStack_14 = game;
   if (aiStack_20[0] < 0x50) {
-    uStack_24 = 0x10070;
+    pcStack_24 = (code *)0x10070;
     release_names();
-    uStack_24 = 0x10090;
+    pcStack_24 = (code *)0x10090;
     load_mission(&(pGStack_14->sub).mission,(pGStack_14->sub).ships + 1,(short)uStack_10);
-    piVar1 = aiStack_20;
+    ppcVar2 = (code **)aiStack_20;
     for (iStack_18 = 1; iStack_18 <= (short)(char)(pGStack_14->sub).mission.ship_count;
         iStack_18 = iStack_18 + 1) {
-      uStack_24 = 0x100d0;
-      (*pcRam010016e2)();
-      uStack_24 = 0x100de;
-      assign_ship_name((ShipSlot *)(extraout_D1 + extraout_A0 + 0x5c8));
-      uStack_24 = 0x100f0;
-      (*pcRam010016e2)();
-      uStack_24 = 0x100fe;
-      (*pcRam010017ca)();
+      pcStack_24 = (code *)0x100d0;
+      lVar1 = LMULS(iStack_18,0xf2);
+      pcStack_24 = (code *)0x100de;
+      assign_ship_name((ShipSlot *)(lVar1 + extraout_A0 + 0x5c8));
+      pcStack_24 = (code *)0x100f0;
+      lVar1 = LMULS(iStack_18,0xf2);
+      pcStack_24 = (code *)0x100fe;
+      ship_init((ShipSlot *)(lVar1 + extraout_A0_00 + 0x5c8));
     }
                     // A5 global: game_status_level
-    uStack_24 = 0x10124;
+    pcStack_24 = (code *)0x10124;
     radio_message_page((pGStack_14->sub).mission.orders,
                        (bool)-((char)a5_globals_model.game_status.level < '\b'),true);
                     // A5 global: mission_progress_mission_clock
@@ -58,33 +60,33 @@ void start_mission(GameState *game,short mission_number)
                     // A5 global: mission_progress_task_done
     a5_globals_model.mission_progress.task_done = TASK_IN_PROGRESS;
     if ((pGStack_14->sub).mission.category == MISSION_MINE) {
-      uStack_24 = 0x10146;
-      (*pcRam01001a12)();
-      uStack_24 = 0x1001a12;
+      pcStack_24 = (code *)0x10146;
+      loadout_dialog(pGStack_14);
+      pcStack_24 = loadout_dialog;
       __m68k_trap(0xa9f1);
-      (*pcRam01001642)();
-      (*pcRam0100168a)();
-      piVar1 = &uStack_24;
+      draw_torpedo_count(&(pGStack_14->sub).tube_panel);
+      draw_mines_left(&pGStack_14->sub);
+      ppcVar2 = &pcStack_24;
     }
     if ((char)(pGStack_14->sub).mission.hours < '\x0f') {
                     // A5 global: menus_4
-      *(long *)((int)piVar1 + -4) = a5_globals_model.menus[4];
-      *(undefined2 *)((int)piVar1 + -6) = 4;
+      *(long *)((int)ppcVar2 + -4) = a5_globals_model.menus[4];
+      *(undefined2 *)((int)ppcVar2 + -6) = 4;
       __m68k_trap(0xa93a);
     }
     else {
                     // A5 global: menus_4
-      *(long *)((int)piVar1 + -4) = a5_globals_model.menus[4];
-      *(undefined2 *)((int)piVar1 + -6) = 4;
+      *(long *)((int)ppcVar2 + -4) = a5_globals_model.menus[4];
+      *(undefined2 *)((int)ppcVar2 + -6) = 4;
       __m68k_trap(0xa939);
     }
-    *(long *)((int)piVar1 + -10) = a5_globals_model.menus[6];
-    *(undefined2 *)((int)piVar1 + -0xc) = 2;
+    *(long *)((int)ppcVar2 + -10) = a5_globals_model.menus[6];
+    *(undefined2 *)((int)ppcVar2 + -0xc) = 2;
     __m68k_trap(0xa939);
   }
   else {
-    uStack_24 = 0x10068;
-    (*pcRam0100177a)();
+    pcStack_24 = (code *)0x10068;
+    alert(s_You_sunk_so_many_ships__there_ar_00011aa5);
   }
   return;
 }
@@ -159,6 +161,7 @@ bool radio_message(char *text,bool wrap,bool send_morse)
 
 /* ---- CODE9.bin:00010246 radio_message_page ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void radio_message_page(char *text,bool wrap,bool send_morse)
@@ -166,7 +169,6 @@ void radio_message_page(char *text,bool wrap,bool send_morse)
 {
   undefined3 in_register_00000004;
   undefined3 unaff_00000008;
-  undefined4 extraout_A0;
   undefined4 *puVar1;
   bool bVar2;
   undefined4 uStack_48;
@@ -176,29 +178,29 @@ void radio_message_page(char *text,bool wrap,bool send_morse)
   undefined2 uStack_3a;
   undefined2 uStack_38;
   undefined2 uStack_36;
-  undefined4 uStack_34;
+  GrafPort *pGStack_34;
   undefined2 uStack_30;
   undefined2 uStack_2e;
   undefined2 uStack_2c;
   undefined2 uStack_2a;
-  undefined1 *puStack_28;
-  undefined4 uStack_24;
-  undefined1 auStack_20 [8];
+  Rect *pRStack_28;
+  GrafPort *pGStack_24;
+  Rect RStack_20;
   char *pcStack_18;
   undefined4 uStack_14;
   undefined4 uStack_10;
   
   uStack_10 = CONCAT31(unaff_00000008,send_morse);
   uStack_14 = CONCAT31(in_register_00000004,wrap);
-  puStack_28 = auStack_20;
+  pRStack_28 = &RStack_20;
   uStack_2a = 0x32;
   uStack_2c = 0x3c;
   uStack_2e = 0x1c2;
   uStack_30 = 0xd2;
   __m68k_trap(0xa8a7);
-  uStack_34 = 0x1027e;
+  pGStack_34 = (GrafPort *)0x1027e;
   pcStack_18 = text;
-  (*pcRam010016f2)();
+  pGStack_34 = create_and_set_port(&RStack_20,0xc,1);
   __m68k_trap(0xa873);
   uStack_36 = 3;
   uStack_38 = 0x14;
@@ -212,7 +214,7 @@ void radio_message_page(char *text,bool wrap,bool send_morse)
     bVar2 = (char)uStack_10 == '\0';
   }
   uStack_40 = 0x102c0;
-  uStack_24 = extraout_A0;
+  pGStack_24 = pGStack_34;
   bVar2 = radio_message(s_TO__GROWLER_00011a97,uStack_14._3_1_,(bool)-!bVar2);
   puVar1 = (undefined4 *)&uStack_3c;
   if (!bVar2) {
@@ -241,7 +243,7 @@ void radio_message_page(char *text,bool wrap,bool send_morse)
     __m68k_trap(0xa974);
   } while (*(char *)((int)puVar1 + -2) == '\0');
   __m68k_trap(0xa032);
-  *(undefined4 *)((int)puVar1 + -4) = uStack_24;
+  *(GrafPort **)((int)puVar1 + -4) = pGStack_24;
   __m68k_trap(0xa914);
   return;
 }
@@ -251,6 +253,7 @@ void radio_message_page(char *text,bool wrap,bool send_morse)
 /* ---- CODE9.bin:00010346 radio_message_box ---- */
 
 // WARNING: Removing unreachable block (ram,0x000103dc)
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void radio_message_box(char *text,bool send_morse)
@@ -258,14 +261,14 @@ void radio_message_box(char *text,bool send_morse)
 {
   undefined3 in_register_00000004;
   bool bVar1;
-  undefined1 auStack_1c [8];
+  Rect RStack_1c;
   char *pcStack_14;
   undefined4 uStack_10;
   
   uStack_10 = CONCAT31(in_register_00000004,send_morse);
   __m68k_trap(0xa8a7);
   pcStack_14 = text;
-  (*pcRam010016f2)(100,0x1c2,0x3c,0x32,auStack_1c);
+  create_and_set_port(&RStack_1c,0xc,1);
   __m68k_trap(0xa873);
   __m68k_trap(0xa893);
   __m68k_trap(0xa887);
@@ -285,6 +288,7 @@ void radio_message_box(char *text,bool send_morse)
 
 /* ---- CODE9.bin:000103f0 send_radio_message_dialog ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void send_radio_message_dialog(void)
@@ -301,7 +305,7 @@ void send_radio_message_dialog(void)
   undefined4 uStack_12a;
   undefined2 uStack_126;
   undefined4 uStack_124;
-  undefined1 auStack_120 [256];
+  char acStack_120 [256];
   undefined1 auStack_20 [2];
   undefined4 uStack_1e;
   undefined1 auStack_1a [8];
@@ -328,14 +332,14 @@ void send_radio_message_dialog(void)
       __m68k_trap(0xa991);
       if ((sStack_12 != 3) && (sStack_12 != 1)) break;
       *(undefined4 *)(puVar2 + -0xc) = uStack_1e;
-      *(undefined1 **)(puVar2 + -0x10) = auStack_120;
+      *(char **)(puVar2 + -0x10) = acStack_120;
       __m68k_trap(0xa990);
       *(undefined4 *)(puVar2 + -0x14) = 0x10446;
-      text = (char *)(*pcRam01001632)();
+      PtoCStr(acStack_120);
       *(undefined4 *)(puVar2 + -0x14) = 0x10452;
       radio_message(text,false,true);
       *(undefined4 *)(puVar2 + -0x14) = 0x1045c;
-      (*pcRam010016a2)();
+      CtoPStr(acStack_120);
       ppuVar1 = (undefined1 **)(puVar2 + -0x10);
     }
     ppuVar1 = (undefined1 **)(puVar2 + -8);
@@ -349,6 +353,7 @@ void send_radio_message_dialog(void)
 
 /* ---- CODE9.bin:0001048e morse_char ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void morse_char(char character)
@@ -368,17 +373,17 @@ void morse_char(char character)
       uVar2 = extract_bit_field(morse_table[(byte)(character_00 - 0x30U)],
                                 (int)(short)(char)('\x04' - cStack_18),1);
       if (uVar2 == 0) {
-        (*pcRam010016ca)();
+        play_sound(&snd_morse_dot.header,false);
       }
       else {
-        (*pcRam010016ca)();
+        play_sound(&snd_morse_dash.header,false);
       }
-      (*pcRam010017da)();
+      delay_ticks(0x32);
     }
-    (*pcRam010017da)();
+    delay_ticks(0x5a);
                     // A5 global: game_status_level
     if ('\a' < (char)a5_globals_model.game_status.level) {
-      (*pcRam010017da)();
+      delay_ticks(0x46);
     }
   }
   return;
@@ -401,6 +406,7 @@ uint extract_bit_field(uchar value,int end_bit,int width)
 
 /* ---- CODE9.bin:000105de edit_mission_dialog ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 schar edit_mission_dialog(GameState *game,short mission_number)
@@ -420,21 +426,21 @@ schar edit_mission_dialog(GameState *game,short mission_number)
   undefined4 uStack_12c;
   undefined2 uStack_128;
   undefined4 uStack_126;
-  MissionHeader MStack_122;
-  short sStack_1a;
-  void *pvStack_18;
+  MissionHeader mission;
+  short item;
+  GrafPort *dialog;
   GameState *pGStack_14;
-  undefined4 uStack_10;
+  short mission_number_copy;
   
-  uStack_10 = CONCAT22(in_D1u,mission_number);
+  _mission_number_copy = CONCAT22(in_D1u,mission_number);
   uStack_126 = 0x105f8;
   pGStack_14 = game;
-  read_mission_header(&MStack_122,mission_number);
+  read_mission_header(&mission,mission_number);
   uStack_126 = 0;
   uStack_128 = 0x1392;
   uStack_12c = 0;
   __m68k_trap(0xa97c);
-  pvStack_18 = (void *)0xffffffff;
+  dialog = (GrafPort *)0xffffffff;
   uStack_130 = 0xffffffff;
   __m68k_trap(0xa873);
   uStack_134 = 0x1000128;
@@ -447,26 +453,26 @@ schar edit_mission_dialog(GameState *game,short mission_number)
   __m68k_trap(0xa891);
   aiStack_14c[3] = 0x1000120;
   __m68k_trap(0xa89d);
-  update_mission_editor_controls(&MStack_122,(void *)0xffffffff);
-  set_dialog_text(pvStack_18,4,MStack_122.orders);
+  update_mission_editor_controls(&mission,(GrafPort *)0xffffffff);
+  set_dialog_text(dialog,4,mission.orders);
   piVar2 = aiStack_14c + 3;
   do {
     puVar3 = (undefined1 *)piVar2;
     *(undefined4 *)(puVar3 + -4) = 0;
-    *(short **)(puVar3 + -8) = &sStack_1a;
+    *(short **)(puVar3 + -8) = &item;
     __m68k_trap(0xa991);
-    if ((sStack_1a < 5) || (7 < sStack_1a)) {
+    if ((item < 5) || (7 < item)) {
       bVar1 = false;
     }
     else {
       bVar1 = true;
     }
     if (bVar1) {
-      MStack_122.category = (char)sStack_1a + ~MISSION_MINE;
+      mission.category = (char)item + ~MISSION_MINE;
       *(undefined1 **)(puVar3 + -0xc) = &LAB_00010694;
-      update_mission_editor_controls(&MStack_122,pvStack_18);
+      update_mission_editor_controls(&mission,dialog);
     }
-    if ((sStack_1a < 8) || (0x1b < sStack_1a)) {
+    if ((item < 8) || (0x1b < item)) {
       bVar1 = false;
     }
     else {
@@ -474,12 +480,12 @@ schar edit_mission_dialog(GameState *game,short mission_number)
     }
     if (bVar1) {
       *(undefined4 *)(puVar3 + -0xc) = 0x106c6;
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,(short)(char)(mission.target_quadrant + 7),0);
       *(undefined4 *)(puVar3 + -0xc) = 0x106da;
-      (*pcRam0100198a)();
-      MStack_122.target_quadrant = (char)sStack_1a - 7;
+      set_dialog_control_value(dialog,item,0xff);
+      mission.target_quadrant = (char)item - 7;
     }
-    if ((sStack_1a < 0x1c) || (0x23 < sStack_1a)) {
+    if ((item < 0x1c) || (0x23 < item)) {
       bVar1 = false;
     }
     else {
@@ -487,12 +493,12 @@ schar edit_mission_dialog(GameState *game,short mission_number)
     }
     if (bVar1) {
       *(undefined4 *)(puVar3 + -0xc) = 0x10718;
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,(short)(char)(mission.ship_count + 0x1b),0);
       *(undefined4 *)(puVar3 + -0xc) = 0x1072c;
-      (*pcRam0100198a)();
-      MStack_122.ship_count = (char)sStack_1a - 0x1b;
+      set_dialog_control_value(dialog,item,0xff);
+      mission.ship_count = (char)item - 0x1b;
     }
-    if ((sStack_1a < 0x24) || (0x2b < sStack_1a)) {
+    if ((item < 0x24) || (0x2b < item)) {
       bVar1 = false;
     }
     else {
@@ -500,12 +506,12 @@ schar edit_mission_dialog(GameState *game,short mission_number)
     }
     if (bVar1) {
       *(undefined4 *)(puVar3 + -0xc) = 0x1076c;
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,(short)(char)(mission.required + 0x23),0);
       *(undefined4 *)(puVar3 + -0xc) = 0x10780;
-      (*pcRam0100198a)();
-      MStack_122.required = (char)sStack_1a - 0x23;
+      set_dialog_control_value(dialog,item,0xff);
+      mission.required = (char)item - 0x23;
     }
-    if ((sStack_1a < 0x2c) || (0x31 < sStack_1a)) {
+    if ((item < 0x2c) || (0x31 < item)) {
       bVar1 = false;
     }
     else {
@@ -513,43 +519,44 @@ schar edit_mission_dialog(GameState *game,short mission_number)
     }
     if (bVar1) {
       *(undefined4 *)(puVar3 + -0xc) = 0x107c6;
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,(short)(char)mission.hours / 0xf + 0x2c,0);
       *(undefined4 *)(puVar3 + -0xc) = 0x107da;
-      (*pcRam0100198a)();
-      MStack_122.hours = ((char)sStack_1a + -0x2c) * '\x0f';
+      set_dialog_control_value(dialog,item,0xff);
+      mission.hours = ((char)item + -0x2c) * '\x0f';
     }
-    if (sStack_1a == 1) {
+    if (item == 1) {
       *(undefined4 *)(puVar3 + -0xc) = 0x10808;
-      get_dialog_text(pvStack_18,4,MStack_122.orders);
+      get_dialog_text(dialog,4,mission.orders);
       *(undefined4 *)(puVar3 + -0xc) = 0x10816;
-      write_mission_header(&MStack_122,(short)uStack_10);
-      *(void **)(puVar3 + -0xc) = pvStack_18;
+      write_mission_header(&mission,(short)_mission_number_copy);
+      *(GrafPort **)(puVar3 + -0xc) = dialog;
       __m68k_trap(0xa983);
       return '\0';
     }
-    if (sStack_1a == 2) {
-      *(void **)(puVar3 + -0xc) = pvStack_18;
+    if (item == 2) {
+      *(GrafPort **)(puVar3 + -0xc) = dialog;
       __m68k_trap(0xa983);
       return '\0';
     }
     piVar2 = (int *)(puVar3 + -8);
-  } while (sStack_1a != 3);
+  } while (item != 3);
   *(undefined4 *)(puVar3 + -0xc) = 0x1085a;
-  get_dialog_text(pvStack_18,4,MStack_122.orders);
+  get_dialog_text(dialog,4,mission.orders);
   *(undefined4 *)(puVar3 + -0xc) = 0x10868;
-  write_mission_header(&MStack_122,(short)uStack_10);
-  *(void **)(puVar3 + -0xc) = pvStack_18;
+  write_mission_header(&mission,(short)_mission_number_copy);
+  *(GrafPort **)(puVar3 + -0xc) = dialog;
   __m68k_trap(0xa983);
-  return MStack_122.ship_count;
+  return mission.ship_count;
 }
 
 
 
 /* ---- CODE9.bin:00010882 update_mission_editor_controls ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void update_mission_editor_controls(MissionHeader *mission,void *dialog)
+void update_mission_editor_controls(MissionHeader *mission,GrafPort *dialog)
 
 {
   MissionCategory MVar1;
@@ -557,32 +564,32 @@ void update_mission_editor_controls(MissionHeader *mission,void *dialog)
   
   MVar1 = mission->category;
   if (MVar1 == MISSION_DESTROY) {
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
+    set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0);
+    set_dialog_control_value(dialog,5,0xff);
+    set_dialog_control_value(dialog,6,0);
+    set_dialog_control_value(dialog,7,0);
     for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {
       set_dialog_control_hilite(dialog,(short)iStack_18,0);
     }
     for (iStack_18 = 8; iStack_18 < 0x1c; iStack_18 = iStack_18 + 1) {
       set_dialog_control_hilite(dialog,(short)iStack_18,0xff);
     }
-    (*pcRam0100198a)();
+    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0xff);
   }
   else if (MVar1 == MISSION_RESCUE) {
                     // A5 global: chart_quadrant_available
     if (a5_globals_model.chart_quadrant_available[mission->target_quadrant] == 0) {
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0);
       mission->target_quadrant = 0x13;
     }
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
+    set_dialog_control_value(dialog,6,0xff);
+    set_dialog_control_value(dialog,5,0);
+    set_dialog_control_value(dialog,7,0);
+    set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0xff);
     for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {
       set_dialog_control_hilite(dialog,(short)iStack_18,0xff);
     }
-    (*pcRam0100198a)();
+    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0);
     for (iStack_18 = 1; iStack_18 < 0x15; iStack_18 = iStack_18 + 1) {
                     // A5 global: chart_quadrant_available
       if (a5_globals_model.chart_quadrant_available[iStack_18] == 0) {
@@ -594,21 +601,21 @@ void update_mission_editor_controls(MissionHeader *mission,void *dialog)
     }
   }
   else if (MVar1 == MISSION_MINE) {
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
-    (*pcRam0100198a)();
+    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0);
+    set_dialog_control_value(dialog,7,0xff);
+    set_dialog_control_value(dialog,5,0);
+    set_dialog_control_value(dialog,6,0);
+    set_dialog_control_value(dialog,(short)(char)(mission->target_quadrant + 7),0xff);
     for (iStack_18 = 0x24; iStack_18 < 0x2c; iStack_18 = iStack_18 + 1) {
       set_dialog_control_hilite(dialog,(short)iStack_18,0);
     }
     for (iStack_18 = 8; iStack_18 < 0x1c; iStack_18 = iStack_18 + 1) {
       set_dialog_control_hilite(dialog,(short)iStack_18,0);
     }
-    (*pcRam0100198a)();
+    set_dialog_control_value(dialog,(short)(char)(mission->required + 0x23),0xff);
   }
-  (*pcRam0100198a)();
-  (*pcRam0100198a)();
+  set_dialog_control_value(dialog,(short)(char)(mission->ship_count + 0x1b),0xff);
+  set_dialog_control_value(dialog,(short)(char)mission->hours / 0xf + 0x2c,0xff);
   return;
 }
 
@@ -616,17 +623,16 @@ void update_mission_editor_controls(MissionHeader *mission,void *dialog)
 
 /* ---- CODE9.bin:00010c22 set_dialog_text ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void set_dialog_text(void *dialog,short item,char *text)
+void set_dialog_text(GrafPort *dialog,short item,char *text)
 
 {
-  undefined4 extraout_A0;
-  
   __m68k_trap(0xa98d);
-  (*pcRam010016a2)();
+  CtoPStr(text);
   __m68k_trap(0xa98f);
-  (*pcRam01001632)(extraout_A0);
+  PtoCStr(text);
   return;
 }
 
@@ -634,23 +640,24 @@ void set_dialog_text(void *dialog,short item,char *text)
 
 /* ---- CODE9.bin:00010c62 get_dialog_text ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void get_dialog_text(void *dialog,short item,char *text)
+void get_dialog_text(GrafPort *dialog,short item,char *text)
 
 {
   undefined2 in_D1u;
-  undefined1 auStack_126 [270];
-  void *pvStack_18;
+  char acStack_126 [270];
+  GrafPort *pGStack_18;
   undefined4 uStack_14;
   
   uStack_14 = CONCAT22(in_D1u,item);
   __m68k_trap(0xa98d);
   __m68k_trap(0xa990);
-  pvStack_18 = dialog;
-  (*pcRam01001632)(auStack_126);
-  (*pcRam0100178a)();
-  (*pcRam010016a2)();
+  pGStack_18 = dialog;
+  PtoCStr(acStack_126);
+  strcpy(text,acStack_126);
+  CtoPStr(acStack_126);
   return;
 }
 
@@ -660,7 +667,7 @@ void get_dialog_text(void *dialog,short item,char *text)
 
 // WARNING: Unknown calling convention
 
-void set_dialog_control_hilite(void *dialog,short item,short hilite_state)
+void set_dialog_control_hilite(GrafPort *dialog,short item,short hilite_state)
 
 {
   __m68k_trap(0xa98d);
@@ -672,16 +679,25 @@ void set_dialog_control_hilite(void *dialog,short item,short hilite_state)
 
 /* ---- CODE9.bin:00010ce8 read_mission_header ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void read_mission_header(MissionHeader *header,short mission_number)
 
 {
-  (*pcRam01001792)();
-  (*pcRam010016e2)();
-  (*pcRam01001782)();
-  (*pcRam0100165a)();
-  (*pcRam010017ba)();
+  undefined2 in_D1u;
+  long offset;
+  short sStack_16;
+  MissionHeader *pMStack_14;
+  int iStack_10;
+  
+  iStack_10 = CONCAT22(in_D1u,mission_number);
+  pMStack_14 = header;
+  fs_open(s_Mission_File_00011a88,0,&sStack_16);
+  offset = LMULS(0x898,iStack_10 + -1);
+  set_file_position(sStack_16,1,offset);
+  fs_read(sStack_16,0x108,pMStack_14);
+  fs_close(sStack_16);
   return;
 }
 
@@ -689,17 +705,28 @@ void read_mission_header(MissionHeader *header,short mission_number)
 
 /* ---- CODE9.bin:00010d4e write_mission ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void write_mission(MissionHeader *header,ShipSlot *ships,short mission_number)
 
 {
-  (*pcRam01001792)();
-  (*pcRam010016e2)();
-  (*pcRam01001782)();
-  (*pcRam010016aa)();
-  (*pcRam010016aa)();
-  (*pcRam010017ba)();
+  long offset;
+  undefined2 unaff_D2u;
+  short sStack_1a;
+  MissionHeader *pMStack_18;
+  ShipSlot *pSStack_14;
+  int iStack_10;
+  
+  iStack_10 = CONCAT22(unaff_D2u,mission_number);
+  pMStack_18 = header;
+  pSStack_14 = ships;
+  fs_open(s_Mission_File_00011a88,0,&sStack_1a);
+  offset = LMULS(0x898,iStack_10 + -1);
+  set_file_position(sStack_1a,1,offset);
+  fs_write(sStack_1a,0x108,pMStack_18);
+  fs_write(sStack_1a,0x790,pSStack_14);
+  fs_close(sStack_1a);
   return;
 }
 
@@ -707,17 +734,28 @@ void write_mission(MissionHeader *header,ShipSlot *ships,short mission_number)
 
 /* ---- CODE9.bin:00010dc8 load_mission ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void load_mission(MissionHeader *header,ShipSlot *ships,short mission_number)
 
 {
-  (*pcRam01001792)();
-  (*pcRam010016e2)();
-  (*pcRam01001782)();
-  (*pcRam0100165a)();
-  (*pcRam0100165a)();
-  (*pcRam010017ba)();
+  long offset;
+  undefined2 unaff_D2u;
+  short sStack_1a;
+  MissionHeader *pMStack_18;
+  ShipSlot *pSStack_14;
+  int iStack_10;
+  
+  iStack_10 = CONCAT22(unaff_D2u,mission_number);
+  pMStack_18 = header;
+  pSStack_14 = ships;
+  fs_open(s_Mission_File_00011a88,0,&sStack_1a);
+  offset = LMULS(0x898,iStack_10 + -1);
+  set_file_position(sStack_1a,1,offset);
+  fs_read(sStack_1a,0x108,pMStack_18);
+  fs_read(sStack_1a,0x790,pSStack_14);
+  fs_close(sStack_1a);
   return;
 }
 
@@ -725,16 +763,25 @@ void load_mission(MissionHeader *header,ShipSlot *ships,short mission_number)
 
 /* ---- CODE9.bin:00010e42 write_mission_header ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void write_mission_header(MissionHeader *header,short mission_number)
 
 {
-  (*pcRam01001792)();
-  (*pcRam010016e2)();
-  (*pcRam01001782)();
-  (*pcRam010016aa)();
-  (*pcRam010017ba)();
+  undefined2 in_D1u;
+  long offset;
+  short sStack_16;
+  MissionHeader *pMStack_14;
+  int iStack_10;
+  
+  iStack_10 = CONCAT22(in_D1u,mission_number);
+  pMStack_14 = header;
+  fs_open(s_Mission_File_00011a88,0,&sStack_16);
+  offset = LMULS(0x898,iStack_10 + -1);
+  set_file_position(sStack_16,1,offset);
+  fs_write(sStack_16,0x108,pMStack_14);
+  fs_close(sStack_16);
   return;
 }
 
@@ -917,17 +964,30 @@ ShipClass ship_class_from_name_index(int name_index)
 
 /* ---- CODE9.bin:00011150 read_ship_slot ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void read_ship_slot(ShipSlot *ship,short mission_number,short slot)
 
 {
-  (*pcRam01001792)();
-  (*pcRam010016e2)();
-  (*pcRam010016e2)();
-  (*pcRam01001782)();
-  (*pcRam0100165a)();
-  (*pcRam010017ba)();
+  undefined2 in_D1u;
+  long lVar1;
+  long lVar2;
+  undefined2 unaff_D2u;
+  short sStack_1a;
+  ShipSlot *pSStack_18;
+  int iStack_14;
+  int iStack_10;
+  
+  iStack_10 = CONCAT22(unaff_D2u,slot);
+  iStack_14 = CONCAT22(in_D1u,mission_number);
+  pSStack_18 = ship;
+  fs_open(s_Mission_File_00011a88,0,&sStack_1a);
+  lVar1 = LMULS(0x898,iStack_14 + -1);
+  lVar2 = LMULS(iStack_10 + -1,0xf2);
+  set_file_position(sStack_1a,1,lVar2 + lVar1 + 0x108);
+  fs_read(sStack_1a,0xf2,pSStack_18);
+  fs_close(sStack_1a);
   return;
 }
 
@@ -935,17 +995,30 @@ void read_ship_slot(ShipSlot *ship,short mission_number,short slot)
 
 /* ---- CODE9.bin:000111d0 write_ship_slot ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void write_ship_slot(ShipSlot *ship,short mission_number,short slot)
 
 {
-  (*pcRam01001792)();
-  (*pcRam010016e2)();
-  (*pcRam010016e2)();
-  (*pcRam01001782)();
-  (*pcRam010016aa)();
-  (*pcRam010017ba)();
+  undefined2 in_D1u;
+  long lVar1;
+  long lVar2;
+  undefined2 unaff_D2u;
+  short sStack_1a;
+  ShipSlot *pSStack_18;
+  int iStack_14;
+  int iStack_10;
+  
+  iStack_10 = CONCAT22(unaff_D2u,slot);
+  iStack_14 = CONCAT22(in_D1u,mission_number);
+  pSStack_18 = ship;
+  fs_open(s_Mission_File_00011a88,0,&sStack_1a);
+  lVar1 = LMULS(0x898,iStack_14 + -1);
+  lVar2 = LMULS(iStack_10 + -1,0xf2);
+  set_file_position(sStack_1a,1,lVar2 + lVar1 + 0x108);
+  fs_write(sStack_1a,0xf2,pSStack_18);
+  fs_close(sStack_1a);
   return;
 }
 
@@ -953,6 +1026,7 @@ void write_ship_slot(ShipSlot *ship,short mission_number,short slot)
 
 /* ---- CODE9.bin:00011250 edit_mission_ships ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
@@ -967,16 +1041,17 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
   undefined2 uStack_144;
   undefined2 uStack_142;
   undefined2 uStack_140;
-  void *pvStack_13e;
+  GrafPort *pGStack_13e;
   undefined4 uStack_13a;
   undefined2 uStack_136;
   undefined4 uStack_134;
+  char acStack_130 [10];
   schar asStack_126 [2];
   ShipSlot SStack_124;
   EventRecord EStack_32;
-  int iStack_22;
+  GrafPort *pGStack_22;
   short sStack_1e;
-  void *pvStack_1c;
+  GrafPort *pGStack_1c;
   GameState *pGStack_18;
   undefined4 uStack_14;
   undefined4 uStack_10;
@@ -990,14 +1065,14 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
   uStack_136 = 0x164e;
   uStack_13a = 0;
   __m68k_trap(0xa97c);
-  pvStack_1c = (void *)0xffffffff;
-  pvStack_13e = (void *)0x112a0;
+  pGStack_1c = (GrafPort *)0xffffffff;
+  pGStack_13e = (GrafPort *)0x112a0;
   pGStack_18 = game;
-  (*pcRam0100198a)();
+  set_dialog_control_value((GrafPort *)0xffffffff,6,0xff);
   SStack_124.waypoint_count = 0;
   SStack_124.ship_class = PT_BOAT;
   SStack_124.loop_waypoint = 1;
-  pvStack_13e = pvStack_1c;
+  pGStack_13e = pGStack_1c;
   __m68k_trap(0xa873);
   uStack_140 = 8;
   __m68k_trap(0xa889);
@@ -1005,11 +1080,11 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
   uStack_144 = 0x30;
   __m68k_trap(0xa893);
   uStack_148 = 0x112ce;
-  (*pcRam0100175a)();
+  draw_string(s___00011a95);
   uStack_148 = 0x680063;
   __m68k_trap(0xa893);
-  (*pcRam0100167a)();
-  (*pcRam0100175a)();
+  integer_to_string((int)(short)asStack_126[0],acStack_130);
+  draw_string(acStack_130);
   __m68k_trap(0xa14d);
   __m68k_trap(0xa04c);
   puVar1 = &uStack_148;
@@ -1038,7 +1113,7 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
         if (EStack_32.what == mouseDown) {
           *(undefined2 *)(puVar3 + -0xc) = 0;
           *(Point *)(puVar3 + -0x10) = EStack_32.where;
-          *(int **)(puVar3 + -0x14) = &iStack_22;
+          *(GrafPort ***)(puVar3 + -0x14) = &pGStack_22;
           __m68k_trap(0xa92c);
           sStack_1e = *(short *)(puVar3 + -0x14);
           if (sStack_1e == 1) {
@@ -1048,16 +1123,16 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
           }
           else if (sStack_1e == 2) {
             *(EventRecord **)(puVar3 + -0x16) = &EStack_32;
-            *(int *)(puVar3 + -0x1a) = iStack_22;
+            *(GrafPort **)(puVar3 + -0x1a) = pGStack_22;
             __m68k_trap(0xa9b3);
             puVar1 = (undefined4 *)(puVar3 + -0x1a);
           }
           else {
             puVar1 = (undefined4 *)(puVar3 + -0x12);
             if (sStack_1e == 3) {
-              if (iStack_22 == a5_globals_model.chart_port) {
+              if (pGStack_22 == a5_globals_model.chart_port) {
                 *(undefined4 *)(puVar3 + -0x16) = 0x113d2;
-                handle_ship_route_click(&SStack_124,&EStack_32,asStack_126,pvStack_1c);
+                handle_ship_route_click(&SStack_124,&EStack_32,asStack_126,pGStack_1c);
                 puVar1 = (undefined4 *)(puVar3 + -0x12);
               }
               else {
@@ -1072,11 +1147,11 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
     }
     *(undefined4 *)(puVar3 + -0xe) = 0x11350;
     bVar2 = handle_ship_editor_dialog_event
-                      (&SStack_124,&EStack_32,asStack_126,pvStack_1c,(schar)uStack_14,
+                      (&SStack_124,&EStack_32,asStack_126,pGStack_1c,(schar)uStack_14,
                        (short)uStack_10);
     puVar1 = (undefined4 *)(puVar3 + -10);
   } while (!bVar2);
-  *(void **)(puVar3 + -0xe) = pvStack_1c;
+  *(GrafPort **)(puVar3 + -0xe) = pGStack_1c;
   __m68k_trap(0xa983);
   return;
 }
@@ -1085,14 +1160,17 @@ void edit_mission_ships(GameState *game,schar ship_count,short mission_number)
 
 /* ---- CODE9.bin:00011418 handle_ship_route_click ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
-void handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_ship,void *dialog)
+void handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_ship,GrafPort *dialog)
 
 {
   short sVar1;
-  bool bVar2;
-  short *psVar3;
+  char cVar2;
+  byte bVar3;
+  bool bVar4;
+  short *psVar5;
   short sStack_3c;
   char cStack_3a;
   undefined1 uStack_39;
@@ -1101,12 +1179,13 @@ void handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_sh
   undefined1 uStack_32;
   Point *pPStack_30;
   undefined2 uStack_2c;
-  long lStack_2a;
-  ShipSlot *pSStack_1c;
-  EventRecord *pEStack_18;
+  GrafPort *pGStack_2a;
+  char number [10];
+  ShipSlot *ship_copy;
+  EventRecord *event_copy;
   
                     // A5 global: chart_port
-  lStack_2a = a5_globals_model.chart_port;
+  pGStack_2a = a5_globals_model.chart_port;
   __m68k_trap(0xa873);
   uStack_2c = 8;
   __m68k_trap(0xa89c);
@@ -1118,65 +1197,64 @@ void handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_sh
   uStack_38 = (undefined2)a5_globals_model.hit_region_handles[1];
   __m68k_trap(0xa8e8);
   if (cStack_3a == '\0') {
-    pSStack_1c = ship;
-    pEStack_18 = event;
     if (ship->waypoint_count == 0) {
       sStack_3c = 1;
       cStack_3a = '\x14';
       uStack_39 = 0x7a;
-      (*pcRam01001652)();
+      draw_dot((event->where).h,(event->where).v);
       sStack_3c = 1;
       cStack_3a = '\x14';
       uStack_39 = 0x8e;
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,5,0xff);
     }
-    if ((pSStack_1c->waypoint_count == 0x14) || ((pEStack_18->where).h < 0x12)) {
-      bVar2 = true;
-    }
-    else {
-      bVar2 = false;
-    }
-    if ((bVar2) || (0x123 < (pEStack_18->where).h)) {
-      bVar2 = true;
+    if ((ship->waypoint_count == 0x14) || ((event->where).h < 0x12)) {
+      bVar4 = true;
     }
     else {
-      bVar2 = false;
+      bVar4 = false;
     }
-    if (bVar2) {
-      psVar3 = (short *)&cStack_3a;
+    if ((bVar4) || (0x123 < (event->where).h)) {
+      bVar4 = true;
+    }
+    else {
+      bVar4 = false;
+    }
+    if (bVar4) {
+      psVar5 = (short *)&cStack_3a;
       cStack_3a = '\0';
       uStack_39 = 10;
       __m68k_trap(0xa9c8);
     }
     else {
-      sVar1 = (pEStack_18->where).h;
+      sVar1 = (event->where).h;
       cStack_3a = (char)((ushort)sVar1 >> 8);
       uStack_39 = (undefined1)sVar1;
-      sStack_3c = (pEStack_18->where).v;
+      sStack_3c = (event->where).v;
       __m68k_trap(0xa891);
-      pSStack_1c->waypoint_count = pSStack_1c->waypoint_count + 1;
-      pSStack_1c->waypoint_x[pSStack_1c->waypoint_count] =
-           (short)((pEStack_18->where).h + -0x12) * 0x38d;
-      pSStack_1c->waypoint_y[pSStack_1c->waypoint_count] = (pEStack_18->where).v * 0x38d;
-      (*pcRam0100198a)();
-      psVar3 = &sStack_3c;
+      ship->waypoint_count = ship->waypoint_count + 1;
+      ship->waypoint_x[ship->waypoint_count] = (short)((event->where).h + -0x12) * 0x38d;
+      ship->waypoint_y[ship->waypoint_count] = (event->where).v * 0x38d;
+      set_dialog_control_value(dialog,5,0);
+      psVar5 = &sStack_3c;
     }
-    *(void **)((int)psVar3 + -4) = dialog;
+    *(GrafPort **)((int)psVar5 + -4) = dialog;
     __m68k_trap(0xa873);
-    *(undefined2 *)((int)psVar3 + -6) = 0x6a;
-    *(undefined2 *)((int)psVar3 + -8) = 0x30;
+    *(undefined2 *)((int)psVar5 + -6) = 0x6a;
+    *(undefined2 *)((int)psVar5 + -8) = 0x30;
     __m68k_trap(0xa893);
-    *(undefined4 *)((int)psVar3 + -0xc) = 0x11584;
-    (*pcRam0100167a)();
-    *(undefined4 *)((int)psVar3 + -0xc) = 0x1158e;
-    (*pcRam0100175a)();
-    *(undefined2 *)((int)psVar3 + -10) = 99;
-    *(undefined2 *)((int)psVar3 + -0xc) = 0x68;
+    bVar3 = ship->waypoint_count;
+    *(undefined4 *)((int)psVar5 + -0xc) = 0x11584;
+    integer_to_string((int)(short)(char)bVar3,number);
+    *(undefined4 *)((int)psVar5 + -0xc) = 0x1158e;
+    draw_string(number);
+    *(undefined2 *)((int)psVar5 + -10) = 99;
+    *(undefined2 *)((int)psVar5 + -0xc) = 0x68;
     __m68k_trap(0xa893);
-    *(undefined4 *)((int)psVar3 + -0x10) = 0x115ac;
-    (*pcRam0100167a)();
-    *(undefined1 **)((int)psVar3 + -0x10) = &LAB_000115b6;
-    (*pcRam0100175a)();
+    cVar2 = *current_ship;
+    *(undefined4 *)((int)psVar5 + -0x10) = 0x115ac;
+    integer_to_string((int)(short)cVar2,number);
+    *(undefined1 **)((int)psVar5 + -0x10) = &LAB_000115b6;
+    draw_string(number);
   }
   return;
 }
@@ -1185,30 +1263,27 @@ void handle_ship_route_click(ShipSlot *ship,EventRecord *event,schar *current_sh
 
 /* ---- CODE9.bin:000115bc handle_ship_editor_dialog_event ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 bool handle_ship_editor_dialog_event
-               (ShipSlot *ship,EventRecord *event,schar *current_ship,void *dialog,schar ship_count,
-               short mission_number)
+               (ShipSlot *ship,EventRecord *event,schar *current_ship,GrafPort *dialog,
+               schar ship_count,short mission_number)
 
 {
-  char cStack_64;
-  undefined2 uVar1;
-  undefined1 *puVar2;
-  int iStack_2e;
-  short sStack_2a;
-  undefined1 auStack_28 [4];
-  ShipSlot *pSStack_24;
-  EventRecord *pEStack_20;
+  bool dialog_selected;
+  char number [20];
+  short class_item;
+  short asStack_2a [3];
+  ShipSlot *ship_copy;
+  EventRecord *event_copy;
   
-  puVar2 = auStack_28;
-  cStack_64 = (char)((uint)&sStack_2a >> 0x18);
-  uVar1 = SUB42(&sStack_2a,0);
+  dialog_selected = SUB41((uint)asStack_2a >> 0x18,0);
   __m68k_trap(0xa980);
-  if (cStack_64 != '\0') {
-    pSStack_24 = ship;
-    pEStack_20 = event;
-    if (sStack_2a == 1) {
+  if (dialog_selected != false) {
+    ship_copy = ship;
+    event_copy = event;
+    if (asStack_2a[0] == 1) {
       if ('\0' < (char)ship->waypoint_count) {
         write_ship_slot(ship,mission_number,(short)*current_ship);
       }
@@ -1216,30 +1291,30 @@ bool handle_ship_editor_dialog_event
         return true;
       }
       *current_ship = *current_ship + '\x01';
-      (*pcRam0100198a)(uVar1,puVar2,event);
-      for (iStack_2e = 6; iStack_2e < 0xb; iStack_2e = iStack_2e + 1) {
-        (*pcRam0100198a)();
+      set_dialog_control_value(dialog,5,0xff);
+      for (_class_item = 6; _class_item < 0xb; _class_item = _class_item + 1) {
+        set_dialog_control_value(dialog,(short)_class_item,0);
       }
-      (*pcRam0100198a)();
-      pSStack_24->waypoint_count = 0;
-      pSStack_24->ship_class = PT_BOAT;
-      pSStack_24->loop_waypoint = 1;
+      set_dialog_control_value(dialog,6,0xff);
+      ship_copy->waypoint_count = 0;
+      ship_copy->ship_class = PT_BOAT;
+      ship_copy->loop_waypoint = 1;
       __m68k_trap(0xa873);
       __m68k_trap(0xa893);
-      (*pcRam0100175a)(0x30,0x6a,(short)((uint)dialog >> 0x10),(char)dialog);
+      draw_string(s___00011a95);
       __m68k_trap(0xa893);
-      (*pcRam0100167a)(0x68,99);
-      (*pcRam0100175a)();
+      integer_to_string((int)(short)*current_ship,number);
+      draw_string(number);
     }
-    else if (sStack_2a == 5) {
+    else if (asStack_2a[0] == 5) {
       ship->loop_waypoint = ship->waypoint_count;
-      (*pcRam0100198a)();
+      set_dialog_control_value(dialog,5,0xff);
     }
-    else if ((((sStack_2a == 6) || (sStack_2a == 7)) || (sStack_2a == 8)) ||
-            ((sStack_2a == 9 || (sStack_2a == 10)))) {
-      (*pcRam0100198a)();
-      pSStack_24->ship_class = (char)sStack_2a + ~SUB_TENDER;
-      (*pcRam0100198a)();
+    else if ((((asStack_2a[0] == 6) || (asStack_2a[0] == 7)) || (asStack_2a[0] == 8)) ||
+            ((asStack_2a[0] == 9 || (asStack_2a[0] == 10)))) {
+      set_dialog_control_value(dialog,(short)(char)(ship->ship_class + (TANKER|FREIGHTER)),0);
+      ship_copy->ship_class = (char)asStack_2a[0] + ~SUB_TENDER;
+      set_dialog_control_value(dialog,asStack_2a[0],0xff);
     }
   }
   return false;
@@ -1249,13 +1324,14 @@ bool handle_ship_editor_dialog_event
 
 /* ---- CODE9.bin:00011784 extra_missions_dialog ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 bool extra_missions_dialog(GameState *game)
 
 {
-  undefined1 uVar1;
-  int *piVar2;
+  undefined1 extraout_D0b;
+  int *piVar1;
   int aiStack_36 [5];
   undefined2 uStack_22;
   undefined4 uStack_20;
@@ -1263,7 +1339,7 @@ bool extra_missions_dialog(GameState *game)
   short sStack_1a;
   short sStack_18;
   short sStack_16;
-  undefined4 uStack_14;
+  GrafPort *pGStack_14;
   GameState *pGStack_10;
   
   sStack_1c = 0;
@@ -1276,25 +1352,25 @@ bool extra_missions_dialog(GameState *game)
   pGStack_10 = game;
   if (0x4f < sStack_1c) {
     uStack_20 = 0x117e6;
-    uVar1 = (*pcRam0100177a)();
-    return (bool)uVar1;
+    alert(s_You_sunk_so_many_ships__there_ar_00011aa5);
+    return (bool)extraout_D0b;
   }
   sStack_18 = 4;
   uStack_20 = 0;
   uStack_22 = 0x15ea;
   aiStack_36[4] = 0;
   __m68k_trap(0xa97c);
-  uStack_14 = 0xffffffff;
-  (*pcRam0100198a)();
-  piVar2 = aiStack_36 + 4;
+  pGStack_14 = (GrafPort *)0xffffffff;
+  set_dialog_control_value((GrafPort *)0xffffffff,4,0xff);
+  piVar1 = aiStack_36 + 4;
   while( true ) {
-    *(undefined4 *)((int)piVar2 + -4) = 0;
-    *(short **)((int)piVar2 + -8) = &sStack_16;
+    *(undefined4 *)((int)piVar1 + -4) = 0;
+    *(short **)((int)piVar1 + -8) = &sStack_16;
     __m68k_trap(0xa991);
     if (sStack_16 == 1) {
-      *(undefined4 *)((int)piVar2 + -0xc) = uStack_14;
+      *(GrafPort **)((int)piVar1 + -0xc) = pGStack_14;
       __m68k_trap(0xa983);
-      *(undefined4 *)((int)piVar2 + -0x10) = 0x11840;
+      *(undefined4 *)((int)piVar1 + -0x10) = 0x11840;
       start_mission(pGStack_10,sStack_18 + 7);
       return true;
     }
@@ -1303,15 +1379,15 @@ bool extra_missions_dialog(GameState *game)
           ((sStack_16 == 7 || (sStack_16 == 8)))) ||
          ((sStack_16 == 9 || ((sStack_16 == 10 || (sStack_16 == 0xb)))))) ||
         ((sStack_16 == 0xc || (sStack_16 == 0xd)))) && (sStack_18 != sStack_16)) {
-      *(undefined4 *)((int)piVar2 + -0xc) = 0x11874;
-      (*pcRam0100198a)();
-      *(undefined4 *)((int)piVar2 + -0xc) = 0x11888;
-      (*pcRam0100198a)();
+      *(undefined4 *)((int)piVar1 + -0xc) = 0x11874;
+      set_dialog_control_value(pGStack_14,sStack_18,0);
+      *(undefined4 *)((int)piVar1 + -0xc) = 0x11888;
+      set_dialog_control_value(pGStack_14,sStack_16,0xff);
       sStack_18 = sStack_16;
     }
-    piVar2 = (int *)((int)piVar2 + -8);
+    piVar1 = (int *)((int)piVar1 + -8);
   }
-  *(undefined4 *)((int)piVar2 + -0xc) = uStack_14;
+  *(GrafPort **)((int)piVar1 + -0xc) = pGStack_14;
   __m68k_trap(0xa983);
   return false;
 }
@@ -1336,6 +1412,7 @@ void radio_for_help(GameState *game)
 
 /* ---- CODE9.bin:0001193e mission_complete ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void mission_complete(GameState *game)
@@ -1343,7 +1420,7 @@ void mission_complete(GameState *game)
 {
   MissionCategory MVar1;
   
-  (*pcRam0100177a)(0);
+  alert(s_Congratulations__you_have_succes_00011a05);
                     // A5 global: menus_5
   __m68k_trap(0xa939);
   __m68k_trap(0xa939);

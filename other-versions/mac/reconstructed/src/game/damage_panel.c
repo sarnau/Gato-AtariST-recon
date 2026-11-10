@@ -8,7 +8,7 @@ static void draw_broken_gauge(short left,short right)
 
   SetRect(&destination,left,16,right,80);
   SetPort(gauge_port);
-  DrawPicture(GetPicture(1111),&destination);
+  DrawPicture(GetPicture(PICTURE_CRACKED_GAUGE),&destination);
 }
 
 void draw_damage_panel(Sub *sub,DamageSystem system)

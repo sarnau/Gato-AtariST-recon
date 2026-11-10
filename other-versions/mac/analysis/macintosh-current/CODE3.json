@@ -92,20 +92,25 @@
   "functions": [
     {
       "address": "00010000",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "010016f2",
+          "name": "create_and_set_port"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid create_game_windows(bool protection_failed)\n\n{\n  long extraout_A0;\n  long extraout_A0_00;\n  long extraout_A0_01;\n  long extraout_A0_02;\n  long extraout_A0_03;\n  long extraout_A0_04;\n  long extraout_A0_05;\n  long extraout_A0_06;\n  \n                    // A5 global: gauge_text_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.panel_port = extraout_A0;\n                    // A5 global: panel_port\n                    // A5 global: mini_chart_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.view_port = extraout_A0_00;\n                    // A5 global: view_port\n                    // A5 global: damage_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.chart_port = extraout_A0_01;\n                    // A5 global: chart_port\n                    // A5 global: periscope_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.gauge_port = extraout_A0_02;\n                    // A5 global: gauge_port\n                    // A5 global: gauge_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.periscope_port = extraout_A0_03;\n                    // A5 global: periscope_port\n                    // A5 global: chart_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.damage_port = extraout_A0_04;\n                    // A5 global: damage_port\n                    // A5 global: view_bounds\n  (*pcRam010016f2)();\n  a5_globals_model.mini_chart_port = extraout_A0_05;\n                    // A5 global: mini_chart_port\n                    // A5 global: panel_bounds\n  (*pcRam010016f2)();\n                    // A5 global: gauge_text_port\n  a5_globals_model.gauge_text_port = extraout_A0_06;\n                    // A5 global: copy_protection_failed\n  a5_globals_model.copy_protection_failed._0_1_ = protection_failed;\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid create_game_windows(bool protection_failed)\n\n{\n                    // A5 global: gauge_text_bounds\n  a5_globals_model.panel_port = create_and_set_port(&a5_globals_model.gauge_text_bounds,8,2);\n                    // A5 global: panel_port\n                    // A5 global: mini_chart_bounds\n  a5_globals_model.view_port = create_and_set_port(&a5_globals_model.mini_chart_bounds,7,2);\n                    // A5 global: view_port\n                    // A5 global: damage_bounds\n  a5_globals_model.chart_port = create_and_set_port(&a5_globals_model.damage_bounds,6,2);\n                    // A5 global: chart_port\n                    // A5 global: periscope_bounds\n  a5_globals_model.gauge_port = create_and_set_port(&a5_globals_model.periscope_bounds,5,2);\n                    // A5 global: gauge_port\n                    // A5 global: gauge_bounds\n  a5_globals_model.periscope_port = create_and_set_port(&a5_globals_model.gauge_bounds,4,2);\n                    // A5 global: periscope_port\n                    // A5 global: chart_bounds\n  a5_globals_model.damage_port = create_and_set_port(&a5_globals_model.chart_bounds,3,2);\n                    // A5 global: damage_port\n                    // A5 global: view_bounds\n  a5_globals_model.mini_chart_port = create_and_set_port(&a5_globals_model.view_bounds,2,2);\n                    // A5 global: mini_chart_port\n                    // A5 global: panel_bounds\n  a5_globals_model.gauge_text_port = create_and_set_port(&a5_globals_model.panel_bounds,1,2);\n                    // A5 global: gauge_text_port\n                    // A5 global: copy_protection_failed\n  a5_globals_model.copy_protection_failed._0_1_ = protection_failed;\n  return;\n}\n\n",
       "entry_point": "00010000",
       "language_id": "68000:BE:32:Macintosh",
       "name": "create_game_windows",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void create_game_windows(bool protection_failed)",
@@ -124,20 +129,25 @@
     },
     {
       "address": "000100e6",
-      "callee_count": 0,
-      "callees": [],
+      "callee_count": 1,
+      "callees": [
+        {
+          "address": "010016a2",
+          "name": "CtoPStr"
+        }
+      ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid show_startup_intro(bool protection_failed)\n\n{\n  int iVar1;\n  \n                    // A5 global: view_rect\n  (*pcRam010016a2)(0x1000020,0,0,&DAT_00010c46);\n  __m68k_trap(0xa913);\n  (*pcRam01001632)();\n  __m68k_trap(0xa873);\n  for (iVar1 = 0; iVar1 < 8; iVar1 = iVar1 + 1) {\n    a5_globals_model.black_pattern[iVar1] = 0xff;\n  }\n  for (iVar1 = 0; iVar1 < 7; iVar1 = iVar1 + 2) {\n    a5_globals_model.gray_pattern[iVar1] = 0x55;\n    a5_globals_model.gray_pattern[iVar1 + 1] = 0xaa;\n    a5_globals_model.copy_protection_failed._0_1_ = protection_failed;\n    a5_globals_model.chart_border_pattern[iVar1] = 0xaa;\n    a5_globals_model.chart_border_pattern[iVar1 + 1] = 0;\n  }\n  draw_spectrum_holobyte_logo();\n  animate_intro_wipe();\n  (*pcRam010017da)();\n  draw_presents_card();\n  (*pcRam010017da)();\n  (*pcRam010016ea)();\n  scroll_gato_title();\n  __m68k_trap(0xa914);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid show_startup_intro(bool protection_failed)\n\n{\n  int local_24;\n  \n                    // A5 global: view_rect\n  CtoPStr(&DAT_00010c46);\n  __m68k_trap(0xa913);\n  PtoCStr(&DAT_00010c46);\n  __m68k_trap(0xa873);\n  for (local_24 = 0; local_24 < 8; local_24 = local_24 + 1) {\n    a5_globals_model.black_pattern[local_24] = 0xff;\n  }\n  for (local_24 = 0; local_24 < 7; local_24 = local_24 + 2) {\n    a5_globals_model.gray_pattern[local_24] = 0x55;\n    a5_globals_model.gray_pattern[local_24 + 1] = 0xaa;\n    a5_globals_model.copy_protection_failed._0_1_ = protection_failed;\n    a5_globals_model.chart_border_pattern[local_24] = 0xaa;\n    a5_globals_model.chart_border_pattern[local_24 + 1] = 0;\n  }\n  draw_spectrum_holobyte_logo();\n  animate_intro_wipe();\n  delay_ticks(1000);\n  draw_presents_card();\n  delay_ticks(0x5dc);\n  clear_screen();\n  scroll_gato_title();\n  __m68k_trap(0xa914);\n  return;\n}\n\n",
       "entry_point": "000100e6",
       "language_id": "68000:BE:32:Macintosh",
       "name": "show_startup_intro",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void show_startup_intro(bool protection_failed)",
@@ -166,10 +176,10 @@
       "name": "animate_intro_wipe",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void animate_intro_wipe(void)",
@@ -198,10 +208,10 @@
       "name": "draw_spectrum_holobyte_logo",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void draw_spectrum_holobyte_logo(void)",
@@ -230,10 +240,10 @@
       "name": "draw_presents_card",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void draw_presents_card(void)",
@@ -256,16 +266,16 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid scroll_gato_title(void)\n\n{\n  undefined2 *puVar1;\n  undefined4 *puVar2;\n  undefined2 uStack_42;\n  undefined2 uStack_40;\n  undefined2 uStack_3e;\n  undefined2 uStack_3c;\n  undefined1 *puStack_3a;\n  undefined1 *puStack_36;\n  undefined2 uStack_32;\n  undefined2 uStack_30;\n  undefined2 uStack_2e;\n  undefined2 uStack_2c;\n  undefined2 uStack_2a;\n  undefined2 uStack_28;\n  undefined2 uStack_26;\n  undefined1 *local_24;\n  int iStack_20;\n  undefined4 uStack_1c;\n  undefined4 uStack_18;\n  undefined1 auStack_14 [12];\n  \n  __m68k_trap(0xa8d8);\n  uStack_1c = 0;\n  local_24 = auStack_14;\n  uStack_26 = 0x30;\n  uStack_28 = 0x4f;\n  uStack_2a = 0x1d0;\n  uStack_2c = 0x10f;\n  __m68k_trap(0xa8a7);\n  uStack_2e = 0;\n  __m68k_trap(0xa9bc);\n  uStack_18 = 0x160000;\n  uStack_32 = 0x16;\n  uStack_30 = 0;\n  puStack_36 = auStack_14;\n  __m68k_trap(0xa8f6);\n  puStack_3a = auStack_14;\n  uStack_3c = 0x30;\n  uStack_3e = 0x4f;\n  uStack_40 = 0x1d0;\n  uStack_42 = 0x156;\n  __m68k_trap(0xa8a7);\n  (*pcRam010017da)();\n  puVar1 = &uStack_42;\n  for (iStack_20 = 0; iStack_20 < 0x108; iStack_20 = iStack_20 + 1) {\n    *(undefined1 **)((int)puVar1 + -4) = auStack_14;\n    *(undefined2 *)((int)puVar1 + -6) = 0;\n    *(undefined2 *)((int)puVar1 + -8) = 1;\n    puVar2 = (undefined4 *)((int)puVar1 + -0xc);\n    puVar1 = (undefined2 *)((int)puVar1 + -0xc);\n    *puVar2 = uStack_1c;\n    __m68k_trap(0xa8ef);\n  }\n  *(undefined4 *)((int)puVar1 + -4) = uStack_18;\n  __m68k_trap(0xa8f5);\n  *(undefined4 *)((int)puVar1 + -8) = uStack_1c;\n  __m68k_trap(0xa8d9);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid scroll_gato_title(void)\n\n{\n  undefined2 *puVar1;\n  undefined4 *puVar2;\n  undefined2 uStack_42;\n  undefined2 uStack_40;\n  undefined2 uStack_3e;\n  undefined2 uStack_3c;\n  undefined1 *puStack_3a;\n  undefined1 *puStack_36;\n  undefined2 uStack_32;\n  undefined2 uStack_30;\n  undefined2 uStack_2e;\n  undefined2 uStack_2c;\n  undefined2 uStack_2a;\n  undefined2 uStack_28;\n  undefined2 uStack_26;\n  undefined1 *local_24;\n  int iStack_20;\n  undefined4 uStack_1c;\n  undefined4 uStack_18;\n  undefined1 auStack_14 [12];\n  \n  __m68k_trap(0xa8d8);\n  uStack_1c = 0;\n  local_24 = auStack_14;\n  uStack_26 = 0x30;\n  uStack_28 = 0x4f;\n  uStack_2a = 0x1d0;\n  uStack_2c = 0x10f;\n  __m68k_trap(0xa8a7);\n  uStack_2e = 0;\n  __m68k_trap(0xa9bc);\n  uStack_18 = 0x160000;\n  uStack_32 = 0x16;\n  uStack_30 = 0;\n  puStack_36 = auStack_14;\n  __m68k_trap(0xa8f6);\n  puStack_3a = auStack_14;\n  uStack_3c = 0x30;\n  uStack_3e = 0x4f;\n  uStack_40 = 0x1d0;\n  uStack_42 = 0x156;\n  __m68k_trap(0xa8a7);\n  delay_ticks(0x76c);\n  puVar1 = &uStack_42;\n  for (iStack_20 = 0; iStack_20 < 0x108; iStack_20 = iStack_20 + 1) {\n    *(undefined1 **)((int)puVar1 + -4) = auStack_14;\n    *(undefined2 *)((int)puVar1 + -6) = 0;\n    *(undefined2 *)((int)puVar1 + -8) = 1;\n    puVar2 = (undefined4 *)((int)puVar1 + -0xc);\n    puVar1 = (undefined2 *)((int)puVar1 + -0xc);\n    *puVar2 = uStack_1c;\n    __m68k_trap(0xa8ef);\n  }\n  *(undefined4 *)((int)puVar1 + -4) = uStack_18;\n  __m68k_trap(0xa8f5);\n  *(undefined4 *)((int)puVar1 + -8) = uStack_1c;\n  __m68k_trap(0xa8d9);\n  return;\n}\n\n",
       "entry_point": "000103ce",
       "language_id": "68000:BE:32:Macintosh",
       "name": "scroll_gato_title",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void scroll_gato_title(void)",
@@ -294,10 +304,10 @@
       "name": "init_menus",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void init_menus(void)",
@@ -326,10 +336,10 @@
       "name": "init_menu_resources",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void init_menu_resources(void)",
@@ -358,10 +368,10 @@
       "name": "init_island_geometry",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void init_island_geometry(void)",
@@ -384,16 +394,16 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid init_hit_regions(void)\n\n{\n  undefined2 *puVar1;\n  int *piVar2;\n  undefined1 *puVar3;\n  int *piVar4;\n  undefined1 *puVar5;\n  int *piVar6;\n  undefined2 uStack_1a0;\n  undefined2 uStack_19e;\n  undefined2 uStack_19c;\n  undefined2 uStack_19a;\n  undefined4 uStack_198;\n  undefined2 uStack_194;\n  undefined2 uStack_192;\n  undefined2 uStack_190;\n  undefined2 uStack_18e;\n  undefined4 uStack_18c;\n  undefined2 uStack_188;\n  undefined2 uStack_186;\n  undefined2 uStack_184;\n  undefined2 uStack_182;\n  undefined4 uStack_180;\n  undefined2 uStack_17c;\n  undefined2 uStack_17a;\n  undefined2 uStack_178;\n  undefined2 uStack_176;\n  undefined4 uStack_174;\n  undefined2 uStack_170;\n  undefined2 uStack_16e;\n  undefined2 uStack_16c;\n  undefined2 uStack_16a;\n  undefined4 uStack_168;\n  undefined4 uStack_164;\n  undefined2 uStack_160;\n  undefined2 uStack_15e;\n  undefined2 uStack_15c;\n  undefined2 uStack_15a;\n  undefined2 uStack_158;\n  undefined2 uStack_156;\n  undefined2 uStack_154;\n  undefined2 uStack_152;\n  undefined2 uStack_150;\n  undefined2 uStack_14e;\n  undefined2 uStack_14c;\n  undefined2 uStack_14a;\n  undefined2 uStack_148;\n  undefined2 uStack_146;\n  undefined4 uStack_144;\n  undefined4 uStack_140;\n  undefined2 uStack_13c;\n  undefined2 uStack_13a;\n  undefined2 uStack_138;\n  undefined2 uStack_136;\n  undefined2 uStack_134;\n  undefined2 uStack_132;\n  undefined2 uStack_130;\n  undefined2 uStack_12e;\n  undefined2 uStack_12c;\n  undefined2 uStack_12a;\n  undefined2 uStack_128;\n  undefined2 uStack_126;\n  undefined2 uStack_124;\n  undefined2 uStack_122;\n  undefined4 uStack_120;\n  undefined4 uStack_11c;\n  undefined2 uStack_118;\n  undefined2 uStack_116;\n  undefined2 uStack_114;\n  undefined2 uStack_112;\n  undefined2 uStack_110;\n  undefined2 uStack_10e;\n  undefined2 uStack_10c;\n  undefined2 uStack_10a;\n  undefined2 uStack_108;\n  undefined2 uStack_106;\n  undefined2 uStack_104;\n  undefined2 uStack_102;\n  undefined2 uStack_100;\n  undefined2 uStack_fe;\n  undefined4 uStack_fc;\n  undefined4 uStack_f8;\n  undefined2 uStack_f4;\n  undefined2 uStack_f2;\n  undefined2 uStack_f0;\n  undefined2 uStack_ee;\n  undefined2 uStack_ec;\n  undefined2 uStack_ea;\n  undefined2 uStack_e8;\n  undefined2 uStack_e6;\n  undefined2 uStack_e4;\n  undefined2 uStack_e2;\n  undefined2 uStack_e0;\n  undefined2 uStack_de;\n  undefined2 uStack_dc;\n  undefined2 uStack_da;\n  undefined4 uStack_d8;\n  undefined4 uStack_d4;\n  undefined2 uStack_d0;\n  undefined2 uStack_ce;\n  undefined2 uStack_cc;\n  undefined2 uStack_ca;\n  undefined2 uStack_c8;\n  undefined2 uStack_c6;\n  undefined4 uStack_c4;\n  undefined4 uStack_c0;\n  undefined2 uStack_bc;\n  undefined2 uStack_ba;\n  undefined2 uStack_b8;\n  undefined2 uStack_b6;\n  undefined2 uStack_b4;\n  undefined2 uStack_b2;\n  undefined4 uStack_b0;\n  undefined4 uStack_ac;\n  undefined2 uStack_a8;\n  undefined2 uStack_a6;\n  undefined2 uStack_a4;\n  undefined2 uStack_a2;\n  undefined2 uStack_a0;\n  undefined2 uStack_9e;\n  undefined4 uStack_9c;\n  undefined4 uStack_98;\n  undefined2 uStack_94;\n  undefined2 uStack_92;\n  undefined2 uStack_90;\n  undefined2 uStack_8e;\n  undefined2 uStack_8c;\n  undefined2 uStack_8a;\n  undefined4 uStack_88;\n  undefined4 uStack_84;\n  undefined4 uStack_80;\n  undefined4 uStack_7c;\n  undefined4 uStack_78;\n  undefined1 *puStack_74;\n  undefined2 uStack_70;\n  undefined2 uStack_6e;\n  undefined2 uStack_6c;\n  undefined2 uStack_6a;\n  undefined1 *puStack_68;\n  undefined4 uStack_64;\n  undefined4 uStack_60;\n  undefined4 uStack_5c;\n  undefined4 uStack_58;\n  undefined1 *puStack_54;\n  undefined2 uStack_50;\n  undefined2 uStack_4e;\n  undefined2 uStack_4c;\n  undefined2 uStack_4a;\n  undefined1 *puStack_48;\n  undefined4 uStack_44;\n  undefined1 *puStack_40;\n  undefined2 uStack_3c;\n  undefined2 uStack_3a;\n  undefined2 uStack_38;\n  undefined2 uStack_36;\n  undefined1 *local_34;\n  int iStack_30;\n  undefined4 uStack_2c;\n  undefined4 uStack_28;\n  undefined4 uStack_24;\n  undefined4 uStack_20;\n  undefined1 auStack_1c [8];\n  undefined1 auStack_14 [12];\n  \n  __m68k_trap(0xa8d8);\n  uStack_20 = 0;\n  __m68k_trap(0xa8da);\n  local_34 = auStack_14;\n  uStack_36 = 0x12;\n  uStack_38 = 0;\n  uStack_3a = 0x7e;\n  uStack_3c = 0x6e;\n  __m68k_trap(0xa8a7);\n  puStack_40 = auStack_14;\n  __m68k_trap(0xa8b7);\n  uStack_44 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  uStack_24 = 0;\n  __m68k_trap(0xa8da);\n  puStack_48 = auStack_14;\n  uStack_4a = 0x48;\n  uStack_4c = 0;\n  uStack_4e = 0x1b4;\n  uStack_50 = 0x6e;\n  __m68k_trap(0xa8a7);\n  puStack_54 = auStack_14;\n  __m68k_trap(0xa8a1);\n  uStack_58 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  uStack_2c = 0;\n  uStack_5c = 0;\n  uStack_60 = 0;\n  uStack_64 = 0;\n  __m68k_trap(0xa8e5);\n  __m68k_trap(0xa8d8);\n  uStack_28 = 0;\n  __m68k_trap(0xa8da);\n  puStack_68 = auStack_14;\n  uStack_6a = 0x17e;\n  uStack_6c = 0;\n  uStack_6e = 0x1ea;\n  uStack_70 = 0x6e;\n  __m68k_trap(0xa8a7);\n  puStack_74 = auStack_14;\n  __m68k_trap(0xa8b7);\n  uStack_78 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[3] = 0;\n  uStack_7c = 0;\n  uStack_80 = 0;\n  uStack_84 = 0;\n  __m68k_trap(0xa8e5);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[10] = 0;\n  __m68k_trap(0xa8da);\n  uStack_88 = 0x2a01b9;\n  __m68k_trap(0xa893);\n  uStack_8a = 0x1c6;\n  uStack_8c = 0x1f;\n  __m68k_trap(0xa891);\n  uStack_8e = 0x1d2;\n  uStack_90 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_92 = 0x1b9;\n  uStack_94 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_98 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[8] = 0;\n  __m68k_trap(0xa8da);\n  uStack_9c = 0x1101b9;\n  __m68k_trap(0xa893);\n  uStack_9e = 0x1c6;\n  uStack_a0 = 0x1e;\n  __m68k_trap(0xa891);\n  uStack_a2 = 0x1d2;\n  uStack_a4 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_a6 = 0x1b9;\n  uStack_a8 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_ac = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[0xb] = 0;\n  __m68k_trap(0xa8da);\n  uStack_b0 = 0x2a01b9;\n  __m68k_trap(0xa893);\n  uStack_b2 = 0x1c6;\n  uStack_b4 = 0x1e;\n  __m68k_trap(0xa891);\n  uStack_b6 = 0x1b9;\n  uStack_b8 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_ba = 0x1b9;\n  uStack_bc = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_c0 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[9] = 0;\n  __m68k_trap(0xa8da);\n  uStack_c4 = 0x2a01d2;\n  __m68k_trap(0xa893);\n  uStack_c6 = 0x1c7;\n  uStack_c8 = 0x1e;\n  __m68k_trap(0xa891);\n  uStack_ca = 0x1d2;\n  uStack_cc = 0x11;\n  __m68k_trap(0xa891);\n  uStack_ce = 0x1d2;\n  uStack_d0 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_d4 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[6] = 0;\n  __m68k_trap(0xa8da);\n  uStack_d8 = 0x27019b;\n  __m68k_trap(0xa893);\n  uStack_da = 0x19b;\n  uStack_dc = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_de = 0x1a0;\n  uStack_e0 = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_e2 = 0x194;\n  uStack_e4 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_e6 = 0x188;\n  uStack_e8 = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_ea = 0x18e;\n  uStack_ec = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_ee = 0x18e;\n  uStack_f0 = 0x27;\n  __m68k_trap(0xa891);\n  uStack_f2 = 0x19b;\n  uStack_f4 = 0x27;\n  __m68k_trap(0xa891);\n  uStack_f8 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[7] = 0;\n  __m68k_trap(0xa8da);\n  uStack_fc = 0x3a019b;\n  __m68k_trap(0xa893);\n  uStack_fe = 0x19b;\n  uStack_100 = 0x44;\n  __m68k_trap(0xa891);\n  uStack_102 = 0x1a0;\n  uStack_104 = 0x44;\n  __m68k_trap(0xa891);\n  uStack_106 = 0x194;\n  uStack_108 = 0x50;\n  __m68k_trap(0xa891);\n  uStack_10a = 0x188;\n  uStack_10c = 0x44;\n  __m68k_trap(0xa891);\n  uStack_10e = 0x18e;\n  uStack_110 = 0x44;\n  __m68k_trap(0xa891);\n  uStack_112 = 0x18e;\n  uStack_114 = 0x3a;\n  __m68k_trap(0xa891);\n  uStack_116 = 0x19b;\n  uStack_118 = 0x3a;\n  __m68k_trap(0xa891);\n  uStack_11c = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[4] = 0;\n  __m68k_trap(0xa8da);\n  uStack_120 = 0x2a018b;\n  __m68k_trap(0xa893);\n  uStack_122 = 0x181;\n  uStack_124 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_126 = 0x181;\n  uStack_128 = 0x24;\n  __m68k_trap(0xa891);\n  uStack_12a = 0x174;\n  uStack_12c = 0x30;\n  __m68k_trap(0xa891);\n  uStack_12e = 0x181;\n  uStack_130 = 0x3c;\n  __m68k_trap(0xa891);\n  uStack_132 = 0x181;\n  uStack_134 = 0x37;\n  __m68k_trap(0xa891);\n  uStack_136 = 0x18b;\n  uStack_138 = 0x37;\n  __m68k_trap(0xa891);\n  uStack_13a = 0x18b;\n  uStack_13c = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_140 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[5] = 0;\n  __m68k_trap(0xa8da);\n  uStack_144 = 0x2a019e;\n  __m68k_trap(0xa893);\n  uStack_146 = 0x1a8;\n  uStack_148 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_14a = 0x1a8;\n  uStack_14c = 0x25;\n  __m68k_trap(0xa891);\n  uStack_14e = 0x1b4;\n  uStack_150 = 0x30;\n  __m68k_trap(0xa891);\n  uStack_152 = 0x1a8;\n  uStack_154 = 0x3c;\n  __m68k_trap(0xa891);\n  uStack_156 = 0x1a8;\n  uStack_158 = 0x37;\n  __m68k_trap(0xa891);\n  uStack_15a = 0x19e;\n  uStack_15c = 0x37;\n  __m68k_trap(0xa891);\n  uStack_15e = 0x19e;\n  uStack_160 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_164 = 0;\n  __m68k_trap(0xa8db);\n  uStack_168 = 0x1000068;\n  uStack_16a = 0xec;\n  uStack_16c = 0x2a;\n  uStack_16e = 0x14a;\n  uStack_170 = 0x54;\n  __m68k_trap(0xa8a7);\n  uStack_174 = 0x1000070;\n  uStack_176 = 0x154;\n  uStack_178 = 0x15;\n  uStack_17a = 0x172;\n  uStack_17c = 0x4a;\n  __m68k_trap(0xa8a7);\n  uStack_180 = 0x1000078;\n  uStack_182 = 0x175;\n  uStack_184 = 0x11;\n  uStack_186 = 0x1b3;\n  uStack_188 = 0x4f;\n  __m68k_trap(0xa8a7);\n  uStack_18c = 0x1000080;\n  uStack_18e = 0x1b9;\n  uStack_190 = 0x11;\n  uStack_192 = 0x1e3;\n  uStack_194 = 0x2a;\n  __m68k_trap(0xa8a7);\n  uStack_198 = 0x1000088;\n  uStack_19a = 0x1ba;\n  uStack_19c = 0x2f;\n  uStack_19e = 0x1e3;\n  puVar1 = &uStack_1a0;\n  uStack_1a0 = 0x51;\n  __m68k_trap(0xa8a7);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[0] = 0;\n  __m68k_trap(0xa8da);\n  for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {\n    *(undefined4 *)((int)puVar1 + -4) = 0x10a4a;\n    (*pcRam01001672)();\n    *(undefined1 **)((int)puVar1 + -4) = auStack_1c;\n    *(short *)((int)puVar1 + -6) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].left -\n                a5_globals_model.chart_picture_rects[iStack_30].right) / 6;\n    *(short *)((int)puVar1 + -8) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].top -\n                a5_globals_model.chart_picture_rects[iStack_30].bottom) / 6;\n    __m68k_trap(0xa8a9);\n    piVar2 = (int *)((int)puVar1 + -0xc);\n    puVar1 = (undefined2 *)((int)puVar1 + -0xc);\n    *piVar2 = (int)auStack_1c;\n    __m68k_trap(0xa8b7);\n  }\n  puVar3 = (undefined1 *)((int)puVar1 + -4);\n  *(long *)((int)puVar1 + -4) = a5_globals_model.hit_region_handles[0];\n  __m68k_trap(0xa8db);\n  *(undefined4 *)((int)puVar1 + -8) = 0;\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[1] = *(long *)((int)puVar1 + -8);\n  __m68k_trap(0xa8da);\n  for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {\n    *(undefined4 *)(puVar3 + -4) = 0x10af4;\n    (*pcRam01001672)();\n    *(undefined1 **)(puVar3 + -4) = auStack_1c;\n    *(short *)(puVar3 + -6) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].left -\n                a5_globals_model.chart_picture_rects[iStack_30].right) / 3;\n    *(short *)(puVar3 + -8) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].top -\n                a5_globals_model.chart_picture_rects[iStack_30].bottom) / 3;\n    __m68k_trap(0xa8a9);\n    piVar4 = (int *)(puVar3 + -0xc);\n    puVar3 = puVar3 + -0xc;\n    *piVar4 = (int)auStack_1c;\n    __m68k_trap(0xa8b7);\n  }\n  puVar5 = puVar3 + -4;\n  *(long *)(puVar3 + -4) = a5_globals_model.hit_region_handles[1];\n  __m68k_trap(0xa8db);\n  *(undefined4 *)(puVar3 + -8) = 0;\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[2] = *(long *)(puVar3 + -8);\n  __m68k_trap(0xa8da);\n  for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {\n    *(undefined4 *)(puVar5 + -4) = 0x10b9e;\n    (*pcRam01001672)();\n    *(undefined1 **)(puVar5 + -4) = auStack_1c;\n    *(undefined2 *)(puVar5 + -6) = 2;\n    *(undefined2 *)(puVar5 + -8) = 2;\n    __m68k_trap(0xa8a9);\n    piVar6 = (int *)(puVar5 + -0xc);\n    puVar5 = puVar5 + -0xc;\n    *piVar6 = (int)auStack_1c;\n    __m68k_trap(0xa8b7);\n  }\n  *(long *)(puVar5 + -4) = a5_globals_model.hit_region_handles[2];\n  __m68k_trap(0xa8db);\n  *(undefined4 *)(puVar5 + -8) = uStack_20;\n  __m68k_trap(0xa8d9);\n  *(undefined4 *)(puVar5 + -0xc) = uStack_24;\n  __m68k_trap(0xa8d9);\n  *(undefined4 *)(puVar5 + -0x10) = uStack_28;\n  __m68k_trap(0xa8d9);\n  *(undefined4 *)(puVar5 + -0x14) = uStack_2c;\n  __m68k_trap(0xa8d9);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Globals starting with '_' overlap smaller symbols at the same address\n// WARNING: Unknown calling convention\n\nvoid init_hit_regions(void)\n\n{\n  undefined2 *puVar1;\n  int *piVar2;\n  undefined1 *puVar3;\n  int *piVar4;\n  undefined1 *puVar5;\n  int *piVar6;\n  undefined2 uStack_1a0;\n  undefined2 uStack_19e;\n  undefined2 uStack_19c;\n  undefined2 uStack_19a;\n  undefined4 uStack_198;\n  undefined2 uStack_194;\n  undefined2 uStack_192;\n  undefined2 uStack_190;\n  undefined2 uStack_18e;\n  undefined4 uStack_18c;\n  undefined2 uStack_188;\n  undefined2 uStack_186;\n  undefined2 uStack_184;\n  undefined2 uStack_182;\n  undefined4 uStack_180;\n  undefined2 uStack_17c;\n  undefined2 uStack_17a;\n  undefined2 uStack_178;\n  undefined2 uStack_176;\n  undefined4 uStack_174;\n  undefined2 uStack_170;\n  undefined2 uStack_16e;\n  undefined2 uStack_16c;\n  undefined2 uStack_16a;\n  undefined4 uStack_168;\n  undefined4 uStack_164;\n  undefined2 uStack_160;\n  undefined2 uStack_15e;\n  undefined2 uStack_15c;\n  undefined2 uStack_15a;\n  undefined2 uStack_158;\n  undefined2 uStack_156;\n  undefined2 uStack_154;\n  undefined2 uStack_152;\n  undefined2 uStack_150;\n  undefined2 uStack_14e;\n  undefined2 uStack_14c;\n  undefined2 uStack_14a;\n  undefined2 uStack_148;\n  undefined2 uStack_146;\n  undefined4 uStack_144;\n  undefined4 uStack_140;\n  undefined2 uStack_13c;\n  undefined2 uStack_13a;\n  undefined2 uStack_138;\n  undefined2 uStack_136;\n  undefined2 uStack_134;\n  undefined2 uStack_132;\n  undefined2 uStack_130;\n  undefined2 uStack_12e;\n  undefined2 uStack_12c;\n  undefined2 uStack_12a;\n  undefined2 uStack_128;\n  undefined2 uStack_126;\n  undefined2 uStack_124;\n  undefined2 uStack_122;\n  undefined4 uStack_120;\n  undefined4 uStack_11c;\n  undefined2 uStack_118;\n  undefined2 uStack_116;\n  undefined2 uStack_114;\n  undefined2 uStack_112;\n  undefined2 uStack_110;\n  undefined2 uStack_10e;\n  undefined2 uStack_10c;\n  undefined2 uStack_10a;\n  undefined2 uStack_108;\n  undefined2 uStack_106;\n  undefined2 uStack_104;\n  undefined2 uStack_102;\n  undefined2 uStack_100;\n  undefined2 uStack_fe;\n  undefined4 uStack_fc;\n  undefined4 uStack_f8;\n  undefined2 uStack_f4;\n  undefined2 uStack_f2;\n  undefined2 uStack_f0;\n  undefined2 uStack_ee;\n  undefined2 uStack_ec;\n  undefined2 uStack_ea;\n  undefined2 uStack_e8;\n  undefined2 uStack_e6;\n  undefined2 uStack_e4;\n  undefined2 uStack_e2;\n  undefined2 uStack_e0;\n  undefined2 uStack_de;\n  undefined2 uStack_dc;\n  undefined2 uStack_da;\n  undefined4 uStack_d8;\n  undefined4 uStack_d4;\n  undefined2 uStack_d0;\n  undefined2 uStack_ce;\n  undefined2 uStack_cc;\n  undefined2 uStack_ca;\n  undefined2 uStack_c8;\n  undefined2 uStack_c6;\n  undefined4 uStack_c4;\n  undefined4 uStack_c0;\n  undefined2 uStack_bc;\n  undefined2 uStack_ba;\n  undefined2 uStack_b8;\n  undefined2 uStack_b6;\n  undefined2 uStack_b4;\n  undefined2 uStack_b2;\n  undefined4 uStack_b0;\n  undefined4 uStack_ac;\n  undefined2 uStack_a8;\n  undefined2 uStack_a6;\n  undefined2 uStack_a4;\n  undefined2 uStack_a2;\n  undefined2 uStack_a0;\n  undefined2 uStack_9e;\n  undefined4 uStack_9c;\n  undefined4 uStack_98;\n  undefined2 uStack_94;\n  undefined2 uStack_92;\n  undefined2 uStack_90;\n  undefined2 uStack_8e;\n  undefined2 uStack_8c;\n  undefined2 uStack_8a;\n  undefined4 uStack_88;\n  undefined4 uStack_84;\n  undefined4 uStack_80;\n  undefined4 uStack_7c;\n  undefined4 uStack_78;\n  undefined1 *puStack_74;\n  undefined2 uStack_70;\n  undefined2 uStack_6e;\n  undefined2 uStack_6c;\n  undefined2 uStack_6a;\n  undefined1 *puStack_68;\n  undefined4 uStack_64;\n  undefined4 uStack_60;\n  undefined4 uStack_5c;\n  undefined4 uStack_58;\n  undefined1 *puStack_54;\n  undefined2 uStack_50;\n  undefined2 uStack_4e;\n  undefined2 uStack_4c;\n  undefined2 uStack_4a;\n  undefined1 *puStack_48;\n  undefined4 uStack_44;\n  undefined1 *puStack_40;\n  undefined2 uStack_3c;\n  undefined2 uStack_3a;\n  undefined2 uStack_38;\n  undefined2 uStack_36;\n  undefined1 *local_34;\n  int iStack_30;\n  undefined4 uStack_2c;\n  undefined4 uStack_28;\n  undefined4 uStack_24;\n  undefined4 uStack_20;\n  Rect RStack_1c;\n  undefined1 auStack_14 [12];\n  \n  __m68k_trap(0xa8d8);\n  uStack_20 = 0;\n  __m68k_trap(0xa8da);\n  local_34 = auStack_14;\n  uStack_36 = 0x12;\n  uStack_38 = 0;\n  uStack_3a = 0x7e;\n  uStack_3c = 0x6e;\n  __m68k_trap(0xa8a7);\n  puStack_40 = auStack_14;\n  __m68k_trap(0xa8b7);\n  uStack_44 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  uStack_24 = 0;\n  __m68k_trap(0xa8da);\n  puStack_48 = auStack_14;\n  uStack_4a = 0x48;\n  uStack_4c = 0;\n  uStack_4e = 0x1b4;\n  uStack_50 = 0x6e;\n  __m68k_trap(0xa8a7);\n  puStack_54 = auStack_14;\n  __m68k_trap(0xa8a1);\n  uStack_58 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  uStack_2c = 0;\n  uStack_5c = 0;\n  uStack_60 = 0;\n  uStack_64 = 0;\n  __m68k_trap(0xa8e5);\n  __m68k_trap(0xa8d8);\n  uStack_28 = 0;\n  __m68k_trap(0xa8da);\n  puStack_68 = auStack_14;\n  uStack_6a = 0x17e;\n  uStack_6c = 0;\n  uStack_6e = 0x1ea;\n  uStack_70 = 0x6e;\n  __m68k_trap(0xa8a7);\n  puStack_74 = auStack_14;\n  __m68k_trap(0xa8b7);\n  uStack_78 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[3] = 0;\n  uStack_7c = 0;\n  uStack_80 = 0;\n  uStack_84 = 0;\n  __m68k_trap(0xa8e5);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[10] = 0;\n  __m68k_trap(0xa8da);\n  uStack_88 = 0x2a01b9;\n  __m68k_trap(0xa893);\n  uStack_8a = 0x1c6;\n  uStack_8c = 0x1f;\n  __m68k_trap(0xa891);\n  uStack_8e = 0x1d2;\n  uStack_90 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_92 = 0x1b9;\n  uStack_94 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_98 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[8] = 0;\n  __m68k_trap(0xa8da);\n  uStack_9c = 0x1101b9;\n  __m68k_trap(0xa893);\n  uStack_9e = 0x1c6;\n  uStack_a0 = 0x1e;\n  __m68k_trap(0xa891);\n  uStack_a2 = 0x1d2;\n  uStack_a4 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_a6 = 0x1b9;\n  uStack_a8 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_ac = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[0xb] = 0;\n  __m68k_trap(0xa8da);\n  uStack_b0 = 0x2a01b9;\n  __m68k_trap(0xa893);\n  uStack_b2 = 0x1c6;\n  uStack_b4 = 0x1e;\n  __m68k_trap(0xa891);\n  uStack_b6 = 0x1b9;\n  uStack_b8 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_ba = 0x1b9;\n  uStack_bc = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_c0 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[9] = 0;\n  __m68k_trap(0xa8da);\n  uStack_c4 = 0x2a01d2;\n  __m68k_trap(0xa893);\n  uStack_c6 = 0x1c7;\n  uStack_c8 = 0x1e;\n  __m68k_trap(0xa891);\n  uStack_ca = 0x1d2;\n  uStack_cc = 0x11;\n  __m68k_trap(0xa891);\n  uStack_ce = 0x1d2;\n  uStack_d0 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_d4 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[6] = 0;\n  __m68k_trap(0xa8da);\n  uStack_d8 = 0x27019b;\n  __m68k_trap(0xa893);\n  uStack_da = 0x19b;\n  uStack_dc = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_de = 0x1a0;\n  uStack_e0 = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_e2 = 0x194;\n  uStack_e4 = 0x11;\n  __m68k_trap(0xa891);\n  uStack_e6 = 0x188;\n  uStack_e8 = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_ea = 0x18e;\n  uStack_ec = 0x1d;\n  __m68k_trap(0xa891);\n  uStack_ee = 0x18e;\n  uStack_f0 = 0x27;\n  __m68k_trap(0xa891);\n  uStack_f2 = 0x19b;\n  uStack_f4 = 0x27;\n  __m68k_trap(0xa891);\n  uStack_f8 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[7] = 0;\n  __m68k_trap(0xa8da);\n  uStack_fc = 0x3a019b;\n  __m68k_trap(0xa893);\n  uStack_fe = 0x19b;\n  uStack_100 = 0x44;\n  __m68k_trap(0xa891);\n  uStack_102 = 0x1a0;\n  uStack_104 = 0x44;\n  __m68k_trap(0xa891);\n  uStack_106 = 0x194;\n  uStack_108 = 0x50;\n  __m68k_trap(0xa891);\n  uStack_10a = 0x188;\n  uStack_10c = 0x44;\n  __m68k_trap(0xa891);\n  uStack_10e = 0x18e;\n  uStack_110 = 0x44;\n  __m68k_trap(0xa891);\n  uStack_112 = 0x18e;\n  uStack_114 = 0x3a;\n  __m68k_trap(0xa891);\n  uStack_116 = 0x19b;\n  uStack_118 = 0x3a;\n  __m68k_trap(0xa891);\n  uStack_11c = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[4] = 0;\n  __m68k_trap(0xa8da);\n  uStack_120 = 0x2a018b;\n  __m68k_trap(0xa893);\n  uStack_122 = 0x181;\n  uStack_124 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_126 = 0x181;\n  uStack_128 = 0x24;\n  __m68k_trap(0xa891);\n  uStack_12a = 0x174;\n  uStack_12c = 0x30;\n  __m68k_trap(0xa891);\n  uStack_12e = 0x181;\n  uStack_130 = 0x3c;\n  __m68k_trap(0xa891);\n  uStack_132 = 0x181;\n  uStack_134 = 0x37;\n  __m68k_trap(0xa891);\n  uStack_136 = 0x18b;\n  uStack_138 = 0x37;\n  __m68k_trap(0xa891);\n  uStack_13a = 0x18b;\n  uStack_13c = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_140 = 0;\n  __m68k_trap(0xa8db);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[5] = 0;\n  __m68k_trap(0xa8da);\n  uStack_144 = 0x2a019e;\n  __m68k_trap(0xa893);\n  uStack_146 = 0x1a8;\n  uStack_148 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_14a = 0x1a8;\n  uStack_14c = 0x25;\n  __m68k_trap(0xa891);\n  uStack_14e = 0x1b4;\n  uStack_150 = 0x30;\n  __m68k_trap(0xa891);\n  uStack_152 = 0x1a8;\n  uStack_154 = 0x3c;\n  __m68k_trap(0xa891);\n  uStack_156 = 0x1a8;\n  uStack_158 = 0x37;\n  __m68k_trap(0xa891);\n  uStack_15a = 0x19e;\n  uStack_15c = 0x37;\n  __m68k_trap(0xa891);\n  uStack_15e = 0x19e;\n  uStack_160 = 0x2a;\n  __m68k_trap(0xa891);\n  uStack_164 = 0;\n  __m68k_trap(0xa8db);\n  uStack_168 = 0x1000068;\n  uStack_16a = 0xec;\n  uStack_16c = 0x2a;\n  uStack_16e = 0x14a;\n  uStack_170 = 0x54;\n  __m68k_trap(0xa8a7);\n  uStack_174 = 0x1000070;\n  uStack_176 = 0x154;\n  uStack_178 = 0x15;\n  uStack_17a = 0x172;\n  uStack_17c = 0x4a;\n  __m68k_trap(0xa8a7);\n  uStack_180 = 0x1000078;\n  uStack_182 = 0x175;\n  uStack_184 = 0x11;\n  uStack_186 = 0x1b3;\n  uStack_188 = 0x4f;\n  __m68k_trap(0xa8a7);\n  uStack_18c = 0x1000080;\n  uStack_18e = 0x1b9;\n  uStack_190 = 0x11;\n  uStack_192 = 0x1e3;\n  uStack_194 = 0x2a;\n  __m68k_trap(0xa8a7);\n  uStack_198 = 0x1000088;\n  uStack_19a = 0x1ba;\n  uStack_19c = 0x2f;\n  uStack_19e = 0x1e3;\n  puVar1 = &uStack_1a0;\n  uStack_1a0 = 0x51;\n  __m68k_trap(0xa8a7);\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[0] = 0;\n  __m68k_trap(0xa8da);\n  for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {\n    *(undefined4 *)((int)puVar1 + -4) = 0x10a4a;\n    copy_rect(a5_globals_model.chart_picture_rects + iStack_30,&RStack_1c);\n    *(Rect **)((int)puVar1 + -4) = &RStack_1c;\n    *(short *)((int)puVar1 + -6) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].left -\n                a5_globals_model.chart_picture_rects[iStack_30].right) / 6;\n    *(short *)((int)puVar1 + -8) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].top -\n                a5_globals_model.chart_picture_rects[iStack_30].bottom) / 6;\n    __m68k_trap(0xa8a9);\n    piVar2 = (int *)((int)puVar1 + -0xc);\n    puVar1 = (undefined2 *)((int)puVar1 + -0xc);\n    *piVar2 = (int)&RStack_1c;\n    __m68k_trap(0xa8b7);\n  }\n  puVar3 = (undefined1 *)((int)puVar1 + -4);\n  *(long *)((int)puVar1 + -4) = a5_globals_model.hit_region_handles[0];\n  __m68k_trap(0xa8db);\n  *(undefined4 *)((int)puVar1 + -8) = 0;\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[1] = *(long *)((int)puVar1 + -8);\n  __m68k_trap(0xa8da);\n  for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {\n    *(undefined4 *)(puVar3 + -4) = 0x10af4;\n    copy_rect(a5_globals_model.chart_picture_rects + iStack_30,&RStack_1c);\n    *(Rect **)(puVar3 + -4) = &RStack_1c;\n    *(short *)(puVar3 + -6) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].left -\n                a5_globals_model.chart_picture_rects[iStack_30].right) / 3;\n    *(short *)(puVar3 + -8) =\n         (short)(a5_globals_model.chart_picture_rects[iStack_30].top -\n                a5_globals_model.chart_picture_rects[iStack_30].bottom) / 3;\n    __m68k_trap(0xa8a9);\n    piVar4 = (int *)(puVar3 + -0xc);\n    puVar3 = puVar3 + -0xc;\n    *piVar4 = (int)&RStack_1c;\n    __m68k_trap(0xa8b7);\n  }\n  puVar5 = puVar3 + -4;\n  *(long *)(puVar3 + -4) = a5_globals_model.hit_region_handles[1];\n  __m68k_trap(0xa8db);\n  *(undefined4 *)(puVar3 + -8) = 0;\n  __m68k_trap(0xa8d8);\n  a5_globals_model.hit_region_handles[2] = *(long *)(puVar3 + -8);\n  __m68k_trap(0xa8da);\n  for (iStack_30 = 0; iStack_30 < 0xc; iStack_30 = iStack_30 + 1) {\n    *(undefined4 *)(puVar5 + -4) = 0x10b9e;\n    copy_rect(a5_globals_model.chart_picture_rects + iStack_30,&RStack_1c);\n    *(Rect **)(puVar5 + -4) = &RStack_1c;\n    *(undefined2 *)(puVar5 + -6) = 2;\n    *(undefined2 *)(puVar5 + -8) = 2;\n    __m68k_trap(0xa8a9);\n    piVar6 = (int *)(puVar5 + -0xc);\n    puVar5 = puVar5 + -0xc;\n    *piVar6 = (int)&RStack_1c;\n    __m68k_trap(0xa8b7);\n  }\n  *(long *)(puVar5 + -4) = a5_globals_model.hit_region_handles[2];\n  __m68k_trap(0xa8db);\n  *(undefined4 *)(puVar5 + -8) = uStack_20;\n  __m68k_trap(0xa8d9);\n  *(undefined4 *)(puVar5 + -0xc) = uStack_24;\n  __m68k_trap(0xa8d9);\n  *(undefined4 *)(puVar5 + -0x10) = uStack_28;\n  __m68k_trap(0xa8d9);\n  *(undefined4 *)(puVar5 + -0x14) = uStack_2c;\n  __m68k_trap(0xa8d9);\n  return;\n}\n\n",
       "entry_point": "0001066c",
       "language_id": "68000:BE:32:Macintosh",
       "name": "init_hit_regions",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void init_hit_regions(void)",
@@ -422,10 +432,10 @@
       "name": "validate_game_windows",
       "revision": {
         "decompiled": true,
-        "epoch": "af0ad12c",
+        "epoch": "ddf5cca9",
         "modification_number": 3,
-        "saved_time": 1794271910488,
-        "token": "1794271910488:af0ad12c:3",
+        "saved_time": 1794326571147,
+        "token": "1794326571147:ddf5cca9:3",
         "unsaved_changes": false
       },
       "signature": "void validate_game_windows(void)",
@@ -581,11 +591,11 @@
     "compiler": "align2_int32",
     "endian": "big",
     "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE3.bin",
-    "function_count": 11,
+    "function_count": 103,
     "language": "68000:BE:32:Macintosh",
-    "memory_blocks": 2,
+    "memory_blocks": 7,
     "program_name": "CODE3.bin",
-    "symbol_count": 58,
-    "total_memory_size": 16785992
+    "symbol_count": 355,
+    "total_memory_size": 10927
   }
 }

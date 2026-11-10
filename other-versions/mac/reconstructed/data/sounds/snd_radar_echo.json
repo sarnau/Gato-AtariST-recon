@@ -1,0 +1,19 @@
+{
+  "name": "snd_radar_echo",
+  "source": "src/globals.c",
+  "bytes": 16,
+  "driver_buffer_bytes": 14,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 791,
+      "frequency_hz": 495.171,
+      "amplitude": 85,
+      "duration_ticks": 2,
+      "duration_seconds": 0.033333
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_radar_echo.wav",
+  "aiff": "snd_radar_echo.aiff"
+}

@@ -112,10 +112,10 @@
       "name": "copy_protection_entry",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "short copy_protection_entry(void)",
@@ -154,10 +154,10 @@
       "name": "verify_original_disk",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "short verify_original_disk(void)",
@@ -195,10 +195,10 @@
       "name": "finish_disk_access",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "void finish_disk_access(void)",
@@ -232,10 +232,10 @@
       "name": "push_address_disk_entry",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "void * push_address_disk_entry(short disk_register)",
@@ -278,10 +278,10 @@
       "name": "drive_command",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "void * drive_command(short command)",
@@ -310,10 +310,10 @@
       "name": "measure_bytes_to_sync",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "short measure_bytes_to_sync(void)",
@@ -347,10 +347,10 @@
       "name": "delay_via_ticks",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "void delay_via_ticks(ushort ticks)",
@@ -388,10 +388,10 @@
       "name": "seek_protection_track",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "void seek_protection_track(void)",
@@ -425,10 +425,10 @@
       "name": "read_address_header",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "ushort read_address_header(void)",
@@ -462,10 +462,10 @@
       "name": "disable_debugger",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "void disable_debugger(void)",
@@ -499,10 +499,10 @@
       "name": "run_copy_protection_check",
       "revision": {
         "decompiled": true,
-        "epoch": "264fe69a",
+        "epoch": "273e0e9d",
         "modification_number": 3,
-        "saved_time": 1794272031048,
-        "token": "1794272031048:264fe69a:3",
+        "saved_time": 1794326568998,
+        "token": "1794326568998:273e0e9d:3",
         "unsaved_changes": false
       },
       "signature": "long run_copy_protection_check(void)",
@@ -658,11 +658,11 @@
     "compiler": "align2_int32",
     "endian": "big",
     "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE2.bin",
-    "function_count": 11,
+    "function_count": 103,
     "language": "68000:BE:32:Macintosh",
-    "memory_blocks": 6,
+    "memory_blocks": 7,
     "program_name": "CODE2.bin",
-    "symbol_count": 47,
-    "total_memory_size": 16853248
+    "symbol_count": 321,
+    "total_memory_size": 77152
   }
 }

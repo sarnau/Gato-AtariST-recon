@@ -1,0 +1,2306 @@
+{
+  "warnings": 254,
+  "status_counts": {
+    "explained": 254
+  },
+  "warning_counts": {
+    "Bad instruction - Truncating control flow here": 1,
+    "Control flow encountered bad instruction data": 1,
+    "Could not recover jumptable at 0x00010120. Too many branches": 1,
+    "Could not recover jumptable at 0x00010136. Too many branches": 1,
+    "Globals starting with '_' overlap smaller symbols at the same address": 63,
+    "Read-only address": 1,
+    "Removing unreachable block": 3,
+    "Treating indirect jump as call": 2,
+    "Type propagation algorithm not settling": 1,
+    "Unknown calling convention": 180
+  },
+  "records": [
+    {
+      "program": "CODE1.bin",
+      "address": "00010000",
+      "function": "START",
+      "line": 9,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001002e",
+      "function": "__GetGlobals",
+      "line": 45,
+      "warning": "Type propagation algorithm not settling",
+      "status": "explained",
+      "reason": "__GetGlobals walks self-describing CODE255 relocation records."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001002e",
+      "function": "__GetGlobals",
+      "line": 46,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001002e",
+      "function": "__GetGlobals",
+      "line": 47,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010112",
+      "function": "CatchSignal",
+      "line": 137,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010112",
+      "function": "CatchSignal",
+      "line": 151,
+      "warning": "Could not recover jumptable at 0x00010120. Too many branches",
+      "status": "explained",
+      "reason": "CatchSignal/Signal perform a dynamic non-local continuation jump."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010112",
+      "function": "CatchSignal",
+      "line": 152,
+      "warning": "Treating indirect jump as call",
+      "status": "explained",
+      "reason": "CatchSignal/Signal resume a saved continuation; the target is runtime state."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010122",
+      "function": "Signal",
+      "line": 161,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010122",
+      "function": "Signal",
+      "line": 174,
+      "warning": "Could not recover jumptable at 0x00010136. Too many branches",
+      "status": "explained",
+      "reason": "CatchSignal/Signal perform a dynamic non-local continuation jump."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010122",
+      "function": "Signal",
+      "line": 175,
+      "warning": "Treating indirect jump as call",
+      "status": "explained",
+      "reason": "CatchSignal/Signal resume a saved continuation; the target is runtime state."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010138",
+      "function": "LMULS",
+      "line": 185,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001015e",
+      "function": "LMULU",
+      "line": 215,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010178",
+      "function": "LDIVS",
+      "line": 229,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000101a0",
+      "function": "LDIVU",
+      "line": 261,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000101ee",
+      "function": "CtoPStr",
+      "line": 306,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001020a",
+      "function": "PtoCStr",
+      "line": 342,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010222",
+      "function": "pbCall",
+      "line": 372,
+      "warning": "Control flow encountered bad instruction data",
+      "status": "explained",
+      "reason": "pbCall overwrites its inline opcode before executing it."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010222",
+      "function": "pbCall",
+      "line": 373,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010222",
+      "function": "pbCall",
+      "line": 382,
+      "warning": "Read-only address (ram,0x00010232) is written",
+      "status": "explained",
+      "reason": "pbCall intentionally writes the selected A-line opcode into its own instruction stream."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010222",
+      "function": "pbCall",
+      "line": 386,
+      "warning": "Bad instruction - Truncating control flow here",
+      "status": "explained",
+      "reason": "pbCall's placeholder becomes a valid trap only at runtime."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001026a",
+      "function": "play_sound",
+      "line": 394,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010300",
+      "function": "invert_gauge_panel",
+      "line": 415,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001053e",
+      "function": "main",
+      "line": 430,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001053e",
+      "function": "main",
+      "line": 431,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010776",
+      "function": "game_tick",
+      "line": 555,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010890",
+      "function": "sub_update",
+      "line": 609,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010ab4",
+      "function": "sub_speed",
+      "line": 708,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010cae",
+      "function": "sub_move_position",
+      "line": 880,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010cae",
+      "function": "sub_move_position",
+      "line": 881,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010f5c",
+      "function": "sub_turn",
+      "line": 1025,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010fd0",
+      "function": "sub_oxygen",
+      "line": 1052,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011064",
+      "function": "draw_oxygen_gauge",
+      "line": 1105,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110d6",
+      "function": "draw_oxygen_bar",
+      "line": 1140,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001116e",
+      "function": "sub_power",
+      "line": 1164,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001132c",
+      "function": "sub_depth",
+      "line": 1251,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000115a8",
+      "function": "torpedo_update",
+      "line": 1385,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001171e",
+      "function": "mines_update",
+      "line": 1462,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011a84",
+      "function": "create_and_set_port",
+      "line": 1660,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011af0",
+      "function": "draw_round_gauge",
+      "line": 1681,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b50",
+      "function": "clear_screen",
+      "line": 1699,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b74",
+      "function": "launch_torpedo",
+      "line": 1713,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011c68",
+      "function": "draw_torpedo_count",
+      "line": 1753,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cc6",
+      "function": "draw_periscope_direction_indicator",
+      "line": 1777,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011d10",
+      "function": "draw_tube_panel",
+      "line": 1794,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e86",
+      "function": "draw_periscope_lamp",
+      "line": 1894,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ecc",
+      "function": "flash_button",
+      "line": 1910,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011f42",
+      "function": "draw_power_buttons",
+      "line": 1937,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011fb4",
+      "function": "draw_needle",
+      "line": 1967,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012020",
+      "function": "isin",
+      "line": 1991,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000120de",
+      "function": "radar_update",
+      "line": 2021,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000122b2",
+      "function": "radar_draw_scope",
+      "line": 2091,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000123ec",
+      "function": "update_ship_radar_echo",
+      "line": 2152,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000125f0",
+      "function": "handle_event",
+      "line": 2216,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000125f0",
+      "function": "handle_event",
+      "line": 2217,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000127b4",
+      "function": "mission_tick",
+      "line": 2310,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000127b4",
+      "function": "mission_tick",
+      "line": 2311,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012b32",
+      "function": "long_abs",
+      "line": 2534,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012b3a",
+      "function": "update_gauges",
+      "line": 2550,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012bf2",
+      "function": "draw_dial_value",
+      "line": 2580,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012c5a",
+      "function": "draw_dial_needle",
+      "line": 2603,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d1e",
+      "function": "update_level_readout",
+      "line": 2628,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d82",
+      "function": "draw_dial_digits",
+      "line": 2651,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012dd2",
+      "function": "draw_level_readout",
+      "line": 2674,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012e5a",
+      "function": "reverse_string",
+      "line": 2703,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ed8",
+      "function": "integer_to_string",
+      "line": 2726,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012f72",
+      "function": "draw_view_background",
+      "line": 2763,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001300e",
+      "function": "draw_control_panel",
+      "line": 2801,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001312c",
+      "function": "distance",
+      "line": 2837,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013168",
+      "function": "draw_helm_buttons",
+      "line": 2853,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132ac",
+      "function": "draw_throttle_knob",
+      "line": 2954,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013302",
+      "function": "draw_water_region",
+      "line": 2969,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013332",
+      "function": "lay_mine",
+      "line": 2985,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013464",
+      "function": "draw_tube_button",
+      "line": 3026,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001354c",
+      "function": "draw_mines_left",
+      "line": 3100,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000135a0",
+      "function": "draw_mine_control_panel",
+      "line": 3122,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013690",
+      "function": "draw_panel_number",
+      "line": 3163,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000136d0",
+      "function": "ship_init",
+      "line": 3185,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013882",
+      "function": "ship_move",
+      "line": 3244,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014158",
+      "function": "course_to",
+      "line": 3713,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141aa",
+      "function": "isqrt",
+      "line": 3733,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141f2",
+      "function": "ship_detect_sub",
+      "line": 3763,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000141f2",
+      "function": "ship_detect_sub",
+      "line": 3764,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001462c",
+      "function": "draw_dot",
+      "line": 3957,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014652",
+      "function": "draw_string",
+      "line": 3971,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014668",
+      "function": "damage_subsystem",
+      "line": 4000,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001481a",
+      "function": "draw_damage_panel",
+      "line": 4095,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014b62",
+      "function": "resolve_ship_contacts",
+      "line": 4453,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014b62",
+      "function": "resolve_ship_contacts",
+      "line": 4454,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015164",
+      "function": "delay_ticks",
+      "line": 4780,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000151b0",
+      "function": "copy_rect",
+      "line": 4796,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000151ba",
+      "function": "draw_periscope_view",
+      "line": 4816,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015bd4",
+      "function": "remove_mine",
+      "line": 5297,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cac",
+      "function": "draw_crosshair",
+      "line": 5336,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d58",
+      "function": "alert",
+      "line": 5364,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015da6",
+      "function": "strlen",
+      "line": 5382,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015dda",
+      "function": "strcpy",
+      "line": 5403,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e0e",
+      "function": "strcat",
+      "line": 5427,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e70",
+      "function": "fs_open",
+      "line": 5452,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015eb4",
+      "function": "fs_read",
+      "line": 5491,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ee0",
+      "function": "fs_write",
+      "line": 5520,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f08",
+      "function": "fs_close",
+      "line": 5549,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f20",
+      "function": "set_file_position",
+      "line": 5576,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f48",
+      "function": "_SWAP",
+      "line": 5605,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001600a",
+      "function": "sound_hardware_unavailable",
+      "line": 5622,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010000",
+      "function": "draw_patrol_chart",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010000",
+      "function": "draw_patrol_chart",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001016a",
+      "function": "draw_quadrant_chart",
+      "line": 117,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001016a",
+      "function": "draw_quadrant_chart",
+      "line": 118,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001035e",
+      "function": "redraw_all",
+      "line": 204,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010414",
+      "function": "redraw_port",
+      "line": 234,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010414",
+      "function": "redraw_port",
+      "line": 235,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010000",
+      "function": "show_captains_log",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010000",
+      "function": "show_captains_log",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102b4",
+      "function": "draw_log_frame",
+      "line": 159,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102b4",
+      "function": "draw_log_frame",
+      "line": 160,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010378",
+      "function": "show_growlers_flag",
+      "line": 192,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010378",
+      "function": "show_growlers_flag",
+      "line": 193,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010000",
+      "function": "tender_resupply",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010000",
+      "function": "tender_resupply",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010236",
+      "function": "loadout_dialog",
+      "line": 78,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010236",
+      "function": "loadout_dialog",
+      "line": 79,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010000",
+      "function": "handle_content_click",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010000",
+      "function": "handle_content_click",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010124",
+      "function": "click_control_panel",
+      "line": 120,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010234",
+      "function": "handle_torpedo_panel_click",
+      "line": 180,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010234",
+      "function": "handle_torpedo_panel_click",
+      "line": 181,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001049c",
+      "function": "handle_periscope_control_click",
+      "line": 334,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001049c",
+      "function": "handle_periscope_control_click",
+      "line": 335,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000105b4",
+      "function": "click_power_buttons",
+      "line": 418,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000105b4",
+      "function": "click_power_buttons",
+      "line": 419,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010702",
+      "function": "handle_mine_panel_click",
+      "line": 493,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010702",
+      "function": "handle_mine_panel_click",
+      "line": 494,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010960",
+      "function": "click_rudder_planes",
+      "line": 623,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010960",
+      "function": "click_rudder_planes",
+      "line": 624,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010ace",
+      "function": "set_throttle_from_click",
+      "line": 738,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010ace",
+      "function": "set_throttle_from_click",
+      "line": 739,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010000",
+      "function": "show_sub_lost",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010000",
+      "function": "show_sub_lost",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103e6",
+      "function": "ship_hit",
+      "line": 291,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103e6",
+      "function": "ship_hit",
+      "line": 292,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010000",
+      "function": "handle_game_key",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010000",
+      "function": "handle_game_key",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010778",
+      "function": "plot_sub_on_chart",
+      "line": 209,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010778",
+      "function": "plot_sub_on_chart",
+      "line": 210,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010000",
+      "function": "copy_protection_entry",
+      "line": 9,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001002c",
+      "function": "verify_original_disk",
+      "line": 30,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001014c",
+      "function": "finish_disk_access",
+      "line": 90,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101b8",
+      "function": "push_address_disk_entry",
+      "line": 105,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101be",
+      "function": "drive_command",
+      "line": 124,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101cc",
+      "function": "measure_bytes_to_sync",
+      "line": 141,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000101f6",
+      "function": "delay_via_ticks",
+      "line": 169,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001023a",
+      "function": "seek_protection_track",
+      "line": 194,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010264",
+      "function": "read_address_header",
+      "line": 220,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010282",
+      "function": "disable_debugger",
+      "line": 241,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "000102ca",
+      "function": "run_copy_protection_check",
+      "line": 272,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010000",
+      "function": "create_game_windows",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010000",
+      "function": "create_game_windows",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000100e6",
+      "function": "show_startup_intro",
+      "line": 48,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000100e6",
+      "function": "show_startup_intro",
+      "line": 49,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000101fc",
+      "function": "animate_intro_wipe",
+      "line": 86,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001034e",
+      "function": "draw_spectrum_holobyte_logo",
+      "line": 151,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001038e",
+      "function": "draw_presents_card",
+      "line": 167,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103ce",
+      "function": "scroll_gato_title",
+      "line": 183,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103ce",
+      "function": "scroll_gato_title",
+      "line": 184,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010474",
+      "function": "init_menus",
+      "line": 253,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010494",
+      "function": "init_menu_resources",
+      "line": 271,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000104f8",
+      "function": "init_island_geometry",
+      "line": 307,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001066c",
+      "function": "init_hit_regions",
+      "line": 344,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001066c",
+      "function": "init_hit_regions",
+      "line": 345,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bda",
+      "function": "validate_game_windows",
+      "line": 848,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010000",
+      "function": "about_dialog",
+      "line": 9,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001003c",
+      "function": "level_dialog",
+      "line": 26,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001003c",
+      "function": "level_dialog",
+      "line": 27,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010156",
+      "function": "show_target_book",
+      "line": 94,
+      "warning": "Removing unreachable block (ram,0x0001031c)",
+      "status": "explained",
+      "reason": "Dead code emitted by the original compiler is retained as binary evidence."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010156",
+      "function": "show_target_book",
+      "line": 95,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010156",
+      "function": "show_target_book",
+      "line": 96,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010332",
+      "function": "show_history",
+      "line": 149,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103cc",
+      "function": "show_shortcuts",
+      "line": 205,
+      "warning": "Removing unreachable block (ram,0x00010436)",
+      "status": "explained",
+      "reason": "Dead code emitted by the original compiler is retained as binary evidence."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103cc",
+      "function": "show_shortcuts",
+      "line": 206,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103cc",
+      "function": "show_shortcuts",
+      "line": 207,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001044c",
+      "function": "mission_time_alert",
+      "line": 228,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001044c",
+      "function": "mission_time_alert",
+      "line": 229,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010000",
+      "function": "sub_settings_dialog",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010000",
+      "function": "sub_settings_dialog",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000101e0",
+      "function": "ship_settings_dialog",
+      "line": 77,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000101e0",
+      "function": "ship_settings_dialog",
+      "line": 78,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010602",
+      "function": "update_ship_settings_controls",
+      "line": 230,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010602",
+      "function": "update_ship_settings_controls",
+      "line": 231,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010000",
+      "function": "save_load_dialog",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010000",
+      "function": "save_load_dialog",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100ae",
+      "function": "quit_dialog",
+      "line": 43,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010104",
+      "function": "confirm_new_game",
+      "line": 66,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010180",
+      "function": "save_game",
+      "line": 113,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010180",
+      "function": "save_game",
+      "line": 114,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001025c",
+      "function": "load_game",
+      "line": 150,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001025c",
+      "function": "load_game",
+      "line": 151,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001052e",
+      "function": "eject_game_disks",
+      "line": 289,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010000",
+      "function": "set_dialog_control_value",
+      "line": 9,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010032",
+      "function": "handle_menu_command",
+      "line": 23,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010032",
+      "function": "handle_menu_command",
+      "line": 24,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010000",
+      "function": "sonar_report",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010000",
+      "function": "sonar_report",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103f0",
+      "function": "xo_report",
+      "line": 149,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103f0",
+      "function": "xo_report",
+      "line": 150,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010000",
+      "function": "start_mission",
+      "line": 9,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010000",
+      "function": "start_mission",
+      "line": 10,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000101a2",
+      "function": "radio_message",
+      "line": 98,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010246",
+      "function": "radio_message_page",
+      "line": 164,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010246",
+      "function": "radio_message_page",
+      "line": 165,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010346",
+      "function": "radio_message_box",
+      "line": 255,
+      "warning": "Removing unreachable block (ram,0x000103dc)",
+      "status": "explained",
+      "reason": "Dead code emitted by the original compiler is retained as binary evidence."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010346",
+      "function": "radio_message_box",
+      "line": 256,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010346",
+      "function": "radio_message_box",
+      "line": 257,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103f0",
+      "function": "send_radio_message_dialog",
+      "line": 291,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103f0",
+      "function": "send_radio_message_dialog",
+      "line": 292,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001048e",
+      "function": "morse_char",
+      "line": 356,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001048e",
+      "function": "morse_char",
+      "line": 357,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105a6",
+      "function": "extract_bit_field",
+      "line": 396,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105de",
+      "function": "edit_mission_dialog",
+      "line": 409,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000105de",
+      "function": "edit_mission_dialog",
+      "line": 410,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010882",
+      "function": "update_mission_editor_controls",
+      "line": 556,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010882",
+      "function": "update_mission_editor_controls",
+      "line": 557,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c22",
+      "function": "set_dialog_text",
+      "line": 626,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c22",
+      "function": "set_dialog_text",
+      "line": 627,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c62",
+      "function": "get_dialog_text",
+      "line": 643,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c62",
+      "function": "get_dialog_text",
+      "line": 644,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010cb6",
+      "function": "set_dialog_control_hilite",
+      "line": 668,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ce8",
+      "function": "read_mission_header",
+      "line": 682,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ce8",
+      "function": "read_mission_header",
+      "line": 683,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010d4e",
+      "function": "write_mission",
+      "line": 708,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010d4e",
+      "function": "write_mission",
+      "line": 709,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010dc8",
+      "function": "load_mission",
+      "line": 737,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010dc8",
+      "function": "load_mission",
+      "line": 738,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010e42",
+      "function": "write_mission_header",
+      "line": 766,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010e42",
+      "function": "write_mission_header",
+      "line": 767,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ea8",
+      "function": "to_upper_ascii",
+      "line": 792,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ee2",
+      "function": "is_ascii_alphanumeric",
+      "line": 815,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010f6a",
+      "function": "assign_ship_name",
+      "line": 856,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001103e",
+      "function": "release_names",
+      "line": 899,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011092",
+      "function": "ship_class_from_name_index",
+      "line": 920,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011150",
+      "function": "read_ship_slot",
+      "line": 967,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011150",
+      "function": "read_ship_slot",
+      "line": 968,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000111d0",
+      "function": "write_ship_slot",
+      "line": 998,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000111d0",
+      "function": "write_ship_slot",
+      "line": 999,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011250",
+      "function": "edit_mission_ships",
+      "line": 1029,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011250",
+      "function": "edit_mission_ships",
+      "line": 1030,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011418",
+      "function": "handle_ship_route_click",
+      "line": 1163,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011418",
+      "function": "handle_ship_route_click",
+      "line": 1164,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000115bc",
+      "function": "handle_ship_editor_dialog_event",
+      "line": 1264,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000115bc",
+      "function": "handle_ship_editor_dialog_event",
+      "line": 1265,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011784",
+      "function": "extra_missions_dialog",
+      "line": 1325,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011784",
+      "function": "extra_missions_dialog",
+      "line": 1326,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000118ea",
+      "function": "radio_for_help",
+      "line": 1397,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001193e",
+      "function": "mission_complete",
+      "line": 1413,
+      "warning": "Globals starting with '_' overlap smaller symbols at the same address",
+      "status": "explained",
+      "reason": "Synthetic CODE0 A5 entry and linker label intentionally share an address."
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001193e",
+      "function": "mission_complete",
+      "line": 1414,
+      "warning": "Unknown calling convention",
+      "status": "explained",
+      "reason": "Consulair custom register storage is explicit; no named Ghidra convention exists."
+    }
+  ]
+}

@@ -25,7 +25,7 @@ CODE1.bin	0001116e	sub_power	1	true	void sub_power(Sub * sub)	68000:BE:32:Macint
 CODE1.bin	0001132c	sub_depth	1	true	void sub_depth(Sub * sub)	68000:BE:32:Macintosh	Macintosh
 CODE1.bin	000115a8	torpedo_update	1	true	void torpedo_update(TubePanel * tube_panel)	68000:BE:32:Macintosh	Macintosh
 CODE1.bin	0001171e	mines_update	1	true	void mines_update(Sub * sub, MissionHeader * mission)	68000:BE:32:Macintosh	Macintosh
-CODE1.bin	00011a84	create_and_set_port	0	true	void * create_and_set_port(Rect * bounds, short id, short kind)	68000:BE:32:Macintosh	Macintosh
+CODE1.bin	00011a84	create_and_set_port	0	true	GrafPort * create_and_set_port(Rect * bounds, short id, short kind)	68000:BE:32:Macintosh	Macintosh
 CODE1.bin	00011af0	draw_round_gauge	3	true	void draw_round_gauge(Dial * dial)	68000:BE:32:Macintosh	Macintosh
 CODE1.bin	00011b50	clear_screen	0	true	void clear_screen(void)	68000:BE:32:Macintosh	Macintosh
 CODE1.bin	00011b74	launch_torpedo	0	true	void launch_torpedo(Sub * sub, short tube)	68000:BE:32:Macintosh	Macintosh
@@ -118,14 +118,14 @@ CODE4.bin	000103cc	show_shortcuts	0	true	void show_shortcuts(void)	68000:BE:32:M
 CODE4.bin	0001044c	mission_time_alert	0	true	void mission_time_alert(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE5.bin	00010000	sub_settings_dialog	0	true	bool sub_settings_dialog(void)	68000:BE:32:Macintosh	Macintosh
 CODE5.bin	000101e0	ship_settings_dialog	0	true	bool ship_settings_dialog(GameState * game)	68000:BE:32:Macintosh	Macintosh
-CODE5.bin	00010602	update_ship_settings_controls	2	true	void update_ship_settings_controls(void * dialog, short selected_ship, ShipSettings * settings)	68000:BE:32:Macintosh	Macintosh
+CODE5.bin	00010602	update_ship_settings_controls	2	true	void update_ship_settings_controls(GrafPort * dialog, short selected_ship, ShipSettings * settings)	68000:BE:32:Macintosh	Macintosh
 CODE6.bin	00010000	save_load_dialog	0	true	bool save_load_dialog(GameState * game, short slot)	68000:BE:32:Macintosh	Macintosh
 CODE6.bin	000100ae	quit_dialog	0	true	void quit_dialog(void)	68000:BE:32:Macintosh	Macintosh
 CODE6.bin	00010104	confirm_new_game	0	true	bool confirm_new_game(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE6.bin	00010180	save_game	1	true	void save_game(GameState * game, short slot)	68000:BE:32:Macintosh	Macintosh
 CODE6.bin	0001025c	load_game	2	true	void load_game(GameState * game, short slot)	68000:BE:32:Macintosh	Macintosh
 CODE6.bin	0001052e	eject_game_disks	1	true	void eject_game_disks(void)	68000:BE:32:Macintosh	Macintosh
-CODE7.bin	00010000	set_dialog_control_value	0	true	void set_dialog_control_value(void * dialog, short item, short value)	68000:BE:32:Macintosh	Macintosh
+CODE7.bin	00010000	set_dialog_control_value	0	true	void set_dialog_control_value(GrafPort * dialog, short item, short value)	68000:BE:32:Macintosh	Macintosh
 CODE7.bin	00010032	handle_menu_command	0	true	void handle_menu_command(int menu_hit, GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE8.bin	00010000	sonar_report	0	true	void sonar_report(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE8.bin	000103f0	xo_report	0	true	void xo_report(GameState * game)	68000:BE:32:Macintosh	Macintosh
@@ -137,10 +137,10 @@ CODE9.bin	000103f0	send_radio_message_dialog	0	true	void send_radio_message_dial
 CODE9.bin	0001048e	morse_char	1	true	void morse_char(char character)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	000105a6	extract_bit_field	2	true	uint extract_bit_field(uchar value, int end_bit, int width)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	000105de	edit_mission_dialog	0	true	schar edit_mission_dialog(GameState * game, short mission_number)	68000:BE:32:Macintosh	Macintosh
-CODE9.bin	00010882	update_mission_editor_controls	2	true	void update_mission_editor_controls(MissionHeader * mission, void * dialog)	68000:BE:32:Macintosh	Macintosh
-CODE9.bin	00010c22	set_dialog_text	1	true	void set_dialog_text(void * dialog, short item, char * text)	68000:BE:32:Macintosh	Macintosh
-CODE9.bin	00010c62	get_dialog_text	2	true	void get_dialog_text(void * dialog, short item, char * text)	68000:BE:32:Macintosh	Macintosh
-CODE9.bin	00010cb6	set_dialog_control_hilite	7	true	void set_dialog_control_hilite(void * dialog, short item, short hilite_state)	68000:BE:32:Macintosh	Macintosh
+CODE9.bin	00010882	update_mission_editor_controls	2	true	void update_mission_editor_controls(MissionHeader * mission, GrafPort * dialog)	68000:BE:32:Macintosh	Macintosh
+CODE9.bin	00010c22	set_dialog_text	1	true	void set_dialog_text(GrafPort * dialog, short item, char * text)	68000:BE:32:Macintosh	Macintosh
+CODE9.bin	00010c62	get_dialog_text	2	true	void get_dialog_text(GrafPort * dialog, short item, char * text)	68000:BE:32:Macintosh	Macintosh
+CODE9.bin	00010cb6	set_dialog_control_hilite	7	true	void set_dialog_control_hilite(GrafPort * dialog, short item, short hilite_state)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	00010ce8	read_mission_header	1	true	void read_mission_header(MissionHeader * header, short mission_number)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	00010d4e	write_mission	0	true	void write_mission(MissionHeader * header, ShipSlot * ships, short mission_number)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	00010dc8	load_mission	1	true	void load_mission(MissionHeader * header, ShipSlot * ships, short mission_number)	68000:BE:32:Macintosh	Macintosh
@@ -153,21 +153,21 @@ CODE9.bin	00011092	ship_class_from_name_index	1	true	ShipClass ship_class_from_n
 CODE9.bin	00011150	read_ship_slot	0	true	void read_ship_slot(ShipSlot * ship, short mission_number, short slot)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	000111d0	write_ship_slot	1	true	void write_ship_slot(ShipSlot * ship, short mission_number, short slot)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	00011250	edit_mission_ships	0	true	void edit_mission_ships(GameState * game, schar ship_count, short mission_number)	68000:BE:32:Macintosh	Macintosh
-CODE9.bin	00011418	handle_ship_route_click	1	true	void handle_ship_route_click(ShipSlot * ship, EventRecord * event, schar * current_ship, void * dialog)	68000:BE:32:Macintosh	Macintosh
-CODE9.bin	000115bc	handle_ship_editor_dialog_event	1	true	bool handle_ship_editor_dialog_event(ShipSlot * ship, EventRecord * event, schar * current_ship, void * dialog, schar ship_count, short mission_number)	68000:BE:32:Macintosh	Macintosh
+CODE9.bin	00011418	handle_ship_route_click	1	true	void handle_ship_route_click(ShipSlot * ship, EventRecord * event, schar * current_ship, GrafPort * dialog)	68000:BE:32:Macintosh	Macintosh
+CODE9.bin	000115bc	handle_ship_editor_dialog_event	1	true	bool handle_ship_editor_dialog_event(ShipSlot * ship, EventRecord * event, schar * current_ship, GrafPort * dialog, schar ship_count, short mission_number)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	00011784	extra_missions_dialog	0	true	bool extra_missions_dialog(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	000118ea	radio_for_help	0	true	void radio_for_help(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE9.bin	0001193e	mission_complete	0	true	void mission_complete(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE10.bin	00010000	draw_patrol_chart	2	true	void draw_patrol_chart(void)	68000:BE:32:Macintosh	Macintosh
 CODE10.bin	0001016a	draw_quadrant_chart	1	true	void draw_quadrant_chart(int quadrant)	68000:BE:32:Macintosh	Macintosh
 CODE10.bin	0001035e	redraw_all	0	true	void redraw_all(GameState * game)	68000:BE:32:Macintosh	Macintosh
-CODE10.bin	00010414	redraw_port	10	true	void redraw_port(void * port, GameState * game)	68000:BE:32:Macintosh	Macintosh
+CODE10.bin	00010414	redraw_port	10	true	void redraw_port(GrafPort * port, GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE11.bin	00010000	show_captains_log	0	true	void show_captains_log(uchar * captains_log)	68000:BE:32:Macintosh	Macintosh
 CODE11.bin	000102b4	draw_log_frame	2	true	void draw_log_frame(void)	68000:BE:32:Macintosh	Macintosh
 CODE11.bin	00010378	show_growlers_flag	0	true	void show_growlers_flag(void)	68000:BE:32:Macintosh	Macintosh
 CODE12.bin	00010000	tender_resupply	0	true	void tender_resupply(GameState * game)	68000:BE:32:Macintosh	Macintosh
 CODE12.bin	00010236	loadout_dialog	1	true	bool loadout_dialog(GameState * game)	68000:BE:32:Macintosh	Macintosh
-CODE13.bin	00010000	handle_content_click	0	true	void handle_content_click(void * window, GameState * game, EventRecord * event)	68000:BE:32:Macintosh	Macintosh
+CODE13.bin	00010000	handle_content_click	0	true	void handle_content_click(GrafPort * window, GameState * game, EventRecord * event)	68000:BE:32:Macintosh	Macintosh
 CODE13.bin	00010124	click_control_panel	1	true	void click_control_panel(GameState * game, Point * point)	68000:BE:32:Macintosh	Macintosh
 CODE13.bin	00010234	handle_torpedo_panel_click	1	true	void handle_torpedo_panel_click(Sub * sub, Point * point)	68000:BE:32:Macintosh	Macintosh
 CODE13.bin	0001049c	handle_periscope_control_click	1	true	void handle_periscope_control_click(GameState * game, Point * point)	68000:BE:32:Macintosh	Macintosh

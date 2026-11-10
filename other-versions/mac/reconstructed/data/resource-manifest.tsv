@@ -1,0 +1,191 @@
+type	id	name	file	c_symbols
+DITL	257		DialogItemsDecoded.R	
+DITL	301		DialogItemsDecoded.R	
+DITL	302		DialogItemsDecoded.R	
+DITL	2001		DialogItemsDecoded.R	
+DITL	2002		DialogItemsDecoded.R	
+DITL	2004		DialogItemsDecoded.R	
+DITL	2020		DialogItemsDecoded.R	
+DITL	2021		DialogItemsDecoded.R	
+DITL	2022		DialogItemsDecoded.R	
+DITL	2023		DialogItemsDecoded.R	
+DITL	2024		DialogItemsDecoded.R	
+DITL	2025		DialogItemsDecoded.R	
+DITL	2026		DialogItemsDecoded.R	
+DITL	2300		DialogItemsDecoded.R	
+DITL	3000		DialogItemsDecoded.R	
+DITL	3001		DialogItemsDecoded.R	
+DITL	5000	LoadSave	DialogItemsDecoded.R	
+DITL	5001	New	DialogItemsDecoded.R	
+DITL	5003	Quit	DialogItemsDecoded.R	
+DITL	5010	Mission	DialogItemsDecoded.R	
+DITL	5110	Sub Set	DialogItemsDecoded.R	
+DITL	5210		DialogItemsDecoded.R	
+DITL	5310	Time Left	DialogItemsDecoded.R	
+DITL	5410	Growler	DialogItemsDecoded.R	
+DITL	5510	torp/mine	DialogItemsDecoded.R	
+DITL	5610	Play Miss	DialogItemsDecoded.R	
+DITL	5710	Edit Ships	DialogItemsDecoded.R	
+DITL	7000	Generic	DialogItemsDecoded.R	
+DLOG	257		Dialogs.R	DIALOG_ABOUT
+DLOG	301		Dialogs.R	DIALOG_LEVEL
+DLOG	302		Dialogs.R	
+DLOG	2001		Dialogs.R	DIALOG_CAPTAINS_LOG
+DLOG	2002		Dialogs.R	DIALOG_XO_REPORT
+DLOG	2004		Dialogs.R	DIALOG_SONAR_REPORT
+DLOG	2020		Dialogs.R	DIALOG_HISTORY_FIRST
+DLOG	2021		Dialogs.R	
+DLOG	2022		Dialogs.R	
+DLOG	2023		Dialogs.R	
+DLOG	2024		Dialogs.R	
+DLOG	2025		Dialogs.R	
+DLOG	2026		Dialogs.R	
+DLOG	2300	Morse	Dialogs.R	DIALOG_RADIO
+DLOG	5000	LoadSave	Dialogs.R	DIALOG_SAVE_LOAD
+DLOG	5001	New	Dialogs.R	DIALOG_NEW_GAME
+DLOG	5003	Quit	Dialogs.R	DIALOG_QUIT
+DLOG	5010	Mission	Dialogs.R	DIALOG_MISSION_EDITOR
+DLOG	5110	Sub Set	Dialogs.R	DIALOG_SUB_SETTINGS
+DLOG	5210		Dialogs.R	DIALOG_SHIP_SETTINGS
+DLOG	5310	Time Left	Dialogs.R	DIALOG_MISSION_TIME
+DLOG	5410	Growler	Dialogs.R	DIALOG_GROWLERS_FLAG
+DLOG	5510	torp/mine	Dialogs.R	DIALOG_LOADOUT
+DLOG	5610	play miss	Dialogs.R	DIALOG_EXTRA_MISSIONS
+DLOG	5710	Edit Ships	Dialogs.R	DIALOG_SHIP_EDITOR
+DLOG	7000	Generic	Dialogs.R	DIALOG_ALERT
+ICON	5		Icons.R	
+ICON	6		Icons.R	
+ICON	100		Icons.R	
+ICON	101		Icons.R	
+ICON	102		Icons.R	
+ICON	103		Icons.R	
+ICON	104		Icons.R	
+ICON	105		Icons.R	
+ICON	106		Icons.R	
+ICON	20683		Icons.R	
+MENU	200		Menus.R	MENU_APPLE
+MENU	201		Menus.R	MENU_GAME
+MENU	202		Menus.R	MENU_EDIT
+MENU	203		Menus.R	MENU_SUSPEND
+MENU	204		Menus.R	MENU_REPORTS
+MENU	205		Menus.R	MENU_SETTINGS
+MENU	206		Menus.R	MENU_MISSION
+MENU	207		Menus.R	MENU_SPECIAL
+PICT	1	Radar	Pictures.R	PICTURE_RADAR
+PICT	3	Damage Window	Pictures.R	PICTURE_DAMAGE_WINDOW
+PICT	4	Left Peri	Pictures.R	PICTURE_LEFT_PERISCOPE_PANEL
+PICT	5	Right Peri	Pictures.R	PICTURE_RIGHT_PERISCOPE_PANEL
+PICT	6	Left Instrument	Pictures.R	PICTURE_LEFT_INSTRUMENT_PANEL
+PICT	7	Right Instrument	Pictures.R	PICTURE_RIGHT_INSTRUMENT_PANEL
+PICT	20	Spectrum HoloByte	Pictures.R	PICTURE_SPECTRUM_HOLOBYTE
+PICT	21	Presents...	Pictures.R	PICTURE_PRESENTS
+PICT	22	Gato	Pictures.R	PICTURE_GATO_TITLE
+PICT	32	that old mine window	Pictures.R	PICTURE_MINE_WINDOW
+PICT	91	Throttle Handle	Pictures.R	PICTURE_THROTTLE_HANDLE
+PICT	92	Throttle Background	Pictures.R	PICTURE_THROTTLE_BACKGROUND
+PICT	93	Periscope Down	Pictures.R	PICTURE_PERISCOPE_DOWN
+PICT	94	Periscope Up	Pictures.R	PICTURE_PERISCOPE_UP
+PICT	95	Oxygen Marker	Pictures.R	PICTURE_OXYGEN_MARKER
+PICT	96	ForwardPeriscope	Pictures.R	PICTURE_PERISCOPE_FORWARD
+PICT	97	RightPeriscope	Pictures.R	PICTURE_PERISCOPE_RIGHT
+PICT	98	AftPeriscope	Pictures.R	PICTURE_PERISCOPE_AFT
+PICT	99	LeftPeriscope	Pictures.R	PICTURE_PERISCOPE_LEFT
+PICT	402	Q2	Pictures.R	
+PICT	404	Q4	Pictures.R	
+PICT	405	Q5	Pictures.R	
+PICT	406	Q6	Pictures.R	
+PICT	409	Q9	Pictures.R	
+PICT	410	Q10	Pictures.R	
+PICT	411	Q11	Pictures.R	
+PICT	413	Q13	Pictures.R	
+PICT	414	Q14	Pictures.R	
+PICT	416	Q16	Pictures.R	
+PICT	418	Q18	Pictures.R	
+PICT	419	Q19	Pictures.R	
+PICT	502	Day Island 2	Pictures.R	
+PICT	504	Day Island 4	Pictures.R	
+PICT	505	Day Island 5	Pictures.R	
+PICT	506	Day Island 6	Pictures.R	
+PICT	509	Day Island 9	Pictures.R	
+PICT	510	Day Island 10	Pictures.R	
+PICT	511	Day Island 11	Pictures.R	
+PICT	513	Day Island 13	Pictures.R	
+PICT	514	Day Island 14	Pictures.R	
+PICT	516	Day Island 16	Pictures.R	
+PICT	518	Day Island 18	Pictures.R	
+PICT	519	Day Island 19	Pictures.R	
+PICT	1111		Pictures.R	PICTURE_CRACKED_GAUGE
+PICT	1112	pericrack	Pictures.R	PICTURE_CRACKED_PERISCOPE
+PICT	1113	shortcuts	Pictures.R	PICTURE_SHORTCUTS
+PICT	2000	pt 0°	Pictures.R	PICTURE_PT_BOAT_BASE
+PICT	2001	pt 30°	Pictures.R	
+PICT	2002	pt 60°	Pictures.R	
+PICT	2003	pt 90°	Pictures.R	
+PICT	2004	pt 120°	Pictures.R	
+PICT	2005	pt 150 °	Pictures.R	
+PICT	2006	pt 180°	Pictures.R	
+PICT	2007	pt 210°	Pictures.R	
+PICT	2008	pt 240 °	Pictures.R	
+PICT	2009	pt 270°	Pictures.R	
+PICT	2010	pt 300°	Pictures.R	
+PICT	2011	pt 330°	Pictures.R	
+PICT	2100	d.d0	Pictures.R	PICTURE_DESTROYER_BASE
+PICT	2101	d.d30	Pictures.R	
+PICT	2102	d.d60	Pictures.R	
+PICT	2103	d.d90	Pictures.R	
+PICT	2104	d.d120	Pictures.R	
+PICT	2105	d.d150	Pictures.R	
+PICT	2106	d.d180	Pictures.R	
+PICT	2107	d.d210	Pictures.R	
+PICT	2108	d.d240	Pictures.R	
+PICT	2109	d.d270	Pictures.R	
+PICT	2110	d.d300	Pictures.R	
+PICT	2111	d.d330	Pictures.R	
+PICT	2200	f 0	Pictures.R	PICTURE_FREIGHTER_BASE
+PICT	2201	f 30	Pictures.R	
+PICT	2202	f 60	Pictures.R	
+PICT	2203	f 90	Pictures.R	
+PICT	2204	f 120	Pictures.R	
+PICT	2205	f 150	Pictures.R	
+PICT	2206	f 180	Pictures.R	
+PICT	2207	f 210	Pictures.R	
+PICT	2208	f 240	Pictures.R	
+PICT	2209	f 270	Pictures.R	
+PICT	2210	f 300	Pictures.R	
+PICT	2211	f 330	Pictures.R	
+PICT	2300		Pictures.R	PICTURE_TROOP_CARRIER_BASE
+PICT	2301		Pictures.R	
+PICT	2302		Pictures.R	
+PICT	2303		Pictures.R	
+PICT	2304		Pictures.R	
+PICT	2305		Pictures.R	
+PICT	2306		Pictures.R	
+PICT	2307		Pictures.R	
+PICT	2308		Pictures.R	
+PICT	2309		Pictures.R	
+PICT	2310		Pictures.R	
+PICT	2311		Pictures.R	
+PICT	2400	taml 0	Pictures.R	PICTURE_TANKER_BASE
+PICT	2401	tank 30	Pictures.R	
+PICT	2402	tank 60	Pictures.R	
+PICT	2403	tank 90	Pictures.R	
+PICT	2404	tank 120	Pictures.R	
+PICT	2405	tank 150	Pictures.R	
+PICT	2406	tank 180	Pictures.R	
+PICT	2407	tank 210	Pictures.R	
+PICT	2408	tank 240	Pictures.R	
+PICT	2409	tank 270	Pictures.R	
+PICT	2410	tank 300	Pictures.R	
+PICT	2411	tank 330	Pictures.R	
+PICT	2500		Pictures.R	PICTURE_SUB_TENDER_BASE
+PICT	2501		Pictures.R	
+PICT	2502		Pictures.R	
+PICT	2503		Pictures.R	
+PICT	2504		Pictures.R	
+PICT	2505		Pictures.R	
+PICT	2506		Pictures.R	
+PICT	2507		Pictures.R	
+PICT	2508		Pictures.R	
+PICT	2509		Pictures.R	
+PICT	2510		Pictures.R	
+PICT	2511		Pictures.R	

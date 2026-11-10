@@ -2,7 +2,7 @@
 
 #include "gato.h"
 
-static void *played_sound;
+static const byte *played_sound;
 static bool played_async;
 static GrafPtr selected_port;
 static const Rect *filled_rect;
@@ -13,7 +13,7 @@ static short power_draws;
 static short panel_draws;
 static DamageSystem panel_system;
 
-void play_sound(void *sound_record,bool asynchronous)
+void play_sound(byte *sound_record,bool asynchronous)
 {
   played_sound = sound_record;
   played_async = asynchronous;

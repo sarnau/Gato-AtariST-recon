@@ -7,7 +7,7 @@ void alert(char *text)
   DialogPtr dialog;
   short item;
 
-  dialog = GetNewDialog(7000,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_ALERT,0,(WindowPtr)-1L);
   ParamText(CtoPStr(text),0,0,0);
   PtoCStr(text);
   ModalDialog(0,&item);

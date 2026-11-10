@@ -1,0 +1,6748 @@
+{
+  "trap_instructions": 1121,
+  "program_counts": {
+    "CODE1.bin": 325,
+    "CODE2.bin": 3,
+    "CODE3.bin": 184,
+    "CODE4.bin": 62,
+    "CODE5.bin": 15,
+    "CODE6.bin": 44,
+    "CODE7.bin": 73,
+    "CODE8.bin": 12,
+    "CODE9.bin": 88,
+    "CODE10.bin": 76,
+    "CODE11.bin": 34,
+    "CODE12.bin": 10,
+    "CODE13.bin": 31,
+    "CODE14.bin": 116,
+    "CODE15.bin": 48
+  },
+  "sites": [
+    {
+      "program": "CODE1.bin",
+      "address": "00010016",
+      "trap_word": "0xa86e",
+      "function": "START"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010018",
+      "trap_word": "0xa8fe",
+      "function": "START"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001001a",
+      "trap_word": "0xa912",
+      "function": "START"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010028",
+      "trap_word": "0xa9f4",
+      "function": "START"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001003a",
+      "trap_word": "0xa9a0",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010050",
+      "trap_word": "0xa9a0",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010068",
+      "trap_word": "0xa025",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001006e",
+      "trap_word": "0xa029",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010094",
+      "trap_word": "0xa11e",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010102",
+      "trap_word": "0xa02a",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010106",
+      "trap_word": "0xa9a3",
+      "function": "__GetGlobals"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010316",
+      "trap_word": "0xa8a7",
+      "function": "invert_gauge_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001031c",
+      "trap_word": "0xa873",
+      "function": "invert_gauge_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010322",
+      "trap_word": "0xa8a4",
+      "function": "invert_gauge_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010556",
+      "trap_word": "0xa852",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010578",
+      "trap_word": "0xa9f1",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010586",
+      "trap_word": "0xa850",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010596",
+      "trap_word": "0xa032",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000105a0",
+      "trap_word": "0xa9f1",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000105b2",
+      "trap_word": "0xa9f1",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000105c2",
+      "trap_word": "0xa9f1",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000105c4",
+      "trap_word": "0xa937",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000105f0",
+      "trap_word": "0xa93a",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010600",
+      "trap_word": "0xa945",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000106ca",
+      "trap_word": "0xa8a9",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000106f8",
+      "trap_word": "0xa8a7",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010750",
+      "trap_word": "0xa9f1",
+      "function": "main"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001086a",
+      "trap_word": "0xa939",
+      "function": "game_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010874",
+      "trap_word": "0xa939",
+      "function": "game_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001087e",
+      "trap_word": "0xa939",
+      "function": "game_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010888",
+      "trap_word": "0xa939",
+      "function": "game_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000108aa",
+      "trap_word": "0xa975",
+      "function": "sub_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010a5c",
+      "trap_word": "0xa8a7",
+      "function": "sub_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010a72",
+      "trap_word": "0xa880",
+      "function": "sub_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010a7e",
+      "trap_word": "0xa8ad",
+      "function": "sub_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010c12",
+      "trap_word": "0xa880",
+      "function": "sub_speed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010c22",
+      "trap_word": "0xa8e8",
+      "function": "sub_speed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010c46",
+      "trap_word": "0xa8e8",
+      "function": "sub_speed"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010e3c",
+      "trap_word": "0xa873",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010e42",
+      "trap_word": "0xa89c",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010e86",
+      "trap_word": "0xa89c",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010e90",
+      "trap_word": "0xa873",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010ef4",
+      "trap_word": "0xa9f1",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010efa",
+      "trap_word": "0xa89c",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00010f54",
+      "trap_word": "0xa89c",
+      "function": "sub_move_position"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110ae",
+      "trap_word": "0xa8a7",
+      "function": "draw_oxygen_gauge"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110b4",
+      "trap_word": "0xa873",
+      "function": "draw_oxygen_gauge"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110ba",
+      "trap_word": "0xa8a3",
+      "function": "draw_oxygen_gauge"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000110e4",
+      "trap_word": "0xa873",
+      "function": "draw_oxygen_bar"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011126",
+      "trap_word": "0xa8a7",
+      "function": "draw_oxygen_bar"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001112e",
+      "trap_word": "0xa9bc",
+      "function": "draw_oxygen_bar"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011138",
+      "trap_word": "0xa8f6",
+      "function": "draw_oxygen_bar"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011154",
+      "trap_word": "0xa8bb",
+      "function": "draw_oxygen_bar"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011166",
+      "trap_word": "0xa8bb",
+      "function": "draw_oxygen_bar"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000113d2",
+      "trap_word": "0xa91f",
+      "function": "sub_depth"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011572",
+      "trap_word": "0xa861",
+      "function": "sub_depth"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011706",
+      "trap_word": "0xa873",
+      "function": "torpedo_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000118d2",
+      "trap_word": "0xa873",
+      "function": "mines_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000118dc",
+      "trap_word": "0xa89b",
+      "function": "mines_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011940",
+      "trap_word": "0xa89b",
+      "function": "mines_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000119d0",
+      "trap_word": "0xa873",
+      "function": "mines_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000119da",
+      "trap_word": "0xa89b",
+      "function": "mines_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011a38",
+      "trap_word": "0xa89b",
+      "function": "mines_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011abe",
+      "trap_word": "0xa913",
+      "function": "create_and_set_port"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ad2",
+      "trap_word": "0xa873",
+      "function": "create_and_set_port"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ad8",
+      "trap_word": "0xa889",
+      "function": "create_and_set_port"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ade",
+      "trap_word": "0xa89c",
+      "function": "create_and_set_port"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ae4",
+      "trap_word": "0xa88a",
+      "function": "create_and_set_port"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b24",
+      "trap_word": "0xa873",
+      "function": "draw_round_gauge"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b66",
+      "trap_word": "0xa8a7",
+      "function": "clear_screen"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011b6c",
+      "trap_word": "0xa8a3",
+      "function": "clear_screen"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011bc0",
+      "trap_word": "0xa8a5",
+      "function": "launch_torpedo"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011c76",
+      "trap_word": "0xa873",
+      "function": "draw_torpedo_count"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011c84",
+      "trap_word": "0xa8a3",
+      "function": "draw_torpedo_count"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011c96",
+      "trap_word": "0xa893",
+      "function": "draw_torpedo_count"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cae",
+      "trap_word": "0xa88a",
+      "function": "draw_torpedo_count"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cbe",
+      "trap_word": "0xa88a",
+      "function": "draw_torpedo_count"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cd4",
+      "trap_word": "0xa873",
+      "function": "draw_periscope_direction_indicator"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cea",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_direction_indicator"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011cfe",
+      "trap_word": "0xa9bc",
+      "function": "draw_periscope_direction_indicator"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011d08",
+      "trap_word": "0xa8f6",
+      "function": "draw_periscope_direction_indicator"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011d1e",
+      "trap_word": "0xa873",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011d82",
+      "trap_word": "0xa8a5",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011db8",
+      "trap_word": "0xa893",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e16",
+      "trap_word": "0xa893",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e1c",
+      "trap_word": "0xa883",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e58",
+      "trap_word": "0xa8bb",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e76",
+      "trap_word": "0xa8bb",
+      "function": "draw_tube_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011e94",
+      "trap_word": "0xa873",
+      "function": "draw_periscope_lamp"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011eba",
+      "trap_word": "0xa9bc",
+      "function": "draw_periscope_lamp"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011ec4",
+      "trap_word": "0xa8f6",
+      "function": "draw_periscope_lamp"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011eda",
+      "trap_word": "0xa873",
+      "function": "flash_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011efa",
+      "trap_word": "0xa8a4",
+      "function": "flash_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011f1e",
+      "trap_word": "0xa8a4",
+      "function": "flash_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011f50",
+      "trap_word": "0xa873",
+      "function": "draw_power_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011f86",
+      "trap_word": "0xa8bb",
+      "function": "draw_power_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011fac",
+      "trap_word": "0xa8bb",
+      "function": "draw_power_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00011fc8",
+      "trap_word": "0xa893",
+      "function": "draw_needle"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012018",
+      "trap_word": "0xa891",
+      "function": "draw_needle"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000120ea",
+      "trap_word": "0xa975",
+      "function": "radar_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001212e",
+      "trap_word": "0xa873",
+      "function": "radar_update"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012604",
+      "trap_word": "0xa970",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012652",
+      "trap_word": "0xa93e",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012662",
+      "trap_word": "0xa9f1",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012674",
+      "trap_word": "0xa873",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001268a",
+      "trap_word": "0xa9f1",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001269a",
+      "trap_word": "0xa92c",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000126b0",
+      "trap_word": "0xa93d",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000126c0",
+      "trap_word": "0xa9f1",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000126ce",
+      "trap_word": "0xa9b3",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000126e0",
+      "trap_word": "0xa873",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001272c",
+      "trap_word": "0xa922",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001273e",
+      "trap_word": "0xa9f1",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012744",
+      "trap_word": "0xa923",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001275a",
+      "trap_word": "0xa9f1",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012760",
+      "trap_word": "0xa922",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012766",
+      "trap_word": "0xa923",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012768",
+      "trap_word": "0xa01c",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001277a",
+      "trap_word": "0xa14d",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012782",
+      "trap_word": "0xa04c",
+      "function": "handle_event"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000127c0",
+      "trap_word": "0xa975",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000127dc",
+      "trap_word": "0xa975",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000128c6",
+      "trap_word": "0xa93a",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012994",
+      "trap_word": "0xa880",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000129a0",
+      "trap_word": "0xa8e8",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000129ba",
+      "trap_word": "0xa9b4",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012a78",
+      "trap_word": "0xa9f1",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012aa6",
+      "trap_word": "0xa9f1",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ab8",
+      "trap_word": "0xa9f1",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ad4",
+      "trap_word": "0xa9f1",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ae6",
+      "trap_word": "0xa9f1",
+      "function": "mission_tick"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012c2e",
+      "trap_word": "0xa873",
+      "function": "draw_dial_value"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012c3c",
+      "trap_word": "0xa8a3",
+      "function": "draw_dial_value"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012cc2",
+      "trap_word": "0xa873",
+      "function": "draw_dial_needle"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d58",
+      "trap_word": "0xa873",
+      "function": "update_level_readout"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d66",
+      "trap_word": "0xa8a3",
+      "function": "update_level_readout"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012d90",
+      "trap_word": "0xa873",
+      "function": "draw_dial_digits"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012da2",
+      "trap_word": "0xa893",
+      "function": "draw_dial_digits"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012de0",
+      "trap_word": "0xa873",
+      "function": "draw_level_readout"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012df2",
+      "trap_word": "0xa893",
+      "function": "draw_level_readout"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012e3c",
+      "trap_word": "0xa8bb",
+      "function": "draw_level_readout"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012e52",
+      "trap_word": "0xa8bb",
+      "function": "draw_level_readout"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012f8e",
+      "trap_word": "0xa873",
+      "function": "draw_view_background"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012fbe",
+      "trap_word": "0xa8a7",
+      "function": "draw_view_background"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012fd0",
+      "trap_word": "0xa8a5",
+      "function": "draw_view_background"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012fde",
+      "trap_word": "0xa8a5",
+      "function": "draw_view_background"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00012ffc",
+      "trap_word": "0xa8a7",
+      "function": "draw_view_background"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013006",
+      "trap_word": "0xa8a5",
+      "function": "draw_view_background"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001301c",
+      "trap_word": "0xa873",
+      "function": "draw_control_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013176",
+      "trap_word": "0xa873",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001318a",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013194",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000131a2",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000131ac",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000131ba",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000131c4",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000131f4",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000131fe",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001320c",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013216",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013224",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001322e",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013266",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013270",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001327a",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013284",
+      "trap_word": "0xa8d6",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013292",
+      "trap_word": "0xa8bb",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132a4",
+      "trap_word": "0xa8bb",
+      "function": "draw_helm_buttons"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132e8",
+      "trap_word": "0xa8a7",
+      "function": "draw_throttle_knob"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132f0",
+      "trap_word": "0xa9bc",
+      "function": "draw_throttle_knob"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000132fa",
+      "trap_word": "0xa8f6",
+      "function": "draw_throttle_knob"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001330c",
+      "trap_word": "0xa873",
+      "function": "draw_water_region"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013320",
+      "trap_word": "0xa8a7",
+      "function": "draw_water_region"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001332a",
+      "trap_word": "0xa8a5",
+      "function": "draw_water_region"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013434",
+      "trap_word": "0xa8a5",
+      "function": "lay_mine"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001344a",
+      "trap_word": "0xa873",
+      "function": "lay_mine"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001345c",
+      "trap_word": "0xa8bb",
+      "function": "lay_mine"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013474",
+      "trap_word": "0xa873",
+      "function": "draw_tube_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013492",
+      "trap_word": "0xa8a3",
+      "function": "draw_tube_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000134c4",
+      "trap_word": "0xa893",
+      "function": "draw_tube_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013522",
+      "trap_word": "0xa893",
+      "function": "draw_tube_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013528",
+      "trap_word": "0xa883",
+      "function": "draw_tube_button"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001355a",
+      "trap_word": "0xa873",
+      "function": "draw_mines_left"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013568",
+      "trap_word": "0xa8a3",
+      "function": "draw_mines_left"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001357a",
+      "trap_word": "0xa893",
+      "function": "draw_mines_left"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000135ae",
+      "trap_word": "0xa873",
+      "function": "draw_mine_control_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001360a",
+      "trap_word": "0xa8bb",
+      "function": "draw_mine_control_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013620",
+      "trap_word": "0xa8bb",
+      "function": "draw_mine_control_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000136a0",
+      "trap_word": "0xa8a3",
+      "function": "draw_panel_number"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000136be",
+      "trap_word": "0xa893",
+      "function": "draw_panel_number"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000136de",
+      "trap_word": "0xa873",
+      "function": "ship_init"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000139a6",
+      "trap_word": "0xa880",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000139b2",
+      "trap_word": "0xa8e8",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013bfc",
+      "trap_word": "0xa975",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013c58",
+      "trap_word": "0xa975",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013d04",
+      "trap_word": "0xa861",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013fb8",
+      "trap_word": "0xa873",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00013fbe",
+      "trap_word": "0xa89c",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014002",
+      "trap_word": "0xa89c",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001402e",
+      "trap_word": "0xa873",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014060",
+      "trap_word": "0xa89c",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000140bc",
+      "trap_word": "0xa89c",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000140ea",
+      "trap_word": "0xa8a7",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014100",
+      "trap_word": "0xa880",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001410c",
+      "trap_word": "0xa8ad",
+      "function": "ship_move"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000142aa",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000142c8",
+      "trap_word": "0xa9f1",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000143a6",
+      "trap_word": "0xa861",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014408",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001441e",
+      "trap_word": "0xa945",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014428",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014432",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001443c",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001454c",
+      "trap_word": "0xa861",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000145ec",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014602",
+      "trap_word": "0xa945",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001460c",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014616",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014620",
+      "trap_word": "0xa93a",
+      "function": "ship_detect_sub"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014640",
+      "trap_word": "0xa893",
+      "function": "draw_dot"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001464a",
+      "trap_word": "0xa891",
+      "function": "draw_dot"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001465e",
+      "trap_word": "0xa883",
+      "function": "draw_string"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000146cc",
+      "trap_word": "0xa873",
+      "function": "damage_subsystem"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000146d6",
+      "trap_word": "0xa8a5",
+      "function": "damage_subsystem"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014718",
+      "trap_word": "0xa93a",
+      "function": "damage_subsystem"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014846",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014860",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001487a",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014894",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000148b2",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000148b8",
+      "trap_word": "0xa873",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000148c0",
+      "trap_word": "0xa9bc",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000148ca",
+      "trap_word": "0xa8f6",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000148e4",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014902",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014908",
+      "trap_word": "0xa873",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014910",
+      "trap_word": "0xa9bc",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001491a",
+      "trap_word": "0xa8f6",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014934",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014952",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014958",
+      "trap_word": "0xa873",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014960",
+      "trap_word": "0xa9bc",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001496a",
+      "trap_word": "0xa8f6",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001498a",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000149a4",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000149be",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000149d8",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000149f2",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014a0c",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014a26",
+      "trap_word": "0xa8a7",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014af6",
+      "trap_word": "0xa873",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014b32",
+      "trap_word": "0xa8bb",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014b5a",
+      "trap_word": "0xa8bb",
+      "function": "draw_damage_panel"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014c7a",
+      "trap_word": "0xa14d",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014c82",
+      "trap_word": "0xa04c",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014c90",
+      "trap_word": "0xa9f1",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014da4",
+      "trap_word": "0xa880",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014db0",
+      "trap_word": "0xa8e8",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00014fe8",
+      "trap_word": "0xa9f1",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015010",
+      "trap_word": "0xa9f1",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000150e0",
+      "trap_word": "0xa8a7",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000150f6",
+      "trap_word": "0xa880",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015102",
+      "trap_word": "0xa8ad",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015158",
+      "trap_word": "0xa9f1",
+      "function": "resolve_ship_contacts"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015170",
+      "trap_word": "0xa975",
+      "function": "delay_ticks"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015184",
+      "trap_word": "0xa975",
+      "function": "delay_ticks"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000154ce",
+      "trap_word": "0xa880",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015506",
+      "trap_word": "0xa8ad",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000156c2",
+      "trap_word": "0xa01c",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000156d4",
+      "trap_word": "0xa14d",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000156dc",
+      "trap_word": "0xa04c",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000156e2",
+      "trap_word": "0xa873",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000156f4",
+      "trap_word": "0xa02e",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000156fa",
+      "trap_word": "0xa875",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015714",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001572a",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001573c",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001574a",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015894",
+      "trap_word": "0xa9bc",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "0001593a",
+      "trap_word": "0xa8a9",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "000159c4",
+      "trap_word": "0xa8a8",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015a38",
+      "trap_word": "0xa8a8",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015a44",
+      "trap_word": "0xa8e9",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015a6e",
+      "trap_word": "0xa8f6",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015a7c",
+      "trap_word": "0xa873",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015a9c",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015aa6",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ab0",
+      "trap_word": "0xa875",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015aca",
+      "trap_word": "0xa8ec",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b0e",
+      "trap_word": "0xa873",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b22",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b2c",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b3e",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b50",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b5e",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b74",
+      "trap_word": "0xa873",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015b92",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ba8",
+      "trap_word": "0xa8a7",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015bba",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015bc8",
+      "trap_word": "0xa8a5",
+      "function": "draw_periscope_view"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cba",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cc4",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cce",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cd8",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ce2",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cec",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015cf6",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d00",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d0a",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d14",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d1e",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d28",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d32",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d3c",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d46",
+      "trap_word": "0xa893",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d50",
+      "trap_word": "0xa891",
+      "function": "draw_crosshair"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d70",
+      "trap_word": "0xa97c",
+      "function": "alert"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d88",
+      "trap_word": "0xa98b",
+      "function": "alert"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d98",
+      "trap_word": "0xa991",
+      "function": "alert"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015d9e",
+      "trap_word": "0xa983",
+      "function": "alert"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015e94",
+      "trap_word": "0xa000",
+      "function": "fs_open"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015ece",
+      "trap_word": "0xa002",
+      "function": "fs_read"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015efa",
+      "trap_word": "0xa003",
+      "function": "fs_write"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f16",
+      "trap_word": "0xa001",
+      "function": "fs_close"
+    },
+    {
+      "program": "CODE1.bin",
+      "address": "00015f38",
+      "trap_word": "0xa044",
+      "function": "set_file_position"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010052",
+      "trap_word": "0xa11e",
+      "function": "verify_original_disk"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010096",
+      "trap_word": "0xa002",
+      "function": "verify_original_disk"
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "0001009c",
+      "trap_word": "0xa01f",
+      "function": "verify_original_disk"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010120",
+      "trap_word": "0xa913",
+      "function": "show_startup_intro"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010134",
+      "trap_word": "0xa873",
+      "function": "show_startup_intro"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000101f4",
+      "trap_word": "0xa914",
+      "function": "show_startup_intro"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010206",
+      "trap_word": "0xa89c",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001020c",
+      "trap_word": "0xa89d",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010216",
+      "trap_word": "0xa893",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010220",
+      "trap_word": "0xa891",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001022a",
+      "trap_word": "0xa891",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010234",
+      "trap_word": "0xa891",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001023e",
+      "trap_word": "0xa89b",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010248",
+      "trap_word": "0xa893",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010276",
+      "trap_word": "0xa892",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000102ae",
+      "trap_word": "0xa89b",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000102da",
+      "trap_word": "0xa89d",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000102e4",
+      "trap_word": "0xa893",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000102f6",
+      "trap_word": "0xa891",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000102fc",
+      "trap_word": "0xa89d",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010306",
+      "trap_word": "0xa893",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010318",
+      "trap_word": "0xa891",
+      "function": "animate_intro_wipe"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010368",
+      "trap_word": "0xa8a7",
+      "function": "draw_spectrum_holobyte_logo"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010370",
+      "trap_word": "0xa9bc",
+      "function": "draw_spectrum_holobyte_logo"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010380",
+      "trap_word": "0xa8f6",
+      "function": "draw_spectrum_holobyte_logo"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010386",
+      "trap_word": "0xa8f5",
+      "function": "draw_spectrum_holobyte_logo"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103a8",
+      "trap_word": "0xa8a7",
+      "function": "draw_presents_card"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103b0",
+      "trap_word": "0xa9bc",
+      "function": "draw_presents_card"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103c0",
+      "trap_word": "0xa8f6",
+      "function": "draw_presents_card"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103c6",
+      "trap_word": "0xa8f5",
+      "function": "draw_presents_card"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103d6",
+      "trap_word": "0xa8d8",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103f2",
+      "trap_word": "0xa8a7",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000103fa",
+      "trap_word": "0xa9bc",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001040a",
+      "trap_word": "0xa8f6",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010420",
+      "trap_word": "0xa8a7",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001045c",
+      "trap_word": "0xa8ef",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010466",
+      "trap_word": "0xa8f5",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001046c",
+      "trap_word": "0xa8d9",
+      "function": "scroll_gato_title"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001047c",
+      "trap_word": "0xa97b",
+      "function": "init_menus"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001047e",
+      "trap_word": "0xa930",
+      "function": "init_menus"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010480",
+      "trap_word": "0xa9cc",
+      "function": "init_menus"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000104ca",
+      "trap_word": "0xa9bf",
+      "function": "init_menu_resources"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000104e0",
+      "trap_word": "0xa935",
+      "function": "init_menu_resources"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000104f0",
+      "trap_word": "0xa94d",
+      "function": "init_menu_resources"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010512",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010528",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001053e",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010554",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001056a",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010580",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010596",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000105ac",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000105c2",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000105d8",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000105ee",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010604",
+      "trap_word": "0xa8a7",
+      "function": "init_island_geometry"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010674",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001067c",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010690",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010696",
+      "trap_word": "0xa8b7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001069c",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106a0",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106a8",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106bc",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106c2",
+      "trap_word": "0xa8a1",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106c8",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106cc",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106e0",
+      "trap_word": "0xa8e5",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106e4",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000106ec",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010700",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010706",
+      "trap_word": "0xa8b7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001070c",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010710",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010724",
+      "trap_word": "0xa8e5",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010728",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010730",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001073a",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010744",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001074e",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010758",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001075e",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010762",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001076a",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010774",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001077e",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010788",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010792",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010798",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001079c",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107a4",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107ae",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107b8",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107c2",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107cc",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107d2",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107d6",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107de",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107e8",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107f2",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000107fc",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010806",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001080c",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010810",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010818",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010822",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001082c",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010836",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010840",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001084a",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010854",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001085e",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010868",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001086e",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010872",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001087a",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010884",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001088e",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010898",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108a2",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108ac",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108b6",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108c0",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108ca",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108d0",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108d4",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108dc",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108e6",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108f0",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000108fa",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010904",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001090e",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010918",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010922",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001092c",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010932",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010936",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001093e",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010948",
+      "trap_word": "0xa893",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010952",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001095c",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010966",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010970",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001097a",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010984",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "0001098e",
+      "trap_word": "0xa891",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010994",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000109aa",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000109c0",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000109d6",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "000109ec",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010a02",
+      "trap_word": "0xa8a7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010a06",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010a0e",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010a9c",
+      "trap_word": "0xa8a9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010aa2",
+      "trap_word": "0xa8b7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010aac",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010ab0",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010ab8",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010b46",
+      "trap_word": "0xa8a9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010b4c",
+      "trap_word": "0xa8b7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010b56",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010b5a",
+      "trap_word": "0xa8d8",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010b62",
+      "trap_word": "0xa8da",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010baa",
+      "trap_word": "0xa8a9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bb0",
+      "trap_word": "0xa8b7",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bba",
+      "trap_word": "0xa8db",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bc0",
+      "trap_word": "0xa8d9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bc6",
+      "trap_word": "0xa8d9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bcc",
+      "trap_word": "0xa8d9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bd2",
+      "trap_word": "0xa8d9",
+      "function": "init_hit_regions"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010be4",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bea",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bf0",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bf6",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010bfc",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c02",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c08",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c0e",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c14",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c1a",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c20",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c26",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c2c",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c32",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c38",
+      "trap_word": "0xa922",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE3.bin",
+      "address": "00010c3e",
+      "trap_word": "0xa923",
+      "function": "validate_game_windows"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010014",
+      "trap_word": "0xa97c",
+      "function": "about_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010020",
+      "trap_word": "0xa873",
+      "function": "about_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010026",
+      "trap_word": "0xa887",
+      "function": "about_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001002e",
+      "trap_word": "0xa991",
+      "function": "about_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010034",
+      "trap_word": "0xa983",
+      "function": "about_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010068",
+      "trap_word": "0xa97c",
+      "function": "level_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010092",
+      "trap_word": "0xa991",
+      "function": "level_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000100aa",
+      "trap_word": "0xa983",
+      "function": "level_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000100ba",
+      "trap_word": "0xa983",
+      "function": "level_dialog"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010170",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010190",
+      "trap_word": "0xa873",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010196",
+      "trap_word": "0xa88a",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001019c",
+      "trap_word": "0xa887",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101a2",
+      "trap_word": "0xa888",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101b8",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101c0",
+      "trap_word": "0xa9bc",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101ca",
+      "trap_word": "0xa8f6",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101d4",
+      "trap_word": "0xa893",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101f4",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000101fc",
+      "trap_word": "0xa9bc",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010206",
+      "trap_word": "0xa8f6",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010210",
+      "trap_word": "0xa893",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010230",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010238",
+      "trap_word": "0xa9bc",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010242",
+      "trap_word": "0xa8f6",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001024c",
+      "trap_word": "0xa893",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001026c",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010274",
+      "trap_word": "0xa9bc",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001027e",
+      "trap_word": "0xa8f6",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010288",
+      "trap_word": "0xa893",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102a8",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102b0",
+      "trap_word": "0xa9bc",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102ba",
+      "trap_word": "0xa8f6",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102c4",
+      "trap_word": "0xa893",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102e4",
+      "trap_word": "0xa8a7",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102ec",
+      "trap_word": "0xa9bc",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000102f6",
+      "trap_word": "0xa8f6",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010300",
+      "trap_word": "0xa893",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001030e",
+      "trap_word": "0xa974",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001031c",
+      "trap_word": "0xa9b4",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010324",
+      "trap_word": "0xa032",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001032a",
+      "trap_word": "0xa914",
+      "function": "show_target_book"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001035e",
+      "trap_word": "0xa97c",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001036a",
+      "trap_word": "0xa873",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010370",
+      "trap_word": "0xa887",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010378",
+      "trap_word": "0xa991",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001038a",
+      "trap_word": "0xa983",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010394",
+      "trap_word": "0xa983",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103a6",
+      "trap_word": "0xa983",
+      "function": "show_history"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000103e6",
+      "trap_word": "0xa8a7",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010408",
+      "trap_word": "0xa9bc",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010414",
+      "trap_word": "0xa873",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010424",
+      "trap_word": "0xa8f6",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010428",
+      "trap_word": "0xa974",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010436",
+      "trap_word": "0xa9b4",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001043e",
+      "trap_word": "0xa032",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010444",
+      "trap_word": "0xa914",
+      "function": "show_shortcuts"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010464",
+      "trap_word": "0xa97c",
+      "function": "mission_time_alert"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "000104e8",
+      "trap_word": "0xa98b",
+      "function": "mission_time_alert"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001050e",
+      "trap_word": "0xa991",
+      "function": "mission_time_alert"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "00010518",
+      "trap_word": "0xa98b",
+      "function": "mission_time_alert"
+    },
+    {
+      "program": "CODE4.bin",
+      "address": "0001051e",
+      "trap_word": "0xa983",
+      "function": "mission_time_alert"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "0001004c",
+      "trap_word": "0xa97c",
+      "function": "sub_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000100aa",
+      "trap_word": "0xa991",
+      "function": "sub_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010106",
+      "trap_word": "0xa983",
+      "function": "sub_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010116",
+      "trap_word": "0xa983",
+      "function": "sub_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000101fc",
+      "trap_word": "0xa02e",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "0001020c",
+      "trap_word": "0xa97c",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010218",
+      "trap_word": "0xa873",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "0001021e",
+      "trap_word": "0xa89d",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010228",
+      "trap_word": "0xa893",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010232",
+      "trap_word": "0xa891",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010238",
+      "trap_word": "0xa89d",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "00010288",
+      "trap_word": "0xa991",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "000102a0",
+      "trap_word": "0xa02e",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "0001031e",
+      "trap_word": "0xa983",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE5.bin",
+      "address": "0001032e",
+      "trap_word": "0xa983",
+      "function": "ship_settings_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001002c",
+      "trap_word": "0xa97c",
+      "function": "save_load_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010046",
+      "trap_word": "0xa98b",
+      "function": "save_load_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010058",
+      "trap_word": "0xa991",
+      "function": "save_load_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100a2",
+      "trap_word": "0xa983",
+      "function": "save_load_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100c2",
+      "trap_word": "0xa97c",
+      "function": "quit_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100d0",
+      "trap_word": "0xa991",
+      "function": "quit_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100de",
+      "trap_word": "0xa983",
+      "function": "quit_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000100ec",
+      "trap_word": "0xa983",
+      "function": "quit_dialog"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010120",
+      "trap_word": "0xa97c",
+      "function": "confirm_new_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001012e",
+      "trap_word": "0xa991",
+      "function": "confirm_new_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001013e",
+      "trap_word": "0xa14d",
+      "function": "confirm_new_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010146",
+      "trap_word": "0xa04c",
+      "function": "confirm_new_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010160",
+      "trap_word": "0xa93a",
+      "function": "confirm_new_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010174",
+      "trap_word": "0xa983",
+      "function": "confirm_new_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010364",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010372",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010388",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010394",
+      "trap_word": "0xa945",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001039e",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103a8",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103b2",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103c0",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103ca",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103d4",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103de",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000103f6",
+      "trap_word": "0xa945",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010406",
+      "trap_word": "0xa945",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010418",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010422",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010430",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001043a",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010448",
+      "trap_word": "0xa945",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001045a",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010464",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010472",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001047c",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000104d4",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000104de",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "000104f6",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010504",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010518",
+      "trap_word": "0xa93a",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "00010526",
+      "trap_word": "0xa939",
+      "function": "load_game"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001054a",
+      "trap_word": "0xa017",
+      "function": "eject_game_disks"
+    },
+    {
+      "program": "CODE6.bin",
+      "address": "0001056c",
+      "trap_word": "0xa017",
+      "function": "eject_game_disks"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010020",
+      "trap_word": "0xa98d",
+      "function": "set_dialog_control_value"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001002a",
+      "trap_word": "0xa963",
+      "function": "set_dialog_control_value"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010044",
+      "trap_word": "0xa86a",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010070",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001007c",
+      "trap_word": "0xa14d",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010084",
+      "trap_word": "0xa04c",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010096",
+      "trap_word": "0xa946",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001009e",
+      "trap_word": "0xa9b6",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000100a2",
+      "trap_word": "0xa937",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000100c4",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000100d4",
+      "trap_word": "0xa14d",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000100dc",
+      "trap_word": "0xa04c",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000100ea",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000100f8",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010136",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001014c",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001015a",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001019e",
+      "trap_word": "0xa9c2",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000101bc",
+      "trap_word": "0xa93a",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000101c6",
+      "trap_word": "0xa939",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000101d4",
+      "trap_word": "0xa93a",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000101de",
+      "trap_word": "0xa939",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010214",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010226",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010234",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001023c",
+      "trap_word": "0xa14d",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010244",
+      "trap_word": "0xa04c",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010256",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010270",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001027e",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000102c6",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000102e2",
+      "trap_word": "0xa945",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000102f6",
+      "trap_word": "0xa93a",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010300",
+      "trap_word": "0xa939",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010324",
+      "trap_word": "0xa873",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010336",
+      "trap_word": "0xa8a7",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010340",
+      "trap_word": "0xa8a5",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010352",
+      "trap_word": "0xa93a",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001035c",
+      "trap_word": "0xa939",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010388",
+      "trap_word": "0xa873",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001039a",
+      "trap_word": "0xa8a7",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000103a4",
+      "trap_word": "0xa8a5",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000103b2",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000103c4",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010412",
+      "trap_word": "0xa975",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010434",
+      "trap_word": "0xa975",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010454",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001045c",
+      "trap_word": "0xa14d",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010464",
+      "trap_word": "0xa04c",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010486",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104a4",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104b4",
+      "trap_word": "0xa14d",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104bc",
+      "trap_word": "0xa04c",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104c2",
+      "trap_word": "0xa91f",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104c8",
+      "trap_word": "0xa91f",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104ce",
+      "trap_word": "0xa922",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104e0",
+      "trap_word": "0xa923",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000104f2",
+      "trap_word": "0xa922",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010504",
+      "trap_word": "0xa923",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001050a",
+      "trap_word": "0xa922",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001051c",
+      "trap_word": "0xa923",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010522",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010534",
+      "trap_word": "0xa14d",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001053c",
+      "trap_word": "0xa04c",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001055a",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010568",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "0001057a",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010618",
+      "trap_word": "0xa945",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010626",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010634",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010642",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "00010654",
+      "trap_word": "0xa9f1",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE7.bin",
+      "address": "000106ca",
+      "trap_word": "0xa938",
+      "function": "handle_menu_command"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "0001002c",
+      "trap_word": "0xa97c",
+      "function": "sonar_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010038",
+      "trap_word": "0xa873",
+      "function": "sonar_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103a8",
+      "trap_word": "0xa98b",
+      "function": "sonar_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103d8",
+      "trap_word": "0xa991",
+      "function": "sonar_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103e2",
+      "trap_word": "0xa98b",
+      "function": "sonar_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "000103e8",
+      "trap_word": "0xa983",
+      "function": "sonar_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "0001040c",
+      "trap_word": "0xa97c",
+      "function": "xo_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010418",
+      "trap_word": "0xa873",
+      "function": "xo_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010852",
+      "trap_word": "0xa98b",
+      "function": "xo_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010882",
+      "trap_word": "0xa991",
+      "function": "xo_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "0001088c",
+      "trap_word": "0xa98b",
+      "function": "xo_report"
+    },
+    {
+      "program": "CODE8.bin",
+      "address": "00010892",
+      "trap_word": "0xa983",
+      "function": "xo_report"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001014a",
+      "trap_word": "0xa9f1",
+      "function": "start_mission"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010182",
+      "trap_word": "0xa939",
+      "function": "start_mission"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010190",
+      "trap_word": "0xa93a",
+      "function": "start_mission"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001019a",
+      "trap_word": "0xa939",
+      "function": "start_mission"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000101ba",
+      "trap_word": "0xa974",
+      "function": "radio_message"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000101ca",
+      "trap_word": "0xa032",
+      "function": "radio_message"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000101da",
+      "trap_word": "0xa89a",
+      "function": "radio_message"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010206",
+      "trap_word": "0xa893",
+      "function": "radio_message"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001021a",
+      "trap_word": "0xa883",
+      "function": "radio_message"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010266",
+      "trap_word": "0xa8a7",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010286",
+      "trap_word": "0xa873",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010290",
+      "trap_word": "0xa893",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010296",
+      "trap_word": "0xa887",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001029c",
+      "trap_word": "0xa88a",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000102ce",
+      "trap_word": "0xa893",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010300",
+      "trap_word": "0xa893",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010324",
+      "trap_word": "0xa974",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010338",
+      "trap_word": "0xa032",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001033e",
+      "trap_word": "0xa914",
+      "function": "radio_message_page"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010366",
+      "trap_word": "0xa8a7",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010386",
+      "trap_word": "0xa873",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010390",
+      "trap_word": "0xa893",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010396",
+      "trap_word": "0xa887",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001039c",
+      "trap_word": "0xa88a",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103a6",
+      "trap_word": "0xa893",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103ce",
+      "trap_word": "0xa974",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103e2",
+      "trap_word": "0xa032",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000103e8",
+      "trap_word": "0xa914",
+      "function": "radio_message_box"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010404",
+      "trap_word": "0xa97c",
+      "function": "send_radio_message_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010420",
+      "trap_word": "0xa98d",
+      "function": "send_radio_message_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010428",
+      "trap_word": "0xa991",
+      "function": "send_radio_message_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001043a",
+      "trap_word": "0xa990",
+      "function": "send_radio_message_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010464",
+      "trap_word": "0xa983",
+      "function": "send_radio_message_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010606",
+      "trap_word": "0xa97c",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010612",
+      "trap_word": "0xa873",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010618",
+      "trap_word": "0xa89d",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010622",
+      "trap_word": "0xa893",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001062c",
+      "trap_word": "0xa891",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010632",
+      "trap_word": "0xa89d",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001065c",
+      "trap_word": "0xa991",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001081a",
+      "trap_word": "0xa983",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010832",
+      "trap_word": "0xa983",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001086c",
+      "trap_word": "0xa983",
+      "function": "edit_mission_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c42",
+      "trap_word": "0xa98d",
+      "function": "set_dialog_text"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c52",
+      "trap_word": "0xa98f",
+      "function": "set_dialog_text"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c82",
+      "trap_word": "0xa98d",
+      "function": "get_dialog_text"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010c8c",
+      "trap_word": "0xa990",
+      "function": "get_dialog_text"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010cd6",
+      "trap_word": "0xa98d",
+      "function": "set_dialog_control_hilite"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00010ce0",
+      "trap_word": "0xa95d",
+      "function": "set_dialog_control_hilite"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001126c",
+      "trap_word": "0xa14d",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011274",
+      "trap_word": "0xa04c",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011284",
+      "trap_word": "0xa97c",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000112b2",
+      "trap_word": "0xa873",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000112b8",
+      "trap_word": "0xa889",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000112c2",
+      "trap_word": "0xa893",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000112d6",
+      "trap_word": "0xa893",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000112fa",
+      "trap_word": "0xa14d",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011302",
+      "trap_word": "0xa04c",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011304",
+      "trap_word": "0xa9b4",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011310",
+      "trap_word": "0xa970",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011320",
+      "trap_word": "0xa97f",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001135a",
+      "trap_word": "0xa983",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011374",
+      "trap_word": "0xa9c8",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011384",
+      "trap_word": "0xa92c",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011398",
+      "trap_word": "0xa9c8",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000113a6",
+      "trap_word": "0xa9b3",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000113da",
+      "trap_word": "0xa9c8",
+      "function": "edit_mission_ships"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011428",
+      "trap_word": "0xa873",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001142e",
+      "trap_word": "0xa89c",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001143c",
+      "trap_word": "0xa871",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001144c",
+      "trap_word": "0xa8e8",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000114d0",
+      "trap_word": "0xa9c8",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000114e6",
+      "trap_word": "0xa891",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011562",
+      "trap_word": "0xa873",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001156c",
+      "trap_word": "0xa893",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011596",
+      "trap_word": "0xa893",
+      "function": "handle_ship_route_click"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000115d6",
+      "trap_word": "0xa980",
+      "function": "handle_ship_editor_dialog_event"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000116aa",
+      "trap_word": "0xa873",
+      "function": "handle_ship_editor_dialog_event"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000116b4",
+      "trap_word": "0xa893",
+      "function": "handle_ship_editor_dialog_event"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000116c8",
+      "trap_word": "0xa893",
+      "function": "handle_ship_editor_dialog_event"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "000117fe",
+      "trap_word": "0xa97c",
+      "function": "extra_missions_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011820",
+      "trap_word": "0xa991",
+      "function": "extra_missions_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001182e",
+      "trap_word": "0xa983",
+      "function": "extra_missions_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001184e",
+      "trap_word": "0xa983",
+      "function": "extra_missions_dialog"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001195e",
+      "trap_word": "0xa939",
+      "function": "mission_complete"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011968",
+      "trap_word": "0xa939",
+      "function": "mission_complete"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "00011972",
+      "trap_word": "0xa939",
+      "function": "mission_complete"
+    },
+    {
+      "program": "CODE9.bin",
+      "address": "0001197c",
+      "trap_word": "0xa939",
+      "function": "mission_complete"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010016",
+      "trap_word": "0xa8a7",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001001c",
+      "trap_word": "0xa87b",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010026",
+      "trap_word": "0xa89d",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001002c",
+      "trap_word": "0xa89c",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010058",
+      "trap_word": "0xa893",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010060",
+      "trap_word": "0xa892",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010090",
+      "trap_word": "0xa893",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010098",
+      "trap_word": "0xa892",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100a2",
+      "trap_word": "0xa89d",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100b8",
+      "trap_word": "0xa8a7",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100c2",
+      "trap_word": "0xa8a5",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100c8",
+      "trap_word": "0xa8a1",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100de",
+      "trap_word": "0xa8a7",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100e8",
+      "trap_word": "0xa8a5",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000100ee",
+      "trap_word": "0xa8a1",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001012a",
+      "trap_word": "0xa9bc",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001013e",
+      "trap_word": "0xa8f6",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010148",
+      "trap_word": "0xa89c",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001015c",
+      "trap_word": "0xa8a7",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010162",
+      "trap_word": "0xa87b",
+      "function": "draw_patrol_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010188",
+      "trap_word": "0xa8a7",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000101b4",
+      "trap_word": "0xa893",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000101bc",
+      "trap_word": "0xa892",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000101c6",
+      "trap_word": "0xa893",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000101ce",
+      "trap_word": "0xa892",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000101fe",
+      "trap_word": "0xa893",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010206",
+      "trap_word": "0xa892",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010210",
+      "trap_word": "0xa893",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010218",
+      "trap_word": "0xa892",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000102e2",
+      "trap_word": "0xa9bc",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000102ec",
+      "trap_word": "0xa8f6",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010340",
+      "trap_word": "0xa8a9",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010346",
+      "trap_word": "0xa89d",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001034c",
+      "trap_word": "0xa8b7",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010352",
+      "trap_word": "0xa89d",
+      "function": "draw_quadrant_chart"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001036c",
+      "trap_word": "0xa874",
+      "function": "redraw_all"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001040c",
+      "trap_word": "0xa873",
+      "function": "redraw_all"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010424",
+      "trap_word": "0xa873",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010442",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001044a",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010454",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000104be",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000104c6",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000104d0",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010528",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001052e",
+      "trap_word": "0xa87b",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010540",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010548",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010552",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010566",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001056e",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010578",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001057e",
+      "trap_word": "0xa879",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000105a4",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000105ac",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000105b6",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000105ca",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000105d2",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000105dc",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001060a",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010612",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001061c",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001063a",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010642",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001064c",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001066a",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010672",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001067c",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000106aa",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000106b2",
+      "trap_word": "0xa9bc",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000106bc",
+      "trap_word": "0xa8f6",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000106ea",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "000106fc",
+      "trap_word": "0xa8a5",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001070a",
+      "trap_word": "0xa8a5",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "0001071e",
+      "trap_word": "0xa8a7",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE10.bin",
+      "address": "00010728",
+      "trap_word": "0xa8a5",
+      "function": "redraw_port"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001003e",
+      "trap_word": "0xa97c",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001004a",
+      "trap_word": "0xa873",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010050",
+      "trap_word": "0xa887",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010056",
+      "trap_word": "0xa88a",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000100ea",
+      "trap_word": "0xa991",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010174",
+      "trap_word": "0xa893",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001019a",
+      "trap_word": "0xa893",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000101d6",
+      "trap_word": "0xa893",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010246",
+      "trap_word": "0xa893",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010272",
+      "trap_word": "0xa893",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001029c",
+      "trap_word": "0xa991",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102a2",
+      "trap_word": "0xa983",
+      "function": "show_captains_log"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102be",
+      "trap_word": "0xa89c",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102c4",
+      "trap_word": "0xa89d",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102d6",
+      "trap_word": "0xa8a7",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102dc",
+      "trap_word": "0xa8a3",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102e6",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000102fa",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001030e",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010320",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001032a",
+      "trap_word": "0xa891",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010334",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001033e",
+      "trap_word": "0xa891",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010348",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010352",
+      "trap_word": "0xa891",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001035a",
+      "trap_word": "0xa893",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010364",
+      "trap_word": "0xa891",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "0001036a",
+      "trap_word": "0xa89d",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010370",
+      "trap_word": "0xa89c",
+      "function": "draw_log_frame"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010390",
+      "trap_word": "0xa97c",
+      "function": "show_growlers_flag"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "00010498",
+      "trap_word": "0xa98b",
+      "function": "show_growlers_flag"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000104c8",
+      "trap_word": "0xa991",
+      "function": "show_growlers_flag"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000104d2",
+      "trap_word": "0xa98b",
+      "function": "show_growlers_flag"
+    },
+    {
+      "program": "CODE11.bin",
+      "address": "000104d8",
+      "trap_word": "0xa983",
+      "function": "show_growlers_flag"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "0001001c",
+      "trap_word": "0xa873",
+      "function": "tender_resupply"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010190",
+      "trap_word": "0xa14d",
+      "function": "tender_resupply"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010198",
+      "trap_word": "0xa04c",
+      "function": "tender_resupply"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "000101a6",
+      "trap_word": "0xa9f1",
+      "function": "tender_resupply"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "000101ac",
+      "trap_word": "0xa873",
+      "function": "tender_resupply"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "0001021c",
+      "trap_word": "0xa939",
+      "function": "tender_resupply"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010254",
+      "trap_word": "0xa97c",
+      "function": "loadout_dialog"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010276",
+      "trap_word": "0xa991",
+      "function": "loadout_dialog"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "00010284",
+      "trap_word": "0xa983",
+      "function": "loadout_dialog"
+    },
+    {
+      "program": "CODE12.bin",
+      "address": "000102ba",
+      "trap_word": "0xa983",
+      "function": "loadout_dialog"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010024",
+      "trap_word": "0xa9f1",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010040",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010046",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010094",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000100a6",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000100c8",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000100ce",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000100d4",
+      "trap_word": "0xa91f",
+      "function": "handle_content_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010134",
+      "trap_word": "0xa871",
+      "function": "click_control_panel"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010176",
+      "trap_word": "0xa8ad",
+      "function": "click_control_panel"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010262",
+      "trap_word": "0xa8ad",
+      "function": "handle_torpedo_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010298",
+      "trap_word": "0xa8ba",
+      "function": "handle_torpedo_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000102be",
+      "trap_word": "0xa8ad",
+      "function": "handle_torpedo_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000102f8",
+      "trap_word": "0xa8ba",
+      "function": "handle_torpedo_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001036e",
+      "trap_word": "0xa8ad",
+      "function": "handle_torpedo_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000104c2",
+      "trap_word": "0xa8ad",
+      "function": "handle_periscope_control_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001053c",
+      "trap_word": "0xa8e8",
+      "function": "handle_periscope_control_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001058c",
+      "trap_word": "0xa873",
+      "function": "handle_periscope_control_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "0001059e",
+      "trap_word": "0xa8a7",
+      "function": "handle_periscope_control_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000105a8",
+      "trap_word": "0xa8a5",
+      "function": "handle_periscope_control_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010720",
+      "trap_word": "0xa873",
+      "function": "handle_mine_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010726",
+      "trap_word": "0xa871",
+      "function": "handle_mine_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010766",
+      "trap_word": "0xa8ad",
+      "function": "handle_mine_panel_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010980",
+      "trap_word": "0xa8e8",
+      "function": "click_rudder_planes"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "000109c6",
+      "trap_word": "0xa8e8",
+      "function": "click_rudder_planes"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010a26",
+      "trap_word": "0xa8e8",
+      "function": "click_rudder_planes"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010a56",
+      "trap_word": "0xa8e8",
+      "function": "click_rudder_planes"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010a8e",
+      "trap_word": "0xa8ad",
+      "function": "click_rudder_planes"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010b3c",
+      "trap_word": "0xa8a7",
+      "function": "set_throttle_from_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010b44",
+      "trap_word": "0xa9bc",
+      "function": "set_throttle_from_click"
+    },
+    {
+      "program": "CODE13.bin",
+      "address": "00010b4e",
+      "trap_word": "0xa8f6",
+      "function": "set_throttle_from_click"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010022",
+      "trap_word": "0xa91f",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010028",
+      "trap_word": "0xa91f",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001002e",
+      "trap_word": "0xa91f",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010058",
+      "trap_word": "0xa9f1",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010070",
+      "trap_word": "0xa91f",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010082",
+      "trap_word": "0xa9f1",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010098",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000100ae",
+      "trap_word": "0xa8a7",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000100b6",
+      "trap_word": "0xa9bc",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000100c0",
+      "trap_word": "0xa8f6",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000100c6",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000100f4",
+      "trap_word": "0xa8a7",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000100fc",
+      "trap_word": "0xa9bc",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010106",
+      "trap_word": "0xa8f6",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010134",
+      "trap_word": "0xa8a7",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001013c",
+      "trap_word": "0xa9bc",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010146",
+      "trap_word": "0xa8f6",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010174",
+      "trap_word": "0xa8a7",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001017c",
+      "trap_word": "0xa9bc",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010186",
+      "trap_word": "0xa8f6",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001018c",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010192",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000101fc",
+      "trap_word": "0xa893",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010206",
+      "trap_word": "0xa891",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010210",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010216",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001021c",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010222",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010228",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001022e",
+      "trap_word": "0xa87b",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010298",
+      "trap_word": "0xa893",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102a2",
+      "trap_word": "0xa891",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102ac",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102b2",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102b8",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102be",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102c4",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102ca",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102d0",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102d6",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102dc",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102e2",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000102e8",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010310",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010318",
+      "trap_word": "0xa893",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010322",
+      "trap_word": "0xa891",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010328",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010330",
+      "trap_word": "0xa893",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001033a",
+      "trap_word": "0xa891",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010340",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010348",
+      "trap_word": "0xa893",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010352",
+      "trap_word": "0xa891",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001039c",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103a2",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103a8",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103ae",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103b4",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103ba",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103c0",
+      "trap_word": "0xa873",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103c6",
+      "trap_word": "0xa89c",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000103cc",
+      "trap_word": "0xa89d",
+      "function": "show_sub_lost"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010430",
+      "trap_word": "0xa039",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001043a",
+      "trap_word": "0xa9c6",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000104cc",
+      "trap_word": "0xa939",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000104d6",
+      "trap_word": "0xa939",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000104e0",
+      "trap_word": "0xa939",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000104ea",
+      "trap_word": "0xa939",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000106c6",
+      "trap_word": "0xa9bc",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001073a",
+      "trap_word": "0xa8a9",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010796",
+      "trap_word": "0xa8a8",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000107b4",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000107ba",
+      "trap_word": "0xa89c",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000107c0",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000107e6",
+      "trap_word": "0xa8a9",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000108da",
+      "trap_word": "0xa893",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000108ea",
+      "trap_word": "0xa891",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000108f0",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000108fe",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010910",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "0001091a",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010982",
+      "trap_word": "0xa893",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010992",
+      "trap_word": "0xa891",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010998",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000109a6",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000109ca",
+      "trap_word": "0xa89c",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "000109f0",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010a08",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010a12",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010a16",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010a48",
+      "trap_word": "0xa893",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010a4c",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010a80",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010ab6",
+      "trap_word": "0xa891",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010abc",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010aca",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010ad4",
+      "trap_word": "0xa89c",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010afa",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010b12",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010b1c",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010b20",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010b52",
+      "trap_word": "0xa893",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010b56",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010b8a",
+      "trap_word": "0xa861",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010bc0",
+      "trap_word": "0xa891",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010bc6",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010bd4",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010bde",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010cc6",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010ccc",
+      "trap_word": "0xa89c",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010cd2",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010cf0",
+      "trap_word": "0xa89c",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010cf6",
+      "trap_word": "0xa873",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010cfc",
+      "trap_word": "0xa89c",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010d02",
+      "trap_word": "0xa89d",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010d3c",
+      "trap_word": "0xa8a7",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE14.bin",
+      "address": "00010d46",
+      "trap_word": "0xa8a5",
+      "function": "ship_hit"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010020",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010048",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010070",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010098",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000100c0",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000100e8",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010110",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010138",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010160",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010188",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000101b0",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000101d8",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010200",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010220",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010240",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010260",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010280",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000102a0",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000102c8",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000102f0",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010318",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010340",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010368",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010390",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000103b8",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000103e0",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010408",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010430",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010458",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010480",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000104a8",
+      "trap_word": "0xa880",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000104c8",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000104ce",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000104d4",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000104e8",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000104ee",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010512",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010518",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "0001051e",
+      "trap_word": "0xa91f",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000105d8",
+      "trap_word": "0xa9c8",
+      "function": "handle_game_key"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010790",
+      "trap_word": "0xa873",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000107c4",
+      "trap_word": "0xa873",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010806",
+      "trap_word": "0xa89c",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "0001085c",
+      "trap_word": "0xa8a7",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "00010862",
+      "trap_word": "0xa8b7",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000108b8",
+      "trap_word": "0xa8a7",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000108be",
+      "trap_word": "0xa8b7",
+      "function": "plot_sub_on_chart"
+    },
+    {
+      "program": "CODE15.bin",
+      "address": "000108c8",
+      "trap_word": "0xa89c",
+      "function": "plot_sub_on_chart"
+    }
+  ]
+}

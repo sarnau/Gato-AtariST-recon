@@ -9,6 +9,15 @@ typedef unsigned char byte;
 typedef signed char sbyte;
 typedef unsigned char bool;
 
+/* Every embedded sound starts with a big-endian byte count followed by that
+ * many Sound Driver command bytes.  Named fixed-size array types preserve the
+ * exact linked sizes while documenting the common record format. */
+typedef byte SoundRecord16[16];
+typedef byte SoundRecord22[22];
+typedef byte SoundRecord226[226];
+typedef byte SoundRecord264[264];
+typedef byte SoundRecord520[520];
+
 /* Consulair Mac C uses a 32-bit int by default, a 16-bit short, and a 32-bit
  * long.  Keep serialized widths explicit so the layouts remain portable. */
 #if defined(__GNUC__) || defined(__clang__)
@@ -115,6 +124,61 @@ typedef enum MenuCommandId {
   MENU_MISSION = 206,
   MENU_SPECIAL = 207
 } MenuCommandId;
+
+/* IDs verified directly against the decoded DLOG/DITL and PICT resources. */
+typedef enum DialogResourceId {
+  DIALOG_ABOUT = 257,
+  DIALOG_LEVEL = 301,
+  DIALOG_CAPTAINS_LOG = 2001,
+  DIALOG_XO_REPORT = 2002,
+  DIALOG_SONAR_REPORT = 2004,
+  DIALOG_HISTORY_FIRST = 2020,
+  DIALOG_RADIO = 2300,
+  DIALOG_SAVE_LOAD = 5000,
+  DIALOG_NEW_GAME = 5001,
+  DIALOG_QUIT = 5003,
+  DIALOG_MISSION_EDITOR = 5010,
+  DIALOG_SUB_SETTINGS = 5110,
+  DIALOG_SHIP_SETTINGS = 5210,
+  DIALOG_MISSION_TIME = 5310,
+  DIALOG_GROWLERS_FLAG = 5410,
+  DIALOG_LOADOUT = 5510,
+  DIALOG_EXTRA_MISSIONS = 5610,
+  DIALOG_SHIP_EDITOR = 5710,
+  DIALOG_ALERT = 7000
+} DialogResourceId;
+
+typedef enum PictureResourceId {
+  PICTURE_RADAR = 1,
+  PICTURE_DAMAGE_WINDOW = 3,
+  PICTURE_LEFT_PERISCOPE_PANEL = 4,
+  PICTURE_RIGHT_PERISCOPE_PANEL = 5,
+  PICTURE_LEFT_INSTRUMENT_PANEL = 6,
+  PICTURE_RIGHT_INSTRUMENT_PANEL = 7,
+  PICTURE_SPECTRUM_HOLOBYTE = 20,
+  PICTURE_PRESENTS = 21,
+  PICTURE_GATO_TITLE = 22,
+  PICTURE_MINE_WINDOW = 32,
+  PICTURE_THROTTLE_HANDLE = 91,
+  PICTURE_THROTTLE_BACKGROUND = 92,
+  PICTURE_PERISCOPE_DOWN = 93,
+  PICTURE_PERISCOPE_UP = 94,
+  PICTURE_OXYGEN_MARKER = 95,
+  PICTURE_PERISCOPE_FORWARD = 96,
+  PICTURE_PERISCOPE_RIGHT = 97,
+  PICTURE_PERISCOPE_AFT = 98,
+  PICTURE_PERISCOPE_LEFT = 99,
+  PICTURE_CHART_QUADRANT_BASE = 400,
+  PICTURE_CRACKED_GAUGE = 1111,
+  PICTURE_CRACKED_PERISCOPE = 1112,
+  PICTURE_SHORTCUTS = 1113,
+  PICTURE_PT_BOAT_BASE = 2000,
+  PICTURE_DESTROYER_BASE = 2100,
+  PICTURE_FREIGHTER_BASE = 2200,
+  PICTURE_TROOP_CARRIER_BASE = 2300,
+  PICTURE_TANKER_BASE = 2400,
+  PICTURE_SUB_TENDER_BASE = 2500
+} PictureResourceId;
 
 enum MacControlHiliteValue {
   MAC_CONTROL_ACTIVE = 0,
@@ -441,19 +505,19 @@ extern byte chart_quadrant_available[21];
 extern BitMap periscope_bitmap;
 extern byte periscope_bitmap_data[4480];
 extern bool periscope_view_dirty;
-extern byte snd_damage[16];
-extern byte snd_radar_echo[16];
-extern byte snd_alarm[22];
-extern byte snd_morse_dot[16];
-extern byte snd_sub_lost[16];
-extern byte snd_ship_explosion[520];
-extern byte snd_depth_charge[264];
-extern byte snd_gunfire[264];
-extern byte snd_morse_dash[16];
+extern SoundRecord16 snd_damage;
+extern SoundRecord16 snd_radar_echo;
+extern SoundRecord22 snd_alarm;
+extern SoundRecord16 snd_morse_dot;
+extern SoundRecord16 snd_sub_lost;
+extern SoundRecord520 snd_ship_explosion;
+extern SoundRecord264 snd_depth_charge;
+extern SoundRecord264 snd_gunfire;
+extern SoundRecord16 snd_morse_dash;
 extern byte morse_table[43];
-extern byte snd_dive_warning[226];
-extern byte snd_torpedo_door[16];
-extern byte snd_torpedo_launch[264];
+extern SoundRecord226 snd_dive_warning;
+extern SoundRecord16 snd_torpedo_door;
+extern SoundRecord264 snd_torpedo_launch;
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma pack(pop)
@@ -586,7 +650,7 @@ void draw_helm_buttons(Helm *helm);
 void flash_button(Flash *flash);
 void damage_subsystem(Sub *sub,DamageSystem system);
 void draw_damage_panel(Sub *sub,DamageSystem system);
-void play_sound(void *sound_record,bool asynchronous);
+void play_sound(byte *sound_record,bool asynchronous);
 void draw_dot(short h,short v);
 void draw_needle(short x,short y,short length,short degrees);
 void draw_string(char *text);

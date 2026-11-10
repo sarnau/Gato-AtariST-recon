@@ -1,0 +1,19 @@
+{
+  "name": "snd_morse_dash",
+  "source": "src/globals.c",
+  "bytes": 16,
+  "driver_buffer_bytes": 14,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 1391,
+      "frequency_hz": 281.582,
+      "amplitude": 37,
+      "duration_ticks": 7,
+      "duration_seconds": 0.116667
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_morse_dash.wav",
+  "aiff": "snd_morse_dash.aiff"
+}

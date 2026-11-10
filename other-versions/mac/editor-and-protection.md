@@ -98,8 +98,12 @@ The ROM routines it calls were identified in Mac 128K, 512K and Plus ROM images
 (version bytes $69 and $75, read from a local emulator checkout; they are not
 in this repository). Apple's recovered `SysEqu.Txt` supplies the public system
 global names, and the Sony driver hook table supplies `JRdAddr` and `JAdrDisk`.
-All 18 referenced low-memory locations are now typed and named in Ghidra; the
-complete table and evidence are in
+All 18 referenced CODE2 low-memory locations are typed and named in Ghidra.
+The common Apple system model is also installed in every executable segment,
+including the canonical `KeyTime` and `KeyRepTime` longs and the separate
+descriptive label for Gato's deliberately misaligned long read at `$188`.
+The complete tables and evidence are in
+[`mac-system-globals.md`](analysis/macintosh-current/mac-system-globals.md) and
 [`code2-low-memory.md`](analysis/macintosh-current/code2-low-memory.md).
 
 ### Low-memory addresses it uses

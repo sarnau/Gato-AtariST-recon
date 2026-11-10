@@ -1,0 +1,2360 @@
+{
+  "resource_count": 190,
+  "type_counts": {
+    "DITL": 28,
+    "DLOG": 26,
+    "ICON": 10,
+    "MENU": 8,
+    "PICT": 118
+  },
+  "resources": [
+    {
+      "type": "DITL",
+      "id": 257,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 301,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 302,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2001,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2002,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2004,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2020,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2021,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2022,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2023,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2024,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2025,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2026,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 2300,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 3000,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 3001,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5000,
+      "name": "LoadSave",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5001,
+      "name": "New",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5003,
+      "name": "Quit",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5010,
+      "name": "Mission",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5110,
+      "name": "Sub Set",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5210,
+      "name": null,
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5310,
+      "name": "Time Left",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5410,
+      "name": "Growler",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5510,
+      "name": "torp/mine",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5610,
+      "name": "Play Miss",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 5710,
+      "name": "Edit Ships",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DITL",
+      "id": 7000,
+      "name": "Generic",
+      "file": "DialogItemsDecoded.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 257,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 301,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 302,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2001,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2002,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2004,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2020,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2021,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2022,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2023,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2024,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2025,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2026,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2300,
+      "name": "Morse",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5000,
+      "name": "LoadSave",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5001,
+      "name": "New",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5003,
+      "name": "Quit",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5010,
+      "name": "Mission",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5110,
+      "name": "Sub Set",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5210,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5310,
+      "name": "Time Left",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5410,
+      "name": "Growler",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5510,
+      "name": "torp/mine",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5610,
+      "name": "play miss",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 5710,
+      "name": "Edit Ships",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 7000,
+      "name": "Generic",
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "ICON",
+      "id": 5,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 6,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 100,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 101,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 102,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 103,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 104,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 105,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 106,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "ICON",
+      "id": 20683,
+      "name": null,
+      "file": "Icons.R"
+    },
+    {
+      "type": "MENU",
+      "id": 200,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 201,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 202,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 203,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 204,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 205,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 206,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "MENU",
+      "id": 207,
+      "name": null,
+      "file": "Menus.R"
+    },
+    {
+      "type": "PICT",
+      "id": 1,
+      "name": "Radar",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 3,
+      "name": "Damage Window",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 4,
+      "name": "Left Peri",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 5,
+      "name": "Right Peri",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 6,
+      "name": "Left Instrument",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 7,
+      "name": "Right Instrument",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 20,
+      "name": "Spectrum HoloByte",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 21,
+      "name": "Presents...",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 22,
+      "name": "Gato",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 32,
+      "name": "that old mine window",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 91,
+      "name": "Throttle Handle",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 92,
+      "name": "Throttle Background",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 93,
+      "name": "Periscope Down",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 94,
+      "name": "Periscope Up",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 95,
+      "name": "Oxygen Marker",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 96,
+      "name": "ForwardPeriscope",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 97,
+      "name": "RightPeriscope",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 98,
+      "name": "AftPeriscope",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 99,
+      "name": "LeftPeriscope",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 402,
+      "name": "Q2",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 404,
+      "name": "Q4",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 405,
+      "name": "Q5",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 406,
+      "name": "Q6",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 409,
+      "name": "Q9",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 410,
+      "name": "Q10",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 411,
+      "name": "Q11",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 413,
+      "name": "Q13",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 414,
+      "name": "Q14",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 416,
+      "name": "Q16",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 418,
+      "name": "Q18",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 419,
+      "name": "Q19",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 502,
+      "name": "Day Island 2",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 504,
+      "name": "Day Island 4",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 505,
+      "name": "Day Island 5",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 506,
+      "name": "Day Island 6",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 509,
+      "name": "Day Island 9",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 510,
+      "name": "Day Island 10",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 511,
+      "name": "Day Island 11",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 513,
+      "name": "Day Island 13",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 514,
+      "name": "Day Island 14",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 516,
+      "name": "Day Island 16",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 518,
+      "name": "Day Island 18",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 519,
+      "name": "Day Island 19",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 1111,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 1112,
+      "name": "pericrack",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 1113,
+      "name": "shortcuts",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2000,
+      "name": "pt 0\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2001,
+      "name": "pt 30\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2002,
+      "name": "pt 60\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2003,
+      "name": "pt 90\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2004,
+      "name": "pt 120\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2005,
+      "name": "pt 150 \u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2006,
+      "name": "pt 180\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2007,
+      "name": "pt 210\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2008,
+      "name": "pt 240 \u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2009,
+      "name": "pt 270\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2010,
+      "name": "pt 300\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2011,
+      "name": "pt 330\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2100,
+      "name": "d.d0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2101,
+      "name": "d.d30",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2102,
+      "name": "d.d60",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2103,
+      "name": "d.d90",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2104,
+      "name": "d.d120",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2105,
+      "name": "d.d150",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2106,
+      "name": "d.d180",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2107,
+      "name": "d.d210",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2108,
+      "name": "d.d240",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2109,
+      "name": "d.d270",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2110,
+      "name": "d.d300",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2111,
+      "name": "d.d330",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2200,
+      "name": "f 0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2201,
+      "name": "f 30",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2202,
+      "name": "f 60",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2203,
+      "name": "f 90",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2204,
+      "name": "f 120",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2205,
+      "name": "f 150",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2206,
+      "name": "f 180",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2207,
+      "name": "f 210",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2208,
+      "name": "f 240",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2209,
+      "name": "f 270",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2210,
+      "name": "f 300",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2211,
+      "name": "f 330",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2300,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2301,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2302,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2303,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2304,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2305,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2306,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2307,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2308,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2309,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2310,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2311,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2400,
+      "name": "taml 0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2401,
+      "name": "tank 30",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2402,
+      "name": "tank 60",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2403,
+      "name": "tank 90",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2404,
+      "name": "tank 120",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2405,
+      "name": "tank 150",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2406,
+      "name": "tank 180",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2407,
+      "name": "tank 210",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2408,
+      "name": "tank 240",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2409,
+      "name": "tank 270",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2410,
+      "name": "tank 300",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2411,
+      "name": "tank 330",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2500,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2501,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2502,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2503,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2504,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2505,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2506,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2507,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2508,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2509,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2510,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2511,
+      "name": null,
+      "file": "Pictures.R"
+    }
+  ],
+  "c_symbols": [
+    {
+      "symbol": "MENU_APPLE",
+      "type": "MENU",
+      "id": 200,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_GAME",
+      "type": "MENU",
+      "id": 201,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_EDIT",
+      "type": "MENU",
+      "id": 202,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_SUSPEND",
+      "type": "MENU",
+      "id": 203,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_REPORTS",
+      "type": "MENU",
+      "id": 204,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_SETTINGS",
+      "type": "MENU",
+      "id": 205,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_MISSION",
+      "type": "MENU",
+      "id": 206,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "MENU_SPECIAL",
+      "type": "MENU",
+      "id": 207,
+      "enum": "MenuCommandId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/menu_handler.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_ABOUT",
+      "type": "DLOG",
+      "id": 257,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_LEVEL",
+      "type": "DLOG",
+      "id": 301,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_CAPTAINS_LOG",
+      "type": "DLOG",
+      "id": 2001,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/captains_log.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_XO_REPORT",
+      "type": "DLOG",
+      "id": 2002,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/officer_reports.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_SONAR_REPORT",
+      "type": "DLOG",
+      "id": 2004,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/officer_reports.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_HISTORY_FIRST",
+      "type": "DLOG",
+      "id": 2020,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_RADIO",
+      "type": "DLOG",
+      "id": 2300,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/radio_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_SAVE_LOAD",
+      "type": "DLOG",
+      "id": 5000,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_NEW_GAME",
+      "type": "DLOG",
+      "id": 5001,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_QUIT",
+      "type": "DLOG",
+      "id": 5003,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/quit_dialog.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_MISSION_EDITOR",
+      "type": "DLOG",
+      "id": 5010,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/mission_editor_dialog.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_SUB_SETTINGS",
+      "type": "DLOG",
+      "id": 5110,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/settings_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_SHIP_SETTINGS",
+      "type": "DLOG",
+      "id": 5210,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/settings_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_MISSION_TIME",
+      "type": "DLOG",
+      "id": 5310,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_GROWLERS_FLAG",
+      "type": "DLOG",
+      "id": 5410,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/captains_log.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_LOADOUT",
+      "type": "DLOG",
+      "id": 5510,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/loadout_dialog.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_EXTRA_MISSIONS",
+      "type": "DLOG",
+      "id": 5610,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/extra_missions_dialog.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_SHIP_EDITOR",
+      "type": "DLOG",
+      "id": 5710,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/ship_route_editor.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "DIALOG_ALERT",
+      "type": "DLOG",
+      "id": 7000,
+      "enum": "DialogResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/alert.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_RADAR",
+      "type": "PICT",
+      "id": 1,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_DAMAGE_WINDOW",
+      "type": "PICT",
+      "id": 3,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_LEFT_PERISCOPE_PANEL",
+      "type": "PICT",
+      "id": 4,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_RIGHT_PERISCOPE_PANEL",
+      "type": "PICT",
+      "id": 5,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_LEFT_INSTRUMENT_PANEL",
+      "type": "PICT",
+      "id": 6,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_RIGHT_INSTRUMENT_PANEL",
+      "type": "PICT",
+      "id": 7,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_SPECTRUM_HOLOBYTE",
+      "type": "PICT",
+      "id": 20,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/mac/intro.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PRESENTS",
+      "type": "PICT",
+      "id": 21,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/mac/intro.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_GATO_TITLE",
+      "type": "PICT",
+      "id": 22,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/mac/intro.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_MINE_WINDOW",
+      "type": "PICT",
+      "id": 32,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_THROTTLE_HANDLE",
+      "type": "PICT",
+      "id": 91,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/control_panel.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_THROTTLE_BACKGROUND",
+      "type": "PICT",
+      "id": 92,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/throttle_click.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PERISCOPE_DOWN",
+      "type": "PICT",
+      "id": 93,
+      "enum": "PictureResourceId",
+      "code_references": 0,
+      "code_files": [],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PERISCOPE_UP",
+      "type": "PICT",
+      "id": 94,
+      "enum": "PictureResourceId",
+      "code_references": 0,
+      "code_files": [],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_OXYGEN_MARKER",
+      "type": "PICT",
+      "id": 95,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/oxygen_gauge.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PERISCOPE_FORWARD",
+      "type": "PICT",
+      "id": 96,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/periscope_indicators.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PERISCOPE_RIGHT",
+      "type": "PICT",
+      "id": 97,
+      "enum": "PictureResourceId",
+      "code_references": 0,
+      "code_files": [],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PERISCOPE_AFT",
+      "type": "PICT",
+      "id": 98,
+      "enum": "PictureResourceId",
+      "code_references": 0,
+      "code_files": [],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PERISCOPE_LEFT",
+      "type": "PICT",
+      "id": 99,
+      "enum": "PictureResourceId",
+      "code_references": 0,
+      "code_files": [],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_CHART_QUADRANT_BASE",
+      "type": "PICT",
+      "id": 400,
+      "enum": "PictureResourceId",
+      "code_references": 2,
+      "code_files": [
+        "src/game/charts.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_CRACKED_GAUGE",
+      "type": "PICT",
+      "id": 1111,
+      "enum": "PictureResourceId",
+      "code_references": 7,
+      "code_files": [
+        "src/game/damage_panel.c",
+        "src/game/loss.c",
+        "src/game/redraw_port.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_CRACKED_PERISCOPE",
+      "type": "PICT",
+      "id": 1112,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/loss.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_SHORTCUTS",
+      "type": "PICT",
+      "id": 1113,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_PT_BOAT_BASE",
+      "type": "PICT",
+      "id": 2000,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_DESTROYER_BASE",
+      "type": "PICT",
+      "id": 2100,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_FREIGHTER_BASE",
+      "type": "PICT",
+      "id": 2200,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_TROOP_CARRIER_BASE",
+      "type": "PICT",
+      "id": 2300,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_TANKER_BASE",
+      "type": "PICT",
+      "id": 2400,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    },
+    {
+      "symbol": "PICTURE_SUB_TENDER_BASE",
+      "type": "PICT",
+      "id": 2500,
+      "enum": "PictureResourceId",
+      "code_references": 1,
+      "code_files": [
+        "src/game/reports_dialogs.c"
+      ],
+      "represented_in_rez": true
+    }
+  ],
+  "duplicate_type_ids": [],
+  "missing_symbolic_resources": [],
+  "dlog_without_ditl": [],
+  "ditl_without_dlog": [
+    3000,
+    3001
+  ],
+  "unused_c_symbols": [
+    "PICTURE_PERISCOPE_AFT",
+    "PICTURE_PERISCOPE_DOWN",
+    "PICTURE_PERISCOPE_LEFT",
+    "PICTURE_PERISCOPE_RIGHT",
+    "PICTURE_PERISCOPE_UP"
+  ],
+  "resources_without_direct_c_symbol": [
+    {
+      "type": "DLOG",
+      "id": 302,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2021,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2022,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2023,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2024,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2025,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "DLOG",
+      "id": 2026,
+      "name": null,
+      "file": "Dialogs.R"
+    },
+    {
+      "type": "PICT",
+      "id": 402,
+      "name": "Q2",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 404,
+      "name": "Q4",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 405,
+      "name": "Q5",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 406,
+      "name": "Q6",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 409,
+      "name": "Q9",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 410,
+      "name": "Q10",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 411,
+      "name": "Q11",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 413,
+      "name": "Q13",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 414,
+      "name": "Q14",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 416,
+      "name": "Q16",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 418,
+      "name": "Q18",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 419,
+      "name": "Q19",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 502,
+      "name": "Day Island 2",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 504,
+      "name": "Day Island 4",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 505,
+      "name": "Day Island 5",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 506,
+      "name": "Day Island 6",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 509,
+      "name": "Day Island 9",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 510,
+      "name": "Day Island 10",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 511,
+      "name": "Day Island 11",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 513,
+      "name": "Day Island 13",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 514,
+      "name": "Day Island 14",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 516,
+      "name": "Day Island 16",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 518,
+      "name": "Day Island 18",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 519,
+      "name": "Day Island 19",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2001,
+      "name": "pt 30\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2002,
+      "name": "pt 60\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2003,
+      "name": "pt 90\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2004,
+      "name": "pt 120\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2005,
+      "name": "pt 150 \u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2006,
+      "name": "pt 180\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2007,
+      "name": "pt 210\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2008,
+      "name": "pt 240 \u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2009,
+      "name": "pt 270\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2010,
+      "name": "pt 300\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2011,
+      "name": "pt 330\u00b0",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2101,
+      "name": "d.d30",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2102,
+      "name": "d.d60",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2103,
+      "name": "d.d90",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2104,
+      "name": "d.d120",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2105,
+      "name": "d.d150",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2106,
+      "name": "d.d180",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2107,
+      "name": "d.d210",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2108,
+      "name": "d.d240",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2109,
+      "name": "d.d270",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2110,
+      "name": "d.d300",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2111,
+      "name": "d.d330",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2201,
+      "name": "f 30",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2202,
+      "name": "f 60",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2203,
+      "name": "f 90",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2204,
+      "name": "f 120",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2205,
+      "name": "f 150",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2206,
+      "name": "f 180",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2207,
+      "name": "f 210",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2208,
+      "name": "f 240",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2209,
+      "name": "f 270",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2210,
+      "name": "f 300",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2211,
+      "name": "f 330",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2301,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2302,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2303,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2304,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2305,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2306,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2307,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2308,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2309,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2310,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2311,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2401,
+      "name": "tank 30",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2402,
+      "name": "tank 60",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2403,
+      "name": "tank 90",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2404,
+      "name": "tank 120",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2405,
+      "name": "tank 150",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2406,
+      "name": "tank 180",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2407,
+      "name": "tank 210",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2408,
+      "name": "tank 240",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2409,
+      "name": "tank 270",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2410,
+      "name": "tank 300",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2411,
+      "name": "tank 330",
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2501,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2502,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2503,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2504,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2505,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2506,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2507,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2508,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2509,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2510,
+      "name": null,
+      "file": "Pictures.R"
+    },
+    {
+      "type": "PICT",
+      "id": 2511,
+      "name": null,
+      "file": "Pictures.R"
+    }
+  ]
+}

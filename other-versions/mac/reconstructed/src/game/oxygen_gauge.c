@@ -25,7 +25,7 @@ void draw_oxygen_bar(OxygenGauge *oxygen)
   SetPort(gauge_port);
   y = (100000 - oxygen->value) / 2857 + 21;
   SetRect(&marker_rect,489,(short)(y - 5),495,(short)(y + 6));
-  marker = GetPicture(95);
+  marker = GetPicture(PICTURE_OXYGEN_MARKER);
   DrawPicture(marker,&marker_rect);
   if (oxygen->value <= 10000)
     FillOval(&oxygen->lamp_rect,black_pattern);

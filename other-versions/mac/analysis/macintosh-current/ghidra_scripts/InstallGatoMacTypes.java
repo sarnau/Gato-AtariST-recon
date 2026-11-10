@@ -12,9 +12,15 @@ public class InstallGatoMacTypes extends GhidraScript {
     private DataTypeManager dtm;
     private final CategoryPath cat = new CategoryPath("/GatoMac");
 
+    @Override
+    public AnalysisMode getScriptAnalysisMode() {
+        return AnalysisMode.DISABLED;
+    }
+
     private DataType b() { return ByteDataType.dataType; }
     private DataType sb() { return SignedByteDataType.dataType; }
     private DataType s() { return ShortDataType.dataType; }
+    private DataType us() { return UnsignedShortDataType.dataType; }
     private DataType l() { return LongDataType.dataType; }
     private DataType bool() { return BooleanDataType.dataType; }
     private DataType ptr(DataType target) {
@@ -151,6 +157,35 @@ public class InstallGatoMacTypes extends GhidraScript {
             {"MENU_SETTINGS", 205}, {"MENU_MISSION", 206},
             {"MENU_SPECIAL", 207}
         });
+        ghidra.program.model.data.Enum dialogResourceId = enum16("DialogResourceId", new Object[][] {
+            {"DIALOG_ABOUT", 257}, {"DIALOG_LEVEL", 301},
+            {"DIALOG_CAPTAINS_LOG", 2001}, {"DIALOG_XO_REPORT", 2002},
+            {"DIALOG_SONAR_REPORT", 2004}, {"DIALOG_HISTORY_FIRST", 2020},
+            {"DIALOG_RADIO", 2300}, {"DIALOG_SAVE_LOAD", 5000},
+            {"DIALOG_NEW_GAME", 5001}, {"DIALOG_QUIT", 5003},
+            {"DIALOG_MISSION_EDITOR", 5010}, {"DIALOG_SUB_SETTINGS", 5110},
+            {"DIALOG_SHIP_SETTINGS", 5210}, {"DIALOG_MISSION_TIME", 5310},
+            {"DIALOG_GROWLERS_FLAG", 5410}, {"DIALOG_LOADOUT", 5510},
+            {"DIALOG_EXTRA_MISSIONS", 5610}, {"DIALOG_SHIP_EDITOR", 5710},
+            {"DIALOG_ALERT", 7000}
+        });
+        ghidra.program.model.data.Enum pictureResourceId = enum16("PictureResourceId", new Object[][] {
+            {"PICTURE_RADAR", 1}, {"PICTURE_DAMAGE_WINDOW", 3},
+            {"PICTURE_LEFT_PERISCOPE_PANEL", 4}, {"PICTURE_RIGHT_PERISCOPE_PANEL", 5},
+            {"PICTURE_LEFT_INSTRUMENT_PANEL", 6}, {"PICTURE_RIGHT_INSTRUMENT_PANEL", 7},
+            {"PICTURE_SPECTRUM_HOLOBYTE", 20}, {"PICTURE_PRESENTS", 21},
+            {"PICTURE_GATO_TITLE", 22}, {"PICTURE_MINE_WINDOW", 32},
+            {"PICTURE_THROTTLE_HANDLE", 91}, {"PICTURE_THROTTLE_BACKGROUND", 92},
+            {"PICTURE_PERISCOPE_DOWN", 93}, {"PICTURE_PERISCOPE_UP", 94},
+            {"PICTURE_OXYGEN_MARKER", 95}, {"PICTURE_PERISCOPE_FORWARD", 96},
+            {"PICTURE_PERISCOPE_RIGHT", 97}, {"PICTURE_PERISCOPE_AFT", 98},
+            {"PICTURE_PERISCOPE_LEFT", 99}, {"PICTURE_CHART_QUADRANT_BASE", 400},
+            {"PICTURE_CRACKED_GAUGE", 1111}, {"PICTURE_CRACKED_PERISCOPE", 1112},
+            {"PICTURE_SHORTCUTS", 1113}, {"PICTURE_PT_BOAT_BASE", 2000},
+            {"PICTURE_DESTROYER_BASE", 2100}, {"PICTURE_FREIGHTER_BASE", 2200},
+            {"PICTURE_TROOP_CARRIER_BASE", 2300}, {"PICTURE_TANKER_BASE", 2400},
+            {"PICTURE_SUB_TENDER_BASE", 2500}
+        });
 
         function("JAdrDiskProc", VoidDataType.dataType,
             new ParameterDefinitionImpl("disk_register", s(), null));
@@ -173,6 +208,81 @@ public class InstallGatoMacTypes extends GhidraScript {
         });
         Structure bitMap = struct("BitMap", 14, new Object[][] {
             {0, l(), "base_addr"}, {4, s(), "row_bytes"}, {6, rect, "bounds"}
+        });
+        // Original monochrome QuickDraw GrafPort.  The offsets and 108-byte
+        // size follow the two-byte-packed Macintosh Toolbox declaration used
+        // by Mac C; WindowPtr and DialogPtr are aliases of GrafPort * here.
+        Structure grafPort = struct("GrafPort", 108, new Object[][] {
+            {0, s(), "device"}, {2, bitMap, "port_bits"},
+            {16, rect, "port_rect"},
+            {24, ptr(ptr(CharDataType.dataType)), "visible_region"},
+            {28, ptr(ptr(CharDataType.dataType)), "clip_region"},
+            {32, array(b(), 8), "background_pattern"},
+            {40, array(b(), 8), "fill_pattern"},
+            {48, point, "pen_location"}, {52, point, "pen_size"},
+            {56, s(), "pen_mode"}, {58, array(b(), 8), "pen_pattern"},
+            {66, s(), "pen_visible"}, {68, s(), "text_font"},
+            {70, b(), "text_face"}, {71, b(), "text_filler"},
+            {72, s(), "text_mode"}, {74, s(), "text_size"},
+            {76, l(), "extra_space"}, {80, l(), "foreground_color"},
+            {84, l(), "background_color"}, {88, s(), "color_bit"},
+            {90, s(), "pattern_stretch"},
+            {92, ptr(ptr(CharDataType.dataType)), "saved_picture"},
+            {96, ptr(ptr(CharDataType.dataType)), "saved_region"},
+            {100, ptr(ptr(CharDataType.dataType)), "saved_polygon"},
+            {104, ptr(VoidDataType.dataType), "graf_procs"}
+        });
+        Structure picture = struct("Picture", 10, new Object[][] {
+            {0, s(), "pic_size"}, {2, rect, "pic_frame"}
+        });
+        Structure ioParam = struct("IOParam", 50, new Object[][] {
+            {0, ptr(VoidDataType.dataType), "q_link"}, {4, s(), "q_type"},
+            {6, s(), "io_trap"}, {8, ptr(VoidDataType.dataType), "io_cmd_addr"},
+            {12, ptr(VoidDataType.dataType), "io_completion"},
+            {16, s(), "io_result"}, {18, ptr(CharDataType.dataType), "io_name_ptr"},
+            {22, s(), "io_vref_num"}, {24, s(), "io_ref_num"},
+            {26, b(), "io_vers_num"}, {27, b(), "io_permssn"},
+            {28, ptr(VoidDataType.dataType), "io_misc"},
+            {32, ptr(VoidDataType.dataType), "io_buffer"},
+            {36, l(), "io_req_count"}, {40, l(), "io_act_count"},
+            {44, s(), "io_pos_mode"}, {46, l(), "io_pos_offset"}
+        });
+        Structure cntrlParam = struct("CntrlParam", 50, new Object[][] {
+            {0, ptr(VoidDataType.dataType), "q_link"}, {4, s(), "q_type"},
+            {6, s(), "io_trap"}, {8, ptr(VoidDataType.dataType), "io_cmd_addr"},
+            {12, ptr(VoidDataType.dataType), "io_completion"},
+            {16, s(), "io_result"}, {18, ptr(CharDataType.dataType), "io_name_ptr"},
+            {22, s(), "io_vref_num"}, {24, s(), "io_cref_num"},
+            {26, s(), "cs_code"}, {28, array(s(), 11), "cs_param"}
+        });
+        Structure ioParamHeader = struct("IOParamHeader", 26, new Object[][] {
+            {0, ptr(VoidDataType.dataType), "q_link"}, {4, s(), "q_type"},
+            {6, s(), "io_trap"}, {8, ptr(VoidDataType.dataType), "io_cmd_addr"},
+            {12, ptr(VoidDataType.dataType), "io_completion"},
+            {16, s(), "io_result"}, {18, ptr(CharDataType.dataType), "io_name_ptr"},
+            {22, s(), "io_vref_num"}, {24, s(), "io_ref_num"}
+        });
+        Structure ioOpenParam = struct("IOOpenParam", 32, new Object[][] {
+            {0, ioParamHeader, "header"}, {26, b(), "io_vers_num"},
+            {27, b(), "io_permssn"}, {28, ptr(VoidDataType.dataType), "io_misc"}
+        });
+        Structure soundRecordHeader = struct("SoundRecordHeader", 2, new Object[][] {
+            {0, us(), "byte_count"}
+        });
+        Structure soundRecord16 = struct("SoundRecord16", 16, new Object[][] {
+            {0, soundRecordHeader, "header"}, {2, array(b(), 14), "commands"}
+        });
+        Structure soundRecord22 = struct("SoundRecord22", 22, new Object[][] {
+            {0, soundRecordHeader, "header"}, {2, array(b(), 20), "commands"}
+        });
+        Structure soundRecord226 = struct("SoundRecord226", 226, new Object[][] {
+            {0, soundRecordHeader, "header"}, {2, array(b(), 224), "commands"}
+        });
+        Structure soundRecord264 = struct("SoundRecord264", 264, new Object[][] {
+            {0, soundRecordHeader, "header"}, {2, array(b(), 262), "commands"}
+        });
+        Structure soundRecord520 = struct("SoundRecord520", 520, new Object[][] {
+            {0, soundRecordHeader, "header"}, {2, array(b(), 518), "commands"}
         });
         Structure sonyVars = struct("SonyVarsRec", 0x310, new Object[][] {
             {0x12, s(), "current_drive"}
@@ -360,14 +470,14 @@ public class InstallGatoMacTypes extends GhidraScript {
             {0x0140, array(l(), 12), "chart_picture_ids"},       // A5-0x14c0
             {0x0170, bool(), "map_mode"},                        // A5-0x1490
             {0x0171, bool(), "periscope_mode"},                  // A5-0x148f
-            {0x0172, l(), "gauge_text_port"},
-            {0x0176, l(), "mini_chart_port"},
-            {0x017a, l(), "damage_port"},
-            {0x017e, l(), "periscope_port"},
-            {0x0182, l(), "gauge_port"},
-            {0x0186, l(), "chart_port"},
-            {0x018a, l(), "view_port"},
-            {0x018e, l(), "panel_port"},                        // A5-0x1472
+            {0x0172, ptr(grafPort), "gauge_text_port"},
+            {0x0176, ptr(grafPort), "mini_chart_port"},
+            {0x017a, ptr(grafPort), "damage_port"},
+            {0x017e, ptr(grafPort), "periscope_port"},
+            {0x0182, ptr(grafPort), "gauge_port"},
+            {0x0186, ptr(grafPort), "chart_port"},
+            {0x018a, ptr(grafPort), "view_port"},
+            {0x018e, ptr(grafPort), "panel_port"},               // A5-0x1472
             {0x0192, subCondition, "sub_condition"},             // A5-0x146e
             {0x01ba, gameStatus, "game_status"},                 // A5-0x1446
             {0x01ee, missionProgress, "mission_progress"},       // A5-0x1412
@@ -396,6 +506,9 @@ public class InstallGatoMacTypes extends GhidraScript {
             ", ships@" + (242 + 1238) + ", MissionFile=" +
             missionFile.getLength() + ", GameSaveFile=" + gameSaveFile.getLength() +
             ", ShipListRecord=" + shipListRecord.getLength() +
+            ", GrafPort=" + grafPort.getLength() +
+            ", IOParam=" + ioParam.getLength() +
+            ", CntrlParam=" + cntrlParam.getLength() +
             ", A5GameGlobals=" + a5Globals.getLength() +
             ", PanelClickZone=" + panelClickZone.getLength() +
             ", MenuCommandId=" + menuCommandId.getLength());

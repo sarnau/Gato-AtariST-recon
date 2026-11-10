@@ -4,8 +4,8 @@ The current Ghidra baseline contains 180 real functions. Only the clean,
 buildable source under `src/` counts as reconstructed source.
 
 The clean source currently promotes all 160 C application functions and all
-11 hand-written CODE2 boundaries. The remaining nine functions are official
-compiler/runtime startup and arithmetic support.
+11 hand-written CODE2 boundaries. The other nine functions are linked from
+the preserved official Consulair compiler/runtime assembly sources.
 
 ## Promoted exact functions
 
@@ -33,19 +33,22 @@ identical to the original 766-byte segment.
 
 ## Verified foundations
 
-- CODE1 offsets `0000`-`01ED` are the Consulair/Lattice startup, A5-world,
-  exit, 32-bit multiply/divide, and string-runtime support.  They are tracked
-  as compiler/runtime boundaries and intentionally are not duplicated as
-  application source.  The self-modifying A-line bridge at `0222` is likewise
-  replaced by direct official Toolbox/OS calls such as `PBWrite`.
+- CODE1 offsets `0000`-`01ED` are the Consulair startup, A5-world, exit,
+  32-bit multiply/divide, and string-runtime support. They remain distinct
+  compiler/runtime boundaries and are now integrated through
+  `src/mac/consulair_runtime.asm`, which selects the preserved official
+  `DeskMacCLib.Asm`, `initglobals.asm`, and `Math.asm` sources. The
+  self-modifying A-line bridge at `0222` is retained in that assembly source;
+  clean application C uses direct official Toolbox/OS calls such as `PBWrite`.
 
-- 24 packed Macintosh structures and 18 enums, including `$FF` true states.
+- 24 packed Macintosh structures and 24 enums, including `$FF` true states and
+  the verified dialog and picture resource IDs.
   `TubePanel` is 452 bytes; its previously unidentified tail is the torpedo
   counter position plus the two door-lamp and counter rectangles.
   The `Sub` bytes before it now expose the mine-control rectangles, text
   positions, and selected-tube index; `TubeSlot` offset 6 is the mine delay.
   `Helm` is 10 bytes and includes its centered-state lamp rectangle.
-- The replayable Ghidra model now contains 31 structures, 21 enums, and two
+- The replayable Ghidra model now contains 43 structures, 23 enums, and two
   Sony driver function definitions. It adds
   the complete 2,200-byte `MissionFile`, 3,996-byte `GameSaveFile`, 38-byte
   `ShipListRecord`, classic 14-byte `BitMap`, and a sparse 5,632-byte
@@ -53,6 +56,13 @@ identical to the original 766-byte segment.
   menus, window rectangles, hit regions, patterns, ports, simulation/status
   records, the periscope bitmap, timing values, chart tables, and ship-name
   usage.
+- The File Manager, sound driver, Sony driver, and disk-eject paths now use
+  independently sized parameter blocks: `IOParamHeader` (26), `IOOpenParam`
+  (32), `IOParam`/`CntrlParam` (50), and the 64-byte CODE2
+  `SonyReadParameterBlock`. Twenty-six evidence-backed stack locals persist in
+  Ghidra; the full address/offset ledger is in
+  `analysis/macintosh-current/parameter-block-audit.md` and
+  `local-variable-recovery.md`.
 - The structure-gap audit identifies the first 242 bytes of `GameState` as an
   unreferenced but structurally valid legacy `ShipSlot`, now named
   `legacy_ship_record`. Every remaining gap is classified as padding, zeroed
@@ -86,7 +96,13 @@ identical to the original 766-byte segment.
   intentionally no invented C wrapper prototype. The reproducible decompiler
   artifact audit keeps residual `extraout`, `CONCAT`, partial-width, and generic
   local syntax separate from the clean reconstructed source; unsupported bulk
-  renames are not applied.
+  renames are not applied. A direct live/export reconciliation explains the
+  1,121-to-1,116 difference: eight literal trap sites are absent from
+  decompiled C, while three trap expressions come from typed call overrides.
+- Every recovered Toolbox-Pascal trap comment now records the verified wrapper
+  prototype plus its argument-byte total and result-slot width. This models
+  stack effects without inventing D0 returns or replacing A-line instructions
+  with unsafe call overrides.
 - Official documentation establishes `MacCLib.ASM`, `START`, the initialization
   sequence, arithmetic support, `QD`, and the `CatchSignal`/`Signal` mechanism.
   The preserved distribution has now been downloaded from an independent
@@ -149,6 +165,20 @@ resources are intentionally excluded, and nonstandard bytes after some typed
 The media validator independently renders all 118 PICTs, 10 ICONs, and the
 startup screen and compares the pixels with the checked-in artwork. It also
 locates every recovered sound array in the original CODE payloads and verifies
-the internal record lengths. CODE14 data units cleaned up interactively in
+the internal big-endian record lengths. The arrays now have exact named
+`SoundRecord16`, `SoundRecord22`, `SoundRecord226`, `SoundRecord264`, or
+`SoundRecord520` types in C and Ghidra. CODE14 data units cleaned up interactively in
 Ghidra are preserved by the replay script; it adds semantic labels without
 clearing or replacing existing arrays and strings.
+
+The 13 Sound Driver buffers are also decoded semantically under `data/sounds/`:
+nine square-wave commands become documented tone triplets and four free-form
+commands expose their original waveform bytes and 16.16 playback counts. The
+generated WAV and AIFF files are previews; the C arrays remain the byte-exact
+authoritative data.
+
+`data/resource-manifest.json` and its TSV/Markdown views join all 190 Rez
+resources to the 56 symbolic C IDs. The audit finds no duplicate type/ID pairs,
+no missing symbolic resources, and no DLOG without a DITL. DITLs 3000 and 3001
+are documented legacy save-before-open/save-before-quit item lists rather than
+pairing errors.

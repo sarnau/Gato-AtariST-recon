@@ -3,7 +3,13 @@
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.data.*;
@@ -12,6 +18,18 @@ import ghidra.program.model.pcode.Varnode;
 import ghidra.program.model.symbol.SourceType;
 
 public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
+    private static final long A5_VALUE = 0x01001600L;
+    private boolean a5Mode;
+    private int sourceSegment;
+    private final Map<String, Long> jumpEntries = new HashMap<>();
+
+    @Override
+    public AnalysisMode getScriptAnalysisMode() {
+        // These are explicit, evidence-backed register signatures. Re-running
+        // generic analyzers for every synthetic A5 entry cannot improve them
+        // and makes project saves wait on 92 artificial functions per segment.
+        return AnalysisMode.DISABLED;
+    }
     private static class Arg {
         String name;
         DataType type;
@@ -50,10 +68,41 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
         return new PointerDataType(target, 4, currentProgram.getDataTypeManager());
     }
 
+    private String jumpKey(int segment, long target) {
+        return segment + ":" + Long.toHexString(target & 0xffff);
+    }
+
+    private boolean section(String program) {
+        if (!a5Mode && !currentProgram.getName().equals(program)) return false;
+        sourceSegment = Integer.parseInt(program.substring(4, program.indexOf('.')));
+        return true;
+    }
+
+    private Function function(long address) {
+        if (!a5Mode) return getFunctionAt(toAddr(address));
+        Long entry = jumpEntries.get(jumpKey(sourceSegment, address - 0x10000));
+        return entry == null ? null : getFunctionAt(toAddr(entry));
+    }
+
+    private void loadJumpEntries(Path table) throws Exception {
+        List<String> lines = Files.readAllLines(table, StandardCharsets.UTF_8);
+        for (int row = 1; row < lines.size(); ++row) {
+            String[] fields = lines.get(row).split("\\t", -1);
+            if (!fields[2].equals("function")) continue;
+            int segment = Integer.parseInt(fields[3]);
+            long target = Long.parseLong(fields[4], 16);
+            long offset = Long.decode(fields[1]);
+            jumpEntries.put(jumpKey(segment, target), A5_VALUE + offset + 2);
+        }
+    }
+
     private void prototype(long address, DataType returnType, String returnRegister, Arg... args)
             throws Exception {
-        Function function = getFunctionAt(toAddr(address));
-        if (function == null) throw new IllegalStateException("No function at " + Long.toHexString(address));
+        Function function = function(address);
+        if (function == null) {
+            if (a5Mode) return; // Internal function: no CODE 0 linker slot.
+            throw new IllegalStateException("No function at " + Long.toHexString(address));
+        }
         ReturnParameterImpl result = returnRegister == null
             ? new ReturnParameterImpl(VoidDataType.dataType, VariableStorage.VOID_STORAGE, currentProgram)
             : new ReturnParameterImpl(returnType, storage(returnRegister), currentProgram);
@@ -73,18 +122,32 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
     }
 
     private void comment(long address, String text) {
-        Function function = getFunctionAt(toAddr(address));
+        Function function = function(address);
         if (function != null) function.setComment(text);
     }
 
+    private void noReturn(long address) {
+        Function function = function(address);
+        if (function != null) function.setNoReturn(true);
+    }
+
     private void rename(long address, String name) throws Exception {
-        Function function = getFunctionAt(toAddr(address));
-        if (function == null) throw new IllegalStateException("No function at " + Long.toHexString(address));
+        Function function = function(address);
+        if (function == null) {
+            if (a5Mode) return;
+            throw new IllegalStateException("No function at " + Long.toHexString(address));
+        }
         function.setName(name, SourceType.USER_DEFINED);
     }
 
     @Override
     public void run() throws Exception {
+        String[] scriptArgs = getScriptArgs();
+        a5Mode = scriptArgs.length > 0 && scriptArgs[0].equals("A5");
+        if (a5Mode) {
+            if (scriptArgs.length < 2) throw new IllegalArgumentException("A5 mode requires CODE0.tsv");
+            loadJumpEntries(Paths.get(scriptArgs[1]));
+        }
         DataType slong = LongDataType.dataType;
         DataType ulong = UnsignedLongDataType.dataType;
         DataType sint = IntegerDataType.dataType;
@@ -98,7 +161,9 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
         DataType charPointer = pointer(chr);
         DataType constCharPointer = charPointer;
 
-        if (currentProgram.getName().equals("CODE1.bin")) {
+        boolean applied = false;
+        if (section("CODE1.bin")) {
+            applied = true;
             DataType rectPointer = pointer(named("Rect"));
             DataType pointPointer = pointer(named("Point"));
             DataType gameStatePointer = pointer(named("GameState"));
@@ -107,6 +172,7 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             DataType tubePanelPointer = pointer(named("TubePanel"));
             DataType missionPointer = pointer(named("MissionHeader"));
             DataType voidPointer = pointer(VoidDataType.dataType);
+            DataType grafPortPointer = pointer(named("GrafPort"));
             DataType longPointer = pointer(slong);
             DataType oxygenGaugePointer = pointer(named("OxygenGauge"));
             DataType dialPointer = pointer(named("Dial"));
@@ -116,14 +182,14 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             DataType levelGaugePointer = pointer(named("LevelGauge"));
 
             prototype(0x10000, VoidDataType.dataType, null);
-            getFunctionAt(toAddr(0x10000)).setNoReturn(true);
+            noReturn(0x10000);
             comment(0x10000, "MacCLib START entry. Calls __GetGlobals, installs QD, initializes QuickDraw, establishes CatchSignal, calls main only on the initial zero result, and terminates with ExitToShell.");
             prototype(0x1002e, VoidDataType.dataType, null);
             comment(0x1002e, "MacCLib __GetGlobals. CODE 255 header supplies the QuickDraw/application global sizes; each eight-byte record encodes destination, width, relocation base, and value.");
             prototype(0x10112, slong, "D0");
             comment(0x10112, "Mac C CatchSignal. Saves the caller stack/return context and initially returns zero in both D0 and A0. The internal entry at 0x10122 performs the Signal stack unwind.");
             prototype(0x10122, VoidDataType.dataType, null, arg("signal", slong, "D0"));
-            getFunctionAt(toAddr(0x10122)).setNoReturn(true);
+            noReturn(0x10122);
             comment(0x10122, "Mac C Signal. Walks A6 frames to the latest CatchSignal continuation, restores its saved SP, mirrors D0 to A0, and jumps to the catcher rather than returning to the immediate caller.");
 
             prototype(0x10138, slong, "D1",
@@ -142,7 +208,8 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
                 arg("parameter_block", voidPointer, "D0"),
                 arg("asynchronous", bool, "D1b"), arg("trap_word", ushort, "D2w"));
             prototype(0x1026a, VoidDataType.dataType, null,
-                arg("sound_record", voidPointer, "D0"), arg("asynchronous", bool, "D1b"));
+                arg("sound_record", pointer(named("SoundRecordHeader")), "D0"),
+                arg("asynchronous", bool, "D1b"));
 
             rename(0x10300, "invert_gauge_panel");
             prototype(0x10300, VoidDataType.dataType, null);
@@ -167,7 +234,7 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
                 arg("sub", subPointer, "D0"), arg("mission", missionPointer, "D1"));
             prototype(0x11b74, VoidDataType.dataType, null,
                 arg("sub", subPointer, "D0"), arg("tube", sshort, "D1w"));
-            prototype(0x11a84, voidPointer, "A0",
+            prototype(0x11a84, grafPortPointer, "A0",
                 arg("bounds", rectPointer, "D0"), arg("id", sshort, "D1w"),
                 arg("kind", sshort, "D2w"));
             prototype(0x11af0, VoidDataType.dataType, null, arg("dial", dialPointer, "D0"));
@@ -282,7 +349,8 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             comment(0x101a0, "Consulair unsigned-long divide core: D1 dividend / D0 divisor; quotient returned in D1 and remainder in D0. The prototype models the primary quotient result; D0 is an additional result register.");
             comment(0x12b32, "Register helper: signed value enters D0 and its absolute value returns in D0.");
         }
-        else if (currentProgram.getName().equals("CODE2.bin")) {
+        if (section("CODE2.bin")) {
+            applied = true;
             DataType voidPointer = pointer(VoidDataType.dataType);
             prototype(0x10000, sshort, "D0w");
             prototype(0x1002c, sshort, "D0w");
@@ -305,13 +373,15 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             comment(0x10264, "Tail trampoline through JRdAddr. It sets A2 to the D5 AA 96 DE AA FF match bytes, A5 to a negative wait-request sentinel, and A6 to SCCRd+aData. The primary modeled result is D2.w=sector because the caller tests it; JRdAddr also returns D0.w=error, D1.w=track/head, and D3.w=format.");
             comment(0x10282, "If the bus-error vector does not point into ROM, replace debugger-relevant exception/autovectors with $0031000A. This is a deliberately unsafe poison address, not a ROM routine: it is unmapped on 128K/512K Macs and uncontrolled RAM on expanded machines.");
         }
-        else if (currentProgram.getName().equals("CODE9.bin")) {
+        if (section("CODE9.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
             DataType missionPointer = pointer(named("MissionHeader"));
             DataType shipSlotPointer = pointer(named("ShipSlot"));
             DataType eventPointer = pointer(named("EventRecord"));
             DataType signedCharPointer = pointer(schar);
             DataType voidPointer = pointer(VoidDataType.dataType);
+            DataType dialogPointer = pointer(named("GrafPort"));
             prototype(0x10000, VoidDataType.dataType, null,
                 arg("game", gameStatePointer, "D0"), arg("mission_number", sshort, "D1w"));
             prototype(0x101a2, bool, "D0b",
@@ -332,15 +402,15 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
                 arg("game", gameStatePointer, "D0"),
                 arg("mission_number", sshort, "D1w"));
             prototype(0x10882, VoidDataType.dataType, null,
-                arg("mission", missionPointer, "D0"), arg("dialog", voidPointer, "D1"));
+                arg("mission", missionPointer, "D0"), arg("dialog", dialogPointer, "D1"));
             prototype(0x10c22, VoidDataType.dataType, null,
-                arg("dialog", voidPointer, "D0"), arg("item", sshort, "D1w"),
+                arg("dialog", dialogPointer, "D0"), arg("item", sshort, "D1w"),
                 arg("text", charPointer, "D2"));
             prototype(0x10c62, VoidDataType.dataType, null,
-                arg("dialog", voidPointer, "D0"), arg("item", sshort, "D1w"),
+                arg("dialog", dialogPointer, "D0"), arg("item", sshort, "D1w"),
                 arg("text", charPointer, "D2"));
             prototype(0x10cb6, VoidDataType.dataType, null,
-                arg("dialog", voidPointer, "D0"), arg("item", sshort, "D1w"),
+                arg("dialog", dialogPointer, "D0"), arg("item", sshort, "D1w"),
                 arg("hilite_state", sshort, "D2w"));
             prototype(0x10ce8, VoidDataType.dataType, null,
                 arg("header", missionPointer, "D0"), arg("mission_number", sshort, "D1w"));
@@ -369,17 +439,18 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             prototype(0x11418, VoidDataType.dataType, null,
                 arg("ship", shipSlotPointer, "D0"), arg("event", eventPointer, "D1"),
                 arg("current_ship", signedCharPointer, "D2"),
-                arg("dialog", voidPointer, "D3"));
+                arg("dialog", dialogPointer, "D3"));
             prototype(0x115bc, bool, "D0b",
                 arg("ship", shipSlotPointer, "D0"), arg("event", eventPointer, "D1"),
                 arg("current_ship", signedCharPointer, "D2"),
-                arg("dialog", voidPointer, "D3"), arg("ship_count", schar, "D4b"),
+                arg("dialog", dialogPointer, "D3"), arg("ship_count", schar, "D4b"),
                 arg("mission_number", sshort, "D5w"));
             prototype(0x11784, bool, "D0b", arg("game", gameStatePointer, "D0"));
             prototype(0x118ea, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
             prototype(0x1193e, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
         }
-        else if (currentProgram.getName().equals("CODE6.bin")) {
+        if (section("CODE6.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
             prototype(0x10000, bool, "D0b",
                 arg("game", gameStatePointer, "D0"), arg("slot", sshort, "D1w"));
@@ -391,14 +462,16 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
                 arg("game", gameStatePointer, "D0"), arg("slot", sshort, "D1w"));
             prototype(0x1052e, VoidDataType.dataType, null);
         }
-        else if (currentProgram.getName().equals("CODE7.bin")) {
+        if (section("CODE7.bin")) {
+            applied = true;
             prototype(0x10000, VoidDataType.dataType, null,
-                arg("dialog", pointer(VoidDataType.dataType), "D0"),
+                arg("dialog", pointer(named("GrafPort")), "D0"),
                 arg("item", sshort, "D1w"), arg("value", sshort, "D2w"));
             prototype(0x10032, VoidDataType.dataType, null,
                 arg("menu_hit", sint, "D0"), arg("game", pointer(named("GameState")), "D1"));
         }
-        else if (currentProgram.getName().equals("CODE3.bin")) {
+        if (section("CODE3.bin")) {
+            applied = true;
             prototype(0x10000, VoidDataType.dataType, null,
                 arg("protection_failed", bool, "D0b"));
             prototype(0x100e6, VoidDataType.dataType, null,
@@ -413,7 +486,8 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             prototype(0x1066c, VoidDataType.dataType, null);
             prototype(0x10bda, VoidDataType.dataType, null);
         }
-        else if (currentProgram.getName().equals("CODE4.bin")) {
+        if (section("CODE4.bin")) {
+            applied = true;
             prototype(0x10000, VoidDataType.dataType, null);
             prototype(0x1003c, bool, "D0b");
             prototype(0x10156, VoidDataType.dataType, null);
@@ -422,48 +496,54 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
             prototype(0x1044c, VoidDataType.dataType, null,
                 arg("game", pointer(named("GameState")), "D0"));
         }
-        else if (currentProgram.getName().equals("CODE5.bin")) {
+        if (section("CODE5.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
-            DataType voidPointer = pointer(VoidDataType.dataType);
+            DataType dialogPointer = pointer(named("GrafPort"));
             prototype(0x10000, bool, "D0b");
             prototype(0x101e0, bool, "D0b", arg("game", gameStatePointer, "D0"));
             prototype(0x10602, VoidDataType.dataType, null,
-                arg("dialog", voidPointer, "D0"),
+                arg("dialog", dialogPointer, "D0"),
                 arg("selected_ship", sshort, "D1w"),
                 arg("settings", pointer(named("ShipSettings")), "D2"));
         }
-        else if (currentProgram.getName().equals("CODE8.bin")) {
+        if (section("CODE8.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
             prototype(0x10000, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
             prototype(0x103f0, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
         }
-        else if (currentProgram.getName().equals("CODE10.bin")) {
+        if (section("CODE10.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
             prototype(0x10000, VoidDataType.dataType, null);
             prototype(0x1016a, VoidDataType.dataType, null,
                 arg("quadrant", sint, "D0"));
             prototype(0x1035e, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
             prototype(0x10414, VoidDataType.dataType, null,
-                arg("port", pointer(VoidDataType.dataType), "D0"),
+                arg("port", pointer(named("GrafPort")), "D0"),
                 arg("game", gameStatePointer, "D1"));
         }
-        else if (currentProgram.getName().equals("CODE11.bin")) {
+        if (section("CODE11.bin")) {
+            applied = true;
             prototype(0x10000, VoidDataType.dataType, null,
                 arg("captains_log", pointer(uchar), "D0"));
             prototype(0x102b4, VoidDataType.dataType, null);
             prototype(0x10378, VoidDataType.dataType, null);
         }
-        else if (currentProgram.getName().equals("CODE12.bin")) {
+        if (section("CODE12.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
             prototype(0x10000, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
             prototype(0x10236, bool, "D0b", arg("game", gameStatePointer, "D0"));
         }
-        else if (currentProgram.getName().equals("CODE13.bin")) {
+        if (section("CODE13.bin")) {
+            applied = true;
             DataType pointPointer = pointer(named("Point"));
             DataType gameStatePointer = pointer(named("GameState"));
             DataType subPointer = pointer(named("Sub"));
             prototype(0x10000, VoidDataType.dataType, null,
-                arg("window", pointer(VoidDataType.dataType), "D0"),
+                arg("window", pointer(named("GrafPort")), "D0"),
                 arg("game", gameStatePointer, "D1"),
                 arg("event", pointer(named("EventRecord")), "D2"));
             prototype(0x10124, VoidDataType.dataType, null,
@@ -482,7 +562,8 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
                 arg("throttle", pointer(named("Throttle")), "D0"),
                 arg("point", pointPointer, "D1"));
         }
-        else if (currentProgram.getName().equals("CODE14.bin")) {
+        if (section("CODE14.bin")) {
+            applied = true;
             DataType gameStatePointer = pointer(named("GameState"));
             prototype(0x10000, VoidDataType.dataType, null, arg("game", gameStatePointer, "D0"));
             prototype(0x103e6, VoidDataType.dataType, null,
@@ -490,13 +571,14 @@ public class ApplyGatoMacRegisterPrototypes extends GhidraScript {
                 arg("mission", pointer(named("MissionHeader")), "D1"),
                 arg("game", gameStatePointer, "D2"), arg("kind", named("HitResult"), "D3b"));
         }
-        else if (currentProgram.getName().equals("CODE15.bin")) {
+        if (section("CODE15.bin")) {
+            applied = true;
             prototype(0x10000, VoidDataType.dataType, null,
                 arg("game", pointer(named("GameState")), "D0"), arg("key", chr, "D1b"));
             prototype(0x10778, VoidDataType.dataType, null,
                 arg("x", sint, "D0"), arg("y", sint, "D1"));
         }
-        else {
+        if (!applied) {
             throw new IllegalStateException("No verified prototype batch for " + currentProgram.getName());
         }
     }

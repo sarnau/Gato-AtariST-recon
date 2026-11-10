@@ -11,7 +11,7 @@ bool sub_settings_dialog(void)
   short group;
 
   settings = sub_settings;
-  dialog = GetNewDialog(5110,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_SUB_SETTINGS,0,(WindowPtr)-1L);
   for (index = 0; index < 11; index++) {
     set_dialog_control_value(dialog,
       (short)(index * 3 + ((sbyte *)&sub_settings)[index] + 2),true);
@@ -70,7 +70,7 @@ bool ship_settings_dialog(GameState *game)
 
   selected_class = 0;
   settings = ship_settings;
-  dialog = GetNewDialog(5210,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_SHIP_SETTINGS,0,(WindowPtr)-1L);
   SetPort(dialog);
   PenPat(gray_pattern);
   MoveTo(10,86);

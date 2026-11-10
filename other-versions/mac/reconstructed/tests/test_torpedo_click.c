@@ -6,7 +6,7 @@
 static const Rect *hit_rect;
 static const Rect *inverted_rect;
 static int invert_count;
-static void *sound_record;
+static const byte *sound_record;
 static bool sound_async;
 static int sound_count;
 static Sub *launched_sub;
@@ -31,7 +31,7 @@ void InvertOval(const Rect *rect)
   invert_count++;
 }
 
-void play_sound(void *record,bool asynchronous)
+void play_sound(byte *record,bool asynchronous)
 {
   sound_record = record;
   sound_async = asynchronous;

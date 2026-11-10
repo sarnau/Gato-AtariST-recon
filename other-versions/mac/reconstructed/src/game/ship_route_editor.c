@@ -2,7 +2,6 @@
 
 #include "gato.h"
 
-#define SHIP_EDITOR_DIALOG 5710
 #define SHIP_EDITOR_X_MIN 18
 #define SHIP_EDITOR_X_MAX 291
 #define SHIP_EDITOR_SCALE 909L
@@ -121,7 +120,7 @@ void edit_mission_ships(GameState *game,sbyte ship_count,
   current_ship = 1;
   PurgeMem(0x800000L);
   CompactMem(0x800000L);
-  dialog = GetNewDialog(SHIP_EDITOR_DIALOG,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_SHIP_EDITOR,0,(WindowPtr)-1L);
   set_dialog_control_value(dialog,6,true);
   ship.waypoint_count = 0;
   ship.ship_class = PT_BOAT;

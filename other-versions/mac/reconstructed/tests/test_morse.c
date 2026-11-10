@@ -3,7 +3,7 @@
 
 #include "gato.h"
 
-static void *sounds[8];
+static const byte *sounds[8];
 static bool asynchronous_values[8];
 static int sound_count;
 static long delays[16];
@@ -30,7 +30,7 @@ unsigned int extract_bit_field(byte value,int end_bit,int width)
   return ((unsigned long)value >> (end_bit + 1 - width)) & mask;
 }
 
-void play_sound(void *sound_record,bool asynchronous)
+void play_sound(byte *sound_record,bool asynchronous)
 {
   sounds[sound_count] = sound_record;
   asynchronous_values[sound_count] = asynchronous;

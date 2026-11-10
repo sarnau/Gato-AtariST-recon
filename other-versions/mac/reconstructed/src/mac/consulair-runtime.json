@@ -1,0 +1,27 @@
+{
+  "dialect": "Consulair MDS 68000 assembly",
+  "source": "../../../analysis/consulair-runtime/source/extracted/Examples I/text/DeskMacCLib.Asm",
+  "include_sources": [
+    "../analysis/consulair-runtime/source/extracted/Mac C Toolkit/text/initglobals.asm",
+    "../analysis/consulair-runtime/source/extracted/Mac C Toolkit/text/Math.asm",
+    "../analysis/consulair-runtime/source/extracted/Mac C Auxiliary/text/SysTraps.Txt",
+    "../analysis/consulair-runtime/source/extracted/Mac C Auxiliary/text/QuickTraps.Txt",
+    "../analysis/consulair-runtime/source/extracted/Mac C Auxiliary/text/ToolTraps.Txt"
+  ],
+  "include_search_paths": [
+    "../analysis/consulair-runtime/source/extracted/Examples I/text",
+    "../analysis/consulair-runtime/source/extracted/Mac C Toolkit/text",
+    "src/mac"
+  ],
+  "functions": [
+    {"name": "START", "code1_offset": "0x0000", "status": "official-source-equivalent"},
+    {"name": "__GetGlobals", "code1_offset": "0x002e", "status": "byte-identical"},
+    {"name": "CatchSignal", "code1_offset": "0x0112", "status": "byte-identical"},
+    {"name": "Signal", "code1_offset": "0x0122", "status": "byte-identical"},
+    {"name": "LMULS", "code1_offset": "0x0138", "status": "byte-identical"},
+    {"name": "LMULU", "code1_offset": "0x015e", "status": "byte-identical"},
+    {"name": "LDIVS", "code1_offset": "0x0178", "status": "byte-identical"},
+    {"name": "LDIVU", "code1_offset": "0x01a0", "status": "byte-identical"},
+    {"name": "pbCall", "code1_offset": "0x0222", "status": "byte-identical"}
+  ]
+}

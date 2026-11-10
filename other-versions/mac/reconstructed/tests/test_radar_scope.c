@@ -10,7 +10,7 @@ static Dial *digit_dials[3];
 static short digit_count;
 static long test_range;
 static short test_course;
-static void *played_sound;
+static const byte *played_sound;
 
 void draw_needle(short x,short y,short length,short degrees)
 {
@@ -39,7 +39,7 @@ short isin(short degrees)
   if (degrees == 190) return 4500;
   return 0;
 }
-void play_sound(void *sound_record,bool asynchronous)
+void play_sound(byte *sound_record,bool asynchronous)
 {
   assert(asynchronous == true);
   played_sound = sound_record;

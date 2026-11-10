@@ -1,0 +1,264 @@
+{
+  "name": "snd_dive_warning",
+  "source": "src/globals.c",
+  "bytes": 226,
+  "driver_buffer_bytes": 224,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 2473,
+      "frequency_hz": 158.383,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2374,
+      "frequency_hz": 164.987,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2225,
+      "frequency_hz": 176.036,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2086,
+      "frequency_hz": 187.766,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1978,
+      "frequency_hz": 198.018,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1855,
+      "frequency_hz": 211.148,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1780,
+      "frequency_hz": 220.045,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1696,
+      "frequency_hz": 230.943,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1583,
+      "frequency_hz": 247.429,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1484,
+      "frequency_hz": 263.935,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1391,
+      "frequency_hz": 281.582,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1319,
+      "frequency_hz": 296.952,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1236,
+      "frequency_hz": 316.893,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1187,
+      "frequency_hz": 329.975,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1113,
+      "frequency_hz": 351.914,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1043,
+      "frequency_hz": 375.532,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 989,
+      "frequency_hz": 396.036,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 927,
+      "frequency_hz": 422.524,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2473,
+      "frequency_hz": 158.383,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2374,
+      "frequency_hz": 164.987,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2225,
+      "frequency_hz": 176.036,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 2086,
+      "frequency_hz": 187.766,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1978,
+      "frequency_hz": 198.018,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1855,
+      "frequency_hz": 211.148,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1780,
+      "frequency_hz": 220.045,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1696,
+      "frequency_hz": 230.943,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1583,
+      "frequency_hz": 247.429,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1484,
+      "frequency_hz": 263.935,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1391,
+      "frequency_hz": 281.582,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1319,
+      "frequency_hz": 296.952,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1236,
+      "frequency_hz": 316.893,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1187,
+      "frequency_hz": 329.975,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1113,
+      "frequency_hz": 351.914,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 1043,
+      "frequency_hz": 375.532,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 989,
+      "frequency_hz": 396.036,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    },
+    {
+      "count": 927,
+      "frequency_hz": 422.524,
+      "amplitude": 127,
+      "duration_ticks": 1,
+      "duration_seconds": 0.016667
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_dive_warning.wav",
+  "aiff": "snd_dive_warning.aiff"
+}

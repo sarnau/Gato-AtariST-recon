@@ -21,7 +21,7 @@ bool extra_missions_dialog(GameState *game)
   }
 
   selected = 4;
-  dialog = GetNewDialog(5610,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_EXTRA_MISSIONS,0,(WindowPtr)-1L);
   set_dialog_control_value(dialog,selected,true);
   for (;;) {
     ModalDialog(0,&item);

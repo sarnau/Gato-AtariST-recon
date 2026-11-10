@@ -23,12 +23,15 @@ void about_dialog(void)
 
 /* ---- CODE4.bin:0001003c level_dialog ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 bool level_dialog(void)
 
 {
-  ushort uVar1;
+  uint extraout_D0;
+  uint uVar1;
+  uint extraout_D0_00;
   int *piVar2;
   int aiStack_2e [4];
   undefined2 uStack_1e;
@@ -36,7 +39,7 @@ bool level_dialog(void)
   char cStack_18;
   ushort uStack_14;
   ushort uStack_12;
-  undefined4 uStack_10;
+  GrafPort *pGStack_10;
   
   cStack_18 = -1;
   uStack_12 = 0xff;
@@ -46,36 +49,39 @@ bool level_dialog(void)
   uStack_1e = 0x12d;
   aiStack_2e[3] = 0;
   __m68k_trap(0xa97c);
-  uStack_10 = 0xffffffff;
-  uVar1 = (*pcRam0100198a)();
+  pGStack_10 = (GrafPort *)0xffffffff;
+  set_dialog_control_value((GrafPort *)0xffffffff,uStack_14,0xff);
   piVar2 = aiStack_2e + 3;
+  uVar1 = extraout_D0;
   while( true ) {
     if (cStack_18 == '\0') {
-      return SUB21(uVar1,0);
+      return SUB41(uVar1,0);
     }
     *(undefined4 *)((int)piVar2 + -4) = 0;
     *(ushort **)((int)piVar2 + -8) = &uStack_12;
     __m68k_trap(0xa991);
+    uVar1 = (uint)uStack_12;
     if (uStack_12 == 1) break;
     if (uStack_12 == 2) {
-      *(undefined4 *)((int)piVar2 + -0xc) = uStack_10;
+      *(GrafPort **)((int)piVar2 + -0xc) = pGStack_10;
       __m68k_trap(0xa983);
       return false;
     }
     if (((((((uStack_12 == 3) || (uStack_12 == 4)) || (uStack_12 == 5)) ||
           ((uStack_12 == 6 || (uStack_12 == 7)))) ||
          ((uStack_12 == 8 || ((uStack_12 == 9 || (uStack_12 == 10)))))) ||
-        ((uStack_12 == 0xb || (uVar1 = uStack_12, uStack_12 == 0xc)))) &&
-       (uVar1 = uStack_14, uStack_14 != uStack_12)) {
+        ((uStack_12 == 0xb || (uStack_12 == 0xc)))) &&
+       (uVar1 = (uint)uStack_14, uStack_14 != uStack_12)) {
       *(undefined4 *)((int)piVar2 + -0xc) = 0x100e0;
-      (*pcRam0100198a)();
+      set_dialog_control_value(pGStack_10,uStack_14,0);
       *(undefined4 *)((int)piVar2 + -0xc) = 0x100f4;
-      uVar1 = (*pcRam0100198a)();
+      set_dialog_control_value(pGStack_10,uStack_12,0xff);
       uStack_14 = uStack_12;
+      uVar1 = extraout_D0_00;
     }
     piVar2 = (int *)((int)piVar2 + -8);
   }
-  *(undefined4 *)((int)piVar2 + -0xc) = uStack_10;
+  *(GrafPort **)((int)piVar2 + -0xc) = pGStack_10;
   __m68k_trap(0xa983);
   a5_globals_model.game_status.level = (char)uStack_14 - 3;
   return true;
@@ -86,16 +92,17 @@ bool level_dialog(void)
 /* ---- CODE4.bin:00010156 show_target_book ---- */
 
 // WARNING: Removing unreachable block (ram,0x0001031c)
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void show_target_book(void)
 
 {
-  undefined4 extraout_A0;
-  undefined1 auStack_18 [16];
+  Rect RStack_18;
+  GrafPort *pGStack_10;
   
   __m68k_trap(0xa8a7);
-  (*pcRam010016f2)(0x122,0x1ea,0x50,0x14,auStack_18);
+  pGStack_10 = create_and_set_port(&RStack_18,0xd,1);
   __m68k_trap(0xa873);
   __m68k_trap(0xa88a);
   __m68k_trap(0xa887);
@@ -104,32 +111,32 @@ void show_target_book(void)
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa8f6);
   __m68k_trap(0xa893);
-  (*pcRam0100175a)(0x5f,10,auStack_18,0x7d3,0,0,0x4e,0x92,0x2d,10,auStack_18,1,2,0xc,extraout_A0);
+  draw_string(s_PT_Boat_0001054f);
   __m68k_trap(0xa8a7);
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa8f6);
   __m68k_trap(0xa893);
-  (*pcRam0100175a)(0x5f,0xa7,auStack_18,0x837,0,0,0x4e,0x12f,0x14,0xa7,auStack_18);
+  draw_string(s_Destroyer_00010530);
   __m68k_trap(0xa8a7);
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa8f6);
   __m68k_trap(0xa893);
-  (*pcRam0100175a)(0x5f,0x144,auStack_18,0x89b,0,0,0x4e,0x1c2,0x19,0x14e,auStack_18);
+  draw_string(s_Freighter_00010557);
   __m68k_trap(0xa8a7);
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa8f6);
   __m68k_trap(0xa893);
-  (*pcRam0100175a)(0xcc,10,auStack_18,0x8ff,0,0,0xbb,0x92,0x90,10,auStack_18);
+  draw_string(s_Troop_Carrier_00010541);
   __m68k_trap(0xa8a7);
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa8f6);
   __m68k_trap(0xa893);
-  (*pcRam0100175a)(0xcc,0xa7,auStack_18,0x963,0,0,0xbb,0x12f,0x86,0xa7,auStack_18);
+  draw_string(s_Tanker_0001053a);
   __m68k_trap(0xa8a7);
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa8f6);
   __m68k_trap(0xa893);
-  (*pcRam0100175a)(0xcc,0x144,auStack_18,0x9c7,0,0,0xbb,0x1cc,0x86,0x144,auStack_18);
+  draw_string(s_Subtender_00010526);
   do {
     __m68k_trap(0xa974);
   } while( true );
@@ -196,15 +203,16 @@ void show_history(void)
 /* ---- CODE4.bin:000103cc show_shortcuts ---- */
 
 // WARNING: Removing unreachable block (ram,0x00010436)
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void show_shortcuts(void)
 
 {
-  undefined1 auStack_14 [12];
+  Rect RStack_14;
   
   __m68k_trap(0xa8a7);
-  (*pcRam010016f2)(0x139,0x1af,0x28,0x42,auStack_14);
+  create_and_set_port(&RStack_14,0xc,1);
   __m68k_trap(0xa9bc);
   __m68k_trap(0xa873);
   __m68k_trap(0xa8f6);
@@ -217,28 +225,35 @@ void show_shortcuts(void)
 
 /* ---- CODE4.bin:0001044c mission_time_alert ---- */
 
+// WARNING: Globals starting with '_' overlap smaller symbols at the same address
 // WARNING: Unknown calling convention
 
 void mission_time_alert(GameState *game)
 
 {
-  undefined4 extraout_A0;
-  undefined4 extraout_A0_00;
-  undefined4 extraout_A0_01;
+  long lVar1;
+  int extraout_A0;
+  char acStack_46 [16];
+  char acStack_36 [16];
+  char acStack_26 [18];
+  undefined4 uStack_14;
+  GameState *pGStack_10;
   
   __m68k_trap(0xa97c);
-  (*pcRam0100167a)(0,0x14be,0);
-  (*pcRam010017d2)();
-  (*pcRam0100167a)();
-  (*pcRam010017d2)();
-  (*pcRam0100167a)();
-  (*pcRam010016a2)();
-  (*pcRam010016a2)(extraout_A0);
-  (*pcRam010016a2)(extraout_A0_00);
+  uStack_14 = 0xffffffff;
+  pGStack_10 = game;
+  integer_to_string((int)(short)(char)(game->sub).mission.hours,acStack_26);
+  lVar1 = LDIVS(0xe10,a5_globals_model.mission_progress.mission_clock);
+  integer_to_string(lVar1,acStack_36);
+  lVar1 = LDIVS(0xe10,a5_globals_model.mission_progress.mission_clock);
+  integer_to_string((short)*(char *)(extraout_A0 + 0x5c1) - lVar1,acStack_46);
+  CtoPStr(acStack_26);
+  CtoPStr(acStack_36);
+  CtoPStr(acStack_46);
   __m68k_trap(0xa98b);
-  (*pcRam01001632)(0,extraout_A0_01);
-  (*pcRam01001632)();
-  (*pcRam01001632)();
+  PtoCStr(acStack_26);
+  PtoCStr(acStack_36);
+  PtoCStr(acStack_46);
   __m68k_trap(0xa991);
   __m68k_trap(0xa98b);
   __m68k_trap(0xa983);

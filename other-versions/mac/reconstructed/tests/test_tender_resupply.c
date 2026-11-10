@@ -51,9 +51,9 @@ void SetPort(GrafPtr port)
   record(EV_SET_PORT);
 }
 
-void play_sound(void *sound_record,bool asynchronous)
+void play_sound(byte *sound_record,bool asynchronous)
 {
-  byte *bytes;
+  const byte *bytes;
   int i;
 
   assert(asynchronous == true);

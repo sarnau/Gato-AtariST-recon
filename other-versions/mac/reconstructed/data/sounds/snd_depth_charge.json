@@ -1,0 +1,16 @@
+{
+  "name": "snd_depth_charge",
+  "source": "src/game/code1_attack_sound_data.c",
+  "bytes": 264,
+  "driver_buffer_bytes": 262,
+  "mode": "ffMode",
+  "count_fixed_raw": 883,
+  "count_fixed": 0.01347351,
+  "horizontal_rate_hz": 22256.844,
+  "waveform_bytes": 256,
+  "playback_rate_hz": 299.878,
+  "duration_seconds": 0.853681,
+  "preview_note": "Original unsigned 8-bit FreeWave bytes",
+  "wav": "snd_depth_charge.wav",
+  "aiff": "snd_depth_charge.aiff"
+}

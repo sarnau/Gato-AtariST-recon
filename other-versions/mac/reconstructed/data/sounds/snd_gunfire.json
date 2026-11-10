@@ -1,0 +1,16 @@
+{
+  "name": "snd_gunfire",
+  "source": "src/game/code1_attack_sound_data.c",
+  "bytes": 264,
+  "driver_buffer_bytes": 262,
+  "mode": "ffMode",
+  "count_fixed_raw": 3300,
+  "count_fixed": 0.050354,
+  "horizontal_rate_hz": 22256.844,
+  "waveform_bytes": 256,
+  "playback_rate_hz": 1120.721,
+  "duration_seconds": 0.228424,
+  "preview_note": "Original unsigned 8-bit FreeWave bytes",
+  "wav": "snd_gunfire.wav",
+  "aiff": "snd_gunfire.aiff"
+}

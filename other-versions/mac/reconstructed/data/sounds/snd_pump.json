@@ -1,0 +1,19 @@
+{
+  "name": "snd_pump",
+  "source": "src/game/tender_resupply.c",
+  "bytes": 16,
+  "driver_buffer_bytes": 14,
+  "mode": "swMode",
+  "tones": [
+    {
+      "count": 1391,
+      "frequency_hz": 281.582,
+      "amplitude": 37,
+      "duration_ticks": 3,
+      "duration_seconds": 0.05
+    }
+  ],
+  "preview_note": "Host-rendered square-wave preview",
+  "wav": "snd_pump.wav",
+  "aiff": "snd_pump.aiff"
+}

@@ -163,6 +163,7 @@ long TickCount(void);
 short Random(void);
 Fixed FixRatio(short numerator,short denominator);
 short AngleFromSlope(Fixed slope);
+short HiWord(MacLong value);
 OSErr PBOpen(IOParam *parameters,Boolean asynchronous);
 OSErr PBRead(IOParam *parameters,Boolean asynchronous);
 OSErr PBWrite(IOParam *parameters,Boolean asynchronous);
@@ -258,5 +259,8 @@ void PurgeMem(MacLong bytes_needed);
 MacLong CompactMem(MacLong bytes_needed);
 MacLong FreeMem(void);
 void UnloadSeg(ProcPtr routine);
+Handle GetResource(MacLong resource_type,short resource_id);
+void ReleaseResource(Handle resource);
+void ExitToShell(void);
 
 #endif

@@ -1,0 +1,5079 @@
+{
+  "source": "Fresh Ghidra CODE1-15 exports plus decoded CODE0.tsv",
+  "function_count": 180,
+  "call_edges": [
+    {
+      "source_segment": 1,
+      "target_segment": 1,
+      "calls": 351
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 2,
+      "calls": 3
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 3,
+      "calls": 4
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 6,
+      "calls": 3
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 7,
+      "calls": 2
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 9,
+      "calls": 2
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 10,
+      "calls": 5
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 12,
+      "calls": 3
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 13,
+      "calls": 1
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 14,
+      "calls": 4
+    },
+    {
+      "source_segment": 1,
+      "target_segment": 15,
+      "calls": 1
+    },
+    {
+      "source_segment": 3,
+      "target_segment": 1,
+      "calls": 17
+    },
+    {
+      "source_segment": 4,
+      "target_segment": 1,
+      "calls": 19
+    },
+    {
+      "source_segment": 4,
+      "target_segment": 7,
+      "calls": 3
+    },
+    {
+      "source_segment": 5,
+      "target_segment": 1,
+      "calls": 2
+    },
+    {
+      "source_segment": 5,
+      "target_segment": 7,
+      "calls": 35
+    },
+    {
+      "source_segment": 6,
+      "target_segment": 1,
+      "calls": 21
+    },
+    {
+      "source_segment": 6,
+      "target_segment": 6,
+      "calls": 3
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 1,
+      "calls": 7
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 4,
+      "calls": 6
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 5,
+      "calls": 2
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 6,
+      "calls": 3
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 8,
+      "calls": 2
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 9,
+      "calls": 8
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 10,
+      "calls": 7
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 11,
+      "calls": 2
+    },
+    {
+      "source_segment": 7,
+      "target_segment": 12,
+      "calls": 1
+    },
+    {
+      "source_segment": 8,
+      "target_segment": 1,
+      "calls": 77
+    },
+    {
+      "source_segment": 9,
+      "target_segment": 1,
+      "calls": 67
+    },
+    {
+      "source_segment": 9,
+      "target_segment": 7,
+      "calls": 39
+    },
+    {
+      "source_segment": 9,
+      "target_segment": 9,
+      "calls": 3
+    },
+    {
+      "source_segment": 9,
+      "target_segment": 12,
+      "calls": 1
+    },
+    {
+      "source_segment": 10,
+      "target_segment": 1,
+      "calls": 7
+    },
+    {
+      "source_segment": 10,
+      "target_segment": 10,
+      "calls": 10
+    },
+    {
+      "source_segment": 11,
+      "target_segment": 1,
+      "calls": 44
+    },
+    {
+      "source_segment": 12,
+      "target_segment": 1,
+      "calls": 14
+    },
+    {
+      "source_segment": 12,
+      "target_segment": 7,
+      "calls": 3
+    },
+    {
+      "source_segment": 12,
+      "target_segment": 10,
+      "calls": 1
+    },
+    {
+      "source_segment": 12,
+      "target_segment": 12,
+      "calls": 1
+    },
+    {
+      "source_segment": 13,
+      "target_segment": 1,
+      "calls": 39
+    },
+    {
+      "source_segment": 13,
+      "target_segment": 8,
+      "calls": 2
+    },
+    {
+      "source_segment": 13,
+      "target_segment": 13,
+      "calls": 5
+    },
+    {
+      "source_segment": 14,
+      "target_segment": 1,
+      "calls": 66
+    },
+    {
+      "source_segment": 14,
+      "target_segment": 10,
+      "calls": 4
+    },
+    {
+      "source_segment": 15,
+      "target_segment": 1,
+      "calls": 10
+    },
+    {
+      "source_segment": 15,
+      "target_segment": 13,
+      "calls": 31
+    }
+  ],
+  "functions": [
+    {
+      "segment": 1,
+      "function": "START",
+      "calls": [],
+      "a5_globals": [
+        "QD"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "__GetGlobals",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "CatchSignal",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "Signal",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "LMULS",
+      "calls": [
+        {
+          "symbol": "LMULU",
+          "count": 2,
+          "segment": 1,
+          "target": "015E",
+          "a5_offset": "0x00F8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "LMULU",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "LDIVS",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "LDIVU",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "CtoPStr",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "PtoCStr",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "pbCall",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "play_sound",
+      "calls": [],
+      "a5_globals": [
+        "game_status",
+        "game_status_sound_on"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "invert_gauge_panel",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "main",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 1,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "copy_rect",
+          "count": 1,
+          "segment": 1,
+          "target": "51B0",
+          "a5_offset": "0x0070"
+        },
+        {
+          "symbol": "draw_mines_left",
+          "count": 1,
+          "segment": 1,
+          "target": "354C",
+          "a5_offset": "0x0088"
+        },
+        {
+          "symbol": "run_copy_protection_check",
+          "count": 3,
+          "segment": 2,
+          "target": "02CA",
+          "a5_offset": "0x01E8"
+        },
+        {
+          "symbol": "validate_game_windows",
+          "count": 1,
+          "segment": 3,
+          "target": "0BDA",
+          "a5_offset": "0x0240"
+        },
+        {
+          "symbol": "create_game_windows",
+          "count": 1,
+          "segment": 3,
+          "target": "0000",
+          "a5_offset": "0x0260"
+        },
+        {
+          "symbol": "init_menus",
+          "count": 1,
+          "segment": 3,
+          "target": "0474",
+          "a5_offset": "0x02B8"
+        },
+        {
+          "symbol": "show_startup_intro",
+          "count": 1,
+          "segment": 3,
+          "target": "00E6",
+          "a5_offset": "0x02E0"
+        },
+        {
+          "symbol": "load_game",
+          "count": 1,
+          "segment": 6,
+          "target": "025C",
+          "a5_offset": "0x0370"
+        },
+        {
+          "symbol": "redraw_all",
+          "count": 1,
+          "segment": 10,
+          "target": "035E",
+          "a5_offset": "0x03E8"
+        },
+        {
+          "symbol": "loadout_dialog",
+          "count": 1,
+          "segment": 12,
+          "target": "0236",
+          "a5_offset": "0x0410"
+        }
+      ],
+      "a5_globals": [
+        "chart_picture_ids",
+        "chart_picture_rects",
+        "chart_proximity_rects",
+        "chart_quadrant_available",
+        "copy_protection_clock",
+        "copy_protection_failed",
+        "game_status",
+        "menus",
+        "periscope_bitmap"
+      ],
+      "system_globals": [
+        "SoundLow",
+        "protection_marker_2",
+        "protection_marker_3"
+      ]
+    },
+    {
+      "segment": 1,
+      "function": "game_tick",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 3,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "draw_periscope_view",
+          "count": 1,
+          "segment": 1,
+          "target": "51BA",
+          "a5_offset": "0x0120"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_detection",
+        "game_status_menus_enabled",
+        "game_status_suspended",
+        "menus_7"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_update",
+      "calls": [
+        {
+          "symbol": "radar_update",
+          "count": 1,
+          "segment": 1,
+          "target": "20DE",
+          "a5_offset": "0x0038"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 6,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "game_status",
+        "last_tick",
+        "radar_delta_ticks",
+        "sub_condition"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_speed",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 3,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 3,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "game_status",
+        "game_status_aground",
+        "game_status_sub_afloat",
+        "hit_region_handles",
+        "hit_region_handles_2",
+        "sub_settings",
+        "sub_settings_acceleration"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_move_position",
+      "calls": [
+        {
+          "symbol": "draw_dot",
+          "count": 2,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 4,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 17,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "redraw_port",
+          "count": 1,
+          "segment": 10,
+          "target": "0414",
+          "a5_offset": "0x03F0"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "delta_ticks",
+        "map_mode",
+        "mini_chart_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_turn",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 3,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "sub_settings",
+        "sub_settings_turn_rate"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_oxygen",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "game_status",
+        "game_status_sub_afloat",
+        "sub_settings",
+        "sub_settings_oxygen"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_oxygen_gauge",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_oxygen_bar",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_power",
+      "calls": [
+        {
+          "symbol": "draw_power_buttons",
+          "count": 2,
+          "segment": 1,
+          "target": "1F42",
+          "a5_offset": "0x00D8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 5,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "flash_button",
+          "count": 1,
+          "segment": 1,
+          "target": "1ECC",
+          "a5_offset": "0x0100"
+        },
+        {
+          "symbol": "long_abs",
+          "count": 2,
+          "segment": 1,
+          "target": "2B32",
+          "a5_offset": "0x0130"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "game_status",
+        "game_status_damaged_systems_10",
+        "game_status_damaged_systems_9",
+        "sub_settings",
+        "sub_settings_battery",
+        "sub_settings_fuel"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sub_depth",
+      "calls": [
+        {
+          "symbol": "draw_power_buttons",
+          "count": 1,
+          "segment": 1,
+          "target": "1F42",
+          "a5_offset": "0x00D8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 4,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "flash_button",
+          "count": 1,
+          "segment": 1,
+          "target": "1ECC",
+          "a5_offset": "0x0100"
+        },
+        {
+          "symbol": "long_abs",
+          "count": 1,
+          "segment": 1,
+          "target": "2B32",
+          "a5_offset": "0x0130"
+        },
+        {
+          "symbol": "draw_helm_buttons",
+          "count": 2,
+          "segment": 1,
+          "target": "3168",
+          "a5_offset": "0x01B0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 3,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "game_status",
+        "game_status_aground",
+        "map_mode",
+        "periscope_mode",
+        "periscope_port",
+        "sub_condition",
+        "sub_settings"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "torpedo_update",
+      "calls": [
+        {
+          "symbol": "draw_tube_button",
+          "count": 1,
+          "segment": 1,
+          "target": "3464",
+          "a5_offset": "0x0068"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 5,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 6,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "delta_ticks",
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "mines_update",
+      "calls": [
+        {
+          "symbol": "draw_dot",
+          "count": 2,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 14,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 8,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "game_status",
+        "map_mode",
+        "mini_chart_port",
+        "mission_delta_ticks",
+        "mission_progress",
+        "sub_condition",
+        "sub_condition_mine_slots_used"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "create_and_set_port",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_round_gauge",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "clear_screen",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "launch_torpedo",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 1,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "LMULU",
+          "count": 1,
+          "segment": 1,
+          "target": "015E",
+          "a5_offset": "0x00F8"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "black_pattern",
+        "sub_settings"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_torpedo_count",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_periscope_direction_indicator",
+      "calls": [],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_tube_panel",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 1,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 7,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_periscope_lamp",
+      "calls": [],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "flash_button",
+      "calls": [],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_power_buttons",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_needle",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "isin",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "radar_update",
+      "calls": [
+        {
+          "symbol": "radar_draw_scope",
+          "count": 2,
+          "segment": 1,
+          "target": "22B2",
+          "a5_offset": "0x0090"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "last_radar_tick",
+        "radar_delta_ticks",
+        "radar_tick"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "radar_draw_scope",
+      "calls": [
+        {
+          "symbol": "draw_dot",
+          "count": 1,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 4,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_damaged_systems_2",
+        "game_status_damaged_systems_3",
+        "game_status_damaged_systems_4",
+        "game_status_damaged_systems_5"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "update_ship_radar_echo",
+      "calls": [
+        {
+          "symbol": "draw_dot",
+          "count": 2,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "play_sound",
+          "count": 1,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 1,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "course_to",
+          "count": 1,
+          "segment": 1,
+          "target": "4158",
+          "a5_offset": "0x0168"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 4,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "radar_delta_ticks",
+        "radar_delta_ticks_low_word"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "handle_event",
+      "calls": [
+        {
+          "symbol": "handle_menu_command",
+          "count": 2,
+          "segment": 7,
+          "target": "0032",
+          "a5_offset": "0x0380"
+        },
+        {
+          "symbol": "redraw_port",
+          "count": 2,
+          "segment": 10,
+          "target": "0414",
+          "a5_offset": "0x03F0"
+        },
+        {
+          "symbol": "handle_content_click",
+          "count": 1,
+          "segment": 13,
+          "target": "0000",
+          "a5_offset": "0x0438"
+        },
+        {
+          "symbol": "handle_game_key",
+          "count": 1,
+          "segment": 15,
+          "target": "0000",
+          "a5_offset": "0x0458"
+        }
+      ],
+      "a5_globals": [
+        "copy_protection_clock",
+        "copy_protection_failed",
+        "game_status",
+        "gauge_text_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "mission_tick",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 1,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "draw_mines_left",
+          "count": 1,
+          "segment": 1,
+          "target": "354C",
+          "a5_offset": "0x0088"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "alert",
+          "count": 2,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "eject_game_disks",
+          "count": 1,
+          "segment": 6,
+          "target": "052E",
+          "a5_offset": "0x0358"
+        },
+        {
+          "symbol": "confirm_new_game",
+          "count": 1,
+          "segment": 6,
+          "target": "0104",
+          "a5_offset": "0x0360"
+        },
+        {
+          "symbol": "mission_complete",
+          "count": 1,
+          "segment": 9,
+          "target": "193E",
+          "a5_offset": "0x03E0"
+        },
+        {
+          "symbol": "redraw_all",
+          "count": 1,
+          "segment": 10,
+          "target": "035E",
+          "a5_offset": "0x03E8"
+        },
+        {
+          "symbol": "loadout_dialog",
+          "count": 1,
+          "segment": 12,
+          "target": "0236",
+          "a5_offset": "0x0410"
+        },
+        {
+          "symbol": "show_sub_lost",
+          "count": 1,
+          "segment": 14,
+          "target": "0000",
+          "a5_offset": "0x0448"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "hit_region_handles",
+        "last_tick",
+        "menus",
+        "mission_delta_ticks",
+        "mission_progress",
+        "sub_condition"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "long_abs",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "update_gauges",
+      "calls": [
+        {
+          "symbol": "update_level_readout",
+          "count": 2,
+          "segment": 1,
+          "target": "2D1E",
+          "a5_offset": "0x00C0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_damaged_systems_3",
+        "game_status_damaged_systems_4",
+        "game_status_damaged_systems_5"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_dial_value",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_dial_needle",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "update_level_readout",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_dial_digits",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "gauge_text_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_level_readout",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "reverse_string",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "integer_to_string",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_view_background",
+      "calls": [],
+      "a5_globals": [
+        "game_status",
+        "periscope_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_control_panel",
+      "calls": [
+        {
+          "symbol": "draw_throttle_knob",
+          "count": 1,
+          "segment": 1,
+          "target": "32AC",
+          "a5_offset": "0x0048"
+        },
+        {
+          "symbol": "draw_power_buttons",
+          "count": 1,
+          "segment": 1,
+          "target": "1F42",
+          "a5_offset": "0x00D8"
+        },
+        {
+          "symbol": "flash_button",
+          "count": 2,
+          "segment": 1,
+          "target": "1ECC",
+          "a5_offset": "0x0100"
+        },
+        {
+          "symbol": "draw_periscope_direction_indicator",
+          "count": 1,
+          "segment": 1,
+          "target": "1CC6",
+          "a5_offset": "0x0118"
+        },
+        {
+          "symbol": "draw_helm_buttons",
+          "count": 1,
+          "segment": 1,
+          "target": "3168",
+          "a5_offset": "0x01B0"
+        },
+        {
+          "symbol": "draw_periscope_lamp",
+          "count": 1,
+          "segment": 1,
+          "target": "1E86",
+          "a5_offset": "0x01E0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "distance",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_helm_buttons",
+      "calls": [],
+      "a5_globals": [
+        "gauge_port",
+        "hit_region_handles"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_throttle_knob",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_water_region",
+      "calls": [],
+      "a5_globals": [
+        "periscope_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "lay_mine",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "LMULU",
+          "count": 3,
+          "segment": 1,
+          "target": "015E",
+          "a5_offset": "0x00F8"
+        }
+      ],
+      "a5_globals": [
+        "sub_condition",
+        "sub_condition_mine_slots_used"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_tube_button",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 6,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [
+        "gauge_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_mines_left",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [
+        "panel_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_mine_control_panel",
+      "calls": [
+        {
+          "symbol": "draw_mines_left",
+          "count": 1,
+          "segment": 1,
+          "target": "354C",
+          "a5_offset": "0x0088"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 3,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        }
+      ],
+      "a5_globals": [
+        "panel_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_panel_number",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 1,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "ship_init",
+      "calls": [
+        {
+          "symbol": "course_to",
+          "count": 1,
+          "segment": 1,
+          "target": "4158",
+          "a5_offset": "0x0168"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 4,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "chart_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "ship_move",
+      "calls": [
+        {
+          "symbol": "draw_dot",
+          "count": 2,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "play_sound",
+          "count": 2,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 11,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 4,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "long_abs",
+          "count": 2,
+          "segment": 1,
+          "target": "2B32",
+          "a5_offset": "0x0130"
+        },
+        {
+          "symbol": "course_to",
+          "count": 5,
+          "segment": 1,
+          "target": "4158",
+          "a5_offset": "0x0168"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 26,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "chart_picture_ids",
+        "chart_picture_rects",
+        "chart_port",
+        "copy_protection_clock",
+        "copy_protection_failed",
+        "game_status",
+        "hit_region_handles",
+        "map_mode",
+        "mini_chart_port",
+        "mission_delta_ticks",
+        "ship_settings",
+        "ship_settings_cruise_speed"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "course_to",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "isqrt",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "ship_detect_sub",
+      "calls": [
+        {
+          "symbol": "play_sound",
+          "count": 1,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 4,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 3,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "long_abs",
+          "count": 1,
+          "segment": 1,
+          "target": "2B32",
+          "a5_offset": "0x0130"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 5,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "radio_message_box",
+          "count": 1,
+          "segment": 9,
+          "target": "0346",
+          "a5_offset": "0x03B0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "menus",
+        "mission_progress"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_dot",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_string",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "damage_subsystem",
+      "calls": [
+        {
+          "symbol": "draw_damage_panel",
+          "count": 1,
+          "segment": 1,
+          "target": "481A",
+          "a5_offset": "0x00B8"
+        },
+        {
+          "symbol": "play_sound",
+          "count": 1,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "draw_power_buttons",
+          "count": 2,
+          "segment": 1,
+          "target": "1F42",
+          "a5_offset": "0x00D8"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "menus",
+        "periscope_port",
+        "sub_condition"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_damage_panel",
+      "calls": [
+        {
+          "symbol": "flash_button",
+          "count": 1,
+          "segment": 1,
+          "target": "1ECC",
+          "a5_offset": "0x0100"
+        }
+      ],
+      "a5_globals": [
+        "black_pattern",
+        "damage_port",
+        "game_status",
+        "game_status_damaged_systems",
+        "game_status_damaged_systems_12",
+        "game_status_damaged_systems_13",
+        "game_status_damaged_systems_3",
+        "game_status_damaged_systems_4",
+        "game_status_damaged_systems_5",
+        "gauge_port",
+        "white_pattern"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "resolve_ship_contacts",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 13,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 2,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 4,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "tender_resupply",
+          "count": 1,
+          "segment": 12,
+          "target": "0000",
+          "a5_offset": "0x0408"
+        },
+        {
+          "symbol": "ship_hit",
+          "count": 3,
+          "segment": 14,
+          "target": "03E6",
+          "a5_offset": "0x0450"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_level",
+        "game_status_sub_afloat",
+        "game_status_tender_visit",
+        "hit_region_handles",
+        "hit_region_handles_2",
+        "resolve_ship_contacts_hit_reported",
+        "ship_settings",
+        "ship_settings_hull_hardness",
+        "sub_condition",
+        "sub_condition_mine_slots_used"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "delay_ticks",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "copy_rect",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_periscope_view",
+      "calls": [
+        {
+          "symbol": "radar_update",
+          "count": 1,
+          "segment": 1,
+          "target": "20DE",
+          "a5_offset": "0x0038"
+        },
+        {
+          "symbol": "copy_rect",
+          "count": 1,
+          "segment": 1,
+          "target": "51B0",
+          "a5_offset": "0x0070"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 13,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 2,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "course_to",
+          "count": 2,
+          "segment": 1,
+          "target": "4158",
+          "a5_offset": "0x0168"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 14,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "chart_picture_ids",
+        "chart_picture_rects",
+        "game_status",
+        "game_status_damaged_systems",
+        "hit_region_handles",
+        "map_mode",
+        "periscope_mode",
+        "periscope_port",
+        "periscope_view_dirty",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "remove_mine",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 6,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        }
+      ],
+      "a5_globals": [
+        "sub_condition",
+        "sub_condition_mine_slots_used"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "draw_crosshair",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "alert",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "strlen",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "strcpy",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "strcat",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "fs_open",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "fs_read",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "fs_write",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "fs_close",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "set_file_position",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "_SWAP",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 1,
+      "function": "sound_hardware_unavailable",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "ROMVersionByte"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "copy_protection_entry",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "Key1Trans"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "verify_original_disk",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "ROMVersionByte",
+        "SonyVars",
+        "SoundLow",
+        "protection_marker_2",
+        "protection_marker_3"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "finish_disk_access",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 2,
+      "function": "push_address_disk_entry",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "JAdrDisk",
+        "SonyVars",
+        "VIA"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "drive_command",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "JAdrDisk",
+        "JRdAddr"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "measure_bytes_to_sync",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "IWM_q6L"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "delay_via_ticks",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "VIA"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "seek_protection_track",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 2,
+      "function": "read_address_header",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "JRdAddr",
+        "SCCRd"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "disable_debugger",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": [
+        "AddrErrVct",
+        "AutoInt4",
+        "AutoInt5",
+        "AutoInt6",
+        "AutoInt7",
+        "BusErrVct",
+        "ChkVct",
+        "IllInstVct",
+        "Line1111",
+        "TraceVct",
+        "TrapVVct",
+        "ZeroDivVct"
+      ]
+    },
+    {
+      "segment": 2,
+      "function": "run_copy_protection_check",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "create_game_windows",
+      "calls": [
+        {
+          "symbol": "create_and_set_port",
+          "count": 8,
+          "segment": 1,
+          "target": "1A84",
+          "a5_offset": "0x00F0"
+        }
+      ],
+      "a5_globals": [
+        "chart_bounds",
+        "chart_port",
+        "copy_protection_failed",
+        "damage_bounds",
+        "damage_port",
+        "gauge_bounds",
+        "gauge_port",
+        "gauge_text_bounds",
+        "gauge_text_port",
+        "mini_chart_bounds",
+        "mini_chart_port",
+        "panel_bounds",
+        "panel_port",
+        "periscope_bounds",
+        "periscope_port",
+        "view_bounds",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "show_startup_intro",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "clear_screen",
+          "count": 1,
+          "segment": 1,
+          "target": "1B50",
+          "a5_offset": "0x00E8"
+        },
+        {
+          "symbol": "delay_ticks",
+          "count": 2,
+          "segment": 1,
+          "target": "5164",
+          "a5_offset": "0x01D8"
+        }
+      ],
+      "a5_globals": [
+        "black_pattern",
+        "chart_border_pattern",
+        "copy_protection_failed",
+        "gray_pattern",
+        "view_rect"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "animate_intro_wipe",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "draw_spectrum_holobyte_logo",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "draw_presents_card",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "scroll_gato_title",
+      "calls": [
+        {
+          "symbol": "delay_ticks",
+          "count": 1,
+          "segment": 1,
+          "target": "5164",
+          "a5_offset": "0x01D8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "init_menus",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "init_menu_resources",
+      "calls": [],
+      "a5_globals": [
+        "menus"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "init_island_geometry",
+      "calls": [],
+      "a5_globals": [
+        "chart_picture_ids",
+        "chart_picture_rects"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "init_hit_regions",
+      "calls": [
+        {
+          "symbol": "copy_rect",
+          "count": 3,
+          "segment": 1,
+          "target": "51B0",
+          "a5_offset": "0x0070"
+        }
+      ],
+      "a5_globals": [
+        "chart_picture_rects",
+        "hit_region_handles"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 3,
+      "function": "validate_game_windows",
+      "calls": [],
+      "a5_globals": [
+        "panel_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 4,
+      "function": "about_dialog",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 4,
+      "function": "level_dialog",
+      "calls": [
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 3,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_level"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 4,
+      "function": "show_target_book",
+      "calls": [
+        {
+          "symbol": "create_and_set_port",
+          "count": 1,
+          "segment": 1,
+          "target": "1A84",
+          "a5_offset": "0x00F0"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 6,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 4,
+      "function": "show_history",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 4,
+      "function": "show_shortcuts",
+      "calls": [
+        {
+          "symbol": "create_and_set_port",
+          "count": 1,
+          "segment": 1,
+          "target": "1A84",
+          "a5_offset": "0x00F0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 4,
+      "function": "mission_time_alert",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 3,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 3,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 3,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "mission_progress"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 5,
+      "function": "sub_settings_dialog",
+      "calls": [
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 5,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [
+        "chart_quadrant_available",
+        "sub_settings_acceleration"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 5,
+      "function": "ship_settings_dialog",
+      "calls": [
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 23,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [
+        "ship_settings"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 5,
+      "function": "update_ship_settings_controls",
+      "calls": [
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 7,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 6,
+      "function": "save_load_dialog",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "load_game",
+          "count": 1,
+          "segment": 6,
+          "target": "025C",
+          "a5_offset": "0x0370"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 6,
+      "function": "quit_dialog",
+      "calls": [
+        {
+          "symbol": "eject_game_disks",
+          "count": 1,
+          "segment": 6,
+          "target": "052E",
+          "a5_offset": "0x0358"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 6,
+      "function": "confirm_new_game",
+      "calls": [
+        {
+          "symbol": "load_game",
+          "count": 1,
+          "segment": 6,
+          "target": "025C",
+          "a5_offset": "0x0370"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 6,
+      "function": "save_game",
+      "calls": [
+        {
+          "symbol": "fs_write",
+          "count": 7,
+          "segment": 1,
+          "target": "5EE0",
+          "a5_offset": "0x00A8"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_alarm_cooldown",
+        "mission_progress",
+        "mission_progress_mission_clock",
+        "ship_name_usage",
+        "ship_settings",
+        "sub_condition",
+        "sub_condition_hull_damage",
+        "sub_settings",
+        "sub_settings_acceleration"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 6,
+      "function": "load_game",
+      "calls": [
+        {
+          "symbol": "fs_read",
+          "count": 7,
+          "segment": 1,
+          "target": "5EB4",
+          "a5_offset": "0x0058"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_alarm_cooldown",
+        "menus",
+        "menus_6",
+        "mission_progress",
+        "mission_progress_mission_clock",
+        "periscope_view_dirty",
+        "ship_name_usage",
+        "ship_settings",
+        "sub_condition",
+        "sub_condition_hull_damage",
+        "sub_settings",
+        "sub_settings_acceleration"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 6,
+      "function": "eject_game_disks",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 7,
+      "function": "set_dialog_control_value",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 7,
+      "function": "handle_menu_command",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 1,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "draw_mines_left",
+          "count": 1,
+          "segment": 1,
+          "target": "354C",
+          "a5_offset": "0x0088"
+        },
+        {
+          "symbol": "draw_view_background",
+          "count": 3,
+          "segment": 1,
+          "target": "2F72",
+          "a5_offset": "0x0128"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 2,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "about_dialog",
+          "count": 1,
+          "segment": 4,
+          "target": "0000",
+          "a5_offset": "0x0318"
+        },
+        {
+          "symbol": "level_dialog",
+          "count": 1,
+          "segment": 4,
+          "target": "003C",
+          "a5_offset": "0x0320"
+        },
+        {
+          "symbol": "show_history",
+          "count": 1,
+          "segment": 4,
+          "target": "0332",
+          "a5_offset": "0x0328"
+        },
+        {
+          "symbol": "mission_time_alert",
+          "count": 1,
+          "segment": 4,
+          "target": "044C",
+          "a5_offset": "0x0330"
+        },
+        {
+          "symbol": "show_target_book",
+          "count": 1,
+          "segment": 4,
+          "target": "0156",
+          "a5_offset": "0x0338"
+        },
+        {
+          "symbol": "show_shortcuts",
+          "count": 1,
+          "segment": 4,
+          "target": "03CC",
+          "a5_offset": "0x0340"
+        },
+        {
+          "symbol": "sub_settings_dialog",
+          "count": 1,
+          "segment": 5,
+          "target": "0000",
+          "a5_offset": "0x0348"
+        },
+        {
+          "symbol": "ship_settings_dialog",
+          "count": 1,
+          "segment": 5,
+          "target": "01E0",
+          "a5_offset": "0x0350"
+        },
+        {
+          "symbol": "confirm_new_game",
+          "count": 1,
+          "segment": 6,
+          "target": "0104",
+          "a5_offset": "0x0360"
+        },
+        {
+          "symbol": "quit_dialog",
+          "count": 1,
+          "segment": 6,
+          "target": "00AE",
+          "a5_offset": "0x0368"
+        },
+        {
+          "symbol": "save_load_dialog",
+          "count": 1,
+          "segment": 6,
+          "target": "0000",
+          "a5_offset": "0x0378"
+        },
+        {
+          "symbol": "sonar_report",
+          "count": 1,
+          "segment": 8,
+          "target": "0000",
+          "a5_offset": "0x0390"
+        },
+        {
+          "symbol": "xo_report",
+          "count": 1,
+          "segment": 8,
+          "target": "03F0",
+          "a5_offset": "0x0398"
+        },
+        {
+          "symbol": "radio_message_page",
+          "count": 1,
+          "segment": 9,
+          "target": "0246",
+          "a5_offset": "0x03A0"
+        },
+        {
+          "symbol": "edit_mission_dialog",
+          "count": 1,
+          "segment": 9,
+          "target": "05DE",
+          "a5_offset": "0x03A8"
+        },
+        {
+          "symbol": "extra_missions_dialog",
+          "count": 1,
+          "segment": 9,
+          "target": "1784",
+          "a5_offset": "0x03B8"
+        },
+        {
+          "symbol": "radio_for_help",
+          "count": 1,
+          "segment": 9,
+          "target": "18EA",
+          "a5_offset": "0x03C0"
+        },
+        {
+          "symbol": "edit_mission_ships",
+          "count": 1,
+          "segment": 9,
+          "target": "1250",
+          "a5_offset": "0x03C8"
+        },
+        {
+          "symbol": "start_mission",
+          "count": 2,
+          "segment": 9,
+          "target": "0000",
+          "a5_offset": "0x03D0"
+        },
+        {
+          "symbol": "send_radio_message_dialog",
+          "count": 1,
+          "segment": 9,
+          "target": "03F0",
+          "a5_offset": "0x03D8"
+        },
+        {
+          "symbol": "redraw_all",
+          "count": 2,
+          "segment": 10,
+          "target": "035E",
+          "a5_offset": "0x03E8"
+        },
+        {
+          "symbol": "redraw_port",
+          "count": 5,
+          "segment": 10,
+          "target": "0414",
+          "a5_offset": "0x03F0"
+        },
+        {
+          "symbol": "show_captains_log",
+          "count": 1,
+          "segment": 11,
+          "target": "0000",
+          "a5_offset": "0x03F8"
+        },
+        {
+          "symbol": "show_growlers_flag",
+          "count": 1,
+          "segment": 11,
+          "target": "0378",
+          "a5_offset": "0x0400"
+        },
+        {
+          "symbol": "loadout_dialog",
+          "count": 1,
+          "segment": 12,
+          "target": "0236",
+          "a5_offset": "0x0410"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "game_status",
+        "gauge_port",
+        "gauge_text_port",
+        "map_mode",
+        "menus",
+        "panel_port",
+        "periscope_mode"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 8,
+      "function": "sonar_report",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 4,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "strcat",
+          "count": 7,
+          "segment": 1,
+          "target": "5E0E",
+          "a5_offset": "0x0060"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 4,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 4,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 5,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 1,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "strcpy",
+          "count": 11,
+          "segment": 1,
+          "target": "5DDA",
+          "a5_offset": "0x0188"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 1,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "ship_settings"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 8,
+      "function": "xo_report",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 4,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "strcat",
+          "count": 7,
+          "segment": 1,
+          "target": "5E0E",
+          "a5_offset": "0x0060"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 4,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "strcpy",
+          "count": 25,
+          "segment": 1,
+          "target": "5DDA",
+          "a5_offset": "0x0188"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "mission_progress",
+        "sub_condition"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "start_mission",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 1,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "draw_mines_left",
+          "count": 1,
+          "segment": 1,
+          "target": "354C",
+          "a5_offset": "0x0088"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        },
+        {
+          "symbol": "ship_init",
+          "count": 1,
+          "segment": 1,
+          "target": "36D0",
+          "a5_offset": "0x01C8"
+        },
+        {
+          "symbol": "radio_message_page",
+          "count": 1,
+          "segment": 9,
+          "target": "0246",
+          "a5_offset": "0x03A0"
+        },
+        {
+          "symbol": "loadout_dialog",
+          "count": 1,
+          "segment": 12,
+          "target": "0236",
+          "a5_offset": "0x0410"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_level",
+        "menus",
+        "menus_4",
+        "mission_progress",
+        "mission_progress_mission_clock",
+        "mission_progress_mission_count",
+        "mission_progress_task_done",
+        "ship_name_usage"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "radio_message",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "radio_message_page",
+      "calls": [
+        {
+          "symbol": "create_and_set_port",
+          "count": 1,
+          "segment": 1,
+          "target": "1A84",
+          "a5_offset": "0x00F0"
+        }
+      ],
+      "a5_globals": [
+        "game_status"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "radio_message_box",
+      "calls": [
+        {
+          "symbol": "create_and_set_port",
+          "count": 1,
+          "segment": 1,
+          "target": "1A84",
+          "a5_offset": "0x00F0"
+        }
+      ],
+      "a5_globals": [
+        "game_status"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "send_radio_message_dialog",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "morse_char",
+      "calls": [
+        {
+          "symbol": "play_sound",
+          "count": 2,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "delay_ticks",
+          "count": 3,
+          "segment": 1,
+          "target": "5164",
+          "a5_offset": "0x01D8"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_level"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "extract_bit_field",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "edit_mission_dialog",
+      "calls": [
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 8,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "update_mission_editor_controls",
+      "calls": [
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 19,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [
+        "chart_quadrant_available"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "set_dialog_text",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "get_dialog_text",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 1,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 1,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "strcpy",
+          "count": 1,
+          "segment": 1,
+          "target": "5DDA",
+          "a5_offset": "0x0188"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "set_dialog_control_hilite",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "read_mission_header",
+      "calls": [
+        {
+          "symbol": "fs_read",
+          "count": 1,
+          "segment": 1,
+          "target": "5EB4",
+          "a5_offset": "0x0058"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "write_mission",
+      "calls": [
+        {
+          "symbol": "fs_write",
+          "count": 2,
+          "segment": 1,
+          "target": "5EE0",
+          "a5_offset": "0x00A8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "load_mission",
+      "calls": [
+        {
+          "symbol": "fs_read",
+          "count": 2,
+          "segment": 1,
+          "target": "5EB4",
+          "a5_offset": "0x0058"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "write_mission_header",
+      "calls": [
+        {
+          "symbol": "fs_write",
+          "count": 1,
+          "segment": 1,
+          "target": "5EE0",
+          "a5_offset": "0x00A8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 1,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "to_upper_ascii",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "is_ascii_alphanumeric",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "assign_ship_name",
+      "calls": [],
+      "a5_globals": [
+        "ship_name_usage"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "release_names",
+      "calls": [],
+      "a5_globals": [
+        "ship_name_usage"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "ship_class_from_name_index",
+      "calls": [],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "read_ship_slot",
+      "calls": [
+        {
+          "symbol": "fs_read",
+          "count": 1,
+          "segment": 1,
+          "target": "5EB4",
+          "a5_offset": "0x0058"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "write_ship_slot",
+      "calls": [
+        {
+          "symbol": "fs_write",
+          "count": 1,
+          "segment": 1,
+          "target": "5EE0",
+          "a5_offset": "0x00A8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 2,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "edit_mission_ships",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 2,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        },
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 1,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [
+        "chart_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "handle_ship_route_click",
+      "calls": [
+        {
+          "symbol": "draw_dot",
+          "count": 1,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 2,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 2,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        },
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 2,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "hit_region_handles"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "handle_ship_editor_dialog_event",
+      "calls": [
+        {
+          "symbol": "integer_to_string",
+          "count": 1,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 2,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        },
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 6,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "extra_missions_dialog",
+      "calls": [
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        },
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 3,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        },
+        {
+          "symbol": "start_mission",
+          "count": 1,
+          "segment": 9,
+          "target": "0000",
+          "a5_offset": "0x03D0"
+        }
+      ],
+      "a5_globals": [
+        "ship_name_usage"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "radio_for_help",
+      "calls": [
+        {
+          "symbol": "radio_message_box",
+          "count": 1,
+          "segment": 9,
+          "target": "0346",
+          "a5_offset": "0x03B0"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 9,
+      "function": "mission_complete",
+      "calls": [
+        {
+          "symbol": "alert",
+          "count": 1,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        }
+      ],
+      "a5_globals": [
+        "menus_5",
+        "mission_progress"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 10,
+      "function": "draw_patrol_chart",
+      "calls": [
+        {
+          "symbol": "clear_screen",
+          "count": 1,
+          "segment": 1,
+          "target": "1B50",
+          "a5_offset": "0x00E8"
+        }
+      ],
+      "a5_globals": [
+        "chart_picture_ids"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 10,
+      "function": "draw_quadrant_chart",
+      "calls": [
+        {
+          "symbol": "clear_screen",
+          "count": 1,
+          "segment": 1,
+          "target": "1B50",
+          "a5_offset": "0x00E8"
+        }
+      ],
+      "a5_globals": [
+        "chart_picture_ids",
+        "chart_picture_rects"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 10,
+      "function": "redraw_all",
+      "calls": [
+        {
+          "symbol": "redraw_port",
+          "count": 10,
+          "segment": 10,
+          "target": "0414",
+          "a5_offset": "0x03F0"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "damage_port",
+        "gauge_port",
+        "gauge_text_port",
+        "map_mode",
+        "mini_chart_port",
+        "panel_port",
+        "periscope_mode",
+        "periscope_port",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 10,
+      "function": "redraw_port",
+      "calls": [
+        {
+          "symbol": "radar_draw_scope",
+          "count": 1,
+          "segment": 1,
+          "target": "22B2",
+          "a5_offset": "0x0090"
+        },
+        {
+          "symbol": "draw_mine_control_panel",
+          "count": 1,
+          "segment": 1,
+          "target": "35A0",
+          "a5_offset": "0x0098"
+        },
+        {
+          "symbol": "draw_damage_panel",
+          "count": 1,
+          "segment": 1,
+          "target": "481A",
+          "a5_offset": "0x00B8"
+        },
+        {
+          "symbol": "draw_control_panel",
+          "count": 1,
+          "segment": 1,
+          "target": "300E",
+          "a5_offset": "0x00D0"
+        },
+        {
+          "symbol": "draw_view_background",
+          "count": 1,
+          "segment": 1,
+          "target": "2F72",
+          "a5_offset": "0x0128"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "damage_port",
+        "game_status",
+        "gauge_port",
+        "gauge_text_port",
+        "hit_region_handles",
+        "mini_chart_port",
+        "panel_port",
+        "periscope_port",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 11,
+      "function": "show_captains_log",
+      "calls": [
+        {
+          "symbol": "fs_read",
+          "count": 1,
+          "segment": 1,
+          "target": "5EB4",
+          "a5_offset": "0x0058"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 5,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 4,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "draw_string",
+          "count": 10,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        },
+        {
+          "symbol": "set_file_position",
+          "count": 1,
+          "segment": 1,
+          "target": "5F20",
+          "a5_offset": "0x0180"
+        },
+        {
+          "symbol": "fs_open",
+          "count": 1,
+          "segment": 1,
+          "target": "5E70",
+          "a5_offset": "0x0190"
+        },
+        {
+          "symbol": "fs_close",
+          "count": 1,
+          "segment": 1,
+          "target": "5F08",
+          "a5_offset": "0x01B8"
+        }
+      ],
+      "a5_globals": [
+        "ship_name_usage"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 11,
+      "function": "draw_log_frame",
+      "calls": [
+        {
+          "symbol": "draw_string",
+          "count": 3,
+          "segment": 1,
+          "target": "4652",
+          "a5_offset": "0x0158"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 11,
+      "function": "show_growlers_flag",
+      "calls": [
+        {
+          "symbol": "PtoCStr",
+          "count": 4,
+          "segment": 1,
+          "target": "020A",
+          "a5_offset": "0x0030"
+        },
+        {
+          "symbol": "strcat",
+          "count": 2,
+          "segment": 1,
+          "target": "5E0E",
+          "a5_offset": "0x0060"
+        },
+        {
+          "symbol": "integer_to_string",
+          "count": 4,
+          "segment": 1,
+          "target": "2ED8",
+          "a5_offset": "0x0078"
+        },
+        {
+          "symbol": "CtoPStr",
+          "count": 4,
+          "segment": 1,
+          "target": "01EE",
+          "a5_offset": "0x00A0"
+        },
+        {
+          "symbol": "strcpy",
+          "count": 4,
+          "segment": 1,
+          "target": "5DDA",
+          "a5_offset": "0x0188"
+        }
+      ],
+      "a5_globals": [
+        "mission_progress"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 12,
+      "function": "tender_resupply",
+      "calls": [
+        {
+          "symbol": "draw_torpedo_count",
+          "count": 2,
+          "segment": 1,
+          "target": "1C68",
+          "a5_offset": "0x0040"
+        },
+        {
+          "symbol": "draw_damage_panel",
+          "count": 1,
+          "segment": 1,
+          "target": "481A",
+          "a5_offset": "0x00B8"
+        },
+        {
+          "symbol": "update_level_readout",
+          "count": 4,
+          "segment": 1,
+          "target": "2D1E",
+          "a5_offset": "0x00C0"
+        },
+        {
+          "symbol": "play_sound",
+          "count": 3,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "flash_button",
+          "count": 1,
+          "segment": 1,
+          "target": "1ECC",
+          "a5_offset": "0x0100"
+        },
+        {
+          "symbol": "delay_ticks",
+          "count": 3,
+          "segment": 1,
+          "target": "5164",
+          "a5_offset": "0x01D8"
+        },
+        {
+          "symbol": "redraw_all",
+          "count": 1,
+          "segment": 10,
+          "target": "035E",
+          "a5_offset": "0x03E8"
+        },
+        {
+          "symbol": "loadout_dialog",
+          "count": 1,
+          "segment": 12,
+          "target": "0236",
+          "a5_offset": "0x0410"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "gauge_port",
+        "sub_condition"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 12,
+      "function": "loadout_dialog",
+      "calls": [
+        {
+          "symbol": "set_dialog_control_value",
+          "count": 3,
+          "segment": 7,
+          "target": "0000",
+          "a5_offset": "0x0388"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "handle_content_click",
+      "calls": [
+        {
+          "symbol": "sonar_report",
+          "count": 1,
+          "segment": 8,
+          "target": "0000",
+          "a5_offset": "0x0390"
+        },
+        {
+          "symbol": "xo_report",
+          "count": 1,
+          "segment": 8,
+          "target": "03F0",
+          "a5_offset": "0x0398"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "damage_port",
+        "gauge_port",
+        "gauge_text_port",
+        "map_mode",
+        "mini_chart_port",
+        "panel_port",
+        "periscope_mode",
+        "periscope_port",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "click_control_panel",
+      "calls": [
+        {
+          "symbol": "handle_periscope_control_click",
+          "count": 1,
+          "segment": 13,
+          "target": "049C",
+          "a5_offset": "0x0418"
+        },
+        {
+          "symbol": "handle_torpedo_panel_click",
+          "count": 1,
+          "segment": 13,
+          "target": "0234",
+          "a5_offset": "0x0420"
+        },
+        {
+          "symbol": "click_power_buttons",
+          "count": 1,
+          "segment": 13,
+          "target": "05B4",
+          "a5_offset": "0x0428"
+        },
+        {
+          "symbol": "set_throttle_from_click",
+          "count": 1,
+          "segment": 13,
+          "target": "0ACE",
+          "a5_offset": "0x0430"
+        },
+        {
+          "symbol": "click_rudder_planes",
+          "count": 1,
+          "segment": 13,
+          "target": "0960",
+          "a5_offset": "0x0440"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "handle_torpedo_panel_click",
+      "calls": [
+        {
+          "symbol": "play_sound",
+          "count": 3,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "LMULU",
+          "count": 4,
+          "segment": 1,
+          "target": "015E",
+          "a5_offset": "0x00F8"
+        },
+        {
+          "symbol": "lay_mine",
+          "count": 1,
+          "segment": 1,
+          "target": "3332",
+          "a5_offset": "0x0140"
+        },
+        {
+          "symbol": "launch_torpedo",
+          "count": 1,
+          "segment": 1,
+          "target": "1B74",
+          "a5_offset": "0x0170"
+        }
+      ],
+      "a5_globals": [
+        "game_status"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "handle_periscope_control_click",
+      "calls": [
+        {
+          "symbol": "draw_periscope_direction_indicator",
+          "count": 1,
+          "segment": 1,
+          "target": "1CC6",
+          "a5_offset": "0x0118"
+        },
+        {
+          "symbol": "draw_view_background",
+          "count": 2,
+          "segment": 1,
+          "target": "2F72",
+          "a5_offset": "0x0128"
+        },
+        {
+          "symbol": "draw_periscope_lamp",
+          "count": 1,
+          "segment": 1,
+          "target": "1E86",
+          "a5_offset": "0x01E0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "hit_region_handles",
+        "map_mode",
+        "periscope_mode",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "click_power_buttons",
+      "calls": [
+        {
+          "symbol": "draw_power_buttons",
+          "count": 1,
+          "segment": 1,
+          "target": "1F42",
+          "a5_offset": "0x00D8"
+        },
+        {
+          "symbol": "flash_button",
+          "count": 3,
+          "segment": 1,
+          "target": "1ECC",
+          "a5_offset": "0x0100"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_damaged_systems_10",
+        "game_status_damaged_systems_11",
+        "sub_settings",
+        "sub_settings_diesel_depth"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "handle_mine_panel_click",
+      "calls": [
+        {
+          "symbol": "draw_tube_button",
+          "count": 1,
+          "segment": 1,
+          "target": "3464",
+          "a5_offset": "0x0068"
+        },
+        {
+          "symbol": "draw_mines_left",
+          "count": 1,
+          "segment": 1,
+          "target": "354C",
+          "a5_offset": "0x0088"
+        },
+        {
+          "symbol": "draw_mine_control_panel",
+          "count": 5,
+          "segment": 1,
+          "target": "35A0",
+          "a5_offset": "0x0098"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 8,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        }
+      ],
+      "a5_globals": [
+        "panel_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "click_rudder_planes",
+      "calls": [
+        {
+          "symbol": "play_sound",
+          "count": 1,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "draw_helm_buttons",
+          "count": 5,
+          "segment": 1,
+          "target": "3168",
+          "a5_offset": "0x01B0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_damaged_systems_12",
+        "game_status_damaged_systems_13",
+        "hit_region_handles",
+        "hit_region_handles_4",
+        "hit_region_handles_6"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 13,
+      "function": "set_throttle_from_click",
+      "calls": [
+        {
+          "symbol": "draw_throttle_knob",
+          "count": 1,
+          "segment": 1,
+          "target": "32AC",
+          "a5_offset": "0x0048"
+        }
+      ],
+      "a5_globals": [],
+      "system_globals": []
+    },
+    {
+      "segment": 14,
+      "function": "show_sub_lost",
+      "calls": [
+        {
+          "symbol": "play_sound",
+          "count": 10,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 3,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "delay_ticks",
+          "count": 3,
+          "segment": 1,
+          "target": "5164",
+          "a5_offset": "0x01D8"
+        },
+        {
+          "symbol": "redraw_port",
+          "count": 4,
+          "segment": 10,
+          "target": "0414",
+          "a5_offset": "0x03F0"
+        }
+      ],
+      "a5_globals": [
+        "damage_port",
+        "game_status",
+        "gauge_port",
+        "gauge_text_port",
+        "map_mode",
+        "mini_chart_port",
+        "periscope_mode",
+        "periscope_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 14,
+      "function": "ship_hit",
+      "calls": [
+        {
+          "symbol": "radar_update",
+          "count": 4,
+          "segment": 1,
+          "target": "20DE",
+          "a5_offset": "0x0038"
+        },
+        {
+          "symbol": "draw_dot",
+          "count": 1,
+          "segment": 1,
+          "target": "462C",
+          "a5_offset": "0x0050"
+        },
+        {
+          "symbol": "copy_rect",
+          "count": 1,
+          "segment": 1,
+          "target": "51B0",
+          "a5_offset": "0x0070"
+        },
+        {
+          "symbol": "play_sound",
+          "count": 2,
+          "segment": 1,
+          "target": "026A",
+          "a5_offset": "0x00C8"
+        },
+        {
+          "symbol": "LMULS",
+          "count": 11,
+          "segment": 1,
+          "target": "0138",
+          "a5_offset": "0x00E0"
+        },
+        {
+          "symbol": "distance",
+          "count": 1,
+          "segment": 1,
+          "target": "312C",
+          "a5_offset": "0x0110"
+        },
+        {
+          "symbol": "draw_periscope_view",
+          "count": 2,
+          "segment": 1,
+          "target": "51BA",
+          "a5_offset": "0x0120"
+        },
+        {
+          "symbol": "draw_view_background",
+          "count": 1,
+          "segment": 1,
+          "target": "2F72",
+          "a5_offset": "0x0128"
+        },
+        {
+          "symbol": "long_abs",
+          "count": 8,
+          "segment": 1,
+          "target": "2B32",
+          "a5_offset": "0x0130"
+        },
+        {
+          "symbol": "course_to",
+          "count": 1,
+          "segment": 1,
+          "target": "4158",
+          "a5_offset": "0x0168"
+        },
+        {
+          "symbol": "alert",
+          "count": 2,
+          "segment": 1,
+          "target": "5D58",
+          "a5_offset": "0x0178"
+        },
+        {
+          "symbol": "LDIVS",
+          "count": 16,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "game_status",
+        "game_status_damaged_systems",
+        "gauge_text_port",
+        "map_mode",
+        "menus",
+        "mission_progress",
+        "mission_progress_mission_clock",
+        "mission_progress_mission_count",
+        "mission_progress_task_done",
+        "periscope_mode",
+        "periscope_port",
+        "ship_name_usage",
+        "view_port"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 15,
+      "function": "handle_game_key",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 4,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        },
+        {
+          "symbol": "handle_periscope_control_click",
+          "count": 5,
+          "segment": 13,
+          "target": "049C",
+          "a5_offset": "0x0418"
+        },
+        {
+          "symbol": "handle_torpedo_panel_click",
+          "count": 12,
+          "segment": 13,
+          "target": "0234",
+          "a5_offset": "0x0420"
+        },
+        {
+          "symbol": "click_power_buttons",
+          "count": 3,
+          "segment": 13,
+          "target": "05B4",
+          "a5_offset": "0x0428"
+        },
+        {
+          "symbol": "set_throttle_from_click",
+          "count": 6,
+          "segment": 13,
+          "target": "0ACE",
+          "a5_offset": "0x0430"
+        },
+        {
+          "symbol": "click_rudder_planes",
+          "count": 5,
+          "segment": 13,
+          "target": "0960",
+          "a5_offset": "0x0440"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "map_mode",
+        "mini_chart_port",
+        "periscope_mode"
+      ],
+      "system_globals": []
+    },
+    {
+      "segment": 15,
+      "function": "plot_sub_on_chart",
+      "calls": [
+        {
+          "symbol": "LDIVS",
+          "count": 6,
+          "segment": 1,
+          "target": "0178",
+          "a5_offset": "0x01D0"
+        }
+      ],
+      "a5_globals": [
+        "chart_port",
+        "map_mode",
+        "mini_chart_port"
+      ],
+      "system_globals": []
+    }
+  ],
+  "a5_global_users": {
+    "QD": [
+      1
+    ],
+    "black_pattern": [
+      1,
+      3
+    ],
+    "chart_border_pattern": [
+      3
+    ],
+    "chart_bounds": [
+      3
+    ],
+    "chart_picture_ids": [
+      1,
+      3,
+      10
+    ],
+    "chart_picture_rects": [
+      1,
+      3,
+      10
+    ],
+    "chart_port": [
+      1,
+      3,
+      7,
+      9,
+      10,
+      13,
+      15
+    ],
+    "chart_proximity_rects": [
+      1
+    ],
+    "chart_quadrant_available": [
+      1,
+      5,
+      9
+    ],
+    "copy_protection_clock": [
+      1
+    ],
+    "copy_protection_failed": [
+      1,
+      3
+    ],
+    "damage_bounds": [
+      3
+    ],
+    "damage_port": [
+      1,
+      3,
+      10,
+      13,
+      14
+    ],
+    "delta_ticks": [
+      1
+    ],
+    "game_status": [
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "game_status_aground": [
+      1
+    ],
+    "game_status_alarm_cooldown": [
+      6
+    ],
+    "game_status_damaged_systems": [
+      1,
+      14
+    ],
+    "game_status_damaged_systems_10": [
+      1,
+      13
+    ],
+    "game_status_damaged_systems_11": [
+      13
+    ],
+    "game_status_damaged_systems_12": [
+      1,
+      13
+    ],
+    "game_status_damaged_systems_13": [
+      1,
+      13
+    ],
+    "game_status_damaged_systems_2": [
+      1
+    ],
+    "game_status_damaged_systems_3": [
+      1
+    ],
+    "game_status_damaged_systems_4": [
+      1
+    ],
+    "game_status_damaged_systems_5": [
+      1
+    ],
+    "game_status_damaged_systems_9": [
+      1
+    ],
+    "game_status_detection": [
+      1
+    ],
+    "game_status_level": [
+      1,
+      4,
+      9
+    ],
+    "game_status_menus_enabled": [
+      1
+    ],
+    "game_status_sound_on": [
+      1
+    ],
+    "game_status_sub_afloat": [
+      1
+    ],
+    "game_status_suspended": [
+      1
+    ],
+    "game_status_tender_visit": [
+      1
+    ],
+    "gauge_bounds": [
+      3
+    ],
+    "gauge_port": [
+      1,
+      3,
+      7,
+      10,
+      12,
+      13,
+      14
+    ],
+    "gauge_text_bounds": [
+      3
+    ],
+    "gauge_text_port": [
+      1,
+      3,
+      7,
+      10,
+      13,
+      14
+    ],
+    "gray_pattern": [
+      3
+    ],
+    "hit_region_handles": [
+      1,
+      3,
+      9,
+      10,
+      13
+    ],
+    "hit_region_handles_2": [
+      1
+    ],
+    "hit_region_handles_4": [
+      13
+    ],
+    "hit_region_handles_6": [
+      13
+    ],
+    "last_radar_tick": [
+      1
+    ],
+    "last_tick": [
+      1
+    ],
+    "map_mode": [
+      1,
+      7,
+      10,
+      13,
+      14,
+      15
+    ],
+    "menus": [
+      1,
+      3,
+      6,
+      7,
+      9,
+      14
+    ],
+    "menus_4": [
+      9
+    ],
+    "menus_5": [
+      9
+    ],
+    "menus_6": [
+      6
+    ],
+    "menus_7": [
+      1
+    ],
+    "mini_chart_bounds": [
+      3
+    ],
+    "mini_chart_port": [
+      1,
+      3,
+      10,
+      13,
+      14,
+      15
+    ],
+    "mission_delta_ticks": [
+      1
+    ],
+    "mission_progress": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      11,
+      14
+    ],
+    "mission_progress_mission_clock": [
+      6,
+      9,
+      14
+    ],
+    "mission_progress_mission_count": [
+      9,
+      14
+    ],
+    "mission_progress_task_done": [
+      9,
+      14
+    ],
+    "panel_bounds": [
+      3
+    ],
+    "panel_port": [
+      1,
+      3,
+      7,
+      10,
+      13
+    ],
+    "periscope_bitmap": [
+      1
+    ],
+    "periscope_bounds": [
+      3
+    ],
+    "periscope_mode": [
+      1,
+      7,
+      10,
+      13,
+      14,
+      15
+    ],
+    "periscope_port": [
+      1,
+      3,
+      10,
+      13,
+      14
+    ],
+    "periscope_view_dirty": [
+      1,
+      6
+    ],
+    "radar_delta_ticks": [
+      1
+    ],
+    "radar_delta_ticks_low_word": [
+      1
+    ],
+    "radar_tick": [
+      1
+    ],
+    "resolve_ship_contacts_hit_reported": [
+      1
+    ],
+    "ship_name_usage": [
+      6,
+      9,
+      11,
+      14
+    ],
+    "ship_settings": [
+      1,
+      5,
+      6,
+      8
+    ],
+    "ship_settings_cruise_speed": [
+      1
+    ],
+    "ship_settings_hull_hardness": [
+      1
+    ],
+    "sub_condition": [
+      1,
+      6,
+      8,
+      12
+    ],
+    "sub_condition_hull_damage": [
+      6
+    ],
+    "sub_condition_mine_slots_used": [
+      1
+    ],
+    "sub_settings": [
+      1,
+      6,
+      13
+    ],
+    "sub_settings_acceleration": [
+      1,
+      5,
+      6
+    ],
+    "sub_settings_battery": [
+      1
+    ],
+    "sub_settings_diesel_depth": [
+      13
+    ],
+    "sub_settings_fuel": [
+      1
+    ],
+    "sub_settings_oxygen": [
+      1
+    ],
+    "sub_settings_turn_rate": [
+      1
+    ],
+    "view_bounds": [
+      3
+    ],
+    "view_port": [
+      1,
+      3,
+      10,
+      13,
+      14
+    ],
+    "view_rect": [
+      3
+    ],
+    "white_pattern": [
+      1
+    ]
+  },
+  "system_global_users": {
+    "AddrErrVct": [
+      2
+    ],
+    "AutoInt4": [
+      2
+    ],
+    "AutoInt5": [
+      2
+    ],
+    "AutoInt6": [
+      2
+    ],
+    "AutoInt7": [
+      2
+    ],
+    "BusErrVct": [
+      2
+    ],
+    "ChkVct": [
+      2
+    ],
+    "IWM_q6L": [
+      2
+    ],
+    "IllInstVct": [
+      2
+    ],
+    "JAdrDisk": [
+      2
+    ],
+    "JRdAddr": [
+      2
+    ],
+    "Key1Trans": [
+      2
+    ],
+    "Line1111": [
+      2
+    ],
+    "ROMVersionByte": [
+      1,
+      2
+    ],
+    "SCCRd": [
+      2
+    ],
+    "SonyVars": [
+      2
+    ],
+    "SoundLow": [
+      1,
+      2
+    ],
+    "TraceVct": [
+      2
+    ],
+    "TrapVVct": [
+      2
+    ],
+    "VIA": [
+      2
+    ],
+    "ZeroDivVct": [
+      2
+    ],
+    "protection_marker_2": [
+      1,
+      2
+    ],
+    "protection_marker_3": [
+      1,
+      2
+    ]
+  }
+}

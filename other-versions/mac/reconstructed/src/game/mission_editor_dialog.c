@@ -2,7 +2,6 @@
 
 #include "gato.h"
 
-#define MISSION_EDITOR_DIALOG 5010
 #define EDITOR_ORDERS_ITEM 4
 
 
@@ -113,7 +112,7 @@ sbyte edit_mission_dialog(GameState *game,short mission_number)
 
   (void)game;
   read_mission_header(&mission,mission_number);
-  dialog = GetNewDialog(MISSION_EDITOR_DIALOG,0,(WindowPtr)-1L);
+  dialog = GetNewDialog(DIALOG_MISSION_EDITOR,0,(WindowPtr)-1L);
   SetPort(dialog);
   PenPat(gray_pattern);
   MoveTo(35,296);
