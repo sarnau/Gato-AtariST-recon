@@ -1,10 +1,10 @@
 # Clean reconstruction status
 
-The current Ghidra baseline contains 179 real functions. Only the clean,
+The current Ghidra baseline contains 180 real functions. Only the clean,
 buildable source under `src/` counts as reconstructed source.
 
 The clean source currently promotes all 160 C application functions and all
-10 hand-written CODE2 boundaries. The remaining nine functions are official
+11 hand-written CODE2 boundaries. The remaining nine functions are official
 compiler/runtime startup and arithmetic support.
 
 ## Promoted exact functions
@@ -12,7 +12,7 @@ compiler/runtime startup and arithmetic support.
 | CODE | Functions |
 | --- | --- |
 | CODE1 | `CtoPStr`, `PtoCStr`, `play_sound`, `invert_gauge_panel`, `main`, `game_tick`, `sub_update`, `sub_speed`, `sub_move_position`, `sub_turn`, `sub_depth`, `sub_oxygen`, `draw_oxygen_gauge`, `draw_oxygen_bar`, `sub_power`, `torpedo_update`, `mines_update`, `create_and_set_port`, `launch_torpedo`, `draw_round_gauge`, `clear_screen`, `draw_torpedo_count`, `draw_tube_panel`, `radar_update`, `radar_draw_scope`, `update_ship_radar_echo`, `mission_tick`, `update_gauges`, `draw_dial_value`, `draw_dial_needle`, `update_level_readout`, `draw_dial_digits`, `draw_level_readout`, `draw_helm_buttons`, `flash_button`, `draw_power_buttons`, `draw_periscope_direction_indicator`, `draw_periscope_lamp`, `draw_view_background`, `draw_control_panel`, `draw_throttle_knob`, `draw_water_region`, `lay_mine`, `draw_tube_button`, `draw_mines_left`, `draw_mine_control_panel`, `draw_panel_number`, `draw_needle`, `draw_dot`, `draw_string`, `draw_crosshair`, `draw_periscope_view`, `alert`, `isin`, `long_abs`, `distance`, `ship_init`, `ship_move`, `ship_detect_sub`, `course_to`, `isqrt`, `reverse_string`, `integer_to_string`, `delay_ticks`, `copy_rect`, `remove_mine`, `damage_subsystem`, `draw_damage_panel`, `resolve_ship_contacts`, `handle_event`, `strlen`, `strcpy`, `strcat`, `fs_open`, `fs_read`, `fs_write`, `fs_close`, `set_file_position`, `_SWAP`, `sound_hardware_unavailable` |
-| CODE2 | `copy_protection_entry`, `verify_original_disk`, `finish_disk_access`, `push_address_disk_entry`, `drive_command`, `measure_bytes_to_sync`, `delay_via_ticks`, `seek_protection_track`, `disable_debugger`, `run_copy_protection_check` |
+| CODE2 | `copy_protection_entry`, `verify_original_disk`, `finish_disk_access`, `push_address_disk_entry`, `drive_command`, `measure_bytes_to_sync`, `delay_via_ticks`, `seek_protection_track`, `read_address_header`, `disable_debugger`, `run_copy_protection_check` |
 | CODE3 | `create_game_windows`, `show_startup_intro`, `animate_intro_wipe`, `draw_spectrum_holobyte_logo`, `draw_presents_card`, `scroll_gato_title`, `init_menus`, `init_menu_resources`, `init_island_geometry`, `init_hit_regions`, `validate_game_windows` |
 | CODE4 | `about_dialog`, `level_dialog`, `show_target_book`, `show_history`, `show_shortcuts`, `mission_time_alert` |
 | CODE5 | `sub_settings_dialog`, `ship_settings_dialog`, `update_ship_settings_controls` |
@@ -45,7 +45,8 @@ identical to the original 766-byte segment.
   The `Sub` bytes before it now expose the mine-control rectangles, text
   positions, and selected-tube index; `TubeSlot` offset 6 is the mine delay.
   `Helm` is 10 bytes and includes its centered-state lamp rectangle.
-- The replayable Ghidra model now contains 29 structures and 21 enums. It adds
+- The replayable Ghidra model now contains 31 structures, 21 enums, and two
+  Sony driver function definitions. It adds
   the complete 2,200-byte `MissionFile`, 3,996-byte `GameSaveFile`, 38-byte
   `ShipListRecord`, classic 14-byte `BitMap`, and a sparse 5,632-byte
   `A5GameGlobals` view. The A5 view names only instruction-corroborated ranges:
@@ -57,8 +58,8 @@ identical to the original 766-byte segment.
   `legacy_ship_record`. Every remaining gap is classified as padding, zeroed
   unused storage, or opaque legacy storage without inventing semantics; see
   `analysis/macintosh-current/reserved-field-audit.md`.
-- Register-aware prototype and semantic-name replay entries for all 179 verified
-  function boundaries, including all ten CODE2 functions. The live replay
+- Register-aware prototype and semantic-name replay entries for all 180 verified
+  function boundaries, including all eleven CODE2 functions. The live replay
   report verifies every name and custom register-storage prototype.
 - The live A5 replay now binds 914 references on 913 instructions across the
   15 segments. Equates and non-destructive comments identify ports, patterns,
@@ -95,7 +96,7 @@ identical to the original 766-byte segment.
   globals, signal, Pascal-string, and `pbCall` sources independently confirm
   the remaining runtime names and ABIs.
 - The Consulair guide's calling-convention rules have been checked against all
-  179 live Ghidra prototypes: every ordinary parameter occupies sequential
+  180 live Ghidra prototypes: every ordinary parameter occupies sequential
   `D0`-`D6` storage, every pointer result uses `A0`, and every ordinary scalar
   result uses `D0`. The only non-`D0` scalar results are the four compiler
   arithmetic helpers and CODE2's hand-written byte-measure routine, whose

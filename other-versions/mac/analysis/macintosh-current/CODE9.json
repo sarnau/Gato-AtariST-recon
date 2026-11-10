@@ -263,10 +263,10 @@
       "name": "start_mission",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void start_mission(GameState * game, short mission_number)",
@@ -295,10 +295,10 @@
       "name": "radio_message",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "bool radio_message(char * text, bool wrap, bool send_morse)",
@@ -332,10 +332,10 @@
       "name": "radio_message_page",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void radio_message_page(char * text, bool wrap, bool send_morse)",
@@ -369,10 +369,10 @@
       "name": "radio_message_box",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void radio_message_box(char * text, bool send_morse)",
@@ -401,10 +401,10 @@
       "name": "send_radio_message_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void send_radio_message_dialog(void)",
@@ -446,10 +446,10 @@
       "name": "morse_char",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void morse_char(char character)",
@@ -483,10 +483,10 @@
       "name": "extract_bit_field",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "uint extract_bit_field(uchar value, int end_bit, int width)",
@@ -520,10 +520,10 @@
       "name": "edit_mission_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "schar edit_mission_dialog(GameState * game, short mission_number)",
@@ -557,10 +557,10 @@
       "name": "update_mission_editor_controls",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void update_mission_editor_controls(MissionHeader * mission, void * dialog)",
@@ -589,10 +589,10 @@
       "name": "set_dialog_text",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void set_dialog_text(void * dialog, short item, char * text)",
@@ -621,10 +621,10 @@
       "name": "get_dialog_text",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void get_dialog_text(void * dialog, short item, char * text)",
@@ -658,10 +658,10 @@
       "name": "set_dialog_control_hilite",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void set_dialog_control_hilite(void * dialog, short item, short hilite_state)",
@@ -695,10 +695,10 @@
       "name": "read_mission_header",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void read_mission_header(MissionHeader * header, short mission_number)",
@@ -727,10 +727,10 @@
       "name": "write_mission",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void write_mission(MissionHeader * header, ShipSlot * ships, short mission_number)",
@@ -764,10 +764,10 @@
       "name": "load_mission",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void load_mission(MissionHeader * header, ShipSlot * ships, short mission_number)",
@@ -796,10 +796,10 @@
       "name": "write_mission_header",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void write_mission_header(MissionHeader * header, short mission_number)",
@@ -833,10 +833,10 @@
       "name": "to_upper_ascii",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "char to_upper_ascii(char character)",
@@ -870,10 +870,10 @@
       "name": "is_ascii_alphanumeric",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "bool is_ascii_alphanumeric(char character)",
@@ -912,10 +912,10 @@
       "name": "assign_ship_name",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "int assign_ship_name(ShipSlot * ship)",
@@ -949,10 +949,10 @@
       "name": "release_names",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void release_names(void)",
@@ -986,10 +986,10 @@
       "name": "ship_class_from_name_index",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "ShipClass ship_class_from_name_index(int name_index)",
@@ -1018,10 +1018,10 @@
       "name": "read_ship_slot",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void read_ship_slot(ShipSlot * ship, short mission_number, short slot)",
@@ -1050,10 +1050,10 @@
       "name": "write_ship_slot",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void write_ship_slot(ShipSlot * ship, short mission_number, short slot)",
@@ -1082,10 +1082,10 @@
       "name": "edit_mission_ships",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void edit_mission_ships(GameState * game, schar ship_count, short mission_number)",
@@ -1114,10 +1114,10 @@
       "name": "handle_ship_route_click",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void handle_ship_route_click(ShipSlot * ship, EventRecord * event, schar * current_ship, void * dialog)",
@@ -1146,10 +1146,10 @@
       "name": "handle_ship_editor_dialog_event",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "bool handle_ship_editor_dialog_event(ShipSlot * ship, EventRecord * event, schar * current_ship, void * dialog, schar ship_count, short mission_number)",
@@ -1178,10 +1178,10 @@
       "name": "extra_missions_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "bool extra_missions_dialog(GameState * game)",
@@ -1215,10 +1215,10 @@
       "name": "radio_for_help",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void radio_for_help(GameState * game)",
@@ -1247,10 +1247,10 @@
       "name": "mission_complete",
       "revision": {
         "decompiled": true,
-        "epoch": "f4faed2b",
+        "epoch": "ad7463ba",
         "modification_number": 3,
-        "saved_time": 1794270850139,
-        "token": "1794270850139:f4faed2b:3",
+        "saved_time": 1794271933115,
+        "token": "1794271933115:ad7463ba:3",
         "unsaved_changes": false
       },
       "signature": "void mission_complete(GameState * game)",

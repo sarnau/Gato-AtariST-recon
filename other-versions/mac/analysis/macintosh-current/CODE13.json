@@ -87,10 +87,10 @@
       "name": "handle_content_click",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void handle_content_click(void * window, GameState * game, EventRecord * event)",
@@ -124,10 +124,10 @@
       "name": "click_control_panel",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void click_control_panel(GameState * game, Point * point)",
@@ -156,10 +156,10 @@
       "name": "handle_torpedo_panel_click",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void handle_torpedo_panel_click(Sub * sub, Point * point)",
@@ -188,10 +188,10 @@
       "name": "handle_periscope_control_click",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void handle_periscope_control_click(GameState * game, Point * point)",
@@ -220,10 +220,10 @@
       "name": "click_power_buttons",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void click_power_buttons(Sub * sub, Point * point)",
@@ -257,10 +257,10 @@
       "name": "handle_mine_panel_click",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void handle_mine_panel_click(Sub * sub, Point * point)",
@@ -289,10 +289,10 @@
       "name": "click_rudder_planes",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void click_rudder_planes(Sub * sub, Point * point)",
@@ -321,10 +321,10 @@
       "name": "set_throttle_from_click",
       "revision": {
         "decompiled": true,
-        "epoch": "623cf79a",
+        "epoch": "e0abe437",
         "modification_number": 3,
-        "saved_time": 1794270850174,
-        "token": "1794270850174:623cf79a:3",
+        "saved_time": 1794271933166,
+        "token": "1794271933166:e0abe437:3",
         "unsaved_changes": false
       },
       "signature": "void set_throttle_from_click(Throttle * throttle, Point * point)",

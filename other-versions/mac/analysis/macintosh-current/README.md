@@ -67,7 +67,7 @@ documents both divide-result registers, and explains the intentional
 self-modifying `pbCall` trap bridge.
 
 `replay_ghidra_metadata.py` is the complete idempotent replay and audit. It
-types CODE 0/255, applies 179 semantic names and custom register-storage prototypes, clears only
+types CODE 0/255, applies 180 semantic names and custom register-storage prototypes, clears only
 the stale arithmetic-call flow overrides, installs the data model and embedded
 data labels, saves every program, and writes
 `ghidra-replay-report.json` plus `flow-override-audit.json`. The latter should

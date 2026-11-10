@@ -102,10 +102,10 @@
       "name": "create_game_windows",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void create_game_windows(bool protection_failed)",
@@ -134,10 +134,10 @@
       "name": "show_startup_intro",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void show_startup_intro(bool protection_failed)",
@@ -166,10 +166,10 @@
       "name": "animate_intro_wipe",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void animate_intro_wipe(void)",
@@ -198,10 +198,10 @@
       "name": "draw_spectrum_holobyte_logo",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void draw_spectrum_holobyte_logo(void)",
@@ -230,10 +230,10 @@
       "name": "draw_presents_card",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void draw_presents_card(void)",
@@ -262,10 +262,10 @@
       "name": "scroll_gato_title",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void scroll_gato_title(void)",
@@ -294,10 +294,10 @@
       "name": "init_menus",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void init_menus(void)",
@@ -326,10 +326,10 @@
       "name": "init_menu_resources",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void init_menu_resources(void)",
@@ -358,10 +358,10 @@
       "name": "init_island_geometry",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void init_island_geometry(void)",
@@ -390,10 +390,10 @@
       "name": "init_hit_regions",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void init_hit_regions(void)",
@@ -422,10 +422,10 @@
       "name": "validate_game_windows",
       "revision": {
         "decompiled": true,
-        "epoch": "1b6a9c5d",
+        "epoch": "af0ad12c",
         "modification_number": 3,
-        "saved_time": 1794270841752,
-        "token": "1794270841752:1b6a9c5d:3",
+        "saved_time": 1794271910488,
+        "token": "1794271910488:af0ad12c:3",
         "unsaved_changes": false
       },
       "signature": "void validate_game_windows(void)",

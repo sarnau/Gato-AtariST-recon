@@ -62,7 +62,8 @@ The unnecessary cast at the `integer_to_string` call in
 
 ## Verification
 
-- All 179 live prototypes use the documented sequential register convention.
+- All 180 live prototypes use the documented register conventions; the added
+  CODE2 `read_address_header` boundary returns its sector number in `D2.w`.
 - Corrected `int` values occupy four-byte D-register storage in Ghidra.
 - CODE 0 has a 16-byte header and 136 eight-byte linker slots; CODE 255 has a
   six-byte header and 35 eight-byte initialization records after retyping.

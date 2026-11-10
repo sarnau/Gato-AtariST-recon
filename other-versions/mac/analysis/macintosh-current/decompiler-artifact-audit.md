@@ -7,17 +7,17 @@ equate a token occurrence with a reconstruction defect. The approved source unde
 | Category | Occurrences | Affected functions | Interpretation |
 |---|---:|---:|---|
 | `extraout` | 296 | 36 | Unmodeled secondary register result or trap side effect; not a C variable name. |
-| `unaff` | 22 | 8 | Incoming register/global-base state Ghidra cannot prove locally. |
+| `unaff` | 20 | 8 | Incoming register/global-base state Ghidra cannot prove locally. |
 | `concat` | 26 | 19 | Decompiler expression for assembling a wider integer from pieces. |
 | `subpiece` | 5 | 4 | Decompiler expression for extracting part of a wider integer. |
-| `undefined_type` | 824 | 81 | Width is known but the source-level scalar/pointer type is not proven. |
-| `generic_local` | 5659 | 133 | Decompiler-generated local name; cosmetic unless its role is independently proven. |
+| `undefined_type` | 822 | 79 | Width is known but the source-level scalar/pointer type is not proven. |
+| `generic_local` | 5673 | 136 | Decompiler-generated local name; cosmetic unless its role is independently proven. |
 
 ## Decompiler warnings
 
-- 179 × Unknown calling convention
+- 180 × Unknown calling convention
 - 10 × Removing unreachable block (ram,<address>)
-- 7 × Globals starting with '_' overlap smaller symbols at the same address
+- 2 × Globals starting with '_' overlap smaller symbols at the same address
 - 2 × Could not recover jumptable at <address>. Too many branches
 - 2 × Treating indirect jump as call
 - 1 × Type propagation algorithm not settling

@@ -2,10 +2,10 @@
   "affected_function_counts": {
     "concat": 19,
     "extraout": 36,
-    "generic_local": 133,
+    "generic_local": 136,
     "subpiece": 4,
     "unaff": 8,
-    "undefined_type": 81
+    "undefined_type": 79
   },
   "interpretation": {
     "concat": "Decompiler expression for assembling a wider integer from pieces.",
@@ -55,9 +55,8 @@
     },
     "CODE2": {
       "extraout": 3,
-      "generic_local": 43,
-      "unaff": 4,
-      "undefined_type": 2
+      "generic_local": 57,
+      "unaff": 2
     },
     "CODE3": {
       "extraout": 16,
@@ -319,8 +318,8 @@
         "line": "lVar2 = LMULS((int)sVar1,CONCAT22(unaff_D2u,length));"
       },
       {
-        "function": "CODE2.bin:0001023a:seek_protection_track",
-        "line": "short unaff_D2w;"
+        "function": "CODE2.bin:00010264:read_address_header",
+        "line": "ushort unaff_D2w;"
       }
     ],
     "undefined_type": [
@@ -377,20 +376,20 @@
   "totals": {
     "concat": 26,
     "extraout": 296,
-    "generic_local": 5659,
+    "generic_local": 5673,
     "subpiece": 5,
-    "unaff": 22,
-    "undefined_type": 824
+    "unaff": 20,
+    "undefined_type": 822
   },
   "warnings": {
     "Bad instruction - Truncating control flow here": 1,
     "Control flow encountered bad instruction data": 1,
     "Could not recover jumptable at <address>. Too many branches": 2,
-    "Globals starting with '_' overlap smaller symbols at the same address": 7,
+    "Globals starting with '_' overlap smaller symbols at the same address": 2,
     "Read-only address (ram,<address>) is written": 1,
     "Removing unreachable block (ram,<address>)": 10,
     "Treating indirect jump as call": 2,
     "Type propagation algorithm not settling": 1,
-    "Unknown calling convention": 179
+    "Unknown calling convention": 180
   }
 }

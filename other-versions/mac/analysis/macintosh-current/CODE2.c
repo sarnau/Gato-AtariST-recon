@@ -13,13 +13,13 @@ short copy_protection_entry(void)
 {
   short sVar1;
   
-  PTR_00010028 = Key1Trans;
-  Key1Trans = (undefined *)0x10026;
+  saved_key1_trans = Key1Trans;
+  Key1Trans = (void *)0x10026;
   sVar1 = verify_original_disk();
   if (sVar1 == 34) {
     sVar1 = 0;
   }
-  Key1Trans = PTR_00010028;
+  Key1Trans = saved_key1_trans;
   return sVar1;
 }
 
@@ -32,27 +32,27 @@ short copy_protection_entry(void)
 short verify_original_disk(void)
 
 {
-  undefined *puVar1;
+  SonyVarsRec *pSVar1;
   short sVar2;
-  int extraout_A0;
+  byte *extraout_A0;
   
   disable_debugger();
-  if (cRam00400009 < '\0') {
+  if ((char)ROMVersionByte < '\0') {
 LAB_00010140:
     sVar2 = 34;
   }
   else {
     __m68k_trap(0xa11e);
-    DAT_000101b4 = extraout_A0;
-    if (extraout_A0 != 0) {
+    sector_buffer = extraout_A0;
+    if (extraout_A0 != (byte *)0x0) {
       disable_debugger();
-      DAT_0001018c = 0xfffb;
-      DAT_00010194 = DAT_000101b4;
-      DAT_00010198 = 0x200;
-      DAT_000101a2 = 0x62c00;
-      DAT_000101a0 = 1;
-      puVar1 = SonyVars;
-      DAT_0001018a = *(undefined2 *)(puVar1 + 0x12);
+      read_parameter_block.driver_ref_num = -5;
+      read_parameter_block.buffer = sector_buffer;
+      read_parameter_block.request_count = 0x200;
+      read_parameter_block.position_offset = 0x62c00;
+      read_parameter_block.position_mode = 1;
+      pSVar1 = SonyVars;
+      read_parameter_block.drive_number = pSVar1->current_drive;
       __m68k_trap(0xa002);
       __m68k_trap(0xa01f);
       disable_debugger();
@@ -64,13 +64,13 @@ LAB_00010140:
       drive_command(1);
       sVar2 = measure_bytes_to_sync();
       if ((-1 < (short)(sVar2 + -400)) && ((short)(sVar2 + -800) < 0)) {
-        DAT_0007fd00 = 0xfe;
+        SoundLow = 0xfe;
         sVar2 = measure_bytes_to_sync();
         if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {
-          DAT_0007fd02 = 0xfd;
+          protection_marker_2 = 0xfd;
           sVar2 = measure_bytes_to_sync();
           if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {
-            DAT_0007fd04 = 0xfc;
+            protection_marker_3 = 0xfc;
             finish_disk_access();
             goto LAB_00010140;
           }
@@ -103,16 +103,18 @@ void finish_disk_access(void)
 /* ---- CODE2.bin:000101b8 push_address_disk_entry ---- */
 
 // WARNING: Unknown calling convention
-// Return-stack trampoline: pushes the low-memory .Sony driver entry, then RTS enters it; the driver
-// returns to the original caller.
+// Return-stack trampoline through JAdrDisk. Input D0.w selects the disk register. The primary
+// modeled output is A0=IWM base; additional outputs are A1=SonyVars, A2=VIA base, and D1=the
+// per-drive SonyVars offset.
 
-void push_address_disk_entry(void)
+void * push_address_disk_entry(short disk_register)
 
 {
-  undefined *puVar1;
+  JAdrDiskProc *pJVar1;
+  void *in_A0;
   
-  puVar1 = JAdrDisk;
-  return;
+  pJVar1 = JAdrDisk;
+  return in_A0;
 }
 
 
@@ -120,12 +122,16 @@ void push_address_disk_entry(void)
 /* ---- CODE2.bin:000101be drive_command ---- */
 
 // WARNING: Unknown calling convention
+// Issues a Sony disk command through JAdrDisk and pulses LSTRB. Input D0.w is the command. A0/A1/A2
+// and D1 retain the JAdrDisk hardware and drive-state outputs used by the following JRdAddr call.
 
-void drive_command(short command)
+void * drive_command(short command)
 
 {
-  push_address_disk_entry();
-  return;
+  void *pvVar1;
+  
+  pvVar1 = push_address_disk_entry(command);
+  return pvVar1;
 }
 
 
@@ -145,8 +151,8 @@ short measure_bytes_to_sync(void)
   sVar1 = 11999;
   while( true ) {
     do {
-    } while (-1 < DAT_00dff9ff);
-    if (DAT_00dff9ff == -0x56) break;
+    } while (-1 < (char)IWM_q6L);
+    if (IWM_q6L == 0xaa) break;
     sVar2 = sVar2 + 1;
     sVar1 = sVar1 + -1;
     if (sVar1 == -1) {
@@ -166,18 +172,18 @@ void delay_via_ticks(ushort ticks)
 
 {
   byte bVar1;
-  undefined *puVar2;
+  void *pvVar2;
   
-  puVar2 = VIA;
-  bVar1 = puVar2[0x1c00];
-  puVar2[0x1c00] = 0x20;
-  puVar2[0x1000] = (char)ticks;
-  puVar2[0x1200] = (char)(ticks >> 8);
+  pvVar2 = VIA;
+  bVar1 = *(byte *)((int)pvVar2 + 0x1c00);
+  *(undefined1 *)((int)pvVar2 + 0x1c00) = 0x20;
+  *(char *)((int)pvVar2 + 0x1000) = (char)ticks;
+  *(char *)((int)pvVar2 + 0x1200) = (char)(ticks >> 8);
   do {
-  } while ((puVar2[0x1a00] & 0x20) == 0);
-  puVar2[0x1000] = 4;
-  puVar2[0x1200] = 0;
-  puVar2[0x1c00] = bVar1 | 0x80;
+  } while ((*(byte *)((int)pvVar2 + 0x1a00) & 0x20) == 0);
+  *(undefined1 *)((int)pvVar2 + 0x1000) = 4;
+  *(undefined1 *)((int)pvVar2 + 0x1200) = 0;
+  *(byte *)((int)pvVar2 + 0x1c00) = bVar1 | 0x80;
   return;
 }
 
@@ -191,20 +197,41 @@ void seek_protection_track(void)
 
 {
   short sVar1;
-  short unaff_D2w;
+  ushort uVar2;
   
-  sRam00010262 = 0;
+  seek_attempts = 0;
   do {
     drive_command(1);
-    func_0x00010264();
-    if (unaff_D2w == 0) {
+    uVar2 = read_address_header();
+    if (uVar2 == 0) {
       return;
     }
-    unaff_D2w = sRam00010262 + 1;
-    sVar1 = sRam00010262 + -0x13;
-    sRam00010262 = unaff_D2w;
+    uVar2 = seek_attempts + 1;
+    sVar1 = seek_attempts - 19;
+    seek_attempts = uVar2;
   } while (sVar1 < 0);
   return;
+}
+
+
+
+/* ---- CODE2.bin:00010264 read_address_header ---- */
+
+// WARNING: Unknown calling convention
+// Tail trampoline through JRdAddr. It sets A2 to the D5 AA 96 DE AA FF match bytes, A5 to a
+// negative wait-request sentinel, and A6 to SCCRd+aData. The primary modeled result is D2.w=sector
+// because the caller tests it; JRdAddr also returns D0.w=error, D1.w=track/head, and D3.w=format.
+
+ushort read_address_header(void)
+
+{
+  void *pvVar1;
+  JRdAddrProc *pJVar2;
+  ushort unaff_D2w;
+  
+  pvVar1 = SCCRd;
+  pJVar2 = JRdAddr;
+  return unaff_D2w;
 }
 
 
@@ -212,6 +239,9 @@ void seek_protection_track(void)
 /* ---- CODE2.bin:00010282 disable_debugger ---- */
 
 // WARNING: Unknown calling convention
+// If the bus-error vector does not point into ROM, replace debugger-relevant exception/autovectors
+// with $0031000A. This is a deliberately unsafe poison address, not a ROM routine: it is unmapped
+// on 128K/512K Macs and uncontrolled RAM on expanded machines.
 
 void disable_debugger(void)
 
@@ -220,17 +250,17 @@ void disable_debugger(void)
   
   uVar1 = BusErrVct._0_2_;
   if ((uVar1 & 0x40) == 0) {
-    Line1111 = (undefined *)0x31000a;
-    AutoInt4 = (undefined *)0x31000a;
-    AutoInt5 = (undefined *)0x31000a;
-    AutoInt6 = (undefined *)0x31000a;
-    AutoInt7 = (undefined *)0x31000a;
-    AddrErrVct = (undefined *)0x31000a;
-    IllInstVct = (undefined *)0x31000a;
-    ZeroDivVct = (undefined *)0x31000a;
-    ChkVct = (undefined *)0x31000a;
-    TrapVVct = (undefined *)0x31000a;
-    TraceVct = (undefined *)0x31000a;
+    Line1111 = (void *)0x31000a;
+    AutoInt4 = (void *)0x31000a;
+    AutoInt5 = (void *)0x31000a;
+    AutoInt6 = (void *)0x31000a;
+    AutoInt7 = (void *)0x31000a;
+    AddrErrVct = (void *)0x31000a;
+    IllInstVct = (void *)0x31000a;
+    ZeroDivVct = (void *)0x31000a;
+    ChkVct = (void *)0x31000a;
+    TrapVVct = (void *)0x31000a;
+    TraceVct = (void *)0x31000a;
   }
   return;
 }

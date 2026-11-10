@@ -30,10 +30,10 @@
       "name": "tender_resupply",
       "revision": {
         "decompiled": true,
-        "epoch": "591ccc37",
+        "epoch": "22abd76f",
         "modification_number": 3,
-        "saved_time": 1794270850166,
-        "token": "1794270850166:591ccc37:3",
+        "saved_time": 1794271933155,
+        "token": "1794271933155:22abd76f:3",
         "unsaved_changes": false
       },
       "signature": "void tender_resupply(GameState * game)",
@@ -62,10 +62,10 @@
       "name": "loadout_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "591ccc37",
+        "epoch": "22abd76f",
         "modification_number": 3,
-        "saved_time": 1794270850166,
-        "token": "1794270850166:591ccc37:3",
+        "saved_time": 1794271933155,
+        "token": "1794271933155:22abd76f:3",
         "unsaved_changes": false
       },
       "signature": "bool loadout_dialog(GameState * game)",

@@ -30,10 +30,10 @@
       "name": "set_dialog_control_value",
       "revision": {
         "decompiled": true,
-        "epoch": "ca285540",
+        "epoch": "65036ef6",
         "modification_number": 3,
-        "saved_time": 1794270848469,
-        "token": "1794270848469:ca285540:3",
+        "saved_time": 1794271929387,
+        "token": "1794271929387:65036ef6:3",
         "unsaved_changes": false
       },
       "signature": "void set_dialog_control_value(void * dialog, short item, short value)",
@@ -62,10 +62,10 @@
       "name": "handle_menu_command",
       "revision": {
         "decompiled": true,
-        "epoch": "ca285540",
+        "epoch": "65036ef6",
         "modification_number": 3,
-        "saved_time": 1794270848469,
-        "token": "1794270848469:ca285540:3",
+        "saved_time": 1794271929387,
+        "token": "1794271929387:65036ef6:3",
         "unsaved_changes": false
       },
       "signature": "void handle_menu_command(int menu_hit, GameState * game)",

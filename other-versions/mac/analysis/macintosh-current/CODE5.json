@@ -38,10 +38,10 @@
       "name": "sub_settings_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "97562798",
+        "epoch": "e1d652b9",
         "modification_number": 3,
-        "saved_time": 1794270845076,
-        "token": "1794270845076:97562798:3",
+        "saved_time": 1794271921475,
+        "token": "1794271921475:e1d652b9:3",
         "unsaved_changes": false
       },
       "signature": "bool sub_settings_dialog(void)",
@@ -70,10 +70,10 @@
       "name": "ship_settings_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "97562798",
+        "epoch": "e1d652b9",
         "modification_number": 3,
-        "saved_time": 1794270845076,
-        "token": "1794270845076:97562798:3",
+        "saved_time": 1794271921475,
+        "token": "1794271921475:e1d652b9:3",
         "unsaved_changes": false
       },
       "signature": "bool ship_settings_dialog(GameState * game)",
@@ -102,10 +102,10 @@
       "name": "update_ship_settings_controls",
       "revision": {
         "decompiled": true,
-        "epoch": "97562798",
+        "epoch": "e1d652b9",
         "modification_number": 3,
-        "saved_time": 1794270845076,
-        "token": "1794270845076:97562798:3",
+        "saved_time": 1794271921475,
+        "token": "1794271921475:e1d652b9:3",
         "unsaved_changes": false
       },
       "signature": "void update_ship_settings_controls(void * dialog, short selected_ship, ShipSettings * settings)",

@@ -50,12 +50,12 @@
       {
         "name": "CODE255.bin",
         "path": "/CODE255.bin",
-        "open": false
+        "open": true
       },
       {
         "name": "CODE8.bin",
         "path": "/CODE8.bin",
-        "open": true
+        "open": false
       },
       {
         "name": "CODE15.bin",
@@ -80,7 +80,7 @@
       {
         "name": "CODE2.bin",
         "path": "/CODE2.bin",
-        "open": true
+        "open": false
       },
       {
         "name": "CODE13.bin",
@@ -93,11 +93,11 @@
         "open": false
       }
     ],
-    "tools": 2,
+    "tools": 1,
     "tcp_port": 8089
   },
-  "renamed_count": 179,
-  "prototype_count": 179,
+  "renamed_count": 180,
+  "prototype_count": 180,
   "verified_names": [
     {
       "program": "CODE1.bin",
@@ -680,6 +680,12 @@
       "offset": "023A",
       "name": "seek_protection_track",
       "evidence": "Mac CODE2 bounded track-step and read-address loop"
+    },
+    {
+      "program": "CODE2.bin",
+      "offset": "0264",
+      "name": "read_address_header",
+      "evidence": "Mac CODE2 JRdAddr trampoline with explicit A2/A5/A6 setup and sector result in D2"
     },
     {
       "program": "CODE2.bin",
@@ -1916,15 +1922,15 @@
       "address": "000101b8",
       "name": "push_address_disk_entry",
       "custom_storage": true,
-      "result": "void@<VOID>",
-      "parameters": ""
+      "result": "void *@A0:4",
+      "parameters": "disk_register:short@D0w:2"
     },
     {
       "program": "CODE2.bin",
       "address": "000101be",
       "name": "drive_command",
       "custom_storage": true,
-      "result": "void@<VOID>",
+      "result": "void *@A0:4",
       "parameters": "command:short@D0w:2"
     },
     {
@@ -1949,6 +1955,14 @@
       "name": "seek_protection_track",
       "custom_storage": true,
       "result": "void@<VOID>",
+      "parameters": ""
+    },
+    {
+      "program": "CODE2.bin",
+      "address": "00010264",
+      "name": "read_address_header",
+      "custom_storage": true,
+      "result": "ushort@D2w:2",
       "parameters": ""
     },
     {
@@ -2610,5 +2624,6 @@
   ],
   "missing": [],
   "wrong_name": [],
-  "non_custom_storage": []
+  "non_custom_storage": [],
+  "code2_model_errors": []
 }

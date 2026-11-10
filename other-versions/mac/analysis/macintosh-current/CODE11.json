@@ -38,10 +38,10 @@
       "name": "show_captains_log",
       "revision": {
         "decompiled": true,
-        "epoch": "bdb1882e",
+        "epoch": "53fb2fda",
         "modification_number": 3,
-        "saved_time": 1794270850157,
-        "token": "1794270850157:bdb1882e:3",
+        "saved_time": 1794271933143,
+        "token": "1794271933143:53fb2fda:3",
         "unsaved_changes": false
       },
       "signature": "void show_captains_log(uchar * captains_log)",
@@ -70,10 +70,10 @@
       "name": "draw_log_frame",
       "revision": {
         "decompiled": true,
-        "epoch": "bdb1882e",
+        "epoch": "53fb2fda",
         "modification_number": 3,
-        "saved_time": 1794270850157,
-        "token": "1794270850157:bdb1882e:3",
+        "saved_time": 1794271933143,
+        "token": "1794271933143:53fb2fda:3",
         "unsaved_changes": false
       },
       "signature": "void draw_log_frame(void)",
@@ -102,10 +102,10 @@
       "name": "show_growlers_flag",
       "revision": {
         "decompiled": true,
-        "epoch": "bdb1882e",
+        "epoch": "53fb2fda",
         "modification_number": 3,
-        "saved_time": 1794270850157,
-        "token": "1794270850157:bdb1882e:3",
+        "saved_time": 1794271933143,
+        "token": "1794271933143:53fb2fda:3",
         "unsaved_changes": false
       },
       "signature": "void show_growlers_flag(void)",

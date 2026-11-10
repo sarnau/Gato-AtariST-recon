@@ -219,6 +219,46 @@ def main():
         elif not row["custom_storage"]:
             non_custom.append(row)
 
+    expected_low_memory = {
+        "00000008": "BusErrVct", "0000000c": "AddrErrVct",
+        "00000010": "IllInstVct", "00000014": "ZeroDivVct",
+        "00000018": "ChkVct", "0000001c": "TrapVVct",
+        "00000024": "TraceVct", "0000002c": "Line1111",
+        "00000070": "AutoInt4", "00000074": "AutoInt5",
+        "00000078": "AutoInt6", "0000007c": "AutoInt7",
+        "00000134": "SonyVars", "000001d4": "VIA",
+        "000001d8": "SCCRd", "0000022a": "JRdAddr",
+        "00000252": "JAdrDisk", "0000029e": "Key1Trans",
+    }
+    expected_code2_model = {
+        "00010264": ("read_address_header", 20),
+        "00010028": ("saved_key1_trans", 4),
+        "00010174": ("read_parameter_block", 64),
+        "000101b4": ("sector_buffer", 4),
+        "00010262": ("seek_attempts", 2),
+        "00010278": ("address_mark", 4),
+        "0001027c": ("address_buffer", 6),
+        "0007fd00": ("SoundLow", 1),
+        "0007fd02": ("protection_marker_2", 1),
+        "0007fd04": ("protection_marker_3", 1),
+        "00400009": ("ROMVersionByte", 1),
+        "00dff9ff": ("IWM_q6L", 1),
+    }
+    code2_model_errors = []
+    low_by_address = {row["address"].lower(): row for row in low_memory}
+    for address, symbol in expected_low_memory.items():
+        row = low_by_address.get(address)
+        if row is None or row["symbol"] != symbol or row["length"] != 4 or \
+                not row["data_type"].endswith("*"):
+            code2_model_errors.append({"low_memory": address, "expected": symbol,
+                                       "actual": row})
+    model_by_address = {row["address"].lower(): row for row in code2_model}
+    for address, (symbol, length) in expected_code2_model.items():
+        row = model_by_address.get(address)
+        if row is None or row["symbol"] != symbol or row["length"] != length:
+            code2_model_errors.append({"model": address,
+                                       "expected": [symbol, length], "actual": row})
+
     report = {
         "server": instance,
         "renamed_count": len(renamed),
@@ -230,6 +270,7 @@ def main():
         "missing": missing,
         "wrong_name": wrong_name,
         "non_custom_storage": non_custom,
+        "code2_model_errors": code2_model_errors,
     }
     (HERE / "ghidra-replay-report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -257,7 +298,7 @@ def main():
     for program in DATA_PROGRAMS + PROTOTYPE_PROGRAMS:
         request("/save_program", program, timeout=120)
 
-    if missing or wrong_name or non_custom:
+    if missing or wrong_name or non_custom or code2_model_errors:
         raise SystemExit("Ghidra replay verification failed; see ghidra-replay-report.json")
     print("verified %d names and custom-register prototypes" % len(NAMES))
     print("audited %d remaining instruction flow overrides" % len(flows))

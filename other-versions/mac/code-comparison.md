@@ -6,8 +6,8 @@ checks which of the ST's quirks in [BUGS.md](../../BUGS.md) were already in the 
 
 The comparison is now backed by the clean Macintosh reconstruction in
 [`reconstructed/`](reconstructed/): 160 application functions are expressed as
-tested C89, while the remaining 19 Ghidra boundaries are nine compiler/runtime
-entries and the ten hand-written `CODE2` protection routines rather than
+tested C89, while the remaining 20 Ghidra boundaries are nine compiler/runtime
+entries and the eleven hand-written `CODE2` protection routines rather than
 missing application code.
 
 **In short:** the ST program is a line-by-line port of the Mac program's game logic. `ship_move`,
@@ -25,7 +25,7 @@ one-short square root and the Captain's Log dates are the ST's own: the Mac code
 - **Disassembly and Ghidra.** The annotated listings are retained in
   [`analysis/disassembly/`](analysis/disassembly/). The authoritative restart
   uses the original segment payloads, image base `$10000`, and the custom
-  `68000:BE:32:Macintosh` language; its exports and 179-function inventory are
+  `68000:BE:32:Macintosh` language; its exports and 180-function inventory are
   in [`analysis/macintosh-current/`](analysis/macintosh-current/). The language
   recognizes Macintosh A-line traps directly, so the older NOP-patched files
   are no longer analysis inputs. Offsets below are offsets within each `CODE`
@@ -364,11 +364,12 @@ named, typed C implementations. `CODE1:51BA` remains one Mac
 `draw_periscope_view` function, rather than being forced into the ST's four
 function boundaries. `CODE14:0F4C` and four other former candidates were
 confirmed as data, leaving 178 initial Ghidra functions. Explicitly splitting
-the documented internal `Signal` entry at CODE1 `$0122` produces the current
-179-function model.
+the documented internal `Signal` entry at CODE1 `$0122` and restoring CODE2's
+verified `read_address_header` trampoline at `$0264` produce the current
+180-function model.
 
-Of those 179 boundaries, 160 are application functions reconstructed as C
-under [`reconstructed/src/`](reconstructed/src/), and all ten hand-written
+Of those 180 boundaries, 160 are application functions reconstructed as C
+under [`reconstructed/src/`](reconstructed/src/), and all eleven hand-written
 `CODE2` boundaries are reconstructed as byte-exact 68000 assembly in
 `reconstructed/src/mac/copy_protection.s`. The remaining nine boundaries are
 Consulair startup and arithmetic runtime support; official runtime behavior is

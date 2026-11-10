@@ -65,6 +65,14 @@
       "xref_count": 1
     },
     {
+      "address": "00010264",
+      "is_external": false,
+      "is_thunk": false,
+      "name": "read_address_header",
+      "tags": [],
+      "xref_count": 1
+    },
+    {
       "address": "00010282",
       "is_external": false,
       "is_thunk": false,
@@ -98,17 +106,17 @@
           "name": "run_copy_protection_check"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nshort copy_protection_entry(void)\n\n{\n  short sVar1;\n  \n  PTR_00010028 = Key1Trans;\n  Key1Trans = (undefined *)0x10026;\n  sVar1 = verify_original_disk();\n  if (sVar1 == 34) {\n    sVar1 = 0;\n  }\n  Key1Trans = PTR_00010028;\n  return sVar1;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nshort copy_protection_entry(void)\n\n{\n  short sVar1;\n  \n  saved_key1_trans = Key1Trans;\n  Key1Trans = (void *)0x10026;\n  sVar1 = verify_original_disk();\n  if (sVar1 == 34) {\n    sVar1 = 0;\n  }\n  Key1Trans = saved_key1_trans;\n  return sVar1;\n}\n\n",
       "entry_point": "00010000",
       "language_id": "68000:BE:32:Macintosh",
       "name": "copy_protection_entry",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "short copy_protection_entry(void)",
       "size": 40,
@@ -140,17 +148,17 @@
           "name": "copy_protection_entry"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nshort verify_original_disk(void)\n\n{\n  undefined *puVar1;\n  short sVar2;\n  int extraout_A0;\n  \n  disable_debugger();\n  if (cRam00400009 < '\\0') {\nLAB_00010140:\n    sVar2 = 34;\n  }\n  else {\n    __m68k_trap(0xa11e);\n    DAT_000101b4 = extraout_A0;\n    if (extraout_A0 != 0) {\n      disable_debugger();\n      DAT_0001018c = 0xfffb;\n      DAT_00010194 = DAT_000101b4;\n      DAT_00010198 = 0x200;\n      DAT_000101a2 = 0x62c00;\n      DAT_000101a0 = 1;\n      puVar1 = SonyVars;\n      DAT_0001018a = *(undefined2 *)(puVar1 + 0x12);\n      __m68k_trap(0xa002);\n      __m68k_trap(0xa01f);\n      disable_debugger();\n      seek_protection_track();\n      drive_command(0);\n      drive_command(4);\n      delay_via_ticks(0x2490);\n      delay_via_ticks(0x5b68);\n      drive_command(1);\n      sVar2 = measure_bytes_to_sync();\n      if ((-1 < (short)(sVar2 + -400)) && ((short)(sVar2 + -800) < 0)) {\n        DAT_0007fd00 = 0xfe;\n        sVar2 = measure_bytes_to_sync();\n        if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {\n          DAT_0007fd02 = 0xfd;\n          sVar2 = measure_bytes_to_sync();\n          if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {\n            DAT_0007fd04 = 0xfc;\n            finish_disk_access();\n            goto LAB_00010140;\n          }\n        }\n      }\n      finish_disk_access();\n    }\n    sVar2 = 0xf;\n  }\n  return sVar2;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nshort verify_original_disk(void)\n\n{\n  SonyVarsRec *pSVar1;\n  short sVar2;\n  byte *extraout_A0;\n  \n  disable_debugger();\n  if ((char)ROMVersionByte < '\\0') {\nLAB_00010140:\n    sVar2 = 34;\n  }\n  else {\n    __m68k_trap(0xa11e);\n    sector_buffer = extraout_A0;\n    if (extraout_A0 != (byte *)0x0) {\n      disable_debugger();\n      read_parameter_block.driver_ref_num = -5;\n      read_parameter_block.buffer = sector_buffer;\n      read_parameter_block.request_count = 0x200;\n      read_parameter_block.position_offset = 0x62c00;\n      read_parameter_block.position_mode = 1;\n      pSVar1 = SonyVars;\n      read_parameter_block.drive_number = pSVar1->current_drive;\n      __m68k_trap(0xa002);\n      __m68k_trap(0xa01f);\n      disable_debugger();\n      seek_protection_track();\n      drive_command(0);\n      drive_command(4);\n      delay_via_ticks(0x2490);\n      delay_via_ticks(0x5b68);\n      drive_command(1);\n      sVar2 = measure_bytes_to_sync();\n      if ((-1 < (short)(sVar2 + -400)) && ((short)(sVar2 + -800) < 0)) {\n        SoundLow = 0xfe;\n        sVar2 = measure_bytes_to_sync();\n        if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {\n          protection_marker_2 = 0xfd;\n          sVar2 = measure_bytes_to_sync();\n          if ((-1 < (short)(sVar2 + -0x1324)) && ((short)(sVar2 + -0x14b4) < 0)) {\n            protection_marker_3 = 0xfc;\n            finish_disk_access();\n            goto LAB_00010140;\n          }\n        }\n      }\n      finish_disk_access();\n    }\n    sVar2 = 0xf;\n  }\n  return sVar2;\n}\n\n",
       "entry_point": "0001002c",
       "language_id": "68000:BE:32:Macintosh",
       "name": "verify_original_disk",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "short verify_original_disk(void)",
       "size": 50,
@@ -187,11 +195,11 @@
       "name": "finish_disk_access",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "void finish_disk_access(void)",
       "size": 26,
@@ -218,19 +226,19 @@
           "name": "drive_command"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Return-stack trampoline: pushes the low-memory .Sony driver entry, then RTS enters it; the driver\n// returns to the original caller.\n\nvoid push_address_disk_entry(void)\n\n{\n  undefined *puVar1;\n  \n  puVar1 = JAdrDisk;\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Return-stack trampoline through JAdrDisk. Input D0.w selects the disk register. The primary\n// modeled output is A0=IWM base; additional outputs are A1=SonyVars, A2=VIA base, and D1=the\n// per-drive SonyVars offset.\n\nvoid * push_address_disk_entry(short disk_register)\n\n{\n  JAdrDiskProc *pJVar1;\n  void *in_A0;\n  \n  pJVar1 = JAdrDisk;\n  return in_A0;\n}\n\n",
       "entry_point": "000101b8",
       "language_id": "68000:BE:32:Macintosh",
       "name": "push_address_disk_entry",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
-      "signature": "void push_address_disk_entry(void)",
+      "signature": "void * push_address_disk_entry(short disk_register)",
       "size": 6,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -264,19 +272,19 @@
           "name": "seek_protection_track"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid drive_command(short command)\n\n{\n  push_address_disk_entry();\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Issues a Sony disk command through JAdrDisk and pulses LSTRB. Input D0.w is the command. A0/A1/A2\n// and D1 retain the JAdrDisk hardware and drive-state outputs used by the following JRdAddr call.\n\nvoid * drive_command(short command)\n\n{\n  void *pvVar1;\n  \n  pvVar1 = push_address_disk_entry(command);\n  return pvVar1;\n}\n\n",
       "entry_point": "000101be",
       "language_id": "68000:BE:32:Macintosh",
       "name": "drive_command",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
-      "signature": "void drive_command(short command)",
+      "signature": "void * drive_command(short command)",
       "size": 14,
       "variant": "Macintosh",
       "variant_ambiguous": true,
@@ -296,17 +304,17 @@
       "callees": [],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Counts IWM bytes in D2.w until the $AA sync byte or 12000 reads.\n\nshort measure_bytes_to_sync(void)\n\n{\n  short sVar1;\n  short sVar2;\n  \n  sVar2 = 0;\n  sVar1 = 11999;\n  while( true ) {\n    do {\n    } while (-1 < DAT_00dff9ff);\n    if (DAT_00dff9ff == -0x56) break;\n    sVar2 = sVar2 + 1;\n    sVar1 = sVar1 + -1;\n    if (sVar1 == -1) {\n      return sVar2;\n    }\n  }\n  return sVar2;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Counts IWM bytes in D2.w until the $AA sync byte or 12000 reads.\n\nshort measure_bytes_to_sync(void)\n\n{\n  short sVar1;\n  short sVar2;\n  \n  sVar2 = 0;\n  sVar1 = 11999;\n  while( true ) {\n    do {\n    } while (-1 < (char)IWM_q6L);\n    if (IWM_q6L == 0xaa) break;\n    sVar2 = sVar2 + 1;\n    sVar1 = sVar1 + -1;\n    if (sVar1 == -1) {\n      return sVar2;\n    }\n  }\n  return sVar2;\n}\n\n",
       "entry_point": "000101cc",
       "language_id": "68000:BE:32:Macintosh",
       "name": "measure_bytes_to_sync",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "short measure_bytes_to_sync(void)",
       "size": 8,
@@ -333,17 +341,17 @@
           "name": "finish_disk_access"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid delay_via_ticks(ushort ticks)\n\n{\n  byte bVar1;\n  undefined *puVar2;\n  \n  puVar2 = VIA;\n  bVar1 = puVar2[0x1c00];\n  puVar2[0x1c00] = 0x20;\n  puVar2[0x1000] = (char)ticks;\n  puVar2[0x1200] = (char)(ticks >> 8);\n  do {\n  } while ((puVar2[0x1a00] & 0x20) == 0);\n  puVar2[0x1000] = 4;\n  puVar2[0x1200] = 0;\n  puVar2[0x1c00] = bVar1 | 0x80;\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid delay_via_ticks(ushort ticks)\n\n{\n  byte bVar1;\n  void *pvVar2;\n  \n  pvVar2 = VIA;\n  bVar1 = *(byte *)((int)pvVar2 + 0x1c00);\n  *(undefined1 *)((int)pvVar2 + 0x1c00) = 0x20;\n  *(char *)((int)pvVar2 + 0x1000) = (char)ticks;\n  *(char *)((int)pvVar2 + 0x1200) = (char)(ticks >> 8);\n  do {\n  } while ((*(byte *)((int)pvVar2 + 0x1a00) & 0x20) == 0);\n  *(undefined1 *)((int)pvVar2 + 0x1000) = 4;\n  *(undefined1 *)((int)pvVar2 + 0x1200) = 0;\n  *(byte *)((int)pvVar2 + 0x1c00) = bVar1 | 0x80;\n  return;\n}\n\n",
       "entry_point": "000101f6",
       "language_id": "68000:BE:32:Macintosh",
       "name": "delay_via_ticks",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "void delay_via_ticks(ushort ticks)",
       "size": 68,
@@ -361,29 +369,70 @@
     },
     {
       "address": "0001023a",
-      "callee_count": 1,
+      "callee_count": 2,
       "callees": [
         {
           "address": "000101be",
           "name": "drive_command"
+        },
+        {
+          "address": "00010264",
+          "name": "read_address_header"
         }
       ],
       "caller_count": 0,
       "callers": [],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid seek_protection_track(void)\n\n{\n  short sVar1;\n  short unaff_D2w;\n  \n  sRam00010262 = 0;\n  do {\n    drive_command(1);\n    func_0x00010264();\n    if (unaff_D2w == 0) {\n      return;\n    }\n    unaff_D2w = sRam00010262 + 1;\n    sVar1 = sRam00010262 + -0x13;\n    sRam00010262 = unaff_D2w;\n  } while (sVar1 < 0);\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid seek_protection_track(void)\n\n{\n  short sVar1;\n  ushort uVar2;\n  \n  seek_attempts = 0;\n  do {\n    drive_command(1);\n    uVar2 = read_address_header();\n    if (uVar2 == 0) {\n      return;\n    }\n    uVar2 = seek_attempts + 1;\n    sVar1 = seek_attempts - 19;\n    seek_attempts = uVar2;\n  } while (sVar1 < 0);\n  return;\n}\n\n",
       "entry_point": "0001023a",
       "language_id": "68000:BE:32:Macintosh",
       "name": "seek_protection_track",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "void seek_protection_track(void)",
       "size": 40,
+      "variant": "Macintosh",
+      "variant_ambiguous": true,
+      "variant_candidates": [
+        "default",
+        "Coldfire",
+        "CPU32",
+        "Macintosh",
+        "MC68020",
+        "MC68030"
+      ],
+      "variant_notice": "This processor offers 6 SLEIGH variants at this endian/size (default, Coldfire, CPU32, Macintosh, MC68020, MC68030) that do not all decode the same bytes into the same instructions, and this output was produced under 'Macintosh' \u2014 the variant Ghidra's loader chose at import, which is a guess. If that is not the dialect this binary targets the C above is plausible and wrong; re-import with import_file(language=...) or change it under Language > Set Language. Pass variant= on this call to have that assumption checked instead of assumed."
+    },
+    {
+      "address": "00010264",
+      "callee_count": 0,
+      "callees": [],
+      "caller_count": 1,
+      "callers": [
+        {
+          "address": "0001023a",
+          "name": "seek_protection_track"
+        }
+      ],
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// Tail trampoline through JRdAddr. It sets A2 to the D5 AA 96 DE AA FF match bytes, A5 to a\n// negative wait-request sentinel, and A6 to SCCRd+aData. The primary modeled result is D2.w=sector\n// because the caller tests it; JRdAddr also returns D0.w=error, D1.w=track/head, and D3.w=format.\n\nushort read_address_header(void)\n\n{\n  void *pvVar1;\n  JRdAddrProc *pJVar2;\n  ushort unaff_D2w;\n  \n  pvVar1 = SCCRd;\n  pJVar2 = JRdAddr;\n  return unaff_D2w;\n}\n\n",
+      "entry_point": "00010264",
+      "language_id": "68000:BE:32:Macintosh",
+      "name": "read_address_header",
+      "revision": {
+        "decompiled": true,
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
+      },
+      "signature": "ushort read_address_header(void)",
+      "size": 20,
       "variant": "Macintosh",
       "variant_ambiguous": true,
       "variant_candidates": [
@@ -407,17 +456,17 @@
           "name": "verify_original_disk"
         }
       ],
-      "decompiled_code": "\n// WARNING: Unknown calling convention\n\nvoid disable_debugger(void)\n\n{\n  ushort uVar1;\n  \n  uVar1 = BusErrVct._0_2_;\n  if ((uVar1 & 0x40) == 0) {\n    Line1111 = (undefined *)0x31000a;\n    AutoInt4 = (undefined *)0x31000a;\n    AutoInt5 = (undefined *)0x31000a;\n    AutoInt6 = (undefined *)0x31000a;\n    AutoInt7 = (undefined *)0x31000a;\n    AddrErrVct = (undefined *)0x31000a;\n    IllInstVct = (undefined *)0x31000a;\n    ZeroDivVct = (undefined *)0x31000a;\n    ChkVct = (undefined *)0x31000a;\n    TrapVVct = (undefined *)0x31000a;\n    TraceVct = (undefined *)0x31000a;\n  }\n  return;\n}\n\n",
+      "decompiled_code": "\n// WARNING: Unknown calling convention\n// If the bus-error vector does not point into ROM, replace debugger-relevant exception/autovectors\n// with $0031000A. This is a deliberately unsafe poison address, not a ROM routine: it is unmapped\n// on 128K/512K Macs and uncontrolled RAM on expanded machines.\n\nvoid disable_debugger(void)\n\n{\n  ushort uVar1;\n  \n  uVar1 = BusErrVct._0_2_;\n  if ((uVar1 & 0x40) == 0) {\n    Line1111 = (void *)0x31000a;\n    AutoInt4 = (void *)0x31000a;\n    AutoInt5 = (void *)0x31000a;\n    AutoInt6 = (void *)0x31000a;\n    AutoInt7 = (void *)0x31000a;\n    AddrErrVct = (void *)0x31000a;\n    IllInstVct = (void *)0x31000a;\n    ZeroDivVct = (void *)0x31000a;\n    ChkVct = (void *)0x31000a;\n    TrapVVct = (void *)0x31000a;\n    TraceVct = (void *)0x31000a;\n  }\n  return;\n}\n\n",
       "entry_point": "00010282",
       "language_id": "68000:BE:32:Macintosh",
       "name": "disable_debugger",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "void disable_debugger(void)",
       "size": 72,
@@ -450,11 +499,11 @@
       "name": "run_copy_protection_check",
       "revision": {
         "decompiled": true,
-        "epoch": "7645fbff",
-        "modification_number": 2115,
-        "saved_time": 1794270841657,
-        "token": "1794270841657:7645fbff:2115",
-        "unsaved_changes": true
+        "epoch": "264fe69a",
+        "modification_number": 3,
+        "saved_time": 1794272031048,
+        "token": "1794272031048:264fe69a:3",
+        "unsaved_changes": false
       },
       "signature": "long run_copy_protection_check(void)",
       "size": 52,
@@ -609,11 +658,11 @@
     "compiler": "align2_int32",
     "endian": "big",
     "executable_path": "/Users/sarnau/Downloads/Gato/other-versions/mac/analysis/segments/CODE2.bin",
-    "function_count": 10,
+    "function_count": 11,
     "language": "68000:BE:32:Macintosh",
-    "memory_blocks": 3,
+    "memory_blocks": 6,
     "program_name": "CODE2.bin",
-    "symbol_count": 33,
-    "total_memory_size": 16787710
+    "symbol_count": 47,
+    "total_memory_size": 16853248
   }
 }

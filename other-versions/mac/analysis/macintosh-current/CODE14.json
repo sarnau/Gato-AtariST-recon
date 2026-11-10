@@ -30,10 +30,10 @@
       "name": "show_sub_lost",
       "revision": {
         "decompiled": true,
-        "epoch": "7c2dd26e",
+        "epoch": "cb4c86dc",
         "modification_number": 3,
-        "saved_time": 1794270850182,
-        "token": "1794270850182:7c2dd26e:3",
+        "saved_time": 1794271933178,
+        "token": "1794271933178:cb4c86dc:3",
         "unsaved_changes": false
       },
       "signature": "void show_sub_lost(GameState * game)",
@@ -62,10 +62,10 @@
       "name": "ship_hit",
       "revision": {
         "decompiled": true,
-        "epoch": "7c2dd26e",
+        "epoch": "cb4c86dc",
         "modification_number": 3,
-        "saved_time": 1794270850182,
-        "token": "1794270850182:7c2dd26e:3",
+        "saved_time": 1794271933178,
+        "token": "1794271933178:cb4c86dc:3",
         "unsaved_changes": false
       },
       "signature": "void ship_hit(ShipSlot * ship, MissionHeader * mission, GameState * game, HitResult kind)",

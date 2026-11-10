@@ -7,8 +7,8 @@
   executable `CODE1.bin` through `CODE15.bin`
 - Image base: `0x10000` for every CODE resource
 - Language: `68000:BE:32:Macintosh`
-- Compiler model: classic Macintosh C, 16-bit `int`
-- Current function total: **179**
+- Compiler model: Consulair Mac C, 32-bit two-byte-aligned `int`
+- Current function total: **180**
 
 All current exports came from Ghidra MCP HTTP after the Macintosh SLEIGH
 language was loaded. NOP-patched segment files and their decompilations are no
@@ -17,12 +17,12 @@ longer analysis inputs.
 ## Function inventory reconciliation
 
 The earlier linear-disassembly inventory contained 183 candidate boundaries.
-The current verification establishes 179 code functions:
+The current verification establishes 180 code functions:
 
 | Program | Current functions |
 | --- | ---: |
 | CODE1 | 89 |
-| CODE2 | 10 |
+| CODE2 | 11 |
 | CODE3 | 11 |
 | CODE4 | 6 |
 | CODE5 | 3 |
@@ -114,7 +114,9 @@ helpers.  Treating them as non-returning truncated many callers.  Their
 fallthrough is now restored and the affected bodies decompile through their
 real returns.  `CODE1:481A` (`draw_damage_panel`) was restored explicitly after
 that repair. The later rejection of the false `CODE14:0F4C` function leaves
-178 verified functions before the later `Signal` entry split; the current total is 179.
+178 verified functions before the later `Signal` entry split. That split raised
+the total to 179; restoring CODE2's independently verified
+`read_address_header` trampoline raises the current total to 180.
 
 ## Second verified naming and type pass
 
@@ -165,13 +167,14 @@ The pass also removes false returns that were only residual Toolbox trap
 values (`show_history` and `send_radio_message_dialog`) and supplies the
 missing register parameters for the dialog-control helpers. A fresh MCP export
 after applying the pass contained 178 verified functions. The later explicit
-`Signal` entry at CODE1 `$0122` raises the verified total to 179 without adding
-application source.
+`Signal` entry at CODE1 `$0122` raises that pass to 179 without adding
+application source. CODE2's restored `$0264` trampoline raises the live total
+to 180 and already existed as a label in the byte-exact assembly source.
 
 ## Current complete replay and flow audit
 
-The current replay ledger contains **179** names and custom register-storage
-prototypes: all 169 C/runtime entries plus all ten hand-written CODE2
+The current replay ledger contains **180** names and custom register-storage
+prototypes: all 169 C/runtime entries plus all eleven hand-written CODE2
 boundaries. `replay_ghidra_metadata.py` applied and then read back every one
 from the live `Gato_mac` project without missing entries, name mismatches, or
 non-custom parameter storage. The machine-readable result is
@@ -188,7 +191,7 @@ Those branches do not return to the signed wrapper and therefore correctly
 use `CALL_RETURN`. `flow-override-audit.json` records the complete remaining
 set.
 
-CODE2 is no longer represented as pseudo-C in the clean source. Its ten Ghidra
+CODE2 is no longer represented as pseudo-C in the clean source. Its eleven Ghidra
 functions map to labels in `reconstructed/src/mac/copy_protection.s`; vasm
 with optimization disabled produces a byte-for-byte match for all 766 bytes.
 

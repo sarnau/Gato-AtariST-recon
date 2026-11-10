@@ -62,10 +62,10 @@
       "name": "about_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "06f39a97",
+        "epoch": "1897c1f2",
         "modification_number": 3,
-        "saved_time": 1794270843420,
-        "token": "1794270843420:06f39a97:3",
+        "saved_time": 1794271915598,
+        "token": "1794271915598:1897c1f2:3",
         "unsaved_changes": false
       },
       "signature": "void about_dialog(void)",
@@ -94,10 +94,10 @@
       "name": "level_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "06f39a97",
+        "epoch": "1897c1f2",
         "modification_number": 3,
-        "saved_time": 1794270843420,
-        "token": "1794270843420:06f39a97:3",
+        "saved_time": 1794271915598,
+        "token": "1794271915598:1897c1f2:3",
         "unsaved_changes": false
       },
       "signature": "bool level_dialog(void)",
@@ -126,10 +126,10 @@
       "name": "show_target_book",
       "revision": {
         "decompiled": true,
-        "epoch": "06f39a97",
+        "epoch": "1897c1f2",
         "modification_number": 3,
-        "saved_time": 1794270843420,
-        "token": "1794270843420:06f39a97:3",
+        "saved_time": 1794271915598,
+        "token": "1794271915598:1897c1f2:3",
         "unsaved_changes": false
       },
       "signature": "void show_target_book(void)",
@@ -158,10 +158,10 @@
       "name": "show_history",
       "revision": {
         "decompiled": true,
-        "epoch": "06f39a97",
+        "epoch": "1897c1f2",
         "modification_number": 3,
-        "saved_time": 1794270843420,
-        "token": "1794270843420:06f39a97:3",
+        "saved_time": 1794271915598,
+        "token": "1794271915598:1897c1f2:3",
         "unsaved_changes": false
       },
       "signature": "void show_history(void)",
@@ -190,10 +190,10 @@
       "name": "show_shortcuts",
       "revision": {
         "decompiled": true,
-        "epoch": "06f39a97",
+        "epoch": "1897c1f2",
         "modification_number": 3,
-        "saved_time": 1794270843420,
-        "token": "1794270843420:06f39a97:3",
+        "saved_time": 1794271915598,
+        "token": "1794271915598:1897c1f2:3",
         "unsaved_changes": false
       },
       "signature": "void show_shortcuts(void)",
@@ -222,10 +222,10 @@
       "name": "mission_time_alert",
       "revision": {
         "decompiled": true,
-        "epoch": "06f39a97",
+        "epoch": "1897c1f2",
         "modification_number": 3,
-        "saved_time": 1794270843420,
-        "token": "1794270843420:06f39a97:3",
+        "saved_time": 1794271915598,
+        "token": "1794271915598:1897c1f2:3",
         "unsaved_changes": false
       },
       "signature": "void mission_time_alert(GameState * game)",

@@ -739,10 +739,10 @@
       "name": "START",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "noreturn void START(void)",
@@ -776,10 +776,10 @@
       "name": "__GetGlobals",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void __GetGlobals(void)",
@@ -813,10 +813,10 @@
       "name": "CatchSignal",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "long CatchSignal(void)",
@@ -850,10 +850,10 @@
       "name": "Signal",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "noreturn void Signal(long signal)",
@@ -952,10 +952,10 @@
       "name": "LMULS",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "long LMULS(long left, long right)",
@@ -993,10 +993,10 @@
       "name": "LMULU",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "ulong LMULU(ulong left, ulong right)",
@@ -1071,10 +1071,10 @@
       "name": "LDIVS",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "long LDIVS(long divisor, long dividend)",
@@ -1108,10 +1108,10 @@
       "name": "LDIVU",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "ulong LDIVU(ulong divisor, ulong dividend)",
@@ -1149,10 +1149,10 @@
       "name": "CtoPStr",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "char * CtoPStr(char * text)",
@@ -1181,10 +1181,10 @@
       "name": "PtoCStr",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "char * PtoCStr(char * text)",
@@ -1218,10 +1218,10 @@
       "name": "pbCall",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short pbCall(void * parameter_block, bool asynchronous, ushort trap_word)",
@@ -1255,10 +1255,10 @@
       "name": "play_sound",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void play_sound(void * sound_record, bool asynchronous)",
@@ -1287,10 +1287,10 @@
       "name": "invert_gauge_panel",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void invert_gauge_panel(void)",
@@ -1324,10 +1324,10 @@
       "name": "main",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void main(void)",
@@ -1377,10 +1377,10 @@
       "name": "game_tick",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void game_tick(GameState * game)",
@@ -1414,10 +1414,10 @@
       "name": "sub_update",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_update(GameState * game)",
@@ -1455,10 +1455,10 @@
       "name": "sub_speed",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_speed(Sub * sub)",
@@ -1500,10 +1500,10 @@
       "name": "sub_move_position",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_move_position(GameState * game)",
@@ -1541,10 +1541,10 @@
       "name": "sub_turn",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_turn(Sub * sub)",
@@ -1582,10 +1582,10 @@
       "name": "sub_oxygen",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_oxygen(Sub * sub)",
@@ -1628,10 +1628,10 @@
       "name": "draw_oxygen_gauge",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_oxygen_gauge(OxygenGauge * oxygen)",
@@ -1665,10 +1665,10 @@
       "name": "draw_oxygen_bar",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_oxygen_bar(OxygenGauge * oxygen)",
@@ -1706,10 +1706,10 @@
       "name": "sub_power",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_power(Sub * sub)",
@@ -1747,10 +1747,10 @@
       "name": "sub_depth",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void sub_depth(Sub * sub)",
@@ -1784,10 +1784,10 @@
       "name": "torpedo_update",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void torpedo_update(TubePanel * tube_panel)",
@@ -1821,10 +1821,10 @@
       "name": "mines_update",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void mines_update(Sub * sub, MissionHeader * mission)",
@@ -1858,10 +1858,10 @@
       "name": "create_and_set_port",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void * create_and_set_port(Rect * bounds, short id, short kind)",
@@ -1895,10 +1895,10 @@
       "name": "draw_round_gauge",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_round_gauge(Dial * dial)",
@@ -1927,10 +1927,10 @@
       "name": "clear_screen",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void clear_screen(void)",
@@ -1964,10 +1964,10 @@
       "name": "launch_torpedo",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void launch_torpedo(Sub * sub, short tube)",
@@ -1996,10 +1996,10 @@
       "name": "draw_torpedo_count",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_torpedo_count(TubePanel * tube_panel)",
@@ -2028,10 +2028,10 @@
       "name": "draw_periscope_direction_indicator",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_periscope_direction_indicator(Periscope * periscope)",
@@ -2060,10 +2060,10 @@
       "name": "draw_tube_panel",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_tube_panel(TubePanel * tube_panel)",
@@ -2092,10 +2092,10 @@
       "name": "draw_periscope_lamp",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_periscope_lamp(Periscope * periscope)",
@@ -2129,10 +2129,10 @@
       "name": "flash_button",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void flash_button(Flash * flash)",
@@ -2161,10 +2161,10 @@
       "name": "draw_power_buttons",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_power_buttons(PowerPanel * power)",
@@ -2198,10 +2198,10 @@
       "name": "draw_needle",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_needle(short x, short y, short length, short degrees)",
@@ -2235,10 +2235,10 @@
       "name": "isin",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short isin(short degrees)",
@@ -2267,10 +2267,10 @@
       "name": "radar_update",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void radar_update(GameState * game)",
@@ -2312,10 +2312,10 @@
       "name": "radar_draw_scope",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void radar_draw_scope(GameState * game)",
@@ -2361,10 +2361,10 @@
       "name": "update_ship_radar_echo",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void update_ship_radar_echo(ShipSlot * ship, Sub * sub)",
@@ -2398,10 +2398,10 @@
       "name": "handle_event",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void handle_event(GameState * game)",
@@ -2430,10 +2430,10 @@
       "name": "mission_tick",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void mission_tick(GameState * game)",
@@ -2467,10 +2467,10 @@
       "name": "long_abs",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "long long_abs(long value)",
@@ -2516,10 +2516,10 @@
       "name": "update_gauges",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void update_gauges(Sub * sub)",
@@ -2558,10 +2558,10 @@
       "name": "draw_dial_value",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_dial_value(Dial * dial)",
@@ -2600,10 +2600,10 @@
       "name": "draw_dial_needle",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_dial_needle(Dial * dial)",
@@ -2642,10 +2642,10 @@
       "name": "update_level_readout",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void update_level_readout(LevelGauge * gauge)",
@@ -2679,10 +2679,10 @@
       "name": "draw_dial_digits",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_dial_digits(Dial * dial)",
@@ -2711,10 +2711,10 @@
       "name": "draw_level_readout",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_level_readout(LevelGauge * gauge)",
@@ -2748,10 +2748,10 @@
       "name": "reverse_string",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void reverse_string(char * text)",
@@ -2785,10 +2785,10 @@
       "name": "integer_to_string",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void integer_to_string(int value, char * buffer)",
@@ -2817,10 +2817,10 @@
       "name": "draw_view_background",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_view_background(GameState * game)",
@@ -2849,10 +2849,10 @@
       "name": "draw_control_panel",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_control_panel(Sub * sub)",
@@ -2899,10 +2899,10 @@
       "name": "distance",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "int distance(short x1, short y1, short x2, short y2)",
@@ -2936,10 +2936,10 @@
       "name": "draw_helm_buttons",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_helm_buttons(Helm * helm)",
@@ -2968,10 +2968,10 @@
       "name": "draw_throttle_knob",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_throttle_knob(Throttle * throttle)",
@@ -3000,10 +3000,10 @@
       "name": "draw_water_region",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_water_region(void)",
@@ -3037,10 +3037,10 @@
       "name": "lay_mine",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void lay_mine(TubeSlot * tube, Sub * sub, int x10, int y10, int tube_number)",
@@ -3069,10 +3069,10 @@
       "name": "draw_tube_button",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_tube_button(TubePanel * tube_panel, short tube)",
@@ -3101,10 +3101,10 @@
       "name": "draw_mines_left",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_mines_left(Sub * sub)",
@@ -3133,10 +3133,10 @@
       "name": "draw_mine_control_panel",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_mine_control_panel(Sub * sub)",
@@ -3165,10 +3165,10 @@
       "name": "draw_panel_number",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_panel_number(Rect * rect, Point * position, int value)",
@@ -3197,10 +3197,10 @@
       "name": "ship_init",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void ship_init(ShipSlot * ship)",
@@ -3239,10 +3239,10 @@
       "name": "ship_move",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void ship_move(ShipSlot * ship, GameState * game)",
@@ -3276,10 +3276,10 @@
       "name": "course_to",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short course_to(short x1, short y1, short x2, short y2)",
@@ -3313,10 +3313,10 @@
       "name": "isqrt",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "int isqrt(int value)",
@@ -3350,10 +3350,10 @@
       "name": "ship_detect_sub",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void ship_detect_sub(ShipSlot * ship, Sub * sub, GameState * game)",
@@ -3387,10 +3387,10 @@
       "name": "draw_dot",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_dot(short h, short v)",
@@ -3419,10 +3419,10 @@
       "name": "draw_string",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_string(char * text)",
@@ -3456,10 +3456,10 @@
       "name": "damage_subsystem",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void damage_subsystem(Sub * sub, DamageSystem system)",
@@ -3493,10 +3493,10 @@
       "name": "draw_damage_panel",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_damage_panel(Sub * sub, DamageSystem system)",
@@ -3550,10 +3550,10 @@
       "name": "resolve_ship_contacts",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void resolve_ship_contacts(ShipSlot * ship, GameState * game)",
@@ -3582,10 +3582,10 @@
       "name": "delay_ticks",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void delay_ticks(long ticks)",
@@ -3614,10 +3614,10 @@
       "name": "copy_rect",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void copy_rect(Rect * source, Rect * destination)",
@@ -3656,10 +3656,10 @@
       "name": "draw_periscope_view",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_periscope_view(GameState * game)",
@@ -3698,10 +3698,10 @@
       "name": "remove_mine",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void remove_mine(Sub * sub, short index)",
@@ -3730,10 +3730,10 @@
       "name": "draw_crosshair",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void draw_crosshair(void)",
@@ -3771,10 +3771,10 @@
       "name": "alert",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void alert(char * text)",
@@ -3808,10 +3808,10 @@
       "name": "strlen",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "int strlen(char * text)",
@@ -3840,10 +3840,10 @@
       "name": "strcpy",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void strcpy(char * destination, char * source)",
@@ -3872,10 +3872,10 @@
       "name": "strcat",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void strcat(char * destination, char * source)",
@@ -3909,10 +3909,10 @@
       "name": "fs_open",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short fs_open(char * name, short volume_ref, short * file_ref)",
@@ -3941,10 +3941,10 @@
       "name": "fs_read",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short fs_read(short file_ref, ulong count, void * buffer)",
@@ -3973,10 +3973,10 @@
       "name": "fs_write",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short fs_write(short file_ref, ulong count, void * buffer)",
@@ -4005,10 +4005,10 @@
       "name": "fs_close",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short fs_close(short file_ref)",
@@ -4037,10 +4037,10 @@
       "name": "set_file_position",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "short set_file_position(short file_ref, short position_mode, long offset)",
@@ -4069,10 +4069,10 @@
       "name": "_SWAP",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "void _SWAP(long * left, long * right)",
@@ -4101,10 +4101,10 @@
       "name": "sound_hardware_unavailable",
       "revision": {
         "decompiled": true,
-        "epoch": "f0e53f46",
+        "epoch": "5182d794",
         "modification_number": 3,
-        "saved_time": 1794270840075,
-        "token": "1794270840075:f0e53f46:3",
+        "saved_time": 1794271899776,
+        "token": "1794271899776:5182d794:3",
         "unsaved_changes": false
       },
       "signature": "bool sound_hardware_unavailable(void)",

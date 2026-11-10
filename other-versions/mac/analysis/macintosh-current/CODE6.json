@@ -62,10 +62,10 @@
       "name": "save_load_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "5c506167",
+        "epoch": "6c68ae3b",
         "modification_number": 3,
-        "saved_time": 1794270846747,
-        "token": "1794270846747:5c506167:3",
+        "saved_time": 1794271927055,
+        "token": "1794271927055:6c68ae3b:3",
         "unsaved_changes": false
       },
       "signature": "bool save_load_dialog(GameState * game, short slot)",
@@ -94,10 +94,10 @@
       "name": "quit_dialog",
       "revision": {
         "decompiled": true,
-        "epoch": "5c506167",
+        "epoch": "6c68ae3b",
         "modification_number": 3,
-        "saved_time": 1794270846747,
-        "token": "1794270846747:5c506167:3",
+        "saved_time": 1794271927055,
+        "token": "1794271927055:6c68ae3b:3",
         "unsaved_changes": false
       },
       "signature": "void quit_dialog(void)",
@@ -126,10 +126,10 @@
       "name": "confirm_new_game",
       "revision": {
         "decompiled": true,
-        "epoch": "5c506167",
+        "epoch": "6c68ae3b",
         "modification_number": 3,
-        "saved_time": 1794270846747,
-        "token": "1794270846747:5c506167:3",
+        "saved_time": 1794271927055,
+        "token": "1794271927055:6c68ae3b:3",
         "unsaved_changes": false
       },
       "signature": "bool confirm_new_game(GameState * game)",
@@ -158,10 +158,10 @@
       "name": "save_game",
       "revision": {
         "decompiled": true,
-        "epoch": "5c506167",
+        "epoch": "6c68ae3b",
         "modification_number": 3,
-        "saved_time": 1794270846747,
-        "token": "1794270846747:5c506167:3",
+        "saved_time": 1794271927055,
+        "token": "1794271927055:6c68ae3b:3",
         "unsaved_changes": false
       },
       "signature": "void save_game(GameState * game, short slot)",
@@ -190,10 +190,10 @@
       "name": "load_game",
       "revision": {
         "decompiled": true,
-        "epoch": "5c506167",
+        "epoch": "6c68ae3b",
         "modification_number": 3,
-        "saved_time": 1794270846747,
-        "token": "1794270846747:5c506167:3",
+        "saved_time": 1794271927055,
+        "token": "1794271927055:6c68ae3b:3",
         "unsaved_changes": false
       },
       "signature": "void load_game(GameState * game, short slot)",
@@ -222,10 +222,10 @@
       "name": "eject_game_disks",
       "revision": {
         "decompiled": true,
-        "epoch": "5c506167",
+        "epoch": "6c68ae3b",
         "modification_number": 3,
-        "saved_time": 1794270846747,
-        "token": "1794270846747:5c506167:3",
+        "saved_time": 1794271927055,
+        "token": "1794271927055:6c68ae3b:3",
         "unsaved_changes": false
       },
       "signature": "void eject_game_disks(void)",

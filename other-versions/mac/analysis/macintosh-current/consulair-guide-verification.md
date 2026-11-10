@@ -8,7 +8,7 @@ where the guide and the original Gato bytes agree.
 
 | Recovered claim | Guide evidence | Binary/replay evidence | Verdict |
 |---|---|---|---|
-| Ordinary Mac C arguments use registers in source order | Chapter 2 describes register arguments and Appendix B states that the first seven arguments use `D0`-`D6` | All 179 replayed prototypes were mechanically checked; every parameter uses sequential `D0`-`D6` storage | confirmed |
+| Ordinary Mac C arguments use registers in source order | Chapter 2 describes register arguments and Appendix B states that the first seven arguments use `D0`-`D6` | All 180 replayed prototypes were mechanically checked; every ordinary C parameter uses sequential `D0`-`D6` storage, while CODE2's hand-written hooks retain their verified hardware-register ABI | confirmed |
 | The standard Consulair `int` is 32 bits, with two-byte 68000 alignment | Chapter 3 states that all runtime functions assume the standard 32-bit integer size | Recovered code uses longword argument/local operations where original C `int` values are expected; serialized 16-bit fields are explicit `short` values | confirmed; corrected the Ghidra default compiler specification and source comment |
 | Scalar results use `D0`; pointer results use `A0` | Chapter 2, “Register Conventions,” item 3; Chapter 3 repeats the pointer-return warning | Every ordinary scalar result is in `D0`; every pointer result is in `A0` | confirmed |
 | `A5`, `A6`, and `A7` are preserved by called assembly | Chapter 2, “Register Conventions,” item 1; Appendix B repeats it | Runtime and reconstructed CODE2 assembly preserve the applicable registers around calls | confirmed |

@@ -36,7 +36,7 @@ def main():
     manifest = ROOT.parent / "analysis" / "macintosh-current" / "manifest.json"
     analysis = json.loads(manifest.read_text())
     function_count = sum(item["function_count"] for item in analysis["programs"])
-    if function_count != 179:
+    if function_count != 180:
         raise AssertionError("unexpected restarted Mac function inventory")
 
     ledger = (ROOT / "reconstruction-status.md").read_text()

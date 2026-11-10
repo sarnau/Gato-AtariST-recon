@@ -91,11 +91,12 @@ CODE1.bin	0001600a	sound_hardware_unavailable	1	true	bool sound_hardware_unavail
 CODE2.bin	00010000	copy_protection_entry	1	true	short copy_protection_entry(void)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	0001002c	verify_original_disk	1	true	short verify_original_disk(void)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	0001014c	finish_disk_access	2	true	void finish_disk_access(void)	68000:BE:32:Macintosh	Macintosh
-CODE2.bin	000101b8	push_address_disk_entry	1	true	void push_address_disk_entry(void)	68000:BE:32:Macintosh	Macintosh
-CODE2.bin	000101be	drive_command	6	true	void drive_command(short command)	68000:BE:32:Macintosh	Macintosh
+CODE2.bin	000101b8	push_address_disk_entry	1	true	void * push_address_disk_entry(short disk_register)	68000:BE:32:Macintosh	Macintosh
+CODE2.bin	000101be	drive_command	6	true	void * drive_command(short command)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	000101cc	measure_bytes_to_sync	3	true	short measure_bytes_to_sync(void)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	000101f6	delay_via_ticks	3	true	void delay_via_ticks(ushort ticks)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	0001023a	seek_protection_track	1	true	void seek_protection_track(void)	68000:BE:32:Macintosh	Macintosh
+CODE2.bin	00010264	read_address_header	1	true	ushort read_address_header(void)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	00010282	disable_debugger	3	true	void disable_debugger(void)	68000:BE:32:Macintosh	Macintosh
 CODE2.bin	000102ca	run_copy_protection_check	0	true	long run_copy_protection_check(void)	68000:BE:32:Macintosh	Macintosh
 CODE3.bin	00010000	create_game_windows	0	true	void create_game_windows(bool protection_failed)	68000:BE:32:Macintosh	Macintosh

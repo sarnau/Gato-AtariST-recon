@@ -1,0 +1,89 @@
+{
+  "count": 12,
+  "items": [
+    {
+      "kind": "function",
+      "address": "00010264",
+      "symbol": "read_address_header",
+      "data_type_or_signature": "ushort read_address_header(void)",
+      "length": 20
+    },
+    {
+      "kind": "data",
+      "address": "00010028",
+      "symbol": "saved_key1_trans",
+      "data_type_or_signature": "void *",
+      "length": 4
+    },
+    {
+      "kind": "data",
+      "address": "00010174",
+      "symbol": "read_parameter_block",
+      "data_type_or_signature": "SonyReadParameterBlock",
+      "length": 64
+    },
+    {
+      "kind": "data",
+      "address": "000101b4",
+      "symbol": "sector_buffer",
+      "data_type_or_signature": "byte *",
+      "length": 4
+    },
+    {
+      "kind": "data",
+      "address": "00010262",
+      "symbol": "seek_attempts",
+      "data_type_or_signature": "ushort",
+      "length": 2
+    },
+    {
+      "kind": "data",
+      "address": "00010278",
+      "symbol": "address_mark",
+      "data_type_or_signature": "ulong",
+      "length": 4
+    },
+    {
+      "kind": "data",
+      "address": "0001027c",
+      "symbol": "address_buffer",
+      "data_type_or_signature": "uchar[6]",
+      "length": 6
+    },
+    {
+      "kind": "data",
+      "address": "0007fd00",
+      "symbol": "SoundLow",
+      "data_type_or_signature": "uchar",
+      "length": 1
+    },
+    {
+      "kind": "data",
+      "address": "0007fd02",
+      "symbol": "protection_marker_2",
+      "data_type_or_signature": "uchar",
+      "length": 1
+    },
+    {
+      "kind": "data",
+      "address": "0007fd04",
+      "symbol": "protection_marker_3",
+      "data_type_or_signature": "uchar",
+      "length": 1
+    },
+    {
+      "kind": "data",
+      "address": "00400009",
+      "symbol": "ROMVersionByte",
+      "data_type_or_signature": "uchar",
+      "length": 1
+    },
+    {
+      "kind": "data",
+      "address": "00dff9ff",
+      "symbol": "IWM_q6L",
+      "data_type_or_signature": "uchar",
+      "length": 1
+    }
+  ]
+}
